@@ -127,5 +127,7 @@ class McpEndpointSecurityTest {
                 .then().statusCode(200).extract().asString();
         assertTrue(result.contains("Per KI erstellt") && result.contains("https://dicekeeper.test/#/campaign/")
                 && result.contains("\"isError\":false"), result);
+        // No story or other empty field may be sent as null: clients reject null against the output schema.
+        assertTrue(!result.contains(":null"), result);
     }
 }

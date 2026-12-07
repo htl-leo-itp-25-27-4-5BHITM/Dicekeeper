@@ -2,6 +2,7 @@ package mcp;
 
 import campaign.Campaign;
 import campaign.CampaignService;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import io.quarkiverse.mcp.server.Tool;
 import io.quarkiverse.mcp.server.ToolArg;
 import io.quarkiverse.mcp.server.ToolCallException;
@@ -112,7 +113,11 @@ public class CampaignMcpTools {
         return McpCampaign.of(campaign, role, "DM".equals(role), links);
     }
 
-    /** Campaign as returned to the AI client. */
+    /**
+     * Campaign as returned to the AI client. Empty fields are left out instead of sent as null,
+     * because clients validate the result against the output schema, where every field has one type.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public record McpCampaign(Long id, String name, String description, String story, Integer maxPlayerCount,
                               boolean isPublic, boolean started, String role, String url) {
 
