@@ -42,6 +42,9 @@ public class CampaignResource {
     CampaignDeletionService campaignDeletionService;
 
     @Inject
+    CampaignService campaignService;
+
+    @Inject
     SseBroadcaster broadcaster;
 
     @GET
@@ -134,35 +137,13 @@ public class CampaignResource {
     @Consumes(MediaType.APPLICATION_JSON)
     @Transactional
     public Response create(Campaign campaign) {
-        if (campaign == null || campaign.name == null || campaign.name.trim().isEmpty()) {
-            return Response.status(Response.Status.BAD_REQUEST)
-                    .entity("Campaign name is required")
-                    .build();
-        }
-        Response validationError = validateMaxPlayerCount(campaign.maxPlayerCount);
-        if (validationError == null) {
-            validationError = validateStory(campaign.story);
-        }
-        if (validationError != null) {
-            return validationError;
-        }
-
         Long currentPlayerId = securityIdentityService.getCurrentPlayerId(securityIdentity);
-        Player player = Player.findById(currentPlayerId);
-        if (player == null) {
-            return Response.status(Response.Status.BAD_REQUEST)
-                    .entity("Player with id " + currentPlayerId + " not found")
-                    .build();
+        try {
+            Campaign created = campaignService.create(campaign, currentPlayerId);
+            return Response.status(Response.Status.CREATED).entity(created).build();
+        } catch (CampaignService.CampaignValidationException e) {
+            return Response.status(Response.Status.BAD_REQUEST).entity(e.getMessage()).build();
         }
-
-        campaign.id = null;
-        campaign.playerId = currentPlayerId;
-        campaign.persist();
-
-        CampaignPlayer dm = new CampaignPlayer(campaign.id, campaign.playerId, "DM");
-        dm.persist();
-
-        return Response.status(Response.Status.CREATED).entity(campaign).build();
     }
 
     @PATCH

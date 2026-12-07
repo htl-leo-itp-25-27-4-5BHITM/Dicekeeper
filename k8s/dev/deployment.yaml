@@ -37,6 +37,8 @@ spec:
                 secretKeyRef:
                   name: dicekeeper-dev-db-secret
                   key: jdbc-url
+            - name: DICEKEEPER_PUBLIC_URL
+              value: "https://dev.dicekeeper.net"
             - name: KEYCLOAK_AUTH_SERVER_URL
               valueFrom:
                 secretKeyRef:
