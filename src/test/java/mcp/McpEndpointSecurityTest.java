@@ -10,6 +10,7 @@ import io.restassured.response.Response;
 import io.smallrye.jwt.build.Jwt;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Map;
 
 import static io.restassured.RestAssured.given;
@@ -36,7 +37,8 @@ class McpEndpointSecurityTest {
                     "quarkus.oidc.auth-server-url", "${keycloak.url}/realms/quarkus/",
                     "quarkus.oidc.mcp.tenant-enabled", "true",
                     "dicekeeper.mcp.resource-url", RESOURCE,
-                    "dicekeeper.public-url", "https://dicekeeper.test");
+                    "dicekeeper.public-url", "https://dicekeeper.test",
+                    "dicekeeper.mcp.authorization-server", "https://auth.dicekeeper.test/realms/dicekeeper");
         }
     }
 
@@ -90,7 +92,8 @@ class McpEndpointSecurityTest {
         JsonPath json = new JsonPath(body);
         assertEquals(RESOURCE, json.getString("resource"));
         assertTrue(json.getList("scopes_supported").contains("dicekeeper:campaigns"), body);
-        assertTrue(json.getList("authorization_servers").get(0).toString().contains("/realms/quarkus"), body);
+        // AI clients must get the public Keycloak URL, never the cluster-internal one.
+        assertEquals(List.of("https://auth.dicekeeper.test/realms/dicekeeper"), json.getList("authorization_servers"));
     }
 
     @Test
