@@ -51,8 +51,8 @@ instruction file.
 
 - [dicekeeper-stories](https://dicekeeper.net/skills/dicekeeper-stories/SKILL.md): campaign
   stories (hook, acts, twists, endings), NPCs and villains, balanced encounters, and the next
-  session of a running campaign, formatted for the Dicekeeper fields "Titel", "Beschreibung"
-  and "Story".
+  session of a running campaign, formatted for the Dicekeeper fields "Titel", "Max Spieler",
+  "Beschreibung" and "Story".
 
 ## Addresses
 

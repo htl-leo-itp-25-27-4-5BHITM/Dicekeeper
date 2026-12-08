@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/src/main/resources/META-INF/resources/app/style.css">
+  <title>Dicekeeper Kampagne erstellen</title>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import CampaignCreateView from '/src/main/resources/META-INF/resources/app/views/CampaignCreateView.js';
+    sessionStorage.setItem('player', JSON.stringify({ id: 1, username: 'Dungeon Master' }));
+    window.viewReady = CampaignCreateView({ id: 'new' }).then(cleanup => { window.cleanupView = cleanup; });
+  </script>
+</body>
+</html>
