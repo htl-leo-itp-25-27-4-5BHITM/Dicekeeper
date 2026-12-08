@@ -9,6 +9,8 @@ import { showMapCropModal } from '../components/mapCropModal.js';
 import { esc, getActiveCampaignMap, getCampaignMaps, renderMapPicture } from '../services/utils.js';
 import { bindMaxPlayerCountValidation, readMaxPlayerCount } from '../services/campaignValidation.js';
 import { blobToDataUrl, clearSessionDraft, dataUrlToBlob, readSessionDraft, writeSessionDraft } from '../services/sessionDraft.js';
+import { openCampaignAiAssistant, renderCampaignAiEntry } from '../components/campaignAiAssistant.js';
+import { DEFAULT_MAX_PLAYERS, FIELD_LABELS } from '../services/campaignAiPrompt.js';
 
 const MAX_CAMPAIGN_MAPS = 5;
 
@@ -35,6 +37,7 @@ export default async function CampaignCreateView({ id }) {
     <div class="campaign-create-page">
       <div class="card">
         <div class="card-header"><div class="card-title">${isEdit ? 'Kampagne bearbeiten' : 'Kampagne erstellen'}</div></div>
+        ${isEdit ? '' : renderCampaignAiEntry()}
         <div class="form-row">
           <div class="form-group" style="flex:1;">
             <label for="ccName">Titel</label>
@@ -113,6 +116,7 @@ export default async function CampaignCreateView({ id }) {
   let selectedMapIndex = 0;
   let initialEditState = null;
   let isRestoringDraft = false;
+  let aiAssistant = null;
 
   storyInput.addEventListener('input', () => {
     descChars.textContent = 'Zeichen: ' + (storyInput.maxLength - storyInput.value.length);
@@ -428,6 +432,50 @@ export default async function CampaignCreateView({ id }) {
 
   document.getElementById('ccBackBtn').addEventListener('click', () => navigate('/campaigns'));
 
+  // KI-Assistent: Prompt für eine externe KI kopieren und deren Ergebnis ins Formular übernehmen.
+  function getAiKnownValues() {
+    const players = Number(maxPlayersInput.value.trim());
+    return {
+      name: document.getElementById('ccName').value.trim(),
+      // Die Voreinstellung zählt nicht als Angabe des DM – danach soll die KI fragen.
+      maxPlayerCount: Number.isInteger(players) && players >= 1 && players !== DEFAULT_MAX_PLAYERS ? players : null,
+      description: storyInput.value.trim(),
+      story: document.getElementById('ccDmStory').value.trim()
+    };
+  }
+
+  function setFormValue(input, value) {
+    input.value = value;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function applyAiResult(values, { truncated = [] } = {}) {
+    if (values.name !== undefined) setFormValue(document.getElementById('ccName'), values.name);
+    if (values.maxPlayerCount !== undefined) setFormValue(maxPlayersInput, String(values.maxPlayerCount));
+    if (values.description !== undefined) setFormValue(storyInput, values.description);
+    if (values.story !== undefined) setFormValue(document.getElementById('ccDmStory'), values.story);
+    saveCreateDraft();
+
+    if (truncated.length > 0) {
+      showToast('KI-Ergebnis übernommen – ' + truncated.map(field => FIELD_LABELS[field]).join(', ') + ' gekürzt. Bitte prüfen.', 'warning', 6000);
+    } else {
+      showToast('KI-Ergebnis übernommen – prüfe die Felder und speichere die Kampagne.');
+    }
+    document.getElementById('ccName').focus();
+  }
+
+  const aiOpenBtn = document.getElementById('ccAiOpen');
+  if (aiOpenBtn) {
+    aiOpenBtn.addEventListener('click', () => {
+      if (aiAssistant) aiAssistant.close();
+      aiAssistant = openCampaignAiAssistant({
+        known: getAiKnownValues(),
+        onApply: applyAiResult,
+        returnFocus: aiOpenBtn
+      });
+    });
+  }
+
   document.getElementById('ccCreateBtn').addEventListener('click', async () => {
     const btn = document.getElementById('ccCreateBtn');
     if (isEdit && btn.disabled) return;
@@ -485,5 +533,8 @@ export default async function CampaignCreateView({ id }) {
     }
   });
 
-  return () => { destroyHeader(); };
+  return () => {
+    if (aiAssistant) aiAssistant.close();
+    destroyHeader();
+  };
 }

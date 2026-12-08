@@ -6,7 +6,7 @@ description: Generate Dungeons & Dragons 5e campaign stories, NPCs, villains and
 # Dicekeeper Stories
 
 Source: https://dicekeeper.net/skills/dicekeeper-stories/SKILL.md
-Version: 2026-11-16
+Version: 2026-11-27
 
 A saved copy is kept current by downloading the source address again. When the saved copy is
 older than 60 days and you can fetch files, fetch the source once and use the newer version.
@@ -136,18 +136,23 @@ the villain's next step, and one new encounter. Do not undo what the players ach
 
 ## Step 3: Deliver the result
 
-Always start the answer with a block the DM can paste straight into Dicekeeper. When the DM
-creates or edits a campaign, the fields are named as shown here. Count characters and keep the
-limits, because Dicekeeper refuses longer text:
+Always start the answer with a block the DM can paste straight into Dicekeeper. On the page
+"Kampagne erstellen", the DM opens "KI-Assistent öffnen" and pastes the whole block under
+"Ergebnis einfügen"; Dicekeeper then fills the fields named here. Keep the lines with `===` and
+the field names exactly as shown, write plain text without Markdown inside the block, and count
+characters, because Dicekeeper refuses longer text:
 
 ```
+=== DICEKEEPER KAMPAGNE ===
 Titel: <campaign title, at most 80 characters>
+Max Spieler: <number of players, digits only>
 
 Beschreibung (für Spieler sichtbar, max. 1000 Zeichen):
 <the premise and hook as a teaser for the players – no secrets, no twist, no villain plan>
 
 Story (nur für den DM sichtbar, max. 5000 Zeichen):
 <premise, acts, locations, key NPCs, twist, villain plan and endings in condensed form for the DM>
+=== ENDE ===
 ```
 
 After that block, give the full material for the DM in the formats above, with headings in the

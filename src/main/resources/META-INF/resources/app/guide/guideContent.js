@@ -45,8 +45,8 @@ const routeSources = [
     source: 'views/CampaignCreateView.js',
     audience: ['dm'],
     purpose: 'Erstellt oder bearbeitet eine Kampagne mit Beschreibung, privater DM-Story, Karten und Sichtbarkeit.',
-    labels: ['Titel', 'Max Spieler', 'Beschreibung', 'Story (nur für dich sichtbar)', 'Karte', 'Sichtbarkeit', 'Public', 'Private', 'Speichern'],
-    capabilities: ['Titel und Beschreibung pflegen', 'Private DM-Notizen speichern', 'Bis zu 5 Karten hochladen', 'Öffentlich oder privat schalten', 'Maximale Spielerzahl setzen']
+    labels: ['KI-Assistent öffnen', 'Titel', 'Max Spieler', 'Beschreibung', 'Story (nur für dich sichtbar)', 'Karte', 'Sichtbarkeit', 'Public', 'Private', 'Speichern'],
+    capabilities: ['Kampagne mit einer externen KI entwerfen lassen und das Ergebnis einfügen', 'Titel und Beschreibung pflegen', 'Private DM-Notizen speichern', 'Bis zu 5 Karten hochladen', 'Öffentlich oder privat schalten', 'Maximale Spielerzahl setzen']
   },
   {
     id: 'campaign-detail',
@@ -190,7 +190,8 @@ const guideSections = [
     sourceIds: ['campaigns', 'campaign-create', 'campaign-detail', 'cockpit'],
     steps: [
       'Wähle in der Kampagnenübersicht den Plus-Button.',
-      'Trage Titel, maximale Spielerzahl und eine öffentliche Beschreibung ein.',
+      'Optional: Öffne „KI-Assistent öffnen“, kopiere den Prompt in Claude, ChatGPT oder eine andere KI, beantworte ihre Rückfragen und füge das Ergebnis unter „Ergebnis einfügen“ ein. Titel, Max Spieler, Beschreibung und Story werden ausgefüllt.',
+      'Trage Titel, maximale Spielerzahl und eine öffentliche Beschreibung ein oder prüfe die Vorschläge der KI.',
       'Nutze „Story (nur für dich sichtbar)“ für private DM-Notizen.',
       'Lade optional bis zu fünf Karten hoch und wähle aus, welche Karte aktiv ist.',
       'Setze die Sichtbarkeit auf Public, wenn Spieler die Kampagne in der öffentlichen Liste finden sollen.',

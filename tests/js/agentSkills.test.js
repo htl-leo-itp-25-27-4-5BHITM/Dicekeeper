@@ -9,6 +9,7 @@ import {
   buildAgentPrompt,
   renderAgentSkillsSection
 } from '../../src/main/resources/META-INF/resources/app/components/agentSkills.js';
+import { parseCampaignResult } from '../../src/main/resources/META-INF/resources/app/services/campaignAiPrompt.js';
 
 const STATIC_ROOT = resolve(__dirname, '../../src/main/resources/META-INF/resources');
 const readStatic = (path) => readFileSync(resolve(STATIC_ROOT, `.${path}`), 'utf8');
@@ -83,5 +84,22 @@ describe('served agent files', () => {
   it('SKILL.md keeps the Dicekeeper field limits in sync with the campaign form', () => {
     expect(skill).toContain('Beschreibung (für Spieler sichtbar, max. 1000 Zeichen)');
     expect(skill).toContain('Story (nur für den DM sichtbar, max. 5000 Zeichen)');
+  });
+
+  it('SKILL.md block can be pasted into the KI-Assistent of "Kampagne erstellen"', () => {
+    const template = skill.match(/=== DICEKEEPER KAMPAGNE ===[\s\S]*?=== ENDE ===/);
+    expect(template).not.toBeNull();
+
+    const filled = template[0]
+      .replace(/<campaign title[^>]*>/, 'Der Schwur')
+      .replace(/<number of players[^>]*>/, '4')
+      .replace(/<the premise and hook[^>]*>/, 'Ein Teaser.')
+      .replace(/<premise, acts[^>]*>/, 'Geheim.');
+    expect(parseCampaignResult(filled).fields).toEqual({
+      name: 'Der Schwur',
+      maxPlayerCount: 4,
+      description: 'Ein Teaser.',
+      story: 'Geheim.'
+    });
   });
 });
