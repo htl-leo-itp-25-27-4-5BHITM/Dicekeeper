@@ -37,10 +37,15 @@ describe('campaign prompt for an external AI', () => {
   it('asks follow-up questions before writing and names the paste format', () => {
     const prompt = buildCampaignPrompt();
 
-    expect(prompt).toMatch(/Schreib noch keine Kampagne/);
-    expect(prompt).toMatch(/Wie viele Spieler/);
-    expect(prompt).toMatch(/grobe Thema/);
-    expect(prompt).toMatch(/Warte dann auf meine Antwort/);
+    expect(prompt).toMatch(/Schreib keine Kampagne, bevor Schritt 1 abgeschlossen ist/);
+    expect(prompt).toMatch(/1\. Wie viele Spieler/);
+    expect(prompt).toMatch(/3\. Welches grobe Thema/);
+    expect(prompt).toMatch(/8\. Gibt es besondere Wünsche/);
+    expect(prompt).toMatch(/Werkzeug für Eingabefenster, Formulare oder Auswahlkarten/);
+    expect(prompt).toMatch(/immer nur eine Frage pro Nachricht/);
+    expect(prompt).toMatch(/Warte nach jeder Frage auf meine Antwort/);
+    expect(prompt).toContain('„passt“ übernimmt die Vorschläge für alle restlichen Fragen.');
+    expect(prompt.endsWith('Beginne jetzt mit Schritt 1 und stell mir die erste Frage.')).toBe(true);
     expect(prompt).toContain(CAMPAIGN_BLOCK_START);
     expect(prompt).toContain(CAMPAIGN_BLOCK_END);
     expect(prompt).toContain(`höchstens ${CAMPAIGN_LIMITS.description} Zeichen`);
@@ -52,6 +57,8 @@ describe('campaign prompt for an external AI', () => {
     const prompt = buildCampaignPrompt({ name: 'Nebelfurt', maxPlayerCount: 6, description: 'Eine Stadt im Moor.', story: '' });
 
     expect(prompt).toContain('## Was schon feststeht');
+    expect(prompt).toContain('Überspring die Fragen dazu');
+    expect(prompt.indexOf('## Was schon feststeht')).toBeLessThan(prompt.indexOf('Beginne jetzt mit Schritt 1'));
     expect(prompt).toContain('- Arbeitstitel: Nebelfurt');
     expect(prompt).toContain('- Max Spieler: 6');
     expect(prompt).toContain('Eine Stadt im Moor.');
