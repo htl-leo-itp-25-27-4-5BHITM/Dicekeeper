@@ -290,40 +290,61 @@ function buildKnownSection(known = {}) {
  * Der Prompt, den der DM in eine externe KI einfügt. Er funktioniert ohne
  * Internetzugriff der KI und ohne Dicekeeper-Konto.
  *
+ * Die KI stellt acht Fragen – mit Auswahlkarten, wenn sie solche Werkzeuge hat,
+ * sonst einzeln im Chat – und gibt danach den Dicekeeper-Block aus.
+ *
  * @param {{ name?: string, maxPlayerCount?: number|null, description?: string, story?: string }} known
- *   Bereits im Formular eingetragene Werte; die KI fragt danach nicht noch einmal.
+ *   Bereits im Formular eingetragene Werte; sie stehen am Ende unter
+ *   „Was schon feststeht“, und die KI überspringt die Fragen dazu.
  */
 export function buildCampaignPrompt(known = {}) {
   const knownLines = buildKnownSection(known);
-  const hasKnown = knownLines.length > 0;
   const { name: nameMax, description: descriptionMax, story: storyMax } = CAMPAIGN_LIMITS;
 
   const parts = [
     'Du bist mein Co-Autor für eine neue Kampagne für Dungeons & Dragons 5e. Ich bin der Dungeon Master (DM) und verwalte die Kampagne in der Web-App Dicekeeper. Dort hat jede Kampagne einen Titel, eine maximale Spieleranzahl, eine Beschreibung, die alle Spieler sehen, und eine Story, die nur ich als DM sehe.',
     '',
-    '## Schritt 1: Rückfragen',
-    'Schreib noch keine Kampagne. Stell mir zuerst in einer einzigen Nachricht diese Fragen als nummerierte Liste, jede Frage mit deinem Vorschlag in Klammern:',
-    '1. Wie viele Spieler sind dabei, ohne mich als DM? (Vorschlag: 4)',
-    '2. Auf welcher Stufe starten die Charaktere, und wie erfahren ist die Gruppe? (Stufe 1, gemischt)',
-    '3. Welches grobe Thema oder Setting? (klassische High Fantasy; weitere Ideen: Horror, Piraten, Wüste, Antike Götter, Zerfallenes Königreich, Neon-Zukunft)',
-    '4. Welche Stimmung? (abenteuerlich, mit Humor und echter Gefahr)',
-    '5. Wie lang soll die Kampagne werden? (3–4 Sitzungen zu je etwa 3 Stunden; alternativ ein One-Shot oder länger)',
-    '6. Worauf liegt der Schwerpunkt: Kampf, Erkundung, Rätsel oder Rollenspiel und Intrigen? (ausgewogene Mischung)',
-    '7. Gibt es Tabus oder Inhaltsgrenzen? (PG-13: keine sexuellen Inhalte, keine explizite Folter, keine Gewalt gegen Kinder)',
-    '8. Gibt es besondere Wünsche, etwa einen Ort, einen Bösewicht, Hintergründe der Charaktere oder eine Lieblingsidee? (keine)',
-    (hasKnown ? 'Lass Fragen weg, die unter „Was schon feststeht“ beantwortet sind. ' : '')
-      + 'Sag mir dazu, dass ich nur die Nummern beantworten muss, die ich ändern will, und dass ich mit „passt“ alle Vorschläge übernehme. Warte dann auf meine Antwort. Ist eine Antwort unklar oder widersprüchlich, frag einmal kurz nach; sonst leg los.',
+    'Ablauf: Erst stellst du mir nacheinander acht Fragen (Schritt 1). Danach entwirfst du die Kampagne (Schritt 2) und gibst sie im Dicekeeper-Format aus (Schritt 3). Schreib keine Kampagne, bevor Schritt 1 abgeschlossen ist.',
+    '',
+    '## Schritt 1: Fragen',
+    '',
+    'Wie du fragst:',
+    '- Wenn du ein Werkzeug für Eingabefenster, Formulare oder Auswahlkarten hast, nutze es für jede Frage. Setz deinen Vorschlag als erste Option und markier ihn als empfohlen. Übernimm die übrigen Optionen aus der Liste unten und lass immer eine freie Eingabe zu. Erlaubt dein Werkzeug mehrere Fragen in einem Fenster, stell sie in zwei Fenstern: erst Frage 1–4, dann Frage 5–8.',
+    '- Hast du kein solches Werkzeug, frag im Text. Dann stellst du immer nur eine Frage pro Nachricht, mit der Fortschrittsanzeige davor (z. B. „Frage 3 von 8“), deinem Vorschlag und den Optionen. Warte nach jeder Frage auf meine Antwort. Erklär mir bei der ersten Frage einmal kurz die Bedienung:',
+    '  - „ok“ übernimmt den Vorschlag dieser Frage.',
+    '  - „passt“ übernimmt die Vorschläge für alle restlichen Fragen.',
+    '  - „zurück“ stellt die vorige Frage erneut.',
+    '',
+    'Die Fragen (Vorschlag | weitere Optionen):',
+    '1. Wie viele Spieler sind dabei, ohne mich als DM? (4 | 3, 5, 6)',
+    '2. Auf welcher Stufe starten die Charaktere, und wie erfahren ist die Gruppe? (Stufe 1, gemischt | Stufe 1, Anfänger; Stufe 3, erfahren; Stufe 5, Profis)',
+    '3. Welches grobe Thema oder Setting? (Klassische High Fantasy | Horror, Piraten, Wüste, Antike Götter, Zerfallenes Königreich, Neon-Zukunft)',
+    '4. Welche Stimmung? (Abenteuerlich, mit Humor und echter Gefahr | Düster und bedrohlich; Leicht und humorvoll; Episch und heroisch)',
+    '5. Wie lang soll die Kampagne werden? (3–4 Sitzungen zu je etwa 3 Stunden | One-Shot, etwa 4 Stunden; 6–8 Sitzungen; Lange Kampagne)',
+    '6. Worauf liegt der Schwerpunkt? (Ausgewogene Mischung | Kampf; Erkundung; Rätsel; Rollenspiel und Intrigen)',
+    '7. Gibt es Tabus oder Inhaltsgrenzen? (PG-13: keine sexuellen Inhalte, keine explizite Folter, keine Gewalt gegen Kinder | Strenger, familienfreundlich; Lockerer, Erwachsene mit Absprache)',
+    '8. Gibt es besondere Wünsche, etwa einen Ort, einen Bösewicht, Hintergründe der Charaktere oder eine Lieblingsidee? (Keine | freie Eingabe)',
+    '',
+    'Nach den Fragen:',
+    '- Ist eine Antwort unklar oder widersprüchlich, frag bei dieser Frage einmal kurz nach. Sonst übernimm sie.',
+    '- Sind alle acht Fragen beantwortet, fass meine Antworten in einer kurzen Zeile zusammen und mach ohne weitere Rückfrage mit Schritt 2 und 3 weiter.',
     '',
     '## Schritt 2: Kampagne entwerfen',
-    'Entwirf eine Kampagne, die ich direkt leiten kann: Prämisse, Aufhänger für die Charaktere, Akte mit Schlüsselszenen, Orte, einen Bösewicht mit einem Plan, der auch ohne die Helden voranschreitet, wichtige NPCs mit Ziel und Geheimnis, eine Wendung mit Hinweisen, eine Begegnung pro Akt und mögliche Enden.',
-    'Halte dich an die Regeln von D&D 5e und passe die Begegnungen an Spieleranzahl und Stufe an. Verwende Monster aus dem SRD oder gib eigenen Kreaturen kurze Werte (RK, TP, HG). Erfinde eigene Namen, Orte und Fraktionen und übernimm nichts aus veröffentlichten Abenteuern, Büchern, Filmen oder Spielen. Jede Szene braucht etwas, das die Spieler tun können, und jede wichtige Information mindestens drei Hinweise an verschiedenen Stellen.',
+    '',
+    'Entwirf auf Basis meiner Antworten eine Kampagne, die ich direkt leiten kann: Prämisse, Aufhänger für die Charaktere, Akte mit Schlüsselszenen, Orte, einen Bösewicht mit einem Plan, der auch ohne die Helden voranschreitet, wichtige NPCs mit Ziel und Geheimnis, eine Wendung mit Hinweisen, eine Begegnung pro Akt und mögliche Enden.',
+    '- Richte die Zahl der Akte nach der gewählten Länge: ein One-Shot hat 3 kurze Akte, eine längere Kampagne entsprechend mehr.',
+    '- Halte dich an die Regeln von D&D 5e und passe die Begegnungen an Spieleranzahl und Stufe an. Verwende Monster aus dem SRD oder gib eigenen Kreaturen kurze Werte (RK, TP, HG).',
+    '- Erfinde eigene Namen, Orte und Fraktionen und übernimm nichts aus veröffentlichten Abenteuern, Büchern, Filmen oder Spielen.',
+    '- Jede Szene braucht etwas, das die Spieler tun können, und jede wichtige Information mindestens drei Hinweise an verschiedenen Stellen.',
+    '- Halte die gewählte Stimmung, den Schwerpunkt und die Inhaltsgrenzen überall ein.',
     '',
     '## Schritt 3: Ergebnis für Dicekeeper',
+    '',
     'Gib das Ergebnis als genau einen Codeblock in genau diesem Format aus, damit ich ihn kopieren und in Dicekeeper unter „Ergebnis einfügen“ einsetzen kann. Ändere die Zeilen mit === und die Feldnamen nicht:',
     '',
     CAMPAIGN_BLOCK_START,
     `Titel: <höchstens ${nameMax} Zeichen>`,
-    'Max Spieler: <nur eine Zahl>',
+    'Max Spieler: <nur eine Zahl, die Spieleranzahl aus Frage 1>',
     'Beschreibung:',
     `<Teaser für die Spieler, höchstens ${descriptionMax} Zeichen (etwa 130 Wörter): Setting, Stimmung und Aufhänger, ohne Geheimnisse, Wendung oder Plan des Bösewichts>`,
     'Story:',
@@ -340,16 +361,17 @@ export function buildCampaignPrompt(known = {}) {
     'Antworte auf Deutsch, außer ich schreibe in einer anderen Sprache. Die Feldnamen im Block bleiben immer deutsch.'
   ];
 
-  if (hasKnown) {
+  if (knownLines.length > 0) {
     parts.push(
       '',
       '## Was schon feststeht',
-      'Diese Angaben habe ich in Dicekeeper schon eingetragen. Frag nicht noch einmal danach, sondern bau darauf auf:',
+      '',
+      'Diese Angaben habe ich in Dicekeeper schon eingetragen. Überspring die Fragen dazu und bau darauf auf:',
       ...knownLines
     );
   }
 
-  parts.push('', 'Beginne jetzt mit Schritt 1 und stell mir deine Fragen.');
+  parts.push('', 'Beginne jetzt mit Schritt 1 und stell mir die erste Frage.');
   return parts.join('\n');
 }
 
