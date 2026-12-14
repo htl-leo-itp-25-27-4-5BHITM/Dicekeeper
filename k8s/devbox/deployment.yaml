@@ -68,43 +68,46 @@ spec:
             - name: DEV_DB_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: dicekeeper-dev-db-secret
+                  name: dicekeeper-db-secret
                   key: username
             - name: DEV_DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: dicekeeper-dev-db-secret
+                  name: dicekeeper-db-secret
                   key: password
             - name: DEV_DB_JDBC_URL
-              valueFrom:
-                secretKeyRef:
-                  name: dicekeeper-dev-db-secret
-                  key: jdbc-url
+              value: jdbc:postgresql://postgres:5432/dicekeeper_prod
             - name: DEV_KEYCLOAK_AUTH_SERVER_URL
               valueFrom:
                 secretKeyRef:
-                  name: dicekeeper-dev-secret
+                  name: dicekeeper-secret
                   key: KEYCLOAK_AUTH_SERVER_URL
             - name: KEYCLOAK_CLIENT_ID
               valueFrom:
                 secretKeyRef:
-                  name: dicekeeper-dev-secret
+                  name: dicekeeper-secret
                   key: KEYCLOAK_CLIENT_ID
             - name: KEYCLOAK_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: dicekeeper-dev-secret
+                  name: dicekeeper-secret
                   key: KEYCLOAK_CLIENT_SECRET
             - name: KEYCLOAK_STATE_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: dicekeeper-dev-secret
+                  name: dicekeeper-secret
                   key: KEYCLOAK_STATE_SECRET
             - name: IMAGOR_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: dicekeeper-dev-secret
+                  name: dicekeeper-secret
                   key: IMAGOR_SECRET
+            - name: DEV_ACCOUNT_DELETION_ENABLED
+              value: "false"
+            - name: QUARKUS_HIBERNATE_ORM_DATABASE_GENERATION
+              value: none
+            - name: QUARKUS_HIBERNATE_ORM_SQL_LOAD_SCRIPT
+              value: no-file
             - name: KEYCLOAK_ADMIN_ENABLED
               value: "false"
             - name: QUARKUS_OIDC_AUTHENTICATION_USER_INFO_REQUIRED
@@ -139,8 +142,6 @@ spec:
               mountPath: /workspace
             - name: tmp
               mountPath: /tmp
-      imagePullSecrets:
-        - name: ghcr-pull-secret
       volumes:
         - name: workspace
           persistentVolumeClaim:

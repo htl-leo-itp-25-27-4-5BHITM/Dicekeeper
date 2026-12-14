@@ -10,7 +10,7 @@ The namespace currently has three relevant public routes:
 - Ingress `dicekeeper-dev` serves the development application and Imagor on `dev.dicekeeper.net`.
 - Ingress `dashboard` already owns `/` on the only future-permitted hostname, `it200233.cloud.htl-leonding.ac.at`.
 
-The deployment workflow reapplies both `k8s/ingress.yaml` and `k8s/dev/ingress.yaml` from `main`, so its next run will fail once LeoCloud begins enforcing the hostname rule. All three public records are currently proxied by Cloudflare and the live responses come from LeoCloud. The target VPS already runs Nginx 1.22.1 on ports 80 and 443 for unrelated sites, has a working default catch-all, and has no active Dicekeeper virtual host or certificate. Keycloak pins `KC_HOSTNAME=https://auth.dicekeeper.net`; Quarkus already accepts forwarded proxy headers; both production and development generate host-sensitive OIDC redirects.
+The deployment workflow reapplies `k8s/ingress.yaml` from `main`; the former development ingress is no longer deployed by it. The original migration required compliant ingresses before LeoCloud enforced the hostname rule. All three public records were proxied by Cloudflare and the live responses came from LeoCloud. The target VPS ran Nginx 1.22.1 on ports 80 and 443 for unrelated sites, had a working default catch-all, and had no active Dicekeeper virtual host or certificate. Keycloak pinned `KC_HOSTNAME=https://auth.dicekeeper.net`; Quarkus accepted forwarded proxy headers; both production and development generated host-sensitive OIDC redirects.
 
 ## Goals / Non-Goals
 
@@ -108,7 +108,7 @@ Alternative: edit the two live ingresses in place. Rejected because it removes t
 - [Cloudflare origin TLS or DNS changes can cause an outage] -> Install and validate the origin certificate before changing DNS, use Full (strict), lower or account for TTL, record previous record values, and make reverting those values the first rollback action.
 - [SSE buffering or short timeouts may only appear under real traffic] -> Test an authenticated stream through the final public route and retain matching timeout/buffering settings on both hops.
 - [The private prefixes are reachable directly on the assigned hostname] -> Treat them as routing identifiers, not secrets; application and Keycloak authorization remain authoritative and no administrative bypass is introduced.
-- [Production and development share a deployment workflow] -> Verify both environment rollouts from the same `main` commit before removing either legacy ingress.
+- [The development application is no longer deployed by the workflow] -> Verify the production rollout from `main` and retire the development route separately.
 
 ## Migration Plan
 
@@ -118,6 +118,6 @@ Alternative: edit the two live ingresses in place. Rejected because it removes t
 4. Verify production pages/API, production Imagor, Keycloak discovery/queried-root redirect/login redirect/callback/logout, development pages/API/Imagor/login, a representative upload, and an authenticated SSE stream through the preflight route. Stop without changing DNS on any failure.
 5. Record the existing Cloudflare record targets and proxy/TLS settings. Point the proxied A records for `dicekeeper.net`, `auth.dicekeeper.net`, and `dev.dicekeeper.net` to `94.16.109.175`, keeping Full (strict) TLS.
 6. Repeat the complete smoke suite through normal public DNS and observe Nginx, Cloudflare, LeoCloud, application, and Keycloak errors. During the rollback window, restore the recorded DNS targets immediately if a required check fails.
-7. Ensure the compliant ingress manifests and deployment safeguards exist on `main`. After the documented healthy observation period, delete only the legacy `dicekeeper` and `dicekeeper-dev` Ingress resources and confirm a later deployment succeeds.
+7. Ensure the compliant production ingress manifest and deployment safeguards exist on `main`. After the documented healthy observation period, delete the legacy `dicekeeper` Ingress and confirm a later production deployment succeeds. Retire the development Ingress separately from the branch migration.
 
 Rollback after DNS cutover restores the recorded Cloudflare targets while the legacy ingresses are still present. If the compliant resources themselves cause a cluster issue before cutover, delete only the new resource names; the current public path remains untouched. Once the legacy resources have been removed, rollback is a forward repair through the VPS path or recreation of a compliant route, not restoration of forbidden host rules.

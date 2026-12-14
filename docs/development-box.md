@@ -1,20 +1,20 @@
 # Kubernetes Development Box
 
 The `dicekeeper-devbox` workload is a persistent, non-root development workspace in the
-`student-it200233` namespace. It is separate from the deployed `dicekeeper-dev`
-application: installing, restarting, or removing the development box does not change the
-application Deployment, Service, or Ingress.
+`student-it200233` namespace. Its Deployment and Service are separate from the production
+application. The workspace uses production database and Keycloak credentials; starting
+Dicekeeper inside it can change live data.
 
 ## Prerequisites
 
 - `kubectl` configured for the target cluster and authorized for the namespace.
-- The existing `dicekeeper-dev-db-secret`, `dicekeeper-dev-secret`, and
-  `ghcr-pull-secret` Secrets in that namespace.
+- The existing `dicekeeper-db-secret` and `dicekeeper-secret` Secrets in that
+  namespace. The Devbox image is publicly pullable from GHCR.
 - A published `linux/amd64` image at
   `ghcr.io/htl-leo-itp-25-27-4-5bhitm/dicekeeper-devbox`.
-- A Keycloak development client that permits
-  `http://localhost:8080/api/auth/callback`, `http://localhost:8080/*` as a post-logout
-  redirect, and `http://localhost:8080` as a web origin when browser login is needed.
+- Browser login through a local port-forward requires a separately approved localhost
+  callback on the configured Keycloak client. The production client is not assumed to
+  allow that callback.
 
 Select a different namespace by putting `-n NAME` before a helper command or by setting
 `DICEKEEPER_DEVBOX_NAMESPACE`.
@@ -84,9 +84,12 @@ cd /workspace/dicekeeper
 ./mvnw package
 ```
 
-The development datasource uses `DEV_DB_USERNAME`, `DEV_DB_PASSWORD`, and
-`DEV_DB_JDBC_URL` from `dicekeeper-dev-db-secret`. Outside the pod, absent variables keep
-the existing local defaults (`keeperofthedice`, `dicekeeper`, and the localhost JDBC URL).
+The workspace maps `DEV_DB_USERNAME` and `DEV_DB_PASSWORD` from the production
+`dicekeeper-db-secret` and points `DEV_DB_JDBC_URL` at `dicekeeper_prod`. It maps the
+OIDC client and state secrets from the production `dicekeeper-secret`. Quarkus schema
+generation and SQL load scripts are disabled in this pod, and account deletion remains
+disabled. Application code and manual SQL can still write to the production database.
+Outside the pod, absent variables keep the existing local defaults.
 
 ## Run Quarkus and connect
 
@@ -117,11 +120,9 @@ curl --fail http://localhost:8080/q/health/ready
 ```
 
 The application is then at `http://localhost:8080`; attach a Java debugger to
-`localhost:5005`. Neither port has a public Ingress. For browser login, the Keycloak URL
-configured for the development pod must be browser-reachable, and the Keycloak client
-must allow the localhost callback listed under prerequisites. A cluster-only hostname
-such as `keycloak` works for server-to-server traffic but cannot be opened by a browser on
-the workstation.
+`localhost:5005`. Neither port has a public Ingress. Browser login needs a
+browser-reachable Keycloak URL and an approved localhost callback for the client.
+The production client's existing callback for `dicekeeper.net` does not provide that.
 
 ## Git write credentials
 
@@ -187,9 +188,10 @@ separate and destructive; after backup and explicit confirmation, use:
   privilege escalation, uses `RuntimeDefault` seccomp, and has a read-only image root.
 - Kubernetes does not automatically mount a service-account token. The shell has no
   implicit Kubernetes API credential.
-- Only development-scoped database and Keycloak Secrets are referenced. Do not add
-  production credentials. A developer with exec access can read the development process
-  environment, so namespace exec authorization is the security boundary.
+- The pod references production database and Keycloak Secrets. Anyone with exec access
+  can read those credentials and reach live data; namespace exec authorization is the
+  security boundary. Do not grant workspace access to developers who must not have
+  production access.
 - There is no Docker daemon, privileged mode, SSH server, public IDE, or workspace
   Ingress. Access is through Kubernetes authorization and explicit local port-forwarding.
 - The dedicated workspace PVC is not the application uploads PVC. Normal removal retains

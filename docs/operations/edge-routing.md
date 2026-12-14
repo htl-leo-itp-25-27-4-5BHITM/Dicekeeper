@@ -300,9 +300,9 @@ origin rollback.
 
 Record the cutover UTC time. Observe the new route for at least 24 continuous
 hours. The window is successful only after all public checks stay healthy and
-production and development deployments complete successfully in the same
-`main` workflow run against a commit containing the new manifests and workflow
-safeguards:
+the production deployment completes successfully from `main` against a commit
+containing the new manifests and workflow safeguards. The former development
+deployment is no longer part of this workflow:
 
 ```bash
 gh workflow run deploy.yml --ref main
@@ -314,30 +314,29 @@ or proxy errors, cross-environment content, internal-host redirects, failed
 uploads, and interrupted SSE streams. A failed required check resets the
 window after repair or triggers the rollback rule in section 7.
 
-Before cleanup, confirm the compliant manifest and workflow changes exist on
-`main`, both environment deployments manage only the new resource names, and
-the full observation window is documented as successful.
+Before cleanup, confirm the compliant production manifest and workflow changes
+exist on `main`, the deployment manages only the new resource names, and the
+full observation window is documented as successful.
 
 ## 9. Final legacy cleanup
 
-Only after section 8 succeeds, delete exactly the two retained rollback
-Ingresses. These are the only commands in this runbook that delete legacy
-resources:
+Only after section 8 succeeds, delete the retained production rollback
+Ingress. Retire the development Ingress separately when the development
+application is removed. This is the only command in this runbook that deletes
+a legacy resource:
 
 ```bash
 kubectl -n student-it200233 delete ingress dicekeeper
-kubectl -n student-it200233 delete ingress dicekeeper-dev
 ```
 
 Do not delete Services, Deployments, ConfigMaps, the dashboard Ingress,
-persistent volumes, claims, or data. Repeat the complete public smoke suite,
-then verify there is no live Ingress rule with an external Dicekeeper host and
-both manifests still pass server-side dry-run:
+persistent volumes, claims, or data. Repeat the production and authentication
+smoke checks, then verify the production legacy Ingress is gone and the
+production manifest still passes server-side dry-run:
 
 ```bash
 kubectl -n student-it200233 get ingress -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .spec.rules[*]}{.host}{"\n"}{end}{end}'
 kubectl -n student-it200233 apply --dry-run=server -f k8s/ingress.yaml
-kubectl -n student-it200233 apply --dry-run=server -f k8s/dev/ingress.yaml
 ```
 
 ## Operator record completion checklist
@@ -348,7 +347,7 @@ Keep this completed record in `EDGE_RECORD_DIR`, not in Git:
 - Baseline public response status and Cloudflare-facing A/AAAA answers
 - Full live Ingress snapshot, including dashboard `/`
 - Exact rollback Ingress names: `dicekeeper`, `dicekeeper-dev`
-- Client/server dry-run results, both application rollouts, and five new
+- Client/server dry-run results, production rollout, and five new
   deployed resource names
 - Direct LeoCloud route results for all five mappings
 - VPS certificate subject/SANs, expiry, and certificate renewal owner
@@ -357,6 +356,5 @@ Keep this completed record in `EDGE_RECORD_DIR`, not in Git:
 - Pre-cutover page/API, Imagor, OIDC, upload, and SSE results
 - Cloudflare Full (strict) result and before/after snapshots
 - Cutover UTC time and complete public smoke results
-- 24-hour window start/end, production deployment run, development deployment
-  run, and monitoring results
+- 24-hour window start/end, production deployment run, and monitoring results
 - Legacy cleanup time, post-cleanup smoke results, and final server dry-runs

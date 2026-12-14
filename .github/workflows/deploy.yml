@@ -94,7 +94,6 @@ jobs:
           platforms: linux/amd64
           tags: |
             ${{ env.IMAGE }}:latest
-            ${{ env.IMAGE }}:dev
             ${{ env.IMAGE }}:${{ github.sha }}
           cache-from: type=gha,scope=dicekeeper
           cache-to: type=gha,mode=max,scope=dicekeeper
@@ -180,74 +179,11 @@ jobs:
           kubectl -n "$NAMESPACE" apply --dry-run=server -f k8s/ingress.yaml
           kubectl -n "$NAMESPACE" apply -f k8s/ingress.yaml
 
-      - name: Apply development Kubernetes manifests
-        env:
-          DEV_DB_USERNAME: ${{ secrets.DEV_DB_USERNAME }}
-          DEV_DB_PASSWORD: ${{ secrets.DEV_DB_PASSWORD }}
-          DEV_DB_JDBC_URL: ${{ secrets.DEV_DB_JDBC_URL }}
-          DEV_KEYCLOAK_AUTH_SERVER_URL: ${{ secrets.DEV_KEYCLOAK_AUTH_SERVER_URL }}
-          DEV_KEYCLOAK_CLIENT_ID: ${{ secrets.DEV_KEYCLOAK_CLIENT_ID }}
-          DEV_KEYCLOAK_CLIENT_SECRET: ${{ secrets.DEV_KEYCLOAK_CLIENT_SECRET }}
-          DEV_KEYCLOAK_STATE_SECRET: ${{ secrets.DEV_KEYCLOAK_STATE_SECRET }}
-          DEV_ACCOUNT_DELETION_ENABLED: ${{ vars.DEV_ACCOUNT_DELETION_ENABLED }}
-          DEV_IMAGOR_SECRET: ${{ secrets.DEV_IMAGOR_SECRET }}
-          IMAGOR_SECRET: ${{ secrets.IMAGOR_SECRET }}
-        run: |
-          DEV_DB_USERNAME="${DEV_DB_USERNAME:-dicekeeper_dev}"
-          DEV_DB_JDBC_URL="${DEV_DB_JDBC_URL:-jdbc:postgresql://postgres:5432/dicekeeper_dev}"
-          DEV_KEYCLOAK_AUTH_SERVER_URL="${DEV_KEYCLOAK_AUTH_SERVER_URL:-http://keycloak:8080/realms/dicekeeper}"
-          DEV_KEYCLOAK_CLIENT_ID="${DEV_KEYCLOAK_CLIENT_ID:-dicekeeper-dev-web}"
-          DEV_IMAGOR_SECRET="${DEV_IMAGOR_SECRET:-$IMAGOR_SECRET}"
-          DEV_ACCOUNT_DELETION_ENABLED="${DEV_ACCOUNT_DELETION_ENABLED:-false}"
-
-          required=(
-            DEV_DB_PASSWORD
-            DEV_KEYCLOAK_CLIENT_SECRET
-            DEV_KEYCLOAK_STATE_SECRET
-            DEV_IMAGOR_SECRET
-          )
-          missing=0
-          for name in "${required[@]}"; do
-            if [ -z "${!name:-}" ]; then
-              echo "::error::Missing GitHub secret $name"
-              missing=1
-            fi
-          done
-          if [ "$missing" -ne 0 ]; then
-            exit 1
-          fi
-          kubectl -n "$NAMESPACE" delete secret dicekeeper-dev-db-secret --ignore-not-found
-          kubectl -n "$NAMESPACE" create secret generic dicekeeper-dev-db-secret \
-            --from-literal=username="$DEV_DB_USERNAME" \
-            --from-literal=password="$DEV_DB_PASSWORD" \
-            --from-literal=jdbc-url="$DEV_DB_JDBC_URL"
-          kubectl -n "$NAMESPACE" delete secret dicekeeper-dev-secret --ignore-not-found
-          kubectl -n "$NAMESPACE" create secret generic dicekeeper-dev-secret \
-            --from-literal=KEYCLOAK_AUTH_SERVER_URL="$DEV_KEYCLOAK_AUTH_SERVER_URL" \
-            --from-literal=KEYCLOAK_CLIENT_ID="$DEV_KEYCLOAK_CLIENT_ID" \
-            --from-literal=KEYCLOAK_CLIENT_SECRET="$DEV_KEYCLOAK_CLIENT_SECRET" \
-            --from-literal=KEYCLOAK_STATE_SECRET="$DEV_KEYCLOAK_STATE_SECRET" \
-            --from-literal=ACCOUNT_DELETION_ENABLED="$DEV_ACCOUNT_DELETION_ENABLED" \
-            --from-literal=IMAGOR_SECRET="$DEV_IMAGOR_SECRET"
-          kubectl -n "$NAMESPACE" apply -f k8s/dev/pvc.yaml
-          kubectl -n "$NAMESPACE" apply -f k8s/dev/imagor-service.yaml
-          kubectl -n "$NAMESPACE" apply -f k8s/dev/imagor-deployment.yaml
-          kubectl -n "$NAMESPACE" apply -f k8s/dev/service.yaml
-          sed "s|image: ghcr.io/htl-leo-itp-25-27-4-5bhitm/dicekeeper:dev|image: $IMAGE:${GITHUB_SHA}|" k8s/dev/deployment.yaml | kubectl -n "$NAMESPACE" apply -f -
-          scripts/validate-edge-routing.sh
-          kubectl -n "$NAMESPACE" apply --dry-run=server -f k8s/dev/ingress.yaml
-          kubectl -n "$NAMESPACE" apply -f k8s/dev/ingress.yaml
-
       - name: Wait for production rollout
         run: |
           kubectl -n "$NAMESPACE" rollout status deployment/keycloak --timeout=300s
           kubectl -n "$NAMESPACE" rollout status deployment/imagor --timeout=180s
           kubectl -n "$NAMESPACE" rollout status deployment/dicekeeper --timeout=300s
-
-      - name: Wait for development rollout
-        run: |
-          kubectl -n "$NAMESPACE" rollout status deployment/imagor-dev --timeout=180s
-          kubectl -n "$NAMESPACE" rollout status deployment/dicekeeper-dev --timeout=300s
 
       - name: Purge Cloudflare cache
         env:
@@ -259,9 +195,7 @@ jobs:
             exit 0
           fi
 
-          for app_host in dicekeeper.net dev.dicekeeper.net; do
-            curl --fail-with-body -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
-              -H "Authorization: Bearer ${CF_API_TOKEN}" \
-              -H "Content-Type: application/json" \
-              --data "{\"files\":[\"https://${app_host}/\",\"https://${app_host}/index.html\"]}"
-          done
+          curl --fail-with-body -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CF_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"files":["https://dicekeeper.net/","https://dicekeeper.net/index.html"]}'
