@@ -31,7 +31,7 @@ kcadm.sh get "users/$service_user_id/role-mappings/clients/$realm_management_id/
 
 Retrieve or rotate the client secret only into the approved GitHub Actions secret and Kubernetes Secret workflows. Do not echo it. Revoke a suspected credential by regenerating the client secret, updating the approved stores, and restarting the deployment. Disable its service account when administrative access must be revoked without disabling browser login.
 
-The deployed names are `KEYCLOAK_CLIENT_ID` and `KEYCLOAK_CLIENT_SECRET`; development uses `DEV_KEYCLOAK_CLIENT_ID` and `DEV_KEYCLOAK_CLIENT_SECRET` in GitHub Actions and writes the same deployed key names into `dicekeeper-dev-secret`. Development deletion remains disabled unless `DEV_ACCOUNT_DELETION_ENABLED=true` and the development client service account has the reviewed role.
+The deployed names are `KEYCLOAK_CLIENT_ID` and `KEYCLOAK_CLIENT_SECRET`. The former development deployment used separate `DEV_KEYCLOAK_CLIENT_ID` and `DEV_KEYCLOAK_CLIENT_SECRET` GitHub secrets; it is no longer updated by the deployment workflow. The retained development box uses the production client Secret but forces `DEV_ACCOUNT_DELETION_ENABLED=false`.
 
 ## Retention and enablement
 
@@ -39,7 +39,7 @@ The deployed names are `KEYCLOAK_CLIENT_ID` and `KEYCLOAK_CLIENT_SECRET`; develo
 
 Keep `ACCOUNT_DELETION_ENABLED=false` during the first deployment. Check `/q/health/ready`, verify the `account_deletion_marker` table exists, and exercise ordinary login, profile edits, campaign access, uploads, and Keycloak health. Set the environment-specific repository variable to `true` only after these checks pass and the configured client's service-account role inspection is clean.
 
-Production activation on 2026-10-20 uses the repository variable `ACCOUNT_DELETION_ENABLED=true`. The production readiness check was `UP`, the deletion-marker table held ten completed markers and no pending markers, and the configured Keycloak client obtained a token with `manage-users`. The production deployment workflow now requires this variable to be explicitly `true` or `false`; an unset value fails the deployment before it replaces any Secrets. Development remains disabled because its configured client's token request returned HTTP 401. Repair and verify that client before setting `DEV_ACCOUNT_DELETION_ENABLED=true`.
+Production activation on 2026-10-20 uses the repository variable `ACCOUNT_DELETION_ENABLED=true`. The production readiness check was `UP`, the deletion-marker table held ten completed markers and no pending markers, and the configured Keycloak client obtained a token with `manage-users`. The production deployment workflow now requires this variable to be explicitly `true` or `false`; an unset value fails the deployment before it replaces any Secrets. The former development client's token request returned HTTP 401; its deployment is no longer managed by this workflow.
 
 To disable new attempts in an emergency, set `ACCOUNT_DELETION_ENABLED=false` and redeploy. Keep the coordinator and deletion-marker guard deployed: removing the guard can recreate players for identities whose local data is already gone.
 

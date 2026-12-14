@@ -48,7 +48,7 @@ The development workspace SHALL run as a non-root user, SHALL disallow privilege
 - **THEN** the development workspace has no public Ingress and its ports are reachable only through cluster networking or an explicit authorized port-forward
 
 ### Requirement: DEVWS-004 Cluster-aware application development
-The workspace SHALL allow Dicekeeper to be built, tested, and started in Quarkus development mode against namespace-local PostgreSQL and configured Keycloak services. Development database and identity settings SHALL be supplied through environment variables and Kubernetes Secret references, while existing workstation defaults SHALL continue to work when those variables are absent. Secret values MUST NOT be emitted by helper commands or stored in the persistent Git checkout.
+The workspace SHALL allow Dicekeeper to be built, tested, and started in Quarkus development mode against namespace-local PostgreSQL and configured Keycloak services. The workspace SHALL obtain production database and identity credentials through Kubernetes Secret references, disable development-mode schema generation, SQL load scripts, and account deletion, and document that application code can still change live data. Existing workstation defaults SHALL continue to work when those variables are absent. Secret values MUST NOT be emitted by helper commands or stored in the persistent Git checkout.
 
 #### Scenario: Developer builds and tests Dicekeeper
 - **WHEN** a developer runs the project's Maven test or package command in the initialized checkout
@@ -63,7 +63,7 @@ The workspace SHALL allow Dicekeeper to be built, tested, and started in Quarkus
 - **THEN** the existing local development defaults remain effective
 
 ### Requirement: DEVWS-005 Explicit application and debugger access
-The workspace SHALL provide a namespace-local Service for the Quarkus HTTP and Java debug ports and SHALL document explicit port-forward commands for both. Starting or stopping the application process inside the workspace MUST NOT change the separately deployed `dicekeeper-dev` application Service, Deployment, or Ingress.
+The workspace SHALL provide a namespace-local Service for the Quarkus HTTP and Java debug ports and SHALL document explicit port-forward commands for both. Starting or stopping the application process inside the workspace MUST NOT change the production application Service, Deployment, or Ingress.
 
 #### Scenario: Developer forwards the application port
 - **WHEN** an authorized developer forwards the documented HTTP Service port to their workstation while Quarkus is running
@@ -75,10 +75,10 @@ The workspace SHALL provide a namespace-local Service for the Quarkus HTTP and J
 
 #### Scenario: Workspace application stops
 - **WHEN** the workspace's Quarkus process exits or is stopped
-- **THEN** the independently deployed `dicekeeper-dev` application remains available and unchanged
+- **THEN** the independently deployed production application remains available
 
 ### Requirement: DEVWS-006 Controlled deployment lifecycle
-The development workspace SHALL be installed as one explicitly named replica with resource requests and limits, a persistent-volume-safe update strategy, and an image from the project's registry. Image publication and workspace deployment SHALL be independently triggerable from production and `develop` application deployments. Operators SHALL be able to validate manifests, observe rollout state, verify the toolchain, and remove the compute workload while retaining the persistent workspace for recovery.
+The development workspace SHALL be installed as one explicitly named replica with resource requests and limits, a persistent-volume-safe update strategy, and an image from the project's registry. Image publication and workspace deployment SHALL be independently triggerable from the `main` application deployment workflow. Operators SHALL be able to validate manifests, observe rollout state, verify the toolchain, and remove the compute workload while retaining the persistent workspace for recovery.
 
 #### Scenario: Workspace manifests are validated
 - **WHEN** an operator performs the documented server-side dry run in the target namespace
