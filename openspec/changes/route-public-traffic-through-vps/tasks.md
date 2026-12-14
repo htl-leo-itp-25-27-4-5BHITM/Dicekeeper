@@ -29,6 +29,6 @@
 
 ## 5. Legacy route retirement
 
-- [ ] 5.1 Confirm the compliant manifest and workflow changes are present on both `main` and `develop` and that the rollback window in task 4.3 completed successfully; verify both branch deployments manage only the new edge resource names before cleanup.
+- [ ] 5.1 Confirm the compliant manifest and workflow changes are present on `main` and that the rollback window in task 4.3 completed successfully; verify both environment deployments manage only the new edge resource names before cleanup.
 - [ ] 5.2 Delete only Ingress `dicekeeper` and Ingress `dicekeeper-dev` from namespace `student-it200233`, leaving Services, Deployments, ConfigMaps, the dashboard ingress, and persistent data untouched; verify all three public hosts still pass the smoke suite and no live Ingress rule declares an external Dicekeeper hostname.
 - [ ] 5.3 Update the runbook's operator record with the cutover time, validation results, deployed resource names, certificate renewal owner, and rollback-window completion while excluding secrets; verify a fresh production and development ingress dry-run remains accepted after legacy cleanup.

@@ -78,7 +78,7 @@ The workspace SHALL provide a namespace-local Service for the Quarkus HTTP and J
 - **THEN** the independently deployed `dicekeeper-dev` application remains available and unchanged
 
 ### Requirement: DEVWS-006 Controlled deployment lifecycle
-The development workspace SHALL be installed as one explicitly named replica with resource requests and limits, a persistent-volume-safe update strategy, and an image from the project's registry. Image publication and workspace deployment SHALL be independently triggerable from production and `develop` application deployments. Operators SHALL be able to validate manifests, observe rollout state, verify the toolchain, and remove the compute workload while retaining the persistent workspace for recovery.
+The development workspace SHALL be installed as one explicitly named replica with resource requests and limits, a persistent-volume-safe update strategy, and an image from the project's registry. Image publication and workspace deployment SHALL be independently triggerable from the `main` application deployment workflow. Operators SHALL be able to validate manifests, observe rollout state, verify the toolchain, and remove the compute workload while retaining the persistent workspace for recovery.
 
 #### Scenario: Workspace manifests are validated
 - **WHEN** an operator performs the documented server-side dry run in the target namespace

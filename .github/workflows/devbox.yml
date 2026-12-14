@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - develop
+      - main
     paths:
       - devbox/**
       - k8s/devbox/**
@@ -24,6 +24,12 @@ jobs:
       packages: write
 
     steps:
+      - name: Require main branch
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::Workspace deployments must run from main"
+          exit 1
+
       - name: Checkout code
         uses: actions/checkout@v4
 

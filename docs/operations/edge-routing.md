@@ -300,14 +300,13 @@ origin rollback.
 
 Record the cutover UTC time. Observe the new route for at least 24 continuous
 hours. The window is successful only after all public checks stay healthy and
-both of these complete successfully against commits containing the new
-manifests and workflow safeguards:
+production and development deployments complete successfully in the same
+`main` workflow run against a commit containing the new manifests and workflow
+safeguards:
 
 ```bash
 gh workflow run deploy.yml --ref main
-gh workflow run deploy.yml --ref develop
 gh run list --workflow deploy.yml --branch main --limit 1
-gh run list --workflow deploy.yml --branch develop --limit 1
 ```
 
 During the window, check for hostname-admission rejection, increased 4xx/5xx
@@ -316,8 +315,8 @@ uploads, and interrupted SSE streams. A failed required check resets the
 window after repair or triggers the rollback rule in section 7.
 
 Before cleanup, confirm the compliant manifest and workflow changes exist on
-both `main` and `develop`, both branch deployments manage only the new resource
-names, and the full observation window is documented as successful.
+`main`, both environment deployments manage only the new resource names, and
+the full observation window is documented as successful.
 
 ## 9. Final legacy cleanup
 

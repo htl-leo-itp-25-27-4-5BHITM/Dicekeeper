@@ -175,10 +175,10 @@ Dicekeeper verwendet bewusst einen festen OIDC-Callback statt dynamischer Redire
 Die persistente Kubernetes-Entwicklungsbox fuer Build, Test und Quarkus Dev Mode ist in
 [docs/development-box.md](docs/development-box.md) dokumentiert.
 
-Neben Production auf `dicekeeper.net` gibt es eine getrennte Kubernetes-Umgebung fuer den Branch `develop`.
+Neben Production auf `dicekeeper.net` gibt es eine getrennte Kubernetes-Umgebung fuer Development auf `dev.dicekeeper.net`. Beide werden aus `main` deployed.
 
-- `main` deployed Production mit den bisherigen Manifests unter [k8s](k8s/)
-- `develop` deployed Development mit den Manifests unter [k8s/dev](k8s/dev/)
+- Ein Push auf `main` deployed Production mit den Manifests unter [k8s](k8s/) und Development mit den Manifests unter [k8s/dev](k8s/dev/)
+- Beide Deployments verwenden dasselbe Commit-Image; die Kubernetes-Konfiguration und Daten bleiben getrennt
 - Development nutzt eigene Kubernetes-Objekte: `dicekeeper-dev`, `imagor-dev`, `dicekeeper-dev-uploads`
 - Keycloak bleibt im gemeinsamen Realm `dicekeeper`, aber Development nutzt einen eigenen Client, standardmaessig `dicekeeper-dev-web`
 
@@ -187,9 +187,9 @@ Neben Production auf `dicekeeper.net` gibt es eine getrennte Kubernetes-Umgebung
 Lege in Cloudflare einen DNS-Eintrag fuer `dev.dicekeeper.net` an, der auf dieselbe Infrastruktur zeigt wie `dicekeeper.net`.
 Wenn `dicekeeper.net` ueber den Cloudflare Proxy laeuft, sollte `dev.dicekeeper.net` gleich konfiguriert werden.
 
-### GitHub Secrets fuer develop
+### GitHub Secrets fuer Development
 
-Diese Secrets werden nur fuer den `develop`-Deploy gebraucht:
+Diese Secrets werden fuer das Development-Deployment aus `main` gebraucht:
 
 ```text
 DEV_DB_PASSWORD

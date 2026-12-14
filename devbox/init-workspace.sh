@@ -4,7 +4,7 @@ set -euo pipefail
 workspace_root="${WORKSPACE_ROOT:-/workspace}"
 checkout_dir="${CHECKOUT_DIR:-${workspace_root}/dicekeeper}"
 repository_url="${REPOSITORY_URL:-https://github.com/htl-leo-itp-25-27-4-5BHITM/Dicekeeper.git}"
-repository_branch="${REPOSITORY_BRANCH:-develop}"
+repository_branch="${REPOSITORY_BRANCH:-main}"
 
 mkdir -p \
   "${workspace_root}/.cache/maven/repository" \

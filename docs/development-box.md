@@ -46,10 +46,19 @@ kubectl -n "$namespace" rollout status deployment/dicekeeper-devbox --timeout=60
 ./scripts/devbox.sh -n "$namespace" status
 ```
 
-The first init container clones the public `develop` branch into
+The first init container clones the public `main` branch into
 `/workspace/dicekeeper`. On later starts, it detects the existing Git checkout and leaves
 all files, local commits, and uncommitted changes untouched. If the checkout path contains
 non-Git data, initialization fails visibly instead of overwriting it.
+
+An existing workspace cloned from the former branch stays on that branch after this
+change. After saving any local work, switch it to `main` from the workspace shell:
+
+```bash
+git -C /workspace/dicekeeper status --short
+git -C /workspace/dicekeeper fetch origin main:refs/remotes/origin/main
+git -C /workspace/dicekeeper switch -c main --track origin/main
+```
 
 ## Enter and verify the workspace
 

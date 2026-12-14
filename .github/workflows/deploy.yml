@@ -2,7 +2,7 @@ name: Deploy to Kubernetes
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
     paths-ignore:
       - devbox/**
       - k8s/devbox/**
@@ -25,26 +25,16 @@ jobs:
       packages: write
 
     steps:
+      - name: Require main branch
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::Deployments must run from main"
+          exit 1
+
       - name: Checkout code
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Select deployment target
-        id: deploy-target
-        run: |
-          if [ "$GITHUB_REF_NAME" = "main" ]; then
-            echo "environment=production" >> "$GITHUB_OUTPUT"
-            echo "image_tag=latest" >> "$GITHUB_OUTPUT"
-            echo "app_host=dicekeeper.net" >> "$GITHUB_OUTPUT"
-          elif [ "$GITHUB_REF_NAME" = "develop" ]; then
-            echo "environment=development" >> "$GITHUB_OUTPUT"
-            echo "image_tag=dev" >> "$GITHUB_OUTPUT"
-            echo "app_host=dev.dicekeeper.net" >> "$GITHUB_OUTPUT"
-          else
-            echo "::error::Unsupported deployment branch: $GITHUB_REF_NAME"
-            exit 1
-          fi
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
@@ -83,14 +73,14 @@ jobs:
           fi
 
       - name: Set up Node.js for Keycloak theme validation
-        if: ${{ steps.keycloak-changes.outputs.changed == 'true' && steps.deploy-target.outputs.environment == 'production' }}
+        if: ${{ steps.keycloak-changes.outputs.changed == 'true' }}
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
       - name: Validate password-recovery theme
-        if: ${{ steps.keycloak-changes.outputs.changed == 'true' && steps.deploy-target.outputs.environment == 'production' }}
+        if: ${{ steps.keycloak-changes.outputs.changed == 'true' }}
         run: |
           npm ci
           npm run verify:password-recovery-theme
@@ -103,13 +93,14 @@ jobs:
           push: true
           platforms: linux/amd64
           tags: |
-            ${{ env.IMAGE }}:${{ steps.deploy-target.outputs.image_tag }}
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:dev
             ${{ env.IMAGE }}:${{ github.sha }}
           cache-from: type=gha,scope=dicekeeper
           cache-to: type=gha,mode=max,scope=dicekeeper
 
       - name: Build and push Keycloak image
-        if: ${{ steps.keycloak-changes.outputs.changed == 'true' && steps.deploy-target.outputs.environment == 'production' }}
+        if: ${{ steps.keycloak-changes.outputs.changed == 'true' }}
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -129,7 +120,6 @@ jobs:
           chmod 600 "$HOME/.kube/config"
 
       - name: Apply production Kubernetes manifests
-        if: ${{ steps.deploy-target.outputs.environment == 'production' }}
         env:
           DB_USERNAME: ${{ secrets.DB_USERNAME }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
@@ -191,7 +181,6 @@ jobs:
           kubectl -n "$NAMESPACE" apply -f k8s/ingress.yaml
 
       - name: Apply development Kubernetes manifests
-        if: ${{ steps.deploy-target.outputs.environment == 'development' }}
         env:
           DEV_DB_USERNAME: ${{ secrets.DEV_DB_USERNAME }}
           DEV_DB_PASSWORD: ${{ secrets.DEV_DB_PASSWORD }}
@@ -250,21 +239,18 @@ jobs:
           kubectl -n "$NAMESPACE" apply -f k8s/dev/ingress.yaml
 
       - name: Wait for production rollout
-        if: ${{ steps.deploy-target.outputs.environment == 'production' }}
         run: |
           kubectl -n "$NAMESPACE" rollout status deployment/keycloak --timeout=300s
           kubectl -n "$NAMESPACE" rollout status deployment/imagor --timeout=180s
           kubectl -n "$NAMESPACE" rollout status deployment/dicekeeper --timeout=300s
 
       - name: Wait for development rollout
-        if: ${{ steps.deploy-target.outputs.environment == 'development' }}
         run: |
           kubectl -n "$NAMESPACE" rollout status deployment/imagor-dev --timeout=180s
           kubectl -n "$NAMESPACE" rollout status deployment/dicekeeper-dev --timeout=300s
 
       - name: Purge Cloudflare cache
         env:
-          APP_HOST: ${{ steps.deploy-target.outputs.app_host }}
           CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: |
@@ -273,7 +259,9 @@ jobs:
             exit 0
           fi
 
-          curl --fail-with-body -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
-            -H "Authorization: Bearer ${CF_API_TOKEN}" \
-            -H "Content-Type: application/json" \
-            --data "{\"files\":[\"https://${APP_HOST}/\",\"https://${APP_HOST}/index.html\"]}"
+          for app_host in dicekeeper.net dev.dicekeeper.net; do
+            curl --fail-with-body -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
+              -H "Authorization: Bearer ${CF_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              --data "{\"files\":[\"https://${app_host}/\",\"https://${app_host}/index.html\"]}"
+          done

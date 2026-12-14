@@ -39,7 +39,7 @@ spec:
             - name: REPOSITORY_URL
               value: https://github.com/htl-leo-itp-25-27-4-5BHITM/Dicekeeper.git
             - name: REPOSITORY_BRANCH
-              value: develop
+              value: main
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
