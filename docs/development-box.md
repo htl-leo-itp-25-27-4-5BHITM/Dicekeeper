@@ -9,7 +9,8 @@ Dicekeeper inside it can change live data.
 
 - `kubectl` configured for the target cluster and authorized for the namespace.
 - The existing `dicekeeper-db-secret` and `dicekeeper-secret` Secrets in that
-  namespace. The Devbox image is publicly pullable from GHCR.
+  namespace. The Devbox GHCR package must be public for anonymous image pulls;
+  the Deployment does not use an image pull Secret.
 - A published `linux/amd64` image at
   `ghcr.io/htl-leo-itp-25-27-4-5bhitm/dicekeeper-devbox`.
 - Browser login through a local port-forward requires a separately approved localhost

@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!init-workspace.sh
+!start-quarkus-dev.sh
+!verify-toolchain.sh
