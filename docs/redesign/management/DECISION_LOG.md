@@ -218,3 +218,10 @@
 - Begründung: Der zusätzliche Nachweis prüft die tatsächliche Browser-Accessibility-Exposition stärker als reine HTML-Attributsuche, ohne einen echten Screenreader-Lauf zu behaupten.
 - Nachweis: 13/13 Routen bestanden den erweiterten Audit; die gezielte Accessibility-Suite ist grün. Q3 bleibt `REVIEW`, bis Screenreader, axe, Live-Keycloak und reale Auth-/Datenzustände geprüft sind.
 
+## D-034 – Backend-Regression über Repository-Maven-Wrapper
+
+- Datum: 2026-12-15
+- Entscheidung: `./mvnw test` wird als zusätzlicher Q2-Nachweis in die Integrationsmatrix aufgenommen.
+- Nachweis: Java 21, Quarkus-Testprofil/H2, 50/50 Tests bestanden, 0 Fehler/Failures/Skips. Geprüft wurden unter anderem Account-Deletion, Campaign-Validierung/Game-State, Security-Guards, Keycloak-Admin- und Player-Services.
+- Grenze: Der Lauf ersetzt keine authentifizierte Produktionsjourney, echte Datenbank-/SSE-Recovery oder Live-Keycloak-Abnahme; B-11 bleibt aktiv.
+
