@@ -47,7 +47,7 @@ Stand: 2026-12-15.
 |---|---|---|
 | Q0 Scope | APPROVED | Kontrollierte Baseline; unabhängige Dirty-Dateien ausgeschlossen |
 | Q1 Shared UI | APPROVED | Agent-01-Handover, 93 Contract-/Unit-Tests, Map-/Crop-/Mascot-/Reduced-Motion-Nachprüfung grün |
-| Q2 Functional | REVIEW | 18 Testdateien/101 JavaScript-Tests, 50/50 Maven-Backend-Tests, 24/24 Browser-E2E und 1/1 Smoke grün; echte Server-/SSE-Journeys und vollständige Seitenabnahme folgen |
+| Q2 Functional | REVIEW | 18 Testdateien/101 JavaScript-Tests, 50/50 Maven-Backend-Tests, 24/24 Browser-E2E, 1/1 lokaler Quarkus-HTTP-Smoke und 1/1 Frontend-Smoke grün; echte Server-/SSE-Journeys und vollständige Seitenabnahme folgen |
 | Q3 Accessibility | REVIEW | 13/13 repräsentative Routen bestehen DOM- und nativen Chromium-AX-Landmark-/Control-/Label-/Alt-/Dialog-Audit ohne Pageerrors; echter Screenreader-/axe-/Keycloak-Lauf und reale Zustände bleiben offen |
 | Q4 Responsive | REVIEW | 78 reproduzierbare Screenshots für 13 Routen bei sechs Breiten, 78/78 ohne `scrollWidth`-Überlauf; Dashboard-/Guide-/CampaignDetail-/Character-/Profile-/Cockpit-Befunde und Compact-Controls behoben; Touch-/Dialog- und echte Datenzustände fehlen |
 | Q5 Visual/Assets | REVIEW | Welle-3-Flächen token-konvergiert, Legacy-Aktionsfarben/Visibility und Compact-Layouts nachgeschärft, Runtime-Assets geprüft und 78er Screenshotprüfung dokumentiert; vollständiger Mockup-/Overlay-Abgleich, semantische Assetprüfung und Live-Keycloak-Render offen |

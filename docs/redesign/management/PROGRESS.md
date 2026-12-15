@@ -32,6 +32,7 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Kampagnen-Sichtbarkeit: Der aktive Public-/Private-Schalter in Create und Detail verwendet nun ebenfalls den freigegebenen Gold-Aktionstoken; der Compact-Browservertrag deckt den Selector ab.
 - Security-Nachtrag: `npm audit --omit=dev` meldet keine Produktionsrisiken; der vollständige Audit findet jedoch zwei moderate Vitest-/`@vitest/mocker`-Advisories und ein transitive `ws`-High-Risiko. Wegen unabhängiger Lockfile-Änderungen wurde keine automatische Dependency-Reparatur ausgeführt; B-12 ist dokumentiert.
 - Backend-Regression: Der Repository-Maven-Wrapper lief mit Java 21 erfolgreich; 50/50 Quarkus-/JUnit-Tests bestanden im H2-Testprofil. Der Nachweis erweitert Q2, ersetzt aber keine produktionsnahe Auth-/SSE-Journey.
+- Lokaler HTTP-Smoke: Quarkus-Testprofil lieferte `/q/health` und `/` mit HTTP 200 sowie das Landing-Asset mit HTTP 200; der Prozess wurde nach dem read-only Nachweis beendet.
 - Master-Accessibility-Routen-Audit: 13/13 repräsentative Routen bestehen den DOM-/Semantik-Audit und den nativen Chromium-AX-Tree-Audit für sichtbare Landmarks, Controls, Formularlabels, Bildalternativen und Dialognamen ohne Pageerrors; Screenreader-/axe-/Keycloak-Gates bleiben offen.
 
 ## Aktueller Status nach Agent

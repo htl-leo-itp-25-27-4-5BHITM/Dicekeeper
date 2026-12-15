@@ -225,3 +225,10 @@
 - Nachweis: Java 21, Quarkus-Testprofil/H2, 50/50 Tests bestanden, 0 Fehler/Failures/Skips. Geprüft wurden unter anderem Account-Deletion, Campaign-Validierung/Game-State, Security-Guards, Keycloak-Admin- und Player-Services.
 - Grenze: Der Lauf ersetzt keine authentifizierte Produktionsjourney, echte Datenbank-/SSE-Recovery oder Live-Keycloak-Abnahme; B-11 bleibt aktiv.
 
+## D-035 – Lokaler Quarkus-HTTP-Smoke über echten Webroot
+
+- Datum: 2026-12-15
+- Entscheidung: Der Q2-Nachweis umfasst zusätzlich einen kurzlebigen Quarkus-Testprofil-Smoke gegen den tatsächlich ausgelieferten Root-Webroot.
+- Nachweis: `/q/health` HTTP 200/UP, `/` HTTP 200 mit Dicekeeper-Shell/Titel und Landing-Asset HTTP 200. Der interne Source-Pfad wurde als nicht öffentlicher Webroot mit erwarteter 404-Antwort dokumentiert.
+- Grenze: Der Smoke prüft keine Keycloak-Authentifizierung und keinen realen SSE-Client; diese Teile bleiben B-11.
+
