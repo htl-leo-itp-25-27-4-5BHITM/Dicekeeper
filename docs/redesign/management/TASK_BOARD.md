@@ -44,7 +44,7 @@ Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| QA-01 | JS- und E2E-Regression | Agent 08 | IN_PROGRESS | PG-01–05 REVIEW; 101/101 JS und 16/16 Browser aktuell grün |
+| QA-01 | JS- und E2E-Regression | Agent 08 | IN_PROGRESS | PG-01–05 REVIEW; 101/101 JS und 22/22 Browser aktuell grün |
 | QA-02 | Keyboard, Focus, Labels, Live Regions, Zoom | Agent 08 | PLANNED | QA-01 |
 | QA-03 | 320/480/768/1024/1440/1920 Responsive Matrix | Agent 08 | PLANNED | QA-01 |
 | QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | PLANNED | QA-02+03 |

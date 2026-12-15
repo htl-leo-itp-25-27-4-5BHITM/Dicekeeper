@@ -151,3 +151,10 @@
 - Begründung: Login-Formular und Felder sind live erreichbar, aber das ausgelieferte CSS unterscheidet sich vom aktuellen Repository-Theme; der lokale Docker-Smoke-Lauf ist in der Arbeitsumgebung nicht ausführbar.
 - Konsequenz: Agent 07 bleibt `REVIEW`; B-11 bleibt aktiv, bis der aktuelle Theme-Stand ausgerollt und erneut live verifiziert wurde.
 
+## D-025 – Route-Matrix ergänzt, aber Fixture-Grenze beibehalten
+
+- Datum: 2026-12-15
+- Entscheidung: Die kontrollierte Browser-Route-Matrix für Campaign, Character, Cockpit, GM, Player und Table wird als Q2-/Q4-Nachweis aufgenommen; sie hebt keinen Agentenstatus an.
+- Begründung: 22/22 Browser-E2E und sechs Zielbreiten ohne Überlauf belegen Client-/Layout-Verträge, verwenden aber Session-/API-Fixtures und ersetzen daher keine echte Server-, SSE- oder visuelle Abnahme.
+- Konsequenz: Q2–Q5 bleiben `REVIEW`; Q6 bleibt `PLANNED`.
+

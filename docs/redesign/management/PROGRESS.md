@@ -24,6 +24,7 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Agent-03-Tokenbereinigung: Landing-, Campaigns- und Profile-Views verwenden für die nachgezogenen Oberflächen Klassen und Design-Tokens statt Inline-Präsentationsstyles.
 - Agent-04-Follow-up: Guide-/Campaign-/Character-Fokus, Fehlerzustände und Dialogverträge nachgebessert; 5/5 Scoped-Tests grün.
 - Agent-07-Follow-up: Theme-Validator um Login-/Email-/Account-Deletion-Verträge erweitert; Live-Keycloak-Render zeigt noch einen älteren ausgelieferten CSS-Stand.
+- Master-Route-Matrix: Campaign-/Character-/Cockpit-/GM-/Player-/Table-Routen bei sechs Zielbreiten als kontrollierte Browser-Fixture geprüft; 22/22 Browser-E2E grün.
 
 ## Aktueller Status nach Agent
 
@@ -47,5 +48,5 @@ Stand: 2026-12-15, Implementierungskoordination.
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/101 JavaScript-Tests und 16/16 Browser-Tests. Kein Agent 03–08 ist `APPROVED`.
+Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/101 JavaScript-Tests und 22/22 Browser-Tests. Kein Agent 03–08 ist `APPROVED`.
 
