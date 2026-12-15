@@ -27,6 +27,7 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Master-Route-Matrix: Campaign-/Character-/Cockpit-/GM-/Player-/Table-Routen bei sechs Zielbreiten als kontrollierte Browser-Fixture geprüft; 22/22 Browser-E2E grün.
 - Master-Visual-Patch: Welle-3-Flächen in der finalen `style.css` auf Holz/Pergament/Leder-, Typografie-, Fokus- und Touch-Token konvergiert; keine API-/DOM-/Spiellogik geändert.
 - Master-Visual-/Responsive-Nachweis: 48 Screenshots für acht Routen bei sechs Zielbreiten ohne Pageerrors oder horizontalen Überlauf erzeugt; ein echter Dashboard-Flex-/Button-Responsive-Befund wurde behoben und durch zusätzliche Browser-Geometrieprüfungen abgesichert.
+- Master-Accessibility-Routen-Audit: 8/8 repräsentative Routen bestehen den DOM-/Semantik-Audit für sichtbare Landmarks, Controls, Formularlabels, Bildalternativen und Dialognamen ohne Pageerrors; Screenreader-/axe-/Keycloak-Gates bleiben offen.
 
 ## Aktueller Status nach Agent
 
@@ -46,9 +47,9 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Kontrollierter Integrationsbranch `codex/redesign/integration` ist aktiv; unabhängige Dirty-Dateien bleiben außerhalb der Redesign-Commits.
 - Assets E/F wurden kollisionsfrei in Runtime gespiegelt.
 - Agent-01-Implementierung ist im bestätigten Scope abgeschlossen und nach QA-Nachtrag wieder `APPROVED`.
-- Visuelle und responsive Prüfungen sind teilweise nachgewiesen; vollständige Mockup-/Overlay-, Touch-/Dialog-, Screenreader- und Live-Keycloak-Prüfung bleibt offen. Der aktuelle Nachweis steht unter `reports/master-visual-responsive-2026-12-15.md`.
+- Visuelle, responsive und browsernahe Accessibility-Prüfungen sind teilweise nachgewiesen; vollständige Mockup-/Overlay-, Touch-/Dialog-, Screenreader- und Live-Keycloak-Prüfung bleibt offen. Nachweise stehen unter `reports/master-visual-responsive-2026-12-15.md` und `reports/master-accessibility-route-audit-2026-12-15.md`.
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/101 JavaScript-Tests und 22/22 Browser-Tests; die Visual-/Responsive-Evidenz umfasst 48/48 fehlerfreie, überlauffreie Screenshots. Kein Agent 03–08 ist `APPROVED`.
+Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/101 JavaScript-Tests und 23/23 Browser-Tests; die Visual-/Responsive-Evidenz umfasst 48/48 fehlerfreie, überlauffreie Screenshots, ergänzt um 8/8 bestandene Accessibility-Routen. Kein Agent 03–08 ist `APPROVED`.
 

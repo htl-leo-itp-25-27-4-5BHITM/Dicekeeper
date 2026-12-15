@@ -173,3 +173,11 @@
 - Nachweis: 48/48 Screenshot-Routen bei sechs Breiten ohne Pageerrors oder `html`-/`body`-Überlauf; 101/101 JavaScript- und 22/22 Browser-Tests grün.
 - Konsequenz: QA-03 wechselt auf `REVIEW`; Q4 bleibt wegen offener Touch-/Dialog-/Echtserver-Prüfungen offen. Es wurden keine API-, DOM- oder Spiellogikverträge geändert.
 
+## D-028 – Browsernaher Accessibility-Audit als zusätzlicher Q3-Nachweis
+
+- Datum: 2026-12-15
+- Entscheidung: Ein eigener Playwright-Audit prüft die acht repräsentativen Routen auf sichtbare Landmarks, benannte Controls, explizite/implizite Formularlabels, `alt`-Attribute, Dialognamen und Pageerrors.
+- Begründung: Der Audit stärkt Q3 innerhalb der lokalen Fixture-Grenze, ohne einen nicht vorhandenen Screenreader-/axe-/Live-Keycloak-Nachweis zu behaupten.
+- Nachweis: 8/8 Routen grün; die Gesamt-Browser-Suite umfasst 23/23 Tests.
+- Konsequenz: QA-02 wechselt auf `REVIEW`; Q3 bleibt bis zur Prüfung realer Zustände und externer Auth-Flows offen.
+
