@@ -52,5 +52,5 @@ Eine Aufgabe wechselt nur von `PLANNED`/`READY` nach `IN_PROGRESS`, wenn ihre Ab
 
 ## Aktueller Gesamtstatus
 
-Die Planungsdokumentation ist erstellt. Agent 01 ist ausdrücklich freigegeben und nach Implementierung/Contract-Tests auf `APPROVED` gesetzt. Agent 02 ist für den bestätigten Shell-Scope `IN_PROGRESS` freigegeben; Agent 03 bleibt bis Agent 02 `APPROVED` gesperrt. Paket E/F ist im Runtime-Pfad verfügbar; Paket-A-Archiv und SVG-Symbolsätze werden mit autorisierten Fallbacks dokumentiert. Details stehen in `AGENT_REGISTRY.md`, `BLOCKERS.md`, `PROGRESS.md` und den Agentenfreigaben.
+Die Planungsdokumentation ist erstellt. Agent 01 ist ausdrücklich freigegeben und nach Implementierung, QA-Nachtrag und Contract-Tests auf `APPROVED` gesetzt. Agent 02 ist für den bestätigten Shell-Scope ebenfalls `APPROVED`; Agent 03 ist implementiert und bleibt bis zum finalen Diff-/Journey-Review auf `REVIEW`. Paket E/F ist im Runtime-Pfad verfügbar; Paket-A-Archiv und SVG-Symbolsätze werden mit autorisierten Fallbacks dokumentiert. Die kontrollierte Implementierungsbasis ist auf Branch `codex/redesign/integration` bis Commit `728ae6b` versioniert; unabhängige Dirty-Dateien bleiben ausgeschlossen. Details stehen in `AGENT_REGISTRY.md`, `BLOCKERS.md`, `PROGRESS.md` und den Agentenfreigaben.
 
