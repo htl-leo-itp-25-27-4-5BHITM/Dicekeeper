@@ -23,6 +23,12 @@ Der Live-Render ist technisch erreichbar, verwendet aber nicht den aktuellen lok
 
 Der lokale Docker-Smoke-Lauf konnte nicht gestartet werden, weil im Arbeitsumfeld kein Docker-Daemon verfügbar ist (`/var/run/docker.sock` fehlt). Es wurden keine Zugangsdaten verwendet und keine externe Änderung vorgenommen.
 
+## Nachprüfung der lokalen Deployment-Wege
+
+- Docker CLI und Docker-Desktop-Kontext sind vorhanden, Docker Desktop läuft jedoch nicht; ein lokaler Container-Smoke-Lauf bleibt daher nicht ausführbar.
+- Der lesend geprüfte Kubernetes-Kontext `leocloud` ist erreichbar, enthält aber keine Dicekeeper-/Keycloak-Deployments oder Pods, die für diesen Arbeitsstand freigegeben wären.
+- Der Live-Verifier wurde erneut ausgeführt: Login-Status `200`, Formular/Felder vorhanden, keine Browserfehler; der aktuelle Live-CSS-Stand referenziert weiterhin nicht `login-daylight.webp` und bleibt damit vom Repository-Theme abweichend.
+
 ## Konsequenz
 
 `B-11` bleibt aktiv. Für die Auflösung muss der aktuelle Theme-Commit über den vorgesehenen Keycloak-Image-/Deployment-Prozess ausgerollt und anschließend derselbe Live-Renderlauf erneut ausgeführt werden. Bis dahin bleibt Agent 07 auf `REVIEW`.
