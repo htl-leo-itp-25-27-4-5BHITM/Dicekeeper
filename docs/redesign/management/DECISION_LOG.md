@@ -73,3 +73,15 @@
 - genaue Mobile-Informationsarchitektur für GM/Table.
 - Umgang mit fehlendem Paket-A-Source-Archiv und den fehlenden SVG-Symbolsätzen; Paket E/F sind in Runtime verfügbar.
 
+## D-012 – Kontrollierte Baseline freigegeben
+
+- Datum: 2026-12-15
+- Entscheidung: Der Redesign-Kern wird auf `codex/redesign/integration` weitergeführt; `a1c46fc` ist die kontrollierte Baseline. Unabhängige Dirty-Worktree-Dateien bleiben ausgeschlossen.
+- Begründung: Die Baseline ist reproduzierbar versioniert, ohne fremde Änderungen zurückzusetzen oder zu überschreiben.
+
+## D-013 – Agent 01 an Shared-UI-Review übergeben
+
+- Datum: 2026-12-15
+- Entscheidung: Agent 01 wechselt nach Implementierung und Contract-Tests auf `REVIEW`; Agent 02 und Agent 03 bleiben bis `APPROVED` gesperrt.
+- Begründung: 79/79 Vitest-Tests, 1/1 Browser-Smoke und 12/12 Browser-E2E sind grün, aber manuelle Accessibility-/Responsive-/Visual-Gates fehlen noch.
+

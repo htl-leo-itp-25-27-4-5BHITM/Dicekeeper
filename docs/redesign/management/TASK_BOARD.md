@@ -10,7 +10,7 @@ Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | P-02 | Repository-Struktur und Frontend-/Keycloak-Grenzen prüfen | Master-Agent | APPROVED | SPA, Tests, Theme und Dirty Worktree dokumentiert |
 | P-03 | Dateihoheit und Agentenschnittstellen festlegen | Master-Agent | APPROVED | `FILE_OWNERSHIP.md` und Registry |
 | P-04 | Asset-/Dokumentenlücken als Abhängigkeiten erfassen | Master-Agent | APPROVED | `BLOCKERS.md` |
-| P-05 | Baseline-Snapshot vor Implementierung sichern | Master-Agent | REVIEW | Snapshot erstellt; Eigentümerbestätigung für echte Isolation offen |
+| P-05 | Baseline-Snapshot vor Implementierung sichern | Master-Agent | APPROVED | Kontrollierter Integrationsbranch und Baseline-Commit `a1c46fc`; unabhängige Dirty-Dateien ausgeschlossen |
 
 ## Welle 1 – Design System
 
