@@ -7,8 +7,8 @@ Statuswerte: `PLANNED`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `APPROVED`,
 | Agent | Zuständigkeit | Status | Abhängigkeiten | Ergebnis |
 |---|---|---|---|---|
 | 01 | Design System und gemeinsame Komponenten | **APPROVED** | Shared-UI-Review und responsive Contract-Prüfung abgeschlossen; A-Archiv nur eingeschränkt nachvollziehbar | Tokens, gemeinsame UI-Muster, visuelle Shared Components, Contract-Tests |
-| 02 | App Shell, Navigation und Layout | **REVIEW** | Implementierung, Fokus-Rückgabe und Shell-Matrix geprüft; formale Abnahme offen | Header, Router-/Shell-Lifecycle, responsive Grundlayout |
-| 03 | Startseite und Dashboard | **BLOCKED** | Agent 02 APPROVED erforderlich | Landing, Kampagnenübersicht, Profil, Agent-Skills-Anbindung |
+| 02 | App Shell, Navigation und Layout | **APPROVED** | Implementierung, Fokus-Rückgabe, Shell-Matrix und Regression geprüft | Header, Router-/Shell-Lifecycle, responsive Grundlayout |
+| 03 | Startseite und Dashboard | **IN_PROGRESS** | Agent 01+02 APPROVED; Agent-03-Scope freigegeben | Landing, Kampagnenübersicht, Profil, Agent-Skills-Anbindung |
 | 04 | Abenteuerverwaltung, Bücher und Charaktere | PLANNED | Agent 01+02 APPROVED | Guide, Campaign Create/Detail, Character-Flows und Review |
 | 05 | DM-Cockpit, GM-Ansicht und Docking | PLANNED | Agent 01+02 APPROVED; Map/Live Contracts | Cockpit, GM, Docking-/Panel-UI ohne Lifecycle-Verlust |
 | 06 | Player-Ansicht und gemeinsame Spielansicht | PLANNED | Agent 01+02 APPROVED; Map/Live Contracts | Player und Table, konsistente Live-/read-only Projektionen |
@@ -40,6 +40,8 @@ Statuswerte: `PLANNED`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `APPROVED`,
 **Nicht erlaubt:** `style.css`-Grundsystem, View-Dateien, Live-/Map-/DM-Logik, Auth-/API-Services, Backend, Keycloak-Theme. Styling erfolgt über Agent-01-Verträge; notwendige Tokenergänzungen werden als Übergabe gemeldet.
 
 **Abhängigkeiten:** Agent 01 APPROVED; `renderHeader/initHeader/destroyHeader`, Table-Ausnahme und sichere Hash-Routen dokumentiert.
+
+**Review-Ergebnis 2026-12-15:** `APPROVED` nach 10 Shell-Contract-Tests, 14/89 JavaScript-Tests, 12/12 Browser-E2E, sechs Zielbreiten sowie Drawer-/Fokus-Rückgabeprüfung.
 
 **Abnahme:** Header-Polling/Auth-Recovery/Notification-Navigation, Theme Toggle, Profile, responsive Drawer/Focus-Return und Router-Cleanup sind funktional unverändert.
 

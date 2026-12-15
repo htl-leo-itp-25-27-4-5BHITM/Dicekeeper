@@ -6,7 +6,7 @@
 - Verantwortungsbereich: App Shell, Navigation und Layout
 - Branch/Worktree: bestehender Working Tree (`main`)
 - Startdatum / Enddatum: 2026-12-14 / 2026-12-14
-- Status: `REVIEW` (aktueller Master-Agent-Stand)
+- Status: `APPROVED` (aktueller Master-Agent-Stand)
 
 ## Scope
 
@@ -44,7 +44,7 @@
 
 ## Übergabeentscheidung
 
-- Empfohlen: `REVIEW`
-- Begründung: Shell, Navigation, Layout-Kontext und Lifecycle-Anpassungen sind implementiert und geprüft; die formale Agent-02-Abnahme benötigt noch den abschließenden Master-/QA-Blick auf alle authentifizierten Journeys.
+- Empfohlen: `APPROVED`
+- Begründung: Shell, Navigation, Layout-Kontext und Lifecycle-Anpassungen sind implementiert und geprüft; globale Seiten-/Keycloak-QA bleibt ein separates späteres Gate.
 - Nächster Owner: Master-Agent / Agent 08 für formale Freigabe und visuelle Regression.
 - Rollback-/Recovery-Hinweis: nur die in diesem Bericht genannten Shell-Dateien prüfen; keine destruktiven Git-Befehle verwenden.

@@ -26,15 +26,15 @@ Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| SH-01 | index viewport/Stylesheet-Lifecycle gemäß Entscheidung | Agent 02 | REVIEW | Viewport-Zoom, Shell-Klassifikation und Routing-Cleanup geprüft |
-| SH-02 | Header, Navigation, Notifications, Theme Toggle | Agent 02 | REVIEW | Header-/Drawer-/Fokus-Verträge geprüft; formale Abnahme offen |
-| SH-03 | Router-/View-Cleanup und Table-Ausnahme prüfen | Agent 02 | REVIEW | Table-Ausnahme und Cleanup statisch/E2E geprüft |
+| SH-01 | index viewport/Stylesheet-Lifecycle gemäß Entscheidung | Agent 02 | APPROVED | Viewport-Zoom, Shell-Klassifikation und Routing-Cleanup geprüft |
+| SH-02 | Header, Navigation, Notifications, Theme Toggle | Agent 02 | APPROVED | Header-/Drawer-/Fokus-Verträge geprüft |
+| SH-03 | Router-/View-Cleanup und Table-Ausnahme prüfen | Agent 02 | APPROVED | Table-Ausnahme und Cleanup statisch/E2E geprüft |
 
 ## Welle 3 – Seiten und Keycloak
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| PG-01 | Landing, Campaign-Dashboard, Profil | Agent 03 | BLOCKED | DS+SH APPROVED; Agent 03 bleibt gesperrt |
+| PG-01 | Landing, Campaign-Dashboard, Profil | Agent 03 | IN_PROGRESS | DS+SH APPROVED; Landing-/Dashboard-Scope freigegeben |
 | PG-02 | Guide, Abenteuerverwaltung, Charakter/Review | Agent 04 | PLANNED | DS+SH APPROVED |
 | PG-03 | DM-Cockpit, GM und Docking | Agent 05 | PLANNED | DS+SH APPROVED; Live/Map Contracts |
 | PG-04 | Player und Table | Agent 06 | PLANNED | DS+SH APPROVED; Live/Map Contracts |

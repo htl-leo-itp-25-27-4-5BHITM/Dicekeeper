@@ -19,15 +19,15 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Linux-Node-Testumgebung repariert: optionale Abhängigkeiten installiert, Playwright-Chromium bereitgestellt und Testaufrufe auf direkte Node-Einstiege umgestellt.
 - Shared-UI-Contract-Tests ergänzt: 13 Vitest-Dateien/79 Tests grün; Browser-Smoke 1/1 und vollständige Browser-Suite 12/12 grün.
 - Agent-01-Gate abgeschlossen: 44-px-Touchziele, 320/480/768/1024/1440/1920 px ohne Überlauf, Reduced Motion und Fokus-/Dialogverträge geprüft; Compact-Button auf 44 px korrigiert.
-- Agent-02-Shell-Review: 10 Shell-Contract-Tests, authentifizierte Header-Matrix bei sechs Zielbreiten, Drawer-Fokus-Rückgabe und 12/12 Browser-E2E grün.
+- Agent-02-Shell-Gate abgeschlossen: 10 Shell-Contract-Tests, authentifizierte Header-Matrix bei sechs Zielbreiten, Drawer-Fokus-Rückgabe und 12/12 Browser-E2E grün.
 
 ## Aktueller Status nach Agent
 
 | Agent | Status | Bemerkung |
 |---|---|---|
 | 01 | APPROVED | Shared-UI-, Accessibility- und Responsive-Prüfung bestanden |
-| 02 | REVIEW | Shell-Implementierung und Contract-Tests abgeschlossen; formale Abnahme offen |
-| 03 | BLOCKED | wartet auf Agent 01+02 |
+| 02 | APPROVED | Shell-Implementierung und Contract-Tests geprüft |
+| 03 | IN_PROGRESS | Landing-/Dashboard-/Profil-Scope nach DS+SH-Freigabe gestartet |
 | 04 | PLANNED | wartet auf Agent 01+02 |
 | 05 | PLANNED | wartet auf Agent 01+02 und Live/Map-Verträge |
 | 06 | PLANNED | wartet auf Agent 01+02 und Live/Map-Verträge |
@@ -43,5 +43,5 @@ Stand: 2026-12-15, Implementierungskoordination.
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 steht auf `APPROVED`; Agent 02 ist im bestätigten Scope `IN_PROGRESS` freigegeben. Agent 03 bleibt bis zur `APPROVED`-Entscheidung für Agent 02 gesperrt.
+Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03 ist für den bestätigten Landing-/Dashboard-/Profil-Scope `IN_PROGRESS` freigegeben.
 
