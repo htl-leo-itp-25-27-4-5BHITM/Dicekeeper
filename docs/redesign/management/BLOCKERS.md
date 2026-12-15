@@ -12,7 +12,7 @@
 | B-06 | BLOCKED | Historische Breakpoints und GM/Table-Mobile-IA sind nicht final entschieden | 02, 05, 06, 08 | Decision Request vor deren Implementierung |
 | B-07 | READY | `index.html` blockierte Browser-Zoom mit `maximum-scale=1.0, user-scalable=no` | 02, 08 | Shell-Patch entfernt die Einschränkung; QA muss Reflow prüfen |
 | B-08 | BLOCKED | Komponenten-/View-Duplikation und globale `style.css` erhöhen Konfliktrisiko | 01–06 | Agent 01 finaler CSS-Owner; Shell-Anteil bleibt bis Review markiert |
-| B-09 | BLOCKED | Vitest kann im vorhandenen `node_modules` nicht starten: `.bin/vitest` ist nicht ausführbar und die optionale Rolldown-Native-Bindung fehlt | 01, 02, 08 | Repository-Eigentümer muss den aktuellen `package-lock.json`-Stand bestätigen und danach die Linux-Node-Abhängigkeiten kontrolliert neu installieren; nichts automatisch löschen |
+| B-09 | READY | Vitest konnte im vorhandenen `node_modules` nicht starten: `.bin/vitest` war nicht ausführbar und die optionale Rolldown-Native-Bindung fehlte | 01, 02, 08 | optionale Abhängigkeiten kontrolliert installiert; npm-Testskripte verwenden direkte Node-Einstiege; 75/75 Unit-Tests grün |
 
 ## Keine Blocker
 

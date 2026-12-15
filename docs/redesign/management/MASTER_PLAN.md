@@ -4,7 +4,7 @@
 
 Dieses Dokument ist die zentrale technische Planung für das Frontend-Redesign „The Living Chronicle“. Es gilt für die acht Implementierungsagenten und die spätere Integration. In dieser Planungsphase werden keine Produktdateien, Views, Styles, APIs, Backend-Dateien oder Spiellogik geändert.
 
-Stand: 2026-12-14, Europe/Vienna.
+Stand: 2026-12-15, Europe/Vienna.
 
 ## Nicht verhandelbare Verträge
 

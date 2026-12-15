@@ -53,7 +53,7 @@ describe('agent skills prompt', () => {
     await vi.waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
 
     expect(writeText).toHaveBeenCalledWith(buildAgentPrompt('https://dicekeeper.net'));
-    expect(document.querySelector('.app-toast')?.textContent).toMatch(/Prompt kopiert/);
+    await vi.waitFor(() => expect(document.querySelector('.app-toast')?.textContent).toMatch(/Prompt kopiert/));
 
     cleanup();
     vi.unstubAllGlobals();

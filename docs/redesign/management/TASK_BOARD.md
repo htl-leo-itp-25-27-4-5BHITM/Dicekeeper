@@ -1,6 +1,6 @@
 # Dicekeeper – Task Board
 
-Stand: 2026-12-14. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortgeschrieben werden.
+Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortgeschrieben werden.
 
 ## Welle 0 – Planung und Baseline
 

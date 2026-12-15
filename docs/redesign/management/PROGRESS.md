@@ -1,6 +1,6 @@
 # Dicekeeper – Progress
 
-Stand: 2026-12-14, technische Planung.
+Stand: 2026-12-15, Implementierungskoordination.
 
 ## Abgeschlossen
 
@@ -16,7 +16,7 @@ Stand: 2026-12-14, technische Planung.
 - Baseline-Snapshot unter `BASELINE_SNAPSHOT_2026-12-14.md` erstellt; der Worktree bleibt bewusst unverändert und nicht sauber.
 - Paket F und die sechs Paket-E-Varianten hashgleich in den Runtime-Pfad kopiert; Staging-Quellen bleiben erhalten.
 - Statische Agent-01-/Agent-02-Syntaxprüfungen, Shared-UI-Import und `git diff --check` erfolgreich.
-- Vitest aus der Linux-Projektumgebung reproduzierbar blockiert: nicht ausführbares `.bin/vitest` und fehlende `@rolldown`-Native-Bindung.
+- Linux-Node-Testumgebung repariert: optionale Abhängigkeiten installiert, Vitest-Aufruf auf direkten Node-Einstieg umgestellt, 75/75 Unit-Tests erfolgreich.
 
 ## Aktueller Status nach Agent
 
@@ -36,7 +36,7 @@ Stand: 2026-12-14, technische Planung.
 - Keine neuen Branches oder Worktrees angelegt; nur die bestehende `main`-Arbeitskopie ist vorhanden.
 - Assets E/F wurden kollisionsfrei in Runtime gespiegelt.
 - Agent-01-Implementierung ist freigegeben und bereits im Worktree begonnen; sie ist noch nicht abgenommen.
-- Vollständige Redesign-Tests und visuelle Prüfung sind noch nicht abgeschlossen; der vorhandene Agent-02-Report dokumentiert lokale Node-/Vitest-Blocker.
+- Browser-, visuelle und responsive Prüfungen sind noch nicht abgeschlossen; der vorhandene Agent-02-Report enthält den historischen Vor-Reparatur-Befund.
 
 ## Nächster ausdrücklicher Auftrag
 

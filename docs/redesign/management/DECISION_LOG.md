@@ -60,6 +60,12 @@
 - Entscheidung: Der aktuelle `main`-Worktree wird als koordinierter Review-Snapshot dokumentiert, nicht als sauberer Git-Baseline-Commit.
 - Begründung: Zahlreiche unabhängige Änderungen sind bereits vorhanden. Ohne Eigentümerbestätigung wären Stash, Reset, Commit oder Worktree-Erstellung mit Risiko verbunden.
 
+## D-011 – Robuste Node-Testaufrufe
+
+- Datum: 2026-12-15
+- Entscheidung: Die npm-Testskripte verwenden direkte Node-Einstiege für Vitest und Playwright statt der unter WSL/UNC nicht ausführbaren `.bin`-Wrapper.
+- Begründung: Die Abhängigkeiten sind repariert; dadurch bleibt der Testaufruf reproduzierbar, ohne Dateirechte im ignorierten `node_modules` vorauszusetzen.
+
 ## Offene Entscheidungen
 
 - Zusammenführung historischer Breakpoints.
