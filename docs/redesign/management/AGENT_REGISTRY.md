@@ -6,7 +6,7 @@ Statuswerte: `PLANNED`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `APPROVED`,
 
 | Agent | Zuständigkeit | Status | Abhängigkeiten | Ergebnis |
 |---|---|---|---|---|
-| 01 | Design System und gemeinsame Komponenten | **IN_PROGRESS** | Design-System-Dokumente; Runtime-Assets E/F bereit; A/SVG offen | Tokens, gemeinsame UI-Muster, visuelle Shared Components, Contract-Tests |
+| 01 | Design System und gemeinsame Komponenten | **REVIEW** | Design-System-Dokumente; Runtime-Assets E/F bereit; A/SVG offen | Tokens, gemeinsame UI-Muster, visuelle Shared Components, Contract-Tests |
 | 02 | App Shell, Navigation und Layout | **BLOCKED** | Agent 01 APPROVED; Shell-Patch liegt bereits in REVIEW | Header, Router-/Shell-Lifecycle, responsive Grundlayout |
 | 03 | Startseite und Dashboard | **BLOCKED** | Agent 01+02 APPROVED | Landing, Kampagnenübersicht, Profil, Agent-Skills-Anbindung |
 | 04 | Abenteuerverwaltung, Bücher und Charaktere | PLANNED | Agent 01+02 APPROVED | Guide, Campaign Create/Detail, Character-Flows und Review |
@@ -17,7 +17,7 @@ Statuswerte: `PLANNED`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `APPROVED`,
 
 ## Agent 01 – Design System und gemeinsame Komponenten
 
-**Freigabeentscheidung 2026-12-14:** Implementierung ausdrücklich freigegeben; Status bleibt `IN_PROGRESS`, da die vorhandenen Änderungen noch nicht vollständig geprüft sind. Die finale Dateihoheit liegt bei Agent 01. Der Agent-02-Shell-Anteil in `style.css` ist als überlappender Review-Beitrag markiert und darf nicht blind überschrieben werden.
+**Freigabeentscheidung 2026-12-14:** Implementierung ausdrücklich freigegeben. Nach Abschluss der Shared-UI-Implementierung und der Contract-Tests steht Agent 01 auf `REVIEW`; `APPROVED` bleibt bis zum Shared-UI-/Accessibility-Gate ausgesetzt. Die finale Dateihoheit liegt bei Agent 01. Der Agent-02-Shell-Anteil in `style.css` ist als überlappender Review-Beitrag markiert und darf nicht blind überschrieben werden.
 
 **Erlaubt:**
 

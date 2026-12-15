@@ -77,7 +77,7 @@ export function renderButton({
   const extraAttributes = renderAttributes({
     ...attributes,
     'aria-label': accessibleName,
-    'aria-busy': busy,
+    'aria-busy': String(busy),
     'data-variant': safeVariant
   });
 
@@ -134,7 +134,7 @@ export function renderField({
     required,
     disabled,
     readonly,
-    'aria-invalid': Boolean(error),
+    'aria-invalid': String(Boolean(error)),
     'aria-describedby': describedBy
   });
 
@@ -225,8 +225,9 @@ export function renderDivider(variant = 'ornate') {
   return `<div class="dk-divider dk-divider--${safeVariant}" role="presentation" aria-hidden="true"></div>`;
 }
 
-export function renderTooltip(label, content, { position = 'top' } = {}) {
-  return `<span class="dk-tooltip" data-tooltip-position="${escapeHtml(position)}"><span class="dk-tooltip__trigger" tabindex="0" aria-describedby="${escapeHtml(label)}">${escapeHtml(label)}</span><span class="dk-tooltip__content" id="${escapeHtml(label)}" role="tooltip">${escapeHtml(content)}</span></span>`;
+export function renderTooltip(label, content, { position = 'top', id = '' } = {}) {
+  const tooltipId = id || `dk-tooltip-${Math.random().toString(36).slice(2, 8)}`;
+  return `<span class="dk-tooltip" data-tooltip-position="${escapeHtml(position)}"><span class="dk-tooltip__trigger" tabindex="0" aria-describedby="${escapeHtml(tooltipId)}">${escapeHtml(label)}</span><span class="dk-tooltip__content" id="${escapeHtml(tooltipId)}" role="tooltip">${escapeHtml(content)}</span></span>`;
 }
 
 export function renderMascot({ src, alt = '', state = 'default', decorative = true, className = '' } = {}) {
@@ -240,6 +241,59 @@ export function renderTabs(tabs = [], activeId = '') {
     const selected = tab.id === active;
     return `<button type="button" class="dk-tab${selected ? ' is-selected' : ''}" id="${escapeHtml(tab.id)}-tab" role="tab" aria-selected="${selected}" aria-controls="${escapeHtml(tab.id)}-panel" tabindex="${selected ? '0' : '-1'}" data-tab-id="${escapeHtml(tab.id)}">${escapeHtml(tab.label)}</button>`;
   }).join('')}</div>${tabs.map(tab => `<section class="dk-tabpanel${tab.id === active ? ' is-active' : ''}" id="${escapeHtml(tab.id)}-panel" role="tabpanel" aria-labelledby="${escapeHtml(tab.id)}-tab"${tab.id !== active ? ' hidden' : ''}>${tab.content || ''}</section>`).join('')}</div>`;
+}
+
+/**
+ * Adds the keyboard contract to a tabset rendered by renderTabs().
+ * Returns a cleanup function so a view can dispose the listener with its
+ * normal lifecycle without owning tab markup or state.
+ */
+export function initTabs(root) {
+  const tablist = root?.querySelector?.('[role="tablist"]');
+  if (!tablist) return () => {};
+
+  const tabs = () => [...tablist.querySelectorAll('[role="tab"]')];
+  const activate = (tab, { focus = false } = {}) => {
+    const tabId = tab?.dataset.tabId;
+    if (!tabId) return;
+    root.dataset.activeTab = tabId;
+    tabs().forEach(item => {
+      const selected = item === tab;
+      item.classList.toggle('is-selected', selected);
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      const panelId = item.getAttribute('aria-controls') || '';
+      const panel = root.ownerDocument?.getElementById(panelId);
+      if (panel) panel.hidden = !selected;
+    });
+    if (focus) tab.focus();
+  };
+  const onClick = event => {
+    const tab = event.target.closest?.('[role="tab"]');
+    if (tab && tablist.contains(tab)) activate(tab);
+  };
+  const onKeydown = event => {
+    const current = event.target.closest?.('[role="tab"]');
+    if (!current || !tablist.contains(current)) return;
+    const items = tabs();
+    const index = items.indexOf(current);
+    if (index < 0) return;
+    let nextIndex = index;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % items.length;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + items.length) % items.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = items.length - 1;
+    else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(current, { focus: true }); return; }
+    else return;
+    event.preventDefault();
+    activate(items[nextIndex], { focus: true });
+  };
+  tablist.addEventListener('click', onClick);
+  tablist.addEventListener('keydown', onKeydown);
+  return () => {
+    tablist.removeEventListener('click', onClick);
+    tablist.removeEventListener('keydown', onKeydown);
+  };
 }
 
 export function createDialog({ title, description = '', content = '', actions = '', closeOnEscape = true } = {}) {

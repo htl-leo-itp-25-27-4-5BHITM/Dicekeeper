@@ -21,6 +21,10 @@
 - Die bestehenden B/C/D/E/F/G-Laufzeitassets sind technisch verwendbar; Paket E/F wurden zusätzlich aus Staging in Runtime gespiegelt.
 - OpenSpec-Changes blockieren das Redesign nicht, solange sie nicht als Implementierungsbeleg verwendet werden.
 
+## Review-Hinweis
+
+Agent 01 steht nach Implementierung und Contract-Tests auf `REVIEW`. 79/79 Vitest-Tests, 1/1 Browser-Smoke und 12/12 Browser-E2E sind erfolgreich; das manuelle Visual-/Responsive-/Accessibility-Gate bleibt offen.
+
 ## Umgang
 
 `BLOCKED` bedeutet klärungsbedürftig oder nicht abnahmereif. `READY` bedeutet, dass die technische Vorbedingung erfüllt ist, nicht dass die Implementierung abgeschlossen ist. Ein Agent wird nur dann `BLOCKED`, wenn sein konkreter Scope ohne die Abhängigkeit nicht korrekt oder nicht abnahmereif umgesetzt werden kann. Blocker werden nicht stillschweigend durch neue Funktion oder Designentscheidung umgangen.

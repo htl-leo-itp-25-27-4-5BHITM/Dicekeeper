@@ -52,5 +52,5 @@ Eine Aufgabe wechselt nur von `PLANNED`/`READY` nach `IN_PROGRESS`, wenn ihre Ab
 
 ## Aktueller Gesamtstatus
 
-Die Planungsdokumentation ist erstellt. Agent 01 ist ausdrücklich freigegeben und `IN_PROGRESS`. Agent 02 und Agent 03 bleiben `BLOCKED`, bis Agent 01 geprüft und freigegeben sowie die jeweilige Shell-Abhängigkeit erfüllt ist. Paket E/F ist im Runtime-Pfad verfügbar; Paket-A-Archiv und SVG-Symbolsätze bleiben dokumentierte Restblocker. Details stehen in `AGENT_REGISTRY.md`, `BLOCKERS.md`, `PROGRESS.md` und `AGENT_01_IMPLEMENTATION_RELEASE.md`.
+Die Planungsdokumentation ist erstellt. Agent 01 ist ausdrücklich freigegeben und steht nach Implementierung/Contract-Tests auf `REVIEW`. Agent 02 und Agent 03 bleiben `BLOCKED`, bis Agent 01 geprüft und freigegeben sowie die jeweilige Shell-Abhängigkeit erfüllt ist. Paket E/F ist im Runtime-Pfad verfügbar; Paket-A-Archiv und SVG-Symbolsätze bleiben dokumentierte Restblocker. Details stehen in `AGENT_REGISTRY.md`, `BLOCKERS.md`, `PROGRESS.md` und `AGENT_01_IMPLEMENTATION_RELEASE.md`.
 

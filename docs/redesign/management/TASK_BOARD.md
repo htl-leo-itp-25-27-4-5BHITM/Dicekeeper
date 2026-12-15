@@ -16,11 +16,11 @@ Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| DS-01 | Token- und semantische CSS-Grundlage | Agent 01 | IN_PROGRESS | Baseline-Snapshot erstellt; Shell-CSS-Überlappung prüfen |
-| DS-02 | Button/Panel/Form/Status/Toast/Dialog-Grundmuster | Agent 01 | IN_PROGRESS | DS-01; vorhandene `components/ui/**` prüfen |
-| DS-03 | MapCanvas/LiveStatus/MapCrop visuell vereinheitlichen | Agent 01 | IN_PROGRESS | DS-01; Verhalten unverändert |
+| DS-01 | Token- und semantische CSS-Grundlage | Agent 01 | REVIEW | Baseline-Snapshot erstellt; Shell-CSS-Überlappung dokumentiert |
+| DS-02 | Button/Panel/Form/Status/Toast/Dialog-Grundmuster | Agent 01 | REVIEW | Shared UI und Fokus-/ARIA-Verträge implementiert |
+| DS-03 | MapCanvas/LiveStatus/MapCrop visuell vereinheitlichen | Agent 01 | REVIEW | Verhalten unverändert; gezielte Regressionstests grün |
 | DS-04 | Asset-Fallbacks, Mascot- und SVG-Gate dokumentieren | Agent 01 | BLOCKED | SVG-Symbolsätze und Paket-A-Archiv bleiben offen |
-| DS-05 | Unit-/Contract-Tests übergeben | Agent 01 + 08 | PLANNED | DS-01–03 |
+| DS-05 | Unit-/Contract-Tests übergeben | Agent 01 + 08 | REVIEW | 13 Vitest-Dateien, 79 Tests grün; Accessibility-/Visual-Gate offen |
 
 ## Welle 2 – Shell
 
