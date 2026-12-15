@@ -21,7 +21,8 @@ export default async function CampaignDetailView({ id }) {
     <main class="campaign-detail-page" aria-labelledby="cdPageTitle">
       <div class="card dk-panel dk-panel--parchment" id="cdCard" style="max-width:960px;background:var(--dk-surface-page);background-image:var(--dk-asset-parchment);background-size:cover;color:var(--dk-text-primary);">
         <h1 id="cdPageTitle" class="dk-panel__title" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Kampagnendetails</h1>
-        <div id="cdContent" class="dk-loader dk-loader--page" role="status">Kampagne wird geladen ...</div>
+        <div id="cdStatus" class="dk-panel__status dk-status" role="status" aria-live="polite" hidden></div>
+        <div id="cdContent" class="dk-loader dk-loader--page" role="status" aria-busy="true">Kampagne wird geladen ...</div>
       </div>
     </main>
   `;
@@ -37,7 +38,18 @@ export default async function CampaignDetailView({ id }) {
   const content = document.getElementById('cdContent');
 
   function setStatus(msg, isError = false) {
+    const status = document.getElementById('cdStatus');
+    if (status) {
+      status.className = 'dk-panel__status dk-status ' + (isError ? 'dk-status--danger' : 'dk-status--success');
+      status.textContent = msg || '';
+      status.hidden = !msg;
+    }
     showToast(msg, isError ? 'error' : 'success');
+  }
+
+  function renderLoadError(message) {
+    content.innerHTML = `<div class="dk-status dk-status--danger" role="alert"><strong>${esc(message)}</strong><p>Bitte versuche es erneut oder kehre zur Kampagnenübersicht zurück.</p></div>`;
+    content.setAttribute('aria-busy', 'false');
   }
 
   function showDeleteMapDialog(mapName = 'diese Karte') {
@@ -45,9 +57,9 @@ export default async function CampaignDetailView({ id }) {
       const overlay = document.createElement('div');
       overlay.className = 'dk-confirm-overlay';
       overlay.innerHTML = `
-        <div class="dk-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="dkConfirmTitle">
+        <div class="dk-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="dkConfirmTitle" aria-describedby="dkConfirmCopy">
           <div class="dk-confirm-title" id="dkConfirmTitle">Karte löschen?</div>
-          <div class="dk-confirm-copy">Soll ${esc(mapName)} wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.</div>
+          <div class="dk-confirm-copy" id="dkConfirmCopy">Soll ${esc(mapName)} wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.</div>
           <div class="dk-confirm-actions">
             <button class="btn btn-secondary dk-button dk-button--ghost" type="button" id="dkConfirmCancel">Abbrechen</button>
             <button class="btn btn-danger dk-button dk-button--danger" type="button" id="dkConfirmDelete">Löschen</button>
@@ -55,10 +67,14 @@ export default async function CampaignDetailView({ id }) {
         </div>
       `;
       document.body.appendChild(overlay);
+      const dialog = overlay.querySelector('.dk-confirm-dialog');
+      const previouslyFocused = document.activeElement;
+      const focusable = () => [...dialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
 
       const close = (confirmed) => {
         document.removeEventListener('keydown', onKeydown);
         overlay.remove();
+        previouslyFocused?.focus?.();
         resolve(confirmed);
       };
 
@@ -70,10 +86,23 @@ export default async function CampaignDetailView({ id }) {
       const onKeydown = (e) => {
         if (e.key === 'Escape') {
           close(false);
+          return;
+        }
+        if (e.key !== 'Tab') return;
+        const elements = focusable();
+        if (elements.length === 0) return;
+        const first = elements[0];
+        const last = elements[elements.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
         }
       };
       document.addEventListener('keydown', onKeydown);
-      overlay.querySelector('#dkConfirmDelete').focus();
+      overlay.querySelector('#dkConfirmCancel').focus();
     });
   }
 
@@ -95,6 +124,7 @@ export default async function CampaignDetailView({ id }) {
   function renderMapManager() {
     const maps = getCampaignMaps(campaign);
     const active = getActiveCampaignMap(campaign);
+    const isFull = maps.length >= MAX_CAMPAIGN_MAPS;
     const options = maps.map(m => `<option value="${m.index}" ${active && m.path === active.path ? 'selected' : ''}>${esc(m.name)}</option>`).join('');
     const mapList = maps.length === 0
       ? '<div style="font-size:12px;opacity:0.65;margin-top:8px;">Noch keine Karte hochgeladen.</div>'
@@ -107,9 +137,9 @@ export default async function CampaignDetailView({ id }) {
       : '<div class="map-section" style="display:none;margin-top:12px"><div id="cdMapMedia"></div></div>';
     return `
       <div class="form-group dk-field" id="cdMapManager"><span class="dk-field__label" id="cdMapLabel">Karten (${maps.length}/${MAX_CAMPAIGN_MAPS})</span>
-        <div class="map-upload dk-panel dk-panel--plain ${maps.length >= MAX_CAMPAIGN_MAPS ? 'disabled' : ''}" id="cdMapUploadArea" role="button" tabindex="0" aria-controls="cdMapFile" aria-labelledby="cdMapLabel cdMapUploadText" style="${maps.length >= MAX_CAMPAIGN_MAPS ? 'opacity:0.55;pointer-events:none;' : ''}">
-          <span class="map-upload-icon" aria-hidden="true">+</span><span class="map-upload-text" id="cdMapUploadText">${maps.length >= MAX_CAMPAIGN_MAPS ? 'Maximal 5 Karten erreicht' : 'Karten hochladen'}</span>
-          <input type="file" id="cdMapFile" accept=".jpg,.png,.svg" multiple style="display:none;" />
+        <div class="map-upload dk-panel dk-panel--plain ${isFull ? 'disabled' : ''}" id="cdMapUploadArea" role="button" tabindex="${isFull ? '-1' : '0'}" aria-disabled="${isFull}" aria-controls="cdMapFile" aria-labelledby="cdMapLabel cdMapUploadText" style="${isFull ? 'opacity:0.55;pointer-events:none;' : ''}">
+          <span class="map-upload-icon" aria-hidden="true">+</span><span class="map-upload-text" id="cdMapUploadText">${isFull ? 'Maximal 5 Karten erreicht' : 'Karten hochladen'}</span>
+          <input type="file" id="cdMapFile" accept=".jpg,.png,.svg" multiple ${isFull ? 'disabled' : ''} style="display:none;" />
         </div>
         ${mapList}
         ${preview}
@@ -166,14 +196,17 @@ export default async function CampaignDetailView({ id }) {
     const mapSelect = document.getElementById('cdMapSelect');
     if (mapSelect) {
       mapSelect.addEventListener('change', async () => {
-        const res = await fetch('/api/campaign/' + id + '/selected-map', {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ selectedMapIndex: parseInt(mapSelect.value) })
-        });
-        if (res.ok) {
+        try {
+          const res = await fetch('/api/campaign/' + id + '/selected-map', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ selectedMapIndex: parseInt(mapSelect.value) })
+          });
+          if (!res.ok) throw new Error(await res.text() || 'Aktive Karte konnte nicht geändert werden');
           campaign = await res.json();
           refreshMapManager();
+        } catch (err) {
+          setStatus('Fehler: ' + (err.message || 'Aktive Karte konnte nicht geändert werden'), true);
         }
       });
     }
@@ -185,13 +218,14 @@ export default async function CampaignDetailView({ id }) {
         const selectedMap = getCampaignMaps(campaign).find(m => m.index === selectedIndex);
         if (!await showDeleteMapDialog(selectedMap?.name || 'diese Karte')) return;
         deleteMapBtn.disabled = true;
-        const res = await fetch('/api/campaign/' + id + '/maps/' + selectedIndex, { method: 'DELETE' });
-        if (res.ok) {
+        try {
+          const res = await fetch('/api/campaign/' + id + '/maps/' + selectedIndex, { method: 'DELETE' });
+          if (!res.ok) throw new Error(await res.text() || 'Karte konnte nicht gelöscht werden');
           campaign = await res.json();
           refreshMapManager();
-        } else {
+        } catch (err) {
           deleteMapBtn.disabled = false;
-          setStatus(await res.text() || 'Karte konnte nicht gelöscht werden', true);
+          setStatus('Fehler: ' + (err.message || 'Karte konnte nicht gelöscht werden'), true);
         }
       });
     }
@@ -201,7 +235,7 @@ export default async function CampaignDetailView({ id }) {
     if (!uploadArea || !fileInput) return;
 
     uploadArea.addEventListener('click', () => {
-      if (getCampaignMaps(campaign).length >= MAX_CAMPAIGN_MAPS) {
+      if (fileInput.disabled || getCampaignMaps(campaign).length >= MAX_CAMPAIGN_MAPS) {
         setStatus('Maximal 5 Karten pro Kampagne', true);
         return;
       }
@@ -210,6 +244,7 @@ export default async function CampaignDetailView({ id }) {
     uploadArea.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
+        if (fileInput.disabled) return;
         uploadArea.click();
       }
     });
@@ -317,10 +352,14 @@ export default async function CampaignDetailView({ id }) {
       const btn = document.getElementById('cdLeave');
       btn.disabled = true;
       try {
-        await fetch('/api/campaign-player/' + id + '/leave/' + player.id, { method: 'DELETE' });
+        const res = await fetch('/api/campaign-player/' + id + '/leave/' + player.id, { method: 'DELETE' });
+        if (!res.ok) throw new Error(await res.text() || 'Kampagne konnte nicht verlassen werden');
         setStatus('Kampagne verlassen');
         setTimeout(() => navigate('/campaigns'), 1500);
-      } catch (err) { setStatus('Fehler', true); btn.disabled = false; }
+      } catch (err) {
+        setStatus('Fehler: ' + (err.message || 'Kampagne konnte nicht verlassen werden'), true);
+        btn.disabled = false;
+      }
     };
   }
 
@@ -402,9 +441,19 @@ export default async function CampaignDetailView({ id }) {
         </div>
       `;
 
-      if (cp.role !== 'DM' && (cp.characterStatus === 'PENDING' || cp.characterStatus === 'REJECTED')) {
+      const reviewable = cp.role !== 'DM' && (cp.characterStatus === 'PENDING' || cp.characterStatus === 'REJECTED');
+      if (reviewable) {
+        div.setAttribute('role', 'button');
+        div.tabIndex = 0;
+        div.setAttribute('aria-label', `${name}: Charakterprüfung öffnen`);
         div.addEventListener('click', (e) => {
-          if (e.target.classList.contains('kick-btn')) return;
+          if (e.target.closest('.kick-btn')) return;
+          navigate('/campaign/' + id + '/review/' + cp.id);
+        });
+        div.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          if (e.target.closest('.kick-btn')) return;
+          e.preventDefault();
           navigate('/campaign/' + id + '/review/' + cp.id);
         });
       }
@@ -415,9 +464,15 @@ export default async function CampaignDetailView({ id }) {
           kickBtn.onclick = async (e) => {
             e.stopPropagation();
             kickBtn.disabled = true;
-            await fetch('/api/campaign-player/' + id + '/leave/' + kickBtn.dataset.pid, { method: 'DELETE' });
-            setStatus('Spieler entfernt');
-            loadCampaignData();
+            try {
+              const res = await fetch('/api/campaign-player/' + id + '/leave/' + kickBtn.dataset.pid, { method: 'DELETE' });
+              if (!res.ok) throw new Error(await res.text() || 'Spieler konnte nicht entfernt werden');
+              setStatus('Spieler entfernt');
+              loadCampaignData();
+            } catch (err) {
+              setStatus('Fehler: ' + (err.message || 'Spieler konnte nicht entfernt werden'), true);
+              kickBtn.disabled = false;
+            }
           };
         }
       }
@@ -482,7 +537,11 @@ export default async function CampaignDetailView({ id }) {
   async function loadCampaignData() {
     try {
       const campRes = await fetch('/api/campaign/' + id + '?playerId=' + player.id, { cache: 'no-store' });
-      if (!campRes.ok) { setStatus('Kampagne nicht gefunden', true); return; }
+      if (!campRes.ok) {
+        renderLoadError('Kampagne nicht gefunden');
+        setStatus('Kampagne nicht gefunden', true);
+        return;
+      }
       campaign = await campRes.json();
 
       const cpRes = await fetch('/api/campaign-player/' + id, { cache: 'no-store' });
@@ -508,7 +567,11 @@ export default async function CampaignDetailView({ id }) {
       if (playerRole === 'DM') renderDMView();
       else if (playerRole === 'PLAYER') renderPlayerView();
       else renderNotJoinedView();
-    } catch (err) { setStatus('Fehler: ' + err.message, true); }
+      content.setAttribute('aria-busy', 'false');
+    } catch (err) {
+      renderLoadError('Fehler: ' + (err.message || 'Kampagne konnte nicht geladen werden'));
+      setStatus('Fehler: ' + (err.message || 'Kampagne konnte nicht geladen werden'), true);
+    }
   }
 
   loadCampaignData();

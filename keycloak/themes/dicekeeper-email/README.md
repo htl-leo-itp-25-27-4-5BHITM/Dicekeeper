@@ -23,6 +23,7 @@ This theme styles the Keycloak email flow and login screens to match the Dicekee
 - `login/login-verify-email.ftl`
 - `login/info.ftl`
 - `login/error.ftl`
+- `login/delete-account-confirm.ftl`
 - `login/resources/css/dicekeeper-login.css`
 - `login/messages/messages.properties`
 - `login/messages/messages_en.properties`
@@ -37,6 +38,10 @@ This theme styles the Keycloak email flow and login screens to match the Dicekee
 - `email/messages/messages.properties`
 - `email/messages/messages_en.properties`
 - `email/messages/messages_de.properties`
+
+The login dialog uses the approved dialog-frame corner and edge pieces from the
+Dicekeeper asset manifest. This keeps the frame responsive without stretching the
+decorative full-frame source across arbitrary card sizes.
 
 ## Install
 

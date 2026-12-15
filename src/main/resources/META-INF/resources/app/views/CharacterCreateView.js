@@ -25,7 +25,7 @@ export default async function CharacterCreateView() {
         <a href="#" class="back-link dk-button dk-button--ghost" id="ccBackLink" style="min-height:44px;">← Zurück</a>
         <div class="card-header">
           <h1 class="card-title dk-panel__title" id="ccCharacterPageTitle">Charakter erschaffen</h1>
-          <p class="card-subtitle" id="ccStepTitle">Step 1: Basic Information</p>
+          <p class="card-subtitle" id="ccStepTitle" tabindex="-1" aria-live="polite">Step 1: Basic Information</p>
         </div>
         <div class="steps" aria-label="Charaktererschaffung, Schritt 1 von 4"><div class="step active" data-step="1" aria-label="Grunddaten"></div><div class="step" data-step="2" aria-label="Klasse"></div><div class="step" data-step="3" aria-label="Hintergrund"></div><div class="step" data-step="4" aria-label="Fähigkeiten"></div></div>
         <div id="ccStatus" class="status-message dk-status" role="status" aria-live="polite"></div>
@@ -94,9 +94,20 @@ export default async function CharacterCreateView() {
 
   function showStatus(msg, type = 'info') {
     const toastType = type === 'error' ? 'error' : type === 'success' ? 'success' : 'info';
+    const status = document.getElementById('ccStatus');
+    if (status) {
+      status.className = 'status-message show dk-status ' + (type === 'error' ? 'dk-status--danger' : type === 'success' ? 'dk-status--success' : 'dk-status--info');
+      status.textContent = msg || '';
+      status.hidden = !msg;
+    }
     showToast(msg, toastType);
   }
-  function hideStatus() { /* noop – toasts auto-dismiss */ }
+  function hideStatus() {
+    const status = document.getElementById('ccStatus');
+    if (!status) return;
+    status.textContent = '';
+    status.hidden = true;
+  }
 
   function goToStep(step) {
     currentStep = step;
@@ -110,7 +121,9 @@ export default async function CharacterCreateView() {
     document.querySelectorAll('.step-content').forEach((el, i) => {
       el.classList.toggle('active', i + 1 === step);
     });
-    document.getElementById('ccStepTitle').textContent = subtitles[step - 1] || '';
+    const stepTitle = document.getElementById('ccStepTitle');
+    stepTitle.textContent = subtitles[step - 1] || '';
+    stepTitle.focus({ preventScroll: true });
     hideStatus();
     saveDraft();
   }
@@ -221,7 +234,9 @@ export default async function CharacterCreateView() {
     const grid = document.getElementById('ccClassGrid');
     try {
       const r = await fetch('/api/classes');
+      if (!r.ok) throw new Error('Klassen konnten nicht geladen werden');
       classes = await r.json();
+      if (!Array.isArray(classes)) throw new Error('Klassen konnten nicht geladen werden');
       renderClassGrid();
     } catch (e) {
       grid.innerHTML = '<p class="dk-status dk-status--danger" role="alert">Klassen konnten nicht geladen werden.</p>';
@@ -256,7 +271,9 @@ export default async function CharacterCreateView() {
     const grid = document.getElementById('ccBgGrid');
     try {
       const r = await fetch('/api/background/all');
+      if (!r.ok) throw new Error('Keine Hintergründe verfügbar');
       backgrounds = await r.json();
+      if (!Array.isArray(backgrounds)) throw new Error('Keine Hintergründe verfügbar');
       renderBackgroundGrid();
     } catch (e) {
       grid.innerHTML = '<p class="dk-status dk-status--danger" role="alert">Keine Hintergründe verfügbar.</p>';
@@ -267,11 +284,15 @@ export default async function CharacterCreateView() {
   async function loadAbilities() {
     try {
       const r = await fetch('/api/ability/all');
+      if (!r.ok) throw new Error('Fähigkeitswerte konnten nicht geladen werden');
       abilities = await r.json();
+      if (!Array.isArray(abilities)) throw new Error('Fähigkeitswerte konnten nicht geladen werden');
       abilities.forEach(ab => { if (!abilityScores[ab.id]) abilityScores[ab.id] = 8; });
       renderAbilityGrid();
+      document.getElementById('ccCreateBtn').disabled = false;
     } catch (e) {
       document.getElementById('ccAbilityGrid').innerHTML = '<p class="dk-status dk-status--danger" role="alert">Fähigkeitswerte konnten nicht geladen werden.</p>';
+      document.getElementById('ccCreateBtn').disabled = true;
     }
   }
 
@@ -335,9 +356,11 @@ export default async function CharacterCreateView() {
       });
       if (!patchRes.ok) throw new Error(await patchRes.text());
       for (const [abilityId, score] of Object.entries(abilityScores)) {
-        await fetch(`/api/character-ability/${characterId}/${abilityId}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ score }) });
+        const abilityRes = await fetch(`/api/character-ability/${characterId}/${abilityId}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ score }) });
+        if (!abilityRes.ok) throw new Error(await abilityRes.text() || 'Fähigkeitswerte konnten nicht gespeichert werden');
       }
       const charRes = await fetch('/api/character/' + characterId);
+      if (!charRes.ok) throw new Error(await charRes.text() || 'Charakter konnte nicht geladen werden');
       const character = await charRes.json();
       const cn = classes.find(c => c.id === selectedClassId)?.name || 'Unknown';
       const ini = (character.name || 'C').substring(0, 2).toUpperCase();

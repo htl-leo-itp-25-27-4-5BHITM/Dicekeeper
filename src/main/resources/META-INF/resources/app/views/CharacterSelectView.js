@@ -20,8 +20,8 @@ export default async function CharacterSelectView({ campaignId }) {
           <h1 class="card-title dk-panel__title" id="csPageTitle">Charakter für die Kampagne wählen</h1>
           <p class="card-subtitle">Wähle einen Charakter oder beginne eine neue Chronik.</p>
         </div>
-        <div id="csStatus" class="dk-status" role="status" aria-live="polite" style="display:none"></div>
-        <div id="csContent"><div class="loading dk-loader dk-loader--page" role="status">Kampagne und Charaktere werden geladen ...</div></div>
+        <div id="csStatus" class="dk-status" role="status" aria-live="polite" hidden></div>
+        <div id="csContent" aria-busy="true"><div class="loading dk-loader dk-loader--page" role="status">Kampagne und Charaktere werden geladen ...</div></div>
       </div></div>
     </main>
   `;
@@ -31,9 +31,9 @@ export default async function CharacterSelectView({ campaignId }) {
 
   function showStatus(msg, isError) {
     const el = document.getElementById('csStatus');
-    el.className = 'status-message dk-status ' + (isError ? 'dk-status--danger error' : 'dk-status--success success');
+    el.className = 'status-message show dk-status ' + (isError ? 'dk-status--danger error' : 'dk-status--success success');
     el.textContent = msg;
-    el.style.display = 'block';
+    el.hidden = !msg;
   }
 
   try {
@@ -48,7 +48,9 @@ export default async function CharacterSelectView({ campaignId }) {
     }
 
     const charsRes = await fetch('/api/character/all', { cache: 'no-store' });
-    const characters = charsRes.ok ? await charsRes.json() : [];
+    if (!charsRes.ok) throw new Error('Charaktere konnten nicht geladen werden');
+    const characters = await charsRes.json();
+    if (!Array.isArray(characters)) throw new Error('Charaktere konnten nicht geladen werden');
 
     const content = document.getElementById('csContent');
     const charListHtml = characters.length > 0
@@ -70,6 +72,7 @@ export default async function CharacterSelectView({ campaignId }) {
         <button type="button" class="btn btn-primary dk-button dk-button--primary" id="csSubmitBtn" disabled>Charakter einreichen</button>
       </div>
     `;
+    content.setAttribute('aria-busy', 'false');
 
     const charList = document.getElementById('charList');
     const submitBtn = document.getElementById('csSubmitBtn');
@@ -108,6 +111,11 @@ export default async function CharacterSelectView({ campaignId }) {
       }
     });
   } catch (err) {
+    const content = document.getElementById('csContent');
+    content?.setAttribute('aria-busy', 'false');
+    if (content) {
+      content.innerHTML = '<div class="dk-status dk-status--danger" role="alert"><strong>Die Auswahl konnte nicht geladen werden.</strong><p>Bitte versuche es erneut oder kehre zur Kampagnenübersicht zurück.</p></div>';
+    }
     showStatus('Fehler: ' + err.message, true);
   }
 

@@ -18,7 +18,8 @@ describe('landing and dashboard presentation contracts', () => {
     const cleanup = await LandingView();
 
     expect(document.querySelector('.lp-hero').getAttribute('aria-labelledby')).toBe('lpHeroHeading');
-    expect(document.querySelector('.lp-hero-bg').getAttribute('style')).toContain('/assets/dicekeeper/backgrounds/landing.webp');
+    expect(document.querySelector('.lp-hero-bg').getAttribute('aria-hidden')).toBe('true');
+    expect(document.querySelector('.lp-hero-bg').hasAttribute('style')).toBe(false);
     expect(document.querySelector('#lpNavLogin').getAttribute('type')).toBe('button');
     expect(document.querySelector('#lpThemeToggle').getAttribute('aria-pressed')).toBe('false');
     expect(document.querySelectorAll('.lp-feature-card')).toHaveLength(4);

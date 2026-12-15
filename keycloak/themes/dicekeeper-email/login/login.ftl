@@ -1,4 +1,5 @@
 <#import "template.ftl" as layout>
+<#import "passkeys.ftl" as passkeys>
 <@layout.registrationLayout displayMessage=!messagesPerField.existsError('username','password') displayInfo=realm.password && realm.registrationAllowed && !registrationDisabled??; section>
     <#if section = "header">
         ${msg("dicekeeperLoginTitle")}
@@ -22,13 +23,14 @@
                             name="username"
                             type="text"
                             value="${(login.username!'')}"
-                            autocomplete="username"
+                            autocomplete="${(enableWebAuthnConditionalUI?has_content)?then('username webauthn', 'username')}"
                             autofocus
                             dir="ltr"
                             aria-invalid="<#if messagesPerField.existsError('username','password')>true<#else>false</#if>"
+                            <#if messagesPerField.existsError('username','password')>aria-describedby="input-error-username"</#if>
                         >
                         <#if messagesPerField.existsError('username','password')>
-                            <span class="dk-auth-error" aria-live="polite">${kcSanitize(messagesPerField.getFirstError('username','password'))?no_esc}</span>
+                            <span id="input-error-username" class="dk-auth-error" aria-live="polite">${kcSanitize(messagesPerField.getFirstError('username','password'))?no_esc}</span>
                         </#if>
                     </div>
                 <#else>
@@ -48,9 +50,10 @@
                         autocomplete="current-password"
                         dir="ltr"
                         aria-invalid="<#if messagesPerField.existsError('username','password')>true<#else>false</#if>"
+                        <#if usernameHidden?? && messagesPerField.existsError('username','password')>aria-describedby="input-error-password"</#if>
                     >
                     <#if usernameHidden?? && messagesPerField.existsError('username','password')>
-                        <span class="dk-auth-error" aria-live="polite">${kcSanitize(messagesPerField.getFirstError('username','password'))?no_esc}</span>
+                        <span id="input-error-password" class="dk-auth-error" aria-live="polite">${kcSanitize(messagesPerField.getFirstError('username','password'))?no_esc}</span>
                     </#if>
                 </div>
 
@@ -76,13 +79,16 @@
                 </div>
             </form>
         </#if>
+        <@passkeys.conditionalUIData />
     <#elseif section = "socialProviders">
         <div class="dk-auth-social-list">
-            <#list social.providers as provider>
-                <a class="dk-auth-social-link" id="social-${provider.alias}" href="${provider.loginUrl}">
-                    <span class="dk-auth-social-name">${kcSanitize(provider.displayName)?no_esc}</span>
-                </a>
-            </#list>
+            <#if social?? && social.providers?? && social.providers?has_content>
+                <#list social.providers as provider>
+                    <a class="dk-auth-social-link" id="social-${provider.alias}" href="${provider.loginUrl}">
+                        <span class="dk-auth-social-name">${kcSanitize(provider.displayName)?no_esc}</span>
+                    </a>
+                </#list>
+            </#if>
         </div>
     <#elseif section = "info">
         <#if realm.password && realm.registrationAllowed && !registrationDisabled??>

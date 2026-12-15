@@ -19,8 +19,8 @@ export default async function CharacterReviewView({ id, cpId }) {
       <div class="container"><div class="card dk-panel dk-panel--parchment" style="background:var(--dk-surface-page);background-image:var(--dk-asset-parchment);background-size:cover;color:var(--dk-text-primary);">
         <a href="#/campaign/${id}" class="back-link dk-button dk-button--ghost" style="min-height:44px;">← Zur Kampagne</a>
         <div class="card-header"><h1 class="card-title dk-panel__title" id="crPageTitle">Charakterprüfung</h1><p class="card-subtitle">Prüfe den eingereichten Charakter und entscheide über seine Freigabe.</p></div>
-        <div id="crStatus" class="dk-status" role="status" aria-live="polite" style="display:none"></div>
-        <div id="crContent"><div class="loading dk-loader dk-loader--page" role="status">Charakterdetails werden geladen ...</div></div>
+        <div id="crStatus" class="dk-status" role="status" aria-live="polite" hidden></div>
+        <div id="crContent" aria-busy="true"><div class="loading dk-loader dk-loader--page" role="status">Charakterdetails werden geladen ...</div></div>
       </div></div>
     </main>
   `;
@@ -28,19 +28,42 @@ export default async function CharacterReviewView({ id, cpId }) {
 
   function showStatus(msg, type = 'info') {
     const toastType = type === 'error' ? 'error' : type === 'success' ? 'success' : 'info';
+    const status = document.getElementById('crStatus');
+    if (status) {
+      status.className = 'dk-status ' + (type === 'error' ? 'dk-status--danger' : type === 'success' ? 'dk-status--success' : 'dk-status--info');
+      status.textContent = msg || '';
+      status.hidden = !msg;
+    }
     showToast(msg, toastType);
+  }
+
+  function renderLoadError(message) {
+    const content = document.getElementById('crContent');
+    if (!content) return;
+    content.innerHTML = `<div class="dk-status dk-status--danger" role="alert"><strong>${esc(message)}</strong><p>Bitte versuche es erneut oder kehre zur Kampagne zurück.</p></div>`;
+    content.setAttribute('aria-busy', 'false');
   }
 
   try {
     const campRes = await fetch('/api/campaign/' + id, { cache: 'no-store' });
     if (!campRes.ok) throw new Error('Campaign not found');
     const campaign = await campRes.json();
-    if (campaign.playerId !== player.id) { showStatus('Only the DM can review', 'error'); return; }
+    if (campaign.playerId !== player.id) {
+      renderLoadError('Nur der DM kann Charaktere prüfen.');
+      showStatus('Nur der DM kann Charaktere prüfen.', 'error');
+      return;
+    }
 
     const cpRes = await fetch('/api/campaign-player/' + id, { cache: 'no-store' });
+    if (!cpRes.ok) throw new Error('Kampagnenspieler konnten nicht geladen werden');
     const cps = await cpRes.json();
+    if (!Array.isArray(cps)) throw new Error('Kampagnenspieler konnten nicht geladen werden');
     const cp = cps.find(c => String(c.id) === String(cpId));
-    if (!cp) { showStatus('Campaign player not found', 'error'); return; }
+    if (!cp) {
+      renderLoadError('Kampagnenspieler nicht gefunden.');
+      showStatus('Kampagnenspieler nicht gefunden.', 'error');
+      return;
+    }
 
     const pRes = await fetch('/api/player/id/' + cp.playerId, { cache: 'no-store' });
     const playerData = pRes.ok ? await pRes.json() : { username: 'Unknown' };
@@ -58,6 +81,7 @@ export default async function CharacterReviewView({ id, cpId }) {
         <div aria-hidden="true" style="font-size:48px;">📝</div><div class="dk-empty-state__copy"><h2>Kein Charakter eingereicht</h2><p>Für diesen Eintrag liegt aktuell kein Charakterbogen vor.</p></div>
         <a class="btn btn-secondary dk-button dk-button--ghost" href="#/campaign/${id}">Zur Kampagne</a>
       </div>`;
+      content.setAttribute('aria-busy', 'false');
       return;
     }
 
@@ -122,22 +146,27 @@ export default async function CharacterReviewView({ id, cpId }) {
         <h2>${cp.characterStatus === 'APPROVED' ? 'Charakter freigegeben' : 'Charakter abgelehnt'}</h2>
       </div>`}
     `;
+    content.setAttribute('aria-busy', 'false');
 
     if (isPending) {
       document.getElementById('crApprove').addEventListener('click', async () => {
         const btn = document.getElementById('crApprove');
-        btn.disabled = true; btn.textContent = 'Approving...';
+        btn.disabled = true; btn.textContent = 'Wird freigegeben ...';
         try {
           const r = await fetch(`/api/campaign-player/${id}/approve-character/${cpId}?dmPlayerId=${player.id}`, { method: 'POST' });
           if (!r.ok) throw new Error(await r.text());
-          showStatus('Character approved!', 'success');
+          showStatus('Charakter freigegeben.', 'success');
           setTimeout(() => navigate('/campaign/' + id), 2000);
-        } catch (err) { showStatus('Failed: ' + err.message, 'error'); btn.disabled = false; btn.textContent = 'Approve Character'; }
+        } catch (err) {
+          showStatus('Fehler: ' + err.message, 'error');
+          btn.disabled = false;
+          btn.textContent = 'Charakter freigeben';
+        }
       });
 
       document.getElementById('crReject').addEventListener('click', async () => {
         const notes = document.getElementById('crNotes').value.trim();
-        if (!notes) { showStatus('Please add notes', 'error'); document.getElementById('crNotes').focus(); return; }
+        if (!notes) { showStatus('Bitte füge eine Notiz hinzu.', 'error'); document.getElementById('crNotes').focus(); return; }
         const btn = document.getElementById('crReject');
         btn.disabled = true;
         try {
@@ -145,12 +174,22 @@ export default async function CharacterReviewView({ id, cpId }) {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ notes })
           });
           if (!r.ok) throw new Error(await r.text());
-          showStatus('Character rejected', 'success');
+          showStatus('Änderungen wurden angefordert.', 'success');
           setTimeout(() => navigate('/campaign/' + id), 2000);
-        } catch (err) { showStatus('Failed: ' + err.message, 'error'); btn.disabled = false; }
+        } catch (err) {
+          showStatus('Fehler: ' + err.message, 'error');
+          btn.disabled = false;
+        }
       });
     }
-  } catch (err) { showStatus('Failed: ' + err.message, 'error'); }
+  } catch (err) {
+    const content = document.getElementById('crContent');
+    content?.setAttribute('aria-busy', 'false');
+    if (content) {
+      content.innerHTML = '<div class="dk-status dk-status--danger" role="alert"><strong>Die Charakterprüfung konnte nicht geladen werden.</strong><p>Bitte versuche es erneut oder kehre zur Kampagne zurück.</p></div>';
+    }
+    showStatus('Fehler: ' + err.message, 'error');
+  }
 
   return () => { destroyHeader(); };
 }

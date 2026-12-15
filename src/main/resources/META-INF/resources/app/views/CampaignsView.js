@@ -32,7 +32,7 @@ export default async function CampaignsView() {
               <button type="button" id="backLogin" class="logout-btn dk-button dk-button--ghost">Abmelden</button>
             </div>
           </div>
-          <div id="status" role="status" aria-live="polite" style="margin-bottom:16px;font-size:0.9rem;"></div>
+          <div id="status" class="campaigns-status" role="status" aria-live="polite"></div>
           <div id="myCampaignsList"></div>
           <div class="divider"><span>Öffentliche Abenteuer</span></div>
           <div id="publicGamesList"></div>

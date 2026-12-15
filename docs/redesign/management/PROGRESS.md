@@ -21,6 +21,9 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Agent-01-Gate abgeschlossen: 44-px-Touchziele, 320/480/768/1024/1440/1920 px ohne Überlauf, Reduced Motion und Fokus-/Dialogverträge geprüft; Compact-Button auf 44 px korrigiert.
 - Agent-02-Shell-Gate abgeschlossen: 10 Shell-Contract-Tests, authentifizierte Header-Matrix bei sechs Zielbreiten, Drawer-Fokus-Rückgabe und 12/12 Browser-E2E grün.
 - Agent-03-Seitenreview: Landing-Asset, Campaigns-/Profile-Shared-UI, sichere Profilfelder, Tastatur-Profilbild und sechsbreitige Campaigns-/Profile-Matrix grün.
+- Agent-03-Tokenbereinigung: Landing-, Campaigns- und Profile-Views verwenden für die nachgezogenen Oberflächen Klassen und Design-Tokens statt Inline-Präsentationsstyles.
+- Agent-04-Follow-up: Guide-/Campaign-/Character-Fokus, Fehlerzustände und Dialogverträge nachgebessert; 5/5 Scoped-Tests grün.
+- Agent-07-Follow-up: Theme-Validator um Login-/Email-/Account-Deletion-Verträge erweitert; Live-Keycloak-Render zeigt noch einen älteren ausgelieferten CSS-Stand.
 
 ## Aktueller Status nach Agent
 
@@ -44,5 +47,5 @@ Stand: 2026-12-15, Implementierungskoordination.
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/99 JavaScript-Tests und 15/15 Browser-Tests. Kein Agent 03–08 ist `APPROVED`.
+Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/101 JavaScript-Tests und 16/16 Browser-Tests. Kein Agent 03–08 ist `APPROVED`.
 

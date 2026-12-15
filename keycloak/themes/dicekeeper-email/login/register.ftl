@@ -22,9 +22,10 @@
                                 type="password"
                                 autocomplete="new-password"
                                 aria-invalid="<#if messagesPerField.existsError('password','password-confirm')>true<#else>false</#if>"
+                                <#if messagesPerField.existsError('password')>aria-describedby="input-error-password"</#if>
                             >
                             <#if messagesPerField.existsError('password')>
-                                <span class="dk-auth-error" aria-live="polite">${kcSanitize(messagesPerField.getFirstError('password'))?no_esc}</span>
+                                <span id="input-error-password" class="dk-auth-error" aria-live="polite">${kcSanitize(messagesPerField.getFirstError('password'))?no_esc}</span>
                             </#if>
                         </div>
 
@@ -37,9 +38,10 @@
                                 type="password"
                                 autocomplete="new-password"
                                 aria-invalid="<#if messagesPerField.existsError('password','password-confirm')>true<#else>false</#if>"
+                                <#if messagesPerField.existsError('password-confirm')>aria-describedby="input-error-password-confirm"</#if>
                             >
                             <#if messagesPerField.existsError('password-confirm')>
-                                <span class="dk-auth-error" aria-live="polite">${kcSanitize(messagesPerField.getFirstError('password-confirm'))?no_esc}</span>
+                                <span id="input-error-password-confirm" class="dk-auth-error" aria-live="polite">${kcSanitize(messagesPerField.getFirstError('password-confirm'))?no_esc}</span>
                             </#if>
                         </div>
                     </#if>

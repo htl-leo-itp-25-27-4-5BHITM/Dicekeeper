@@ -4141,3 +4141,122 @@ body.landing-page .lp-nav-agent { min-height: var(--dk-touch-target); display: i
   .campaigns-heading-row { align-items: flex-start; flex-direction: column; }
   .campaigns-heading-row .dk-panel__actions { width: 100%; }
 }
+
+/* Agent-03 token cleanup: keep migrated views free of presentation inline styles. */
+body.landing-page .lp-nav-brand,
+body.landing-page .lp-nav-guide,
+body.landing-page .lp-nav-login,
+body.landing-page .lp-a11y-toggle {
+  min-height: var(--dk-touch-target);
+  display: inline-flex;
+  align-items: center;
+}
+body.landing-page .lp-nav-brand { min-width: var(--dk-touch-target); }
+body.landing-page .lp-a11y-toggle { min-width: var(--dk-touch-target); }
+body.landing-page .lp-hero-bg {
+  background-image:
+    linear-gradient(180deg, rgba(56, 35, 25, 0.12), rgba(56, 35, 25, 0.68)),
+    url('/assets/dicekeeper/backgrounds/landing.webp');
+  background-position: center;
+  background-size: cover;
+}
+
+.campaigns-status {
+  min-height: var(--dk-control-height);
+  margin-bottom: var(--dk-space-4);
+  color: var(--dk-text-secondary);
+  font-size: var(--dk-type-small);
+}
+
+.profile-card { color: var(--dk-text-primary); }
+.profile-card__header { text-align: center; }
+.profile-back-link {
+  display: inline-flex;
+  min-height: var(--dk-touch-target);
+  align-items: center;
+}
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--dk-space-6);
+}
+.profile-avatar {
+  position: relative;
+  display: flex;
+  width: 7.5rem;
+  height: 7.5rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--dk-space-4);
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--avatar-start), var(--avatar-end));
+  color: var(--avatar-text);
+  cursor: pointer;
+  font-size: 2.625rem;
+  font-weight: 700;
+}
+.profile-avatar:focus-visible { outline: var(--dk-focus-ring); outline-offset: 4px; }
+.profile-avatar__picture,
+.profile-avatar__image-slot,
+.profile-avatar__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.profile-avatar__image { object-fit: cover; }
+.profile-avatar__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--dk-text-on-dark);
+  opacity: 0;
+  transition: opacity var(--dk-motion-navigation) ease;
+}
+.profile-avatar:hover .profile-avatar__overlay,
+.profile-avatar:focus-visible .profile-avatar__overlay { opacity: 1; }
+.profile-avatar__input { display: none; }
+.profile-avatar__initials.is-hidden,
+.profile-avatar__image-slot.is-hidden { display: none; }
+.profile-email,
+.theme-toggle-row__hint { color: var(--dk-text-secondary); font-size: var(--dk-type-small); }
+.profile-action { width: 100%; margin-bottom: var(--dk-space-3); }
+.theme-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dk-space-4);
+  padding: var(--dk-space-3) 0;
+}
+.theme-toggle-row__title { color: var(--dk-text-primary); font-size: var(--dk-type-small); font-weight: 700; }
+.theme-toggle-row__hint { margin-top: var(--dk-space-1); }
+.profile-page .theme-toggle-btn {
+  min-width: var(--dk-touch-target);
+  min-height: var(--dk-touch-target);
+  width: 3.25rem;
+  height: var(--dk-touch-target);
+  border: 1px solid var(--dk-color-antique-brass);
+  background: var(--dk-surface-chapter);
+}
+.profile-page .theme-toggle-knob { top: 0.5rem; left: 0.5rem; width: 1.5rem; height: 1.5rem; }
+.profile-page .theme-toggle-btn.active .theme-toggle-knob { transform: translateX(1.25rem); }
+.profile-status {
+  min-height: var(--dk-control-height);
+  margin-top: var(--dk-space-4);
+  color: var(--dk-text-secondary);
+  font-size: var(--dk-type-small);
+  text-align: center;
+}
+.profile-status.is-success { color: var(--dk-status-success); }
+.profile-status.is-error { color: var(--dk-status-danger); }
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-avatar__overlay { transition: none; }
+}

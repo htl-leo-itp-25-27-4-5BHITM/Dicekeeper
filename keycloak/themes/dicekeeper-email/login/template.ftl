@@ -122,7 +122,7 @@
             </div>
 
             <#if displayMessage && message?has_content && (message.type != "warning" || !isAppInitiatedAction??)>
-                <div class="dk-auth-alert dk-auth-alert-${message.type}">
+                <div class="dk-auth-alert dk-auth-alert-${message.type}" role="alert">
                     ${kcSanitize(message.summary)?no_esc}
                 </div>
             </#if>

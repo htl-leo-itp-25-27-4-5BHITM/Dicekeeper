@@ -356,14 +356,39 @@ a {
 }
 
 .dk-auth-card {
+  --dk-frame-corner: clamp(72px, 9vw, 116px);
+  position: relative;
+  isolation: isolate;
   min-width: 0;
-  padding: clamp(28px, 4vw, 42px);
-  border: 14px solid transparent;
+  overflow: hidden;
+  padding: clamp(46px, 5vw, 64px) max(28px, calc(var(--dk-frame-corner) * 0.58));
+  border: 0;
   border-radius: 12px;
-  border-image: url("../img/dialog-frame.webp") 150 fill / 14px / 0 stretch;
   color: var(--dk-text-primary);
   background-color: var(--dk-surface-page);
   box-shadow: var(--dk-auth-card-shadow);
+}
+
+.dk-auth-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    url("../img/dialog-frame-corner-top-left.webp") top left / var(--dk-frame-corner) var(--dk-frame-corner) no-repeat,
+    url("../img/dialog-frame-corner-top-right.webp") top right / var(--dk-frame-corner) var(--dk-frame-corner) no-repeat,
+    url("../img/dialog-frame-corner-bottom-left.webp") bottom left / var(--dk-frame-corner) var(--dk-frame-corner) no-repeat,
+    url("../img/dialog-frame-corner-bottom-right.webp") bottom right / var(--dk-frame-corner) var(--dk-frame-corner) no-repeat,
+    url("../img/dialog-frame-edge-horizontal.webp") top center / 100px 30px repeat-x,
+    url("../img/dialog-frame-edge-horizontal.webp") bottom center / 100px 30px repeat-x,
+    url("../img/dialog-frame-edge-vertical.webp") center left / 30px 100px repeat-y,
+    url("../img/dialog-frame-edge-vertical.webp") center right / 30px 100px repeat-y;
+  content: "";
+  pointer-events: none;
+}
+
+.dk-auth-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .dk-auth-card-header {
@@ -690,6 +715,16 @@ a {
   background: #f8e2a8;
 }
 
+.dk-auth-list {
+  margin: 0;
+  padding-inline-start: 1.5rem;
+  color: var(--dk-text-primary);
+}
+
+.dk-auth-list li + li {
+  margin-top: 6px;
+}
+
 .dk-auth-alert-success,
 .dk-auth-alert-info {
   border-color: var(--dk-color-forest-green);
@@ -772,9 +807,8 @@ a {
   }
 
   .dk-auth-card {
-    padding: 24px 18px;
-    border-width: 10px;
-    border-image-slice: 120 fill;
+    --dk-frame-corner: 78px;
+    padding: 44px max(18px, calc(var(--dk-frame-corner) * 0.55));
   }
 
   .dk-auth-showcase-inner {
@@ -817,6 +851,11 @@ a {
 
   .dk-auth-showcase-inner {
     padding: 20px;
+  }
+
+  .dk-auth-card {
+    --dk-frame-corner: 64px;
+    padding: 38px max(12px, calc(var(--dk-frame-corner) * 0.55));
   }
 
   .dk-auth-feature-list {

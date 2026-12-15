@@ -19,7 +19,7 @@ export default async function LandingView() {
       <!-- Navbar -->
       <nav class="lp-nav" aria-label="Öffentliche Navigation">
         <div class="lp-nav-inner">
-          <a class="lp-nav-brand" href="#/" aria-label="Dicekeeper Startseite" style="min-width:44px;min-height:44px;display:inline-flex;align-items:center;">
+          <a class="lp-nav-brand" href="#/" aria-label="Dicekeeper Startseite">
             <svg viewBox="0 0 100 100" class="lp-nav-dice">
               <polygon points="50,2 95,27 95,73 50,98 5,73 5,27" fill="none" stroke="rgba(var(--primary-rgb),0.6)" stroke-width="2.5"/>
               <text x="50" y="58" text-anchor="middle" fill="rgba(var(--primary-rgb),0.9)" font-size="26" font-weight="700" font-family="system-ui">20</text>
@@ -27,13 +27,13 @@ export default async function LandingView() {
             <span>Dicekeeper</span>
           </a>
           <div class="lp-nav-right">
-            <button type="button" class="lp-a11y-toggle" id="lpThemeToggle" title="Barrierefreie Farben" aria-label="Barrierefreie Farben umschalten" aria-pressed="false" style="min-width:44px;min-height:44px;">
+            <button type="button" class="lp-a11y-toggle" id="lpThemeToggle" title="Barrierefreie Farben" aria-label="Barrierefreie Farben umschalten" aria-pressed="false">
               <span class="lp-a11y-icon">👁</span>
               <span class="lp-a11y-label">Barrierefreie Farben</span>
             </button>
-            <button type="button" class="lp-nav-guide" id="lpNavGuide" style="min-height:44px;">Abenteuerbuch</button>
+            <button type="button" class="lp-nav-guide" id="lpNavGuide">Abenteuerbuch</button>
             <a class="lp-nav-guide lp-nav-agent" id="lpNavAgent" href="#agent-skills">KI-Skills</a>
-            <button type="button" class="lp-nav-login" id="lpNavLogin" style="min-height:44px;">Anmelden</button>
+            <button type="button" class="lp-nav-login" id="lpNavLogin">Anmelden</button>
           </div>
         </div>
       </nav>
@@ -41,7 +41,7 @@ export default async function LandingView() {
       <main class="lp-main" id="lpMain" aria-labelledby="lpHeroHeading">
       <!-- Hero – full viewport -->
       <section class="lp-hero" aria-labelledby="lpHeroHeading">
-        <div class="lp-hero-bg" style="background-image: linear-gradient(180deg, rgba(56,35,25,0.12), rgba(56,35,25,0.68)), url('/assets/dicekeeper/backgrounds/landing.webp');"></div>
+        <div class="lp-hero-bg" aria-hidden="true"></div>
         <div class="lp-hero-content">
           <p class="dk-eyebrow">The Living Chronicle</p>
           <h1 id="lpHeroHeading">Deine Welt für<br>Pen-&amp;-Paper-Abenteuer</h1>

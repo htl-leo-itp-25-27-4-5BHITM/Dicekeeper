@@ -24,6 +24,8 @@ test('public landing exposes the semantic main and approved root assets', async 
   await page.goto(shell);
   await expect(page.locator('main#lpMain')).toBeVisible();
   await expect(page.locator('#lpHeroHeading')).toHaveCSS('font-family', /Cinzel|Georgia|serif/i);
+  await expect(page.locator('.lp-hero-bg')).toHaveCSS('background-image', /landing\.webp/);
+  expect((await page.locator('#lpNavAgent').boundingBox()).height).toBeGreaterThanOrEqual(44);
   for (const path of [
     '/assets/dicekeeper/backgrounds/landing.webp',
     '/llms.txt',
@@ -50,6 +52,15 @@ test('campaign and profile pages expose landmarks, token surfaces and keyboard n
   await expect(page.locator('main[aria-labelledby="profileHeading"]')).toBeVisible();
   await expect(page.locator('#pvStatus')).toHaveAttribute('role', 'status');
   await expect(page.locator('#pvUsername')).not.toHaveCSS('border-radius', '999px');
+  expect((await page.locator('#pvSave').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect((await page.locator('#pvThemeToggle').boundingBox()).height).toBeGreaterThanOrEqual(44);
+});
+
+test('public adventure book exposes its accessible chapter shell and reading mascot', async ({ page }) => {
+  await page.goto(`${shell}#/guide`);
+  await expect(page.locator('main.guide-shell[aria-labelledby="guidePageTitle"]')).toBeVisible();
+  await expect(page.locator('.guide-hero-visual img')).toHaveAttribute('src', '/assets/dicekeeper/mascot/dragon-reading.webp');
+  await expect(page.locator('[aria-label="Kapitelübersicht"]')).toBeVisible();
 });
 
 test('redesign dashboard remains usable across the approved responsive matrix', async ({ page }) => {

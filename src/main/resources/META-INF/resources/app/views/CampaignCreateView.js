@@ -138,10 +138,14 @@ export default async function CampaignCreateView({ id }) {
     }
   });
 
-  document.getElementById('ccMapUpload').addEventListener('click', () => mapInput.click());
+  document.getElementById('ccMapUpload').addEventListener('click', () => {
+    if (mapInput.disabled) return;
+    mapInput.click();
+  });
   document.getElementById('ccMapUpload').addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
+      if (mapInput.disabled) return;
       mapInput.click();
     }
   });
@@ -153,11 +157,15 @@ export default async function CampaignCreateView({ id }) {
   function updateUploadState() {
     const count = getEditableMaps().length;
     const upload = document.getElementById('ccMapUpload');
+    const fileInput = document.getElementById('ccMapFile');
     const main = upload.querySelector('.image-upload-text-main');
     const sub = upload.querySelector('.image-upload-text-sub');
     const isFull = count >= MAX_CAMPAIGN_MAPS;
     upload.style.opacity = isFull ? '0.55' : '';
     upload.style.pointerEvents = isFull ? 'none' : '';
+    upload.setAttribute('aria-disabled', String(isFull));
+    upload.tabIndex = isFull ? -1 : 0;
+    fileInput.disabled = isFull;
     main.textContent = isFull ? 'Maximal 5 Karten erreicht' : 'Karte hochladen';
     sub.textContent = `Karten ${count}/${MAX_CAMPAIGN_MAPS}`;
   }
@@ -409,23 +417,24 @@ export default async function CampaignCreateView({ id }) {
   if (isEdit) {
     try {
       const res = await fetch('/api/campaign/' + encodeURIComponent(id) + '?playerId=' + player.id, { cache: 'no-store' });
-      if (res.ok) {
-        const c = await res.json();
-        campaignState = c;
-        document.getElementById('ccName').value = c.name || '';
-        storyInput.value = c.description || '';
-        document.getElementById('ccDmStory').value = c.story || '';
-        if (c.maxPlayerCount !== null && c.maxPlayerCount !== undefined) maxPlayersInput.value = c.maxPlayerCount;
-        isPublic = c.isPublic || false;
-        switchEl.classList.toggle('public', isPublic);
-        switchEl.classList.toggle('private', !isPublic);
-        visibilityText.textContent = isPublic ? 'Kampagne ist öffentlich' : 'Kampagne ist privat';
-        selectedMapIndex = Number.isFinite(Number(c.selectedMapIndex)) ? Number(c.selectedMapIndex) : 0;
-        renderMapState();
-        snapshotEditState();
-        updateEditDirtyState();
-      }
-    } catch (err) {}
+      if (!res.ok) throw new Error(await res.text() || 'Kampagne konnte nicht geladen werden');
+      const c = await res.json();
+      campaignState = c;
+      document.getElementById('ccName').value = c.name || '';
+      storyInput.value = c.description || '';
+      document.getElementById('ccDmStory').value = c.story || '';
+      if (c.maxPlayerCount !== null && c.maxPlayerCount !== undefined) maxPlayersInput.value = c.maxPlayerCount;
+      isPublic = c.isPublic || false;
+      switchEl.classList.toggle('public', isPublic);
+      switchEl.classList.toggle('private', !isPublic);
+      visibilityText.textContent = isPublic ? 'Kampagne ist öffentlich' : 'Kampagne ist privat';
+      selectedMapIndex = Number.isFinite(Number(c.selectedMapIndex)) ? Number(c.selectedMapIndex) : 0;
+      renderMapState();
+      snapshotEditState();
+      updateEditDirtyState();
+    } catch (err) {
+      setStatus('Fehler: ' + (err.message || 'Kampagne konnte nicht geladen werden'), true);
+    }
   }
   await restoreCreateDraft();
   renderMapState();
@@ -439,6 +448,12 @@ export default async function CampaignCreateView({ id }) {
   });
 
   function setStatus(msg, isError) {
+    const status = document.getElementById('ccStatus');
+    if (status) {
+      status.className = 'dk-panel__status dk-status ' + (isError ? 'dk-status--danger' : 'dk-status--info');
+      status.textContent = msg || '';
+      status.hidden = !msg;
+    }
     if (msg) showToast(msg, isError ? 'error' : 'info');
   }
 

@@ -67,6 +67,7 @@ export function validateTheme() {
     "login/login-verify-email.ftl",
     "login/info.ftl",
     "login/error.ftl",
+    "login/delete-account-confirm.ftl",
   ];
   for (const relativePath of requiredLoginTemplates) load(relativePath);
   for (const relativePath of [
@@ -85,15 +86,35 @@ export function validateTheme() {
   const reset = sources.get("login/login-reset-password.ftl");
   const update = sources.get("login/login-update-password.ftl");
   const verify = sources.get("login/login-verify-email.ftl");
+  const deleteAccount = sources.get("login/delete-account-confirm.ftl");
+  const emailHtml = {
+    template: sources.get("email/html/template.ftl"),
+    verification: sources.get("email/html/email-verification.ftl"),
+    actions: sources.get("email/html/executeActions.ftl"),
+    passwordReset: sources.get("email/html/password-reset.ftl"),
+  };
+  const emailText = {
+    verification: sources.get("email/text/email-verification.ftl"),
+    actions: sources.get("email/text/executeActions.ftl"),
+    passwordReset: sources.get("email/text/password-reset.ftl"),
+  };
   assertIncludes(template, "${url.resourcesPath}/img/dragon-default.webp", "login template must retain a decorative mascot", errors);
   assertIncludes(template, "${url.resourcesPath}/img/dragon-crest-red.webp", "login template must retain a decorative heraldry mark", errors);
   assertIncludes(template, "id=\"dkAuthThemeToggle\"", "login template must expose the accessible-theme toggle", errors);
   assertIncludes(template, "${url.loginRestartFlowUrl}", "login template must preserve restart-flow URL", errors);
+  assertIncludes(login, '<#import "passkeys.ftl" as passkeys>', "login must retain the passkey helper contract", errors);
+  assertIncludes(login, "<@passkeys.conditionalUIData />", "login must retain passkey conditional UI data", errors);
+  assertIncludes(login, "username webauthn", "login must retain WebAuthn conditional autocomplete", errors);
+  assertIncludes(login, "social?? && social.providers??", "social provider rendering must tolerate an absent provider context", errors);
+  assertIncludes(login, 'aria-describedby="input-error-username"', "login username errors must be associated with the field", errors);
+  assertIncludes(login, 'id="input-error-password"', "login password errors must be associated with the field", errors);
   assertIncludes(login, 'id="kc-form-login"', "login form contract", errors);
   assertIncludes(login, "${url.loginAction}", "login action contract", errors);
   assertMatches(login, /realm\.resetPasswordAllowed[\s\S]*?url\.loginResetCredentialsUrl/u, "forgot-password link must remain guarded by realm.resetPasswordAllowed", errors);
   assertIncludes(register, 'id="kc-register-form"', "registration form contract", errors);
   assertIncludes(register, "${url.registrationAction}", "registration action contract", errors);
+  assertIncludes(register, 'id="input-error-password"', "registration password errors must be associated with the field", errors);
+  assertIncludes(register, 'id="input-error-password-confirm"', "registration confirmation errors must be associated with the field", errors);
   for (const expected of [
     'id="kc-reset-password-form"',
     'id="username"',
@@ -110,6 +131,22 @@ export function validateTheme() {
   assertIncludes(verify, "emailVerifyResend", "verification resend contract", errors);
   assertIncludes(verify, "emailVerifySend", "verification send contract", errors);
   assertIncludes(verify, "cancel-aia", "verification cancel contract", errors);
+  assertIncludes(deleteAccount, 'id="kc-delete-account-form"', "account-deletion form contract", errors);
+  assertIncludes(deleteAccount, "${url.loginAction}", "account-deletion action contract", errors);
+  assertIncludes(deleteAccount, "doConfirmDelete", "account-deletion confirmation contract", errors);
+  assertIncludes(deleteAccount, "displayMessage=true", "account-deletion errors must remain visible", errors);
+  assertIncludes(deleteAccount, "triggered_from_aia?? && triggered_from_aia", "account-deletion cancellation guard", errors);
+  assertIncludes(emailHtml.template, '<meta name="viewport"', "HTML email must declare a responsive viewport", errors);
+  assertIncludes(emailHtml.template, 'max-width:640px', "HTML email must constrain its readable width", errors);
+  assertIncludes(emailHtml.template, 'dir="${(ltr)?then(\'ltr\',\'rtl\')}"', "HTML email must preserve Keycloak text direction", errors);
+  for (const [name, source] of Object.entries(emailHtml).filter(([name]) => name !== "template")) {
+    assertIncludes(source, "${link}", `${name} HTML email must retain its action link`, errors);
+    assertIncludes(source, "linkExpirationFormatter(linkExpiration)", `${name} HTML email must retain link expiry formatting`, errors);
+  }
+  for (const [name, source] of Object.entries(emailText)) {
+    assertIncludes(source, "${link}", `${name} text email must retain its action link`, errors);
+    assertIncludes(source, "linkExpirationFormatter(linkExpiration)", `${name} text email must retain link expiry formatting`, errors);
+  }
 
   const bundles = {};
   for (const kind of ["login", "email"]) {
@@ -134,14 +171,29 @@ export function validateTheme() {
   const css = load("login/resources/css/dicekeeper-login.css");
   for (const asset of [
     "login-daylight.webp",
-    "dialog-frame.webp",
     "divider-gold.webp",
+    "dialog-frame-corner-top-left.webp",
+    "dialog-frame-corner-top-right.webp",
+    "dialog-frame-corner-bottom-left.webp",
+    "dialog-frame-corner-bottom-right.webp",
+    "dialog-frame-edge-horizontal.webp",
+    "dialog-frame-edge-vertical.webp",
   ]) {
     assertIncludes(css, `../img/${asset}`, `CSS asset reference ${asset}`, errors);
     if (!existsSync(join(themeDirectory, "login/resources/img", asset))) errors.push(`missing referenced asset: ${asset}`);
   }
   assertIncludes(css, "--dk-color-light-parchment", "design token palette", errors);
-  assertIncludes(css, "border-image: url(\"../img/dialog-frame.webp\")", "dialog must use the approved nine-slice frame", errors);
+  for (const asset of [
+    "dialog-frame-corner-top-left.webp",
+    "dialog-frame-corner-top-right.webp",
+    "dialog-frame-corner-bottom-left.webp",
+    "dialog-frame-corner-bottom-right.webp",
+    "dialog-frame-edge-horizontal.webp",
+    "dialog-frame-edge-vertical.webp",
+  ]) assertIncludes(css, `../img/${asset}`, `dialog frame piece ${asset}`, errors);
+  if (css.includes('border-image: url("../img/dialog-frame.webp")')) {
+    errors.push("dialog must not stretch the complete dialog-frame.webp source");
+  }
   assertMatches(css, /min-height:\s*var\(--dk-touch-target\)/u, "interactive theme targets must use the 44px token", errors);
   assertIncludes(css, "@media (prefers-reduced-motion: reduce)", "reduced-motion media query", errors);
   assertIncludes(css, "background-size: cover", "responsive background crop contract", errors);

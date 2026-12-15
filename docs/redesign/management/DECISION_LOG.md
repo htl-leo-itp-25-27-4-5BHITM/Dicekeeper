@@ -137,3 +137,17 @@
 - Datum: 2026-12-15
 - Entscheidung: Campaigns erhält eine Mockup-nahe Willkommens-, Abenteuer-, Schnellzugriff- und Nachrichtenkomposition. Die Schnellzugriffe verwenden ausschließlich bestehende Routen; es werden keine neuen Backend-/API-Funktionen eingeführt.
 
+## D-023 – Q4 bleibt bis zur vollständigen Rollenmatrix auf REVIEW
+
+- Datum: 2026-12-15
+- Entscheidung: Der Responsive-Gate-Status Q4 wird von `APPROVED` auf `REVIEW` korrigiert.
+- Begründung: Die vorhandenen 320/480/768/1024/1440/1920-Prüfungen decken Landing, Dashboard und DM-Docking ab, aber nicht alle authentifizierten GM-, Player-, Table- und Dialogzustände mit reproduzierbarer visueller Evidenz.
+- Konsequenz: Kein Agent erhält dadurch eine zusätzliche Freigabe. Q4 wird erst nach vollständiger Rollen-/Dialog-Matrix und Visual-Nachweis wieder bewertet.
+
+## D-024 – Live-Keycloak-Auslieferung als separater Gate-Nachweis
+
+- Datum: 2026-12-15
+- Entscheidung: Der erreichbare Live-Keycloak-Render wird separat von lokalen Theme-Validatoren bewertet.
+- Begründung: Login-Formular und Felder sind live erreichbar, aber das ausgelieferte CSS unterscheidet sich vom aktuellen Repository-Theme; der lokale Docker-Smoke-Lauf ist in der Arbeitsumgebung nicht ausführbar.
+- Konsequenz: Agent 07 bleibt `REVIEW`; B-11 bleibt aktiv, bis der aktuelle Theme-Stand ausgerollt und erneut live verifiziert wurde.
+

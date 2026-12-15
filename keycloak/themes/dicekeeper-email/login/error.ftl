@@ -7,7 +7,7 @@
     <#if section = "header">
         ${msg("dicekeeperErrorTitle")}
     <#elseif section = "form">
-        <div class="dk-auth-alert dk-auth-alert-error">
+        <div class="dk-auth-alert dk-auth-alert-error" role="alert">
             ${kcSanitize(message.summary)?no_esc}
         </div>
 

@@ -49,7 +49,7 @@ Stand: 2026-12-15.
 | Q1 Shared UI | APPROVED | Agent-01-Handover, 93 Contract-/Unit-Tests, Map-/Crop-/Mascot-/Reduced-Motion-Nachprüfung grün |
 | Q2 Functional | REVIEW | 18 Testdateien/99 Unit-Tests, 15/15 Browser-E2E und 1/1 Smoke grün; vollständige Seitenabnahme folgt |
 | Q3 Accessibility | REVIEW | Shared UI geprüft; vollständige Seiten-/Keycloak-Accessibility-Prüfung offen |
-| Q4 Responsive | APPROVED | Shared-UI-/Seiten-Matrix 320/480/768/1024/1440/1920 px ohne Überlauf und ohne sichtbare interaktive Ziele unter 44 px |
+| Q4 Responsive | REVIEW | Dashboard-/DM-Checks bei 320/480/768/1024/1440/1920 px grün; vollständige GM-/Player-/Table-/Dialog-Matrix und reproduzierbare Visual-Evidenz fehlen |
 | Q5 Visual/Assets | REVIEW | Assets hashgleich geprüft; Mockup-/Route-Review offen |
 | Q6 Integration | PLANNED | erst nach Agenten- und QA-Gates |
 

@@ -51,6 +51,10 @@ function renderSection(section, index) {
   `;
 }
 
+function getGuideScrollBehavior() {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
 export default async function GuideView() {
   const app = document.getElementById('app');
   const player = getPlayer();
@@ -118,7 +122,10 @@ export default async function GuideView() {
 
   document.querySelectorAll('[data-guide-target]').forEach(button => {
     button.addEventListener('click', () => {
-      document.getElementById(button.dataset.guideTarget)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById(button.dataset.guideTarget)?.scrollIntoView({
+        behavior: getGuideScrollBehavior(),
+        block: 'start'
+      });
     });
   });
 
