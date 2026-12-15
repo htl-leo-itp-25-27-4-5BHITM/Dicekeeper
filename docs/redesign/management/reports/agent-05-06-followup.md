@@ -82,4 +82,10 @@ Der Status bleibt `REVIEW`, weil folgende Nachweise in dieser Umgebung nicht aut
 - visueller Mockup-Abgleich von Cockpit, GM-Docking, Player-Desktop/Mobile und Table bei den Zielbreiten;
 - echter Browser-Render des Table-Displays mit Live-Map, HP, Turn und letztem Wurf.
 
+Zusätzliche Vertragsabhängigkeit: Das vorhandene Backend setzt beim Deaktivieren eines
+Spielers den gespeicherten Turn nicht selbst zurück. Das Frontend wählt in diesem Fall
+keinen inaktiven Spieler neu aus und sendet keinen ungültigen Turn, kann den bereits
+serverseitig gespeicherten alten Turn aber ohne einen Backend-Vertragsfix nicht löschen.
+Dieser Punkt bleibt außerhalb des freigegebenen Agent-05/06-Scopes.
+
 Die vorhandenen automatisierten Gates rechtfertigen deshalb keine `APPROVED`-Freigabe für Agent 05 oder Agent 06.

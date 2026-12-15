@@ -21,6 +21,7 @@ export default async function CockpitView({ id }) {
       <div class="cockpit-layout" id="ckContent">
         <div class="ck-loading"><span class="loading-spinner"></span> Cockpit wird geladen…</div>
       </div>
+    </main>
   `;
   initHeader();
 
