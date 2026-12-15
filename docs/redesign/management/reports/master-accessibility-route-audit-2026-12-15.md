@@ -2,7 +2,7 @@
 
 ## Umfang
 
-`tests/e2e/redesign-accessibility.spec.js` prüft acht repräsentative Frontend-Routen mit kontrollierten Session-/API-Fixtures:
+`tests/e2e/redesign-accessibility.spec.js` prüft 13 repräsentative Frontend-Routen mit kontrollierten Session-/API-Fixtures:
 
 - Landing und Dashboard
 - Campaign Create
@@ -14,7 +14,7 @@ Für jede Route werden genau ein sichtbares `main`-Landmark, Pageerrors, sichtba
 
 ## Ergebnis
 
-- 8/8 Routen bestanden.
+- 13/13 Routen bestanden.
 - 0 Pageerrors.
 - Keine unbenannten sichtbaren Controls.
 - Keine unbeschrifteten sichtbaren Formularelemente.

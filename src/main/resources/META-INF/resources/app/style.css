@@ -754,6 +754,8 @@ body.has-header .guide-topbar { top: 60px; }
 }
 .guide-shell {
   width: min(1180px, calc(100% - 36px));
+  max-width: 100%;
+  box-sizing: border-box;
   margin: 0 auto; padding: clamp(28px, 5vw, 58px) 0 80px;
 }
 .guide-hero {
@@ -825,7 +827,7 @@ body.has-header .guide-topbar { top: 60px; }
 .guide-flow strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--brand-color-3); }
 .guide-flow span { display: block; font-size: 12px; line-height: 1.45; color: rgba(255,255,255,0.62); }
 .guide-layout {
-  display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start;
+  display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; min-width: 0;
 }
 .guide-toc {
   position: sticky; top: 86px;
@@ -852,10 +854,10 @@ body.has-header .guide-toc { top: 146px; }
   font-weight: 800; flex: 0 0 auto;
 }
 .guide-content {
-  display: grid; gap: 18px;
+  display: grid; gap: 18px; min-width: 0;
 }
 .guide-section {
-  display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 18px;
+  display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 18px; min-width: 0;
   scroll-margin-top: 92px;
 }
 body.has-header .guide-section { scroll-margin-top: 152px; }
@@ -870,7 +872,7 @@ body.has-header .guide-section { scroll-margin-top: 152px; }
   padding: clamp(20px, 3vw, 28px); border-radius: 16px;
   background: rgba(var(--glass-solid-rgb),0.58);
   border: 1px solid rgba(255,255,255,0.08);
-  box-shadow: var(--card-glow);
+  box-shadow: var(--card-glow); min-width: 0; overflow-wrap: anywhere;
 }
 .guide-section h2 {
   color: white; font-size: clamp(22px, 3vw, 30px); margin: 6px 0 10px;
@@ -909,7 +911,7 @@ body.has-header .guide-section { scroll-margin-top: 152px; }
 }
 .guide-chip-row code {
   border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color: var(--brand-color-3);
+  color: var(--brand-color-3); overflow-wrap: anywhere;
 }
 .guide-feature-list {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px;
@@ -946,7 +948,7 @@ body.has-header .guide-section { scroll-margin-top: 152px; }
 }
 @media (max-width: 680px) {
   .guide-topbar { padding: 12px 16px; }
-  .guide-shell { width: min(100% - 24px, 1180px); padding-bottom: 54px; }
+  .guide-shell { width: min(1180px, calc(100% - 24px)); padding-bottom: 54px; }
   .guide-hero-visual {
     min-height: 0; grid-template-columns: 1fr; justify-items: center; padding: 20px;
   }

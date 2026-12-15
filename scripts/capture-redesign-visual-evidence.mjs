@@ -40,9 +40,14 @@ const character = {
 
 const routes = [
   { id: 'landing', path: '/', player: null },
+  { id: 'guide', path: '/guide', player: null },
   { id: 'dashboard', path: '/campaigns', player },
+  { id: 'profile', path: '/profile', player },
   { id: 'campaign-create', path: '/campaign/new', player },
+  { id: 'campaign-detail', path: '/campaign/7', player },
   { id: 'character-select', path: '/campaign/7/select-character', player: otherPlayer },
+  { id: 'character-review', path: '/campaign/7/review/3', player },
+  { id: 'character-create', path: '/character/create', player },
   { id: 'cockpit', path: '/campaign/7/cockpit', player },
   { id: 'gm', path: '/campaign/7/gm', player },
   { id: 'player', path: '/campaign/7/play', player: otherPlayer },

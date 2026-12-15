@@ -25,9 +25,14 @@ const character = {
 
 const routes = [
   { path: '/', player: null },
+  { path: '/guide', player: null },
   { path: '/campaigns', player },
+  { path: '/profile', player },
   { path: '/campaign/new', player },
+  { path: '/campaign/7', player },
   { path: '/campaign/7/select-character', player: otherPlayer },
+  { path: '/campaign/7/review/3', player },
+  { path: '/character/create', player },
   { path: '/campaign/7/cockpit', player },
   { path: '/campaign/7/gm', player },
   { path: '/campaign/7/play', player: otherPlayer },
