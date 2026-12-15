@@ -21,8 +21,8 @@ Status: `REVIEW`
 
 ## Nachweise
 
-- 16 Testdateien/93 JavaScript-Tests bestanden; Browser-E2E 12/12.
-- Browser-E2E 12/12 bestanden.
+- 18 Testdateien/99 JavaScript-Tests bestanden; Browser-E2E 15/15.
+- Browser-E2E 15/15 bestanden.
 - Landing-, Campaigns- und Profile-Matrix bei 320/480/768/1024/1440/1920 px: kein horizontales Überlaufen, keine sichtbaren interaktiven Ziele unter 44 px.
 - `node --check` für alle vier geänderten Agent-03-JavaScript-Dateien erfolgreich.
 
@@ -30,3 +30,14 @@ Status: `REVIEW`
 
 - Finaler Diff-Ownership-Review und gezielte Journey-Prüfung vor `APPROVED`.
 - Globale Seiten-/Keycloak-Accessibility- und Visual-Gates bleiben Agent 08/Integration vorbehalten.
+
+## QA-Nachtrag 2026-12-15
+
+Die vier P1-Befunde aus dem Agent-08-Bericht wurden bearbeitet:
+
+- Kampagnenkarten sind als fokussierbare Buttons mit Enter-/Space-Pfad und sichtbarem Fokus umgesetzt.
+- Landing, Campaigns und Profile besitzen jeweils ein semantisches `main`-Landmark; Profilstatus und Campaigns-Loading sind live angekündigt.
+- Der Browser-Testserver bildet den autorisierten `META-INF/resources`-Webroot auf Root-Assets ab; Landing-Hintergrund, `llms.txt` und Skill-Datei liefern HTTP 200.
+- Scoped Token-Regeln für Landing, Campaigns, Profile und das Dashboard wurden nach den Legacy-Regeln ergänzt; das Dashboard erhielt die Mockup-nahe Willkommens-/Schnellzugriffskomposition.
+
+Die P1-Nachprüfung ist grün. P2-Restarbeiten (vollständige visuelle Seitenabnahme und weitere Inline-Tokenbereinigung) sowie die Gesamtintegration bleiben offen; Status bleibt daher `REVIEW`.

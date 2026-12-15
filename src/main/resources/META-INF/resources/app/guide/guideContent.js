@@ -155,6 +155,7 @@ const guideSections = [
     id: 'overview',
     title: 'Was Dicekeeper macht',
     audience: 'all',
+    visual: { icon: '✦' },
     sourceIds: ['landing', 'campaigns', 'gm', 'player', 'table'],
     summary: 'Dicekeeper ist ein digitaler Pen-and-Paper-Spieltisch. Du organisierst Kampagnen, erstellst Charaktere, prüfst Freigaben, spielst live auf Karten und teilst Würfel, Runden und Gruppenentscheidungen mit der Runde.'
   },
@@ -162,6 +163,7 @@ const guideSections = [
     id: 'account',
     title: 'Account erstellen und anmelden',
     audience: 'new',
+    visual: { icon: '♜' },
     sourceIds: ['landing', 'login', 'profile'],
     steps: [
       'Öffne die Startseite und wähle „Kostenlos starten“ oder „Anmelden“.',
@@ -174,6 +176,7 @@ const guideSections = [
     id: 'join',
     title: 'Einer Kampagne beitreten',
     audience: 'player',
+    visual: { icon: '⚑' },
     sourceIds: ['campaigns', 'campaign-detail', 'character-select', 'character-create', 'notifications'],
     steps: [
       'Öffne „Öffentlich“ in der Kampagnenübersicht und wähle eine Kampagne aus.',
@@ -187,6 +190,7 @@ const guideSections = [
     id: 'create-campaign',
     title: 'Eine Kampagne erstellen',
     audience: 'dm',
+    visual: { icon: '✒' },
     sourceIds: ['campaigns', 'campaign-create', 'campaign-detail', 'cockpit'],
     steps: [
       'Wähle in der Kampagnenübersicht den Plus-Button.',
@@ -201,6 +205,7 @@ const guideSections = [
     id: 'dm-manage',
     title: 'Als DM verwalten',
     audience: 'dm',
+    visual: { icon: '♛' },
     sourceIds: ['campaign-detail', 'character-review', 'cockpit', 'notifications'],
     steps: [
       'Prüfe in der Kampagne oder im Cockpit, welche Spieler beigetreten sind.',
@@ -214,6 +219,7 @@ const guideSections = [
     id: 'player-play',
     title: 'Als Spieler teilnehmen',
     audience: 'player',
+    visual: { icon: '⚔' },
     sourceIds: ['player', 'character-select', 'notifications'],
     steps: [
       'Öffne deine Kampagne aus „Deine Kampagne“.',
@@ -228,6 +234,7 @@ const guideSections = [
     id: 'characters',
     title: 'Charaktermanagement',
     audience: 'all',
+    visual: { icon: '♞' },
     sourceIds: ['character-create', 'character-select', 'character-review'],
     steps: [
       'Charaktere entstehen im Wizard: Grunddaten, Klasse, Hintergrund und Ability Scores.',
@@ -240,6 +247,7 @@ const guideSections = [
     id: 'live-tools',
     title: 'Würfel, Runden und aktive Kampagnen',
     audience: 'all',
+    visual: { icon: '◈' },
     sourceIds: ['gm', 'player', 'table'],
     steps: [
       'Der DM startet die Kampagne im Cockpit und öffnet die DM-Spielansicht.',
@@ -254,6 +262,7 @@ const guideSections = [
     id: 'maps',
     title: 'Karten, Marker und Sichtbarkeit',
     audience: 'all',
+    visual: { icon: '⌖' },
     sourceIds: ['campaign-create', 'cockpit', 'gm', 'player', 'table'],
     steps: [
       'Karten werden beim Erstellen oder Bearbeiten einer Kampagne hochgeladen.',

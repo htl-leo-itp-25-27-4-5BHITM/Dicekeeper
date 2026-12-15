@@ -14,19 +14,46 @@ export default async function CampaignsView() {
   document.body.classList.add('has-header');
 
   app.innerHTML = renderHeader() + `
-    <div class="campaigns-page">
-      <div class="container dk-panel dk-panel--parchment">
-        <h1 class="dk-panel__title" style="color:var(--dk-text-primary);">Deine Abenteuer</h1>
-        <div id="status" role="status" aria-live="polite" style="margin-bottom:16px;font-size:0.9rem;"></div>
-        <div class="top-bar dk-panel__actions">
-          <button type="button" id="newBtn" class="add-btn dk-button dk-button--primary" title="Neue Kampagne erstellen" aria-label="Neue Kampagne erstellen">+</button>
-          <button type="button" id="backLogin" class="logout-btn dk-button dk-button--ghost">Abmelden</button>
+    <main class="campaigns-page" aria-labelledby="campaignsHeading">
+      <section class="campaigns-welcome dk-panel dk-panel--wood" aria-labelledby="campaignsWelcomeTitle">
+        <p class="dk-eyebrow">Das Abenteuerbuch</p>
+        <h1 id="campaignsWelcomeTitle">Willkommen zurück,<br>Abenteurerin!</h1>
+        <p>Bereit für das nächste Kapitel deiner Geschichten?</p>
+      </section>
+      <div class="campaigns-dashboard-grid">
+        <div class="container dk-panel dk-panel--parchment">
+          <div class="campaigns-heading-row">
+            <div>
+              <p class="dk-eyebrow">Deine Chronik</p>
+              <h2 class="dk-panel__title" id="campaignsHeading">Deine Abenteuer</h2>
+            </div>
+            <div class="top-bar dk-panel__actions">
+              <button type="button" id="newBtn" class="add-btn dk-button dk-button--primary" title="Neue Kampagne erstellen" aria-label="Neue Kampagne erstellen">+ Neues Abenteuer</button>
+              <button type="button" id="backLogin" class="logout-btn dk-button dk-button--ghost">Abmelden</button>
+            </div>
+          </div>
+          <div id="status" role="status" aria-live="polite" style="margin-bottom:16px;font-size:0.9rem;"></div>
+          <div id="myCampaignsList"></div>
+          <div class="divider"><span>Öffentliche Abenteuer</span></div>
+          <div id="publicGamesList"></div>
         </div>
-        <div id="myCampaignsList"></div>
-        <div class="divider"><span>Öffentlich</span></div>
-        <div id="publicGamesList"></div>
+        <aside class="campaigns-quick dk-panel dk-panel--parchment" aria-labelledby="campaignsQuickTitle">
+          <h2 class="dk-panel__title" id="campaignsQuickTitle">Schnellzugriff</h2>
+          <nav class="campaigns-quick-links" aria-label="Schnellzugriff">
+            <a class="dk-button dk-button--tertiary" href="#/guide">Abenteuerbuch öffnen</a>
+            <a class="dk-button dk-button--tertiary" href="#/profile">Profil verwalten</a>
+            <a class="dk-button dk-button--tertiary" href="#/">Zur Startseite</a>
+          </nav>
+          <div class="campaigns-news dk-panel dk-panel--chapter">
+            <h3>Neuigkeiten aus Dicekeeper</h3>
+            <ul>
+              <li>Neue Kapitel deiner Chronik warten auf dich.</li>
+              <li>Gemeinsam planen, würfeln und Geschichten teilen.</li>
+            </ul>
+          </div>
+        </aside>
       </div>
-    </div>
+    </main>
   `;
 
   initHeader();
@@ -36,13 +63,16 @@ export default async function CampaignsView() {
   const statusEl = document.getElementById('status');
 
   function setStatus(msg, isErr) {
-    statusEl.textContent = '';
+    statusEl.textContent = msg || '';
     if (msg && isErr) showToast(msg, 'error');
   }
 
   function createCampaignCard(campaign, campaignPlayerData = null, isDM = false) {
     const card = document.createElement('div');
     card.className = 'campaign dk-panel dk-panel--chapter';
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+    card.setAttribute('aria-label', `${campaign.name || 'Unbenanntes Abenteuer'} öffnen`);
 
     const infoDiv = document.createElement('div');
     infoDiv.className = 'campaign-info';
@@ -98,7 +128,7 @@ export default async function CampaignsView() {
       card.appendChild(actionsDiv);
     }
 
-    card.addEventListener('click', () => {
+    const openCampaign = () => {
       if (isDM) {
         if (campaign.started) {
           navigate('/campaign/' + campaign.id + '/gm');
@@ -117,6 +147,13 @@ export default async function CampaignsView() {
         }
       } else {
         navigate('/campaign/' + campaign.id);
+      }
+    };
+    card.addEventListener('click', openCampaign);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openCampaign();
       }
     });
 

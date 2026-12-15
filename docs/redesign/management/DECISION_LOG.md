@@ -121,3 +121,19 @@
 - Entscheidung: Die späten Accessibility- und Responsive-Funde werden innerhalb der Agent-01-Dateihoheit behoben und vor der erneuten Freigabe mit gezielten Tests sowie der Gesamtregression geprüft.
 - Ergebnis: Fokusfalle, Escape/Fokus-Rückgabe, Tastaturbedienung, semantische Canvas-Attribute, 44-px-Ziele, 320-px-Box-Sizing, Mascot-Alt-Fallback und Reduced-Motion-Toast-Regel sind umgesetzt; 93/93 JavaScript- und 12/12 Browser-Tests sind grün. Agent 01 und der bestätigte Agent-02-Scope bleiben `APPROVED`; Agent 03 bleibt `REVIEW`.
 
+## D-020 – Welle-3-Handover auf REVIEW
+
+- Datum: 2026-12-15
+- Entscheidung: Agent 04–07 wechseln nach Implementierung und gezielten Tests auf `REVIEW`; Agent 08 bleibt für die Gesamt-QA auf `REVIEW`. Kein Welle-3-Agent wird vor abgeschlossener Journey-/Visual-/Accessibility-Prüfung auf `APPROVED` gesetzt.
+- Nachweis: 18 Testdateien/99 JavaScript-Tests, 14/14 Browser-E2E und Keycloak-Theme-Validator grün; Handover-Berichte liegen unter `reports/agent-04-*` bis `reports/agent-07-*`.
+
+## D-021 – Bestehende Player-Fog-Exploration bewahrt
+
+- Datum: 2026-12-15
+- Entscheidung: Der bestehende Player-Callback für `/api/campaign/:id/game/fog-exploration` mit `PUT` bleibt trotz read-only Map-Darstellung erhalten. Das Redesign darf keine bestehende Spielfunktion entfernen.
+
+## D-022 – Dashboard-Komposition ohne neue Fachlogik
+
+- Datum: 2026-12-15
+- Entscheidung: Campaigns erhält eine Mockup-nahe Willkommens-, Abenteuer-, Schnellzugriff- und Nachrichtenkomposition. Die Schnellzugriffe verwenden ausschließlich bestehende Routen; es werden keine neuen Backend-/API-Funktionen eingeführt.
+

@@ -28,10 +28,10 @@ export default async function ProfileView() {
   const isAccessible = getTheme() === 'accessible';
 
   app.innerHTML = renderHeader() + `
-    <div class="profile-page">
+    <main class="profile-page" aria-labelledby="profileHeading">
       <div class="card dk-panel dk-panel--parchment" style="max-width:560px;margin:0 auto;color:var(--dk-text-primary);">
         <a href="#/campaigns" class="back-link" style="display:inline-flex;min-height:44px;align-items:center;">\u2190 Zur\u00fcck zu Kampagnen</a>
-        <div class="card-header" style="text-align:center;"><div class="card-title">Profil</div></div>
+        <div class="card-header" style="text-align:center;"><div class="card-title" id="profileHeading">Profil</div></div>
         <div class="profile-section" style="display:flex;flex-direction:column;align-items:center;margin-bottom:28px;">
           <div class="profile-avatar" id="pvAvatar" role="button" tabindex="0" aria-label="Profilbild ändern" title="Klicke um Profilbild zu \u00e4ndern" style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg, var(--avatar-start), var(--avatar-end));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:42px;color:var(--avatar-text);cursor:pointer;overflow:hidden;margin-bottom:16px;position:relative;">
             <span id="pvInitials" style="${player.profilePicture ? 'display:none;' : ''}">${initials(player.name || player.username)}</span>
@@ -64,9 +64,9 @@ export default async function ProfileView() {
           Dein Account wird dauerhaft gelöscht. Dazu gehören dein Dicekeeper-Profil, deine Mitgliedschaften und dein Keycloak-Konto.
         </div>
         <button type="button" class="btn btn-danger dk-button dk-button--danger" id="pvDeleteAccount" style="width:100%;">Account endgültig löschen</button>
-        <div id="pvStatus" style="margin-top:16px;font-size:0.9rem;text-align:center;min-height:24px;"></div>
+        <div id="pvStatus" role="status" aria-live="polite" style="margin-top:16px;font-size:0.9rem;text-align:center;min-height:24px;"></div>
       </div>
-    </div>
+    </main>
   `;
   initHeader();
 

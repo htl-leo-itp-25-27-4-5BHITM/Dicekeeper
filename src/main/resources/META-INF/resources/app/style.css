@@ -4026,3 +4026,118 @@ body.app-shell-active.shell-layout-shared-display { background-image: none; }
 @media (prefers-reduced-motion: reduce) {
   .skip-link, .app-nav, .app-nav-overlay, .app-nav-link { transition: none; }
 }
+
+/* ===== REDESIGN PAGE CONTRACTS =====
+   These scoped rules intentionally come after the legacy page styles so the
+   approved tokens remain the visual source of truth for migrated views. */
+body.landing-page {
+  background-color: var(--dk-color-dark-leather) !important;
+  background-image: linear-gradient(rgba(38, 22, 14, 0.38), rgba(38, 22, 14, 0.55)), var(--dk-asset-wood) !important;
+  color: var(--dk-text-on-dark) !important;
+}
+body.landing-page .lp {
+  color: var(--dk-text-primary);
+  font-family: var(--dk-font-body);
+  background: var(--dk-surface-page);
+  background-image: var(--dk-asset-parchment);
+}
+body.landing-page .lp-nav {
+  background: var(--dk-surface-navigation);
+  border-bottom: 2px solid var(--dk-color-antique-brass);
+  color: var(--dk-text-on-dark);
+}
+body.landing-page .lp-nav-brand,
+body.landing-page .lp-nav-guide,
+body.landing-page .lp-a11y-toggle,
+body.landing-page .lp-btn-primary,
+body.landing-page .lp-btn-secondary {
+  font-family: var(--dk-font-body);
+}
+body.landing-page .lp-nav-brand,
+body.landing-page .lp-nav-guide,
+body.landing-page .lp-a11y-toggle { color: var(--dk-text-on-dark); }
+body.landing-page .lp-hero h1,
+body.landing-page .lp-heading,
+body.landing-page .lp-cta-section h2 {
+  font-family: var(--dk-font-display);
+  color: var(--dk-text-primary);
+}
+body.landing-page .lp-hero h1 { color: var(--dk-text-on-dark); }
+body.landing-page .lp-btn-primary {
+  background: var(--dk-action-primary);
+  border-color: var(--dk-color-antique-brass);
+  color: var(--dk-color-dark-ink);
+}
+body.landing-page .lp-btn-secondary {
+  background: var(--dk-surface-panel);
+  border-color: var(--dk-color-antique-brass);
+  color: var(--dk-text-primary);
+}
+body.landing-page .lp-nav-agent { min-height: var(--dk-touch-target); display: inline-flex; align-items: center; }
+
+.campaigns-page,
+.profile-page {
+  min-height: calc(100vh - 76px);
+  box-sizing: border-box;
+  padding: var(--dk-space-7) var(--dk-space-4);
+  color: var(--dk-text-primary);
+  font-family: var(--dk-font-body);
+}
+.campaigns-page .container,
+.profile-page > .card {
+  border: 2px solid var(--dk-color-antique-brass) !important;
+  border-radius: var(--dk-radius-panel) !important;
+  background: var(--dk-surface-page) !important;
+  background-image: var(--dk-asset-parchment) !important;
+  background-size: cover;
+  color: var(--dk-text-primary) !important;
+  box-shadow: var(--dk-shadow-panel);
+  font-family: var(--dk-font-body);
+}
+.campaigns-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: var(--dk-space-5); width: min(100%, var(--dk-content-max)); margin-inline: auto; }
+.campaigns-page .container { width: 100%; box-sizing: border-box; margin-inline: auto; padding: var(--dk-panel-padding); }
+.campaigns-welcome { width: min(100%, var(--dk-content-max)); box-sizing: border-box; margin: 0 auto var(--dk-space-5); padding: clamp(2rem, 5vw, 4rem); border: 2px solid var(--dk-color-antique-brass); color: var(--dk-text-on-dark); text-align: center; }
+.campaigns-welcome h1 { margin: 0; font-family: var(--dk-font-display); font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.05; color: var(--dk-color-light-parchment); }
+.campaigns-welcome p:not(.dk-eyebrow) { margin: var(--dk-space-3) 0 0; font-size: var(--dk-type-section); }
+.campaigns-heading-row { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--dk-space-4); margin-bottom: var(--dk-space-4); }
+.campaigns-heading-row .dk-panel__actions { padding: 0; }
+.campaigns-quick { align-self: start; padding: var(--dk-panel-padding); }
+.campaigns-quick-links { display: grid; gap: var(--dk-space-3); margin-top: var(--dk-space-4); }
+.campaigns-quick-links .dk-button { min-height: var(--dk-touch-target); justify-content: flex-start; text-decoration: none; }
+.campaigns-news { margin-top: var(--dk-space-5); padding: var(--dk-panel-padding-compact); }
+.campaigns-news h3 { margin: 0; font-family: var(--dk-font-heading); }
+.campaigns-news ul { margin: var(--dk-space-3) 0 0; padding-left: 1.25rem; }
+.campaigns-page .campaign {
+  border: 1px solid var(--dk-color-antique-brass) !important;
+  border-radius: var(--dk-radius-control) !important;
+  background: var(--dk-surface-chapter) !important;
+  background-image: var(--dk-asset-parchment-aged) !important;
+  color: var(--dk-text-primary) !important;
+  font-family: var(--dk-font-body);
+}
+.campaigns-page .campaign:focus-visible { outline: var(--dk-focus-ring); outline-offset: 3px; }
+.campaigns-page .campaign-title,
+.profile-page .card-title { font-family: var(--dk-font-heading); color: var(--dk-text-primary) !important; }
+.campaigns-page .campaign-meta,
+.profile-page .profile-danger-copy { color: var(--dk-text-secondary) !important; }
+.campaigns-page .campaign-delete-btn { min-height: var(--dk-touch-target); }
+.profile-page > .card { width: min(100%, 560px); box-sizing: border-box; padding: var(--dk-panel-padding); }
+.profile-page .dk-field__control {
+  min-height: var(--dk-control-height);
+  border: 1px solid var(--dk-color-antique-brass) !important;
+  border-radius: var(--dk-radius-control) !important;
+  background: var(--dk-surface-panel) !important;
+  color: var(--dk-text-primary) !important;
+  font: inherit;
+}
+.profile-page .dk-button { min-height: var(--dk-touch-target); }
+
+@media (max-width: 479px) {
+  .campaigns-page,
+  .profile-page { padding: var(--dk-space-4) var(--dk-space-3); }
+  .campaigns-page .container,
+  .profile-page > .card { padding: var(--dk-panel-padding-compact); }
+  .campaigns-dashboard-grid { grid-template-columns: 1fr; }
+  .campaigns-heading-row { align-items: flex-start; flex-direction: column; }
+  .campaigns-heading-row .dk-panel__actions { width: 100%; }
+}

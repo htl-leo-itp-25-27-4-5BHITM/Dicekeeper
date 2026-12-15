@@ -36,112 +36,114 @@ export default async function PlayerView({ id }) {
   document.body.classList.add('has-header');
 
   app.innerHTML = renderHeader() + `
-    <div id="pvTurnBanner" class="pv2-turn-banner"></div>
-    <div id="pvLiveStatus" class="live-status-slot"></div>
-    <div class="pv2-loading" id="pvLoading"><span class="loading-spinner"></span> Spiel wird geladen...</div>
+    <main class="dk-game-view dk-game-view--player" id="pvGameMain" aria-label="Laufende Spieleransicht">
+    <div id="pvTurnBanner" class="pv2-turn-banner" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="pvLiveStatus" class="live-status-slot" aria-label="Verbindungsstatus"></div>
+    <div class="pv2-loading dk-loader dk-loader--page" id="pvLoading" role="status" aria-live="polite"><span class="dk-loader__spinner" aria-hidden="true"></span> Spiel wird geladen...</div>
 
     <!-- ===== MOBILE: compact top bar + tab panels ===== -->
-    <div class="pv2-mobile-wrapper" id="pvMobile" style="display:none;">
-      <div class="pv2-mob-hero" id="pvMobHero"></div>
+    <div class="pv2-mobile-wrapper" id="pvMobile" aria-label="Mobile Spielbereiche" style="display:none;">
+      <div class="pv2-mob-hero" id="pvMobHero" aria-label="Eigener Charakter und Trefferpunkte"></div>
       <div class="pv2-mob-tabs-content">
-        <div class="pv2-mob-panel active" id="pvMobPanelMap">
+        <section class="pv2-mob-panel active" id="pvMobPanelMap" role="tabpanel" aria-labelledby="pvMobTabMap">
           <div class="pv2-mob-map-screen">
             <!-- Map fills the whole panel -->
-            <div class="pv2-mob-map-canvas" id="pvMobMapCanvasBox"></div>
+            <div class="pv2-mob-map-canvas" id="pvMobMapCanvasBox" aria-label="Fog-of-War-Karte"></div>
             <!-- Floating zoom pill -->
             <div class="pv2-mob-zoom-pill">
-              <button class="pv2-mob-zoom-btn" id="pvMobMapZoomIn" title="Zoom +">+</button>
+              <button type="button" class="pv2-mob-zoom-btn dk-button dk-button--ghost dk-button--compact" id="pvMobMapZoomIn" aria-label="Karte vergrößern" title="Zoom +">+</button>
               <div class="pv2-mob-zoom-divider"></div>
-              <button class="pv2-mob-zoom-btn" id="pvMobMapZoomOut" title="Zoom −">−</button>
+              <button type="button" class="pv2-mob-zoom-btn dk-button dk-button--ghost dk-button--compact" id="pvMobMapZoomOut" aria-label="Karte verkleinern" title="Zoom −">−</button>
               <div class="pv2-mob-zoom-divider"></div>
-              <button class="pv2-mob-zoom-btn pv2-mob-zoom-reset" id="pvMobMapReset" title="Reset">↺</button>
+              <button type="button" class="pv2-mob-zoom-btn pv2-mob-zoom-reset dk-button dk-button--ghost dk-button--compact" id="pvMobMapReset" aria-label="Kartenansicht zurücksetzen" title="Reset">↺</button>
             </div>
             <!-- Decisions drawer -->
             <div class="pv2-mob-drawer" id="pvMobDrawer">
-              <button class="pv2-mob-drawer-handle" id="pvMobDrawerToggle">
+              <button type="button" class="pv2-mob-drawer-handle dk-button dk-button--secondary" id="pvMobDrawerToggle" aria-expanded="false" aria-controls="pvMobDrawerBody">
                 <span class="pv2-mob-drawer-pill"></span>
                 <span class="pv2-mob-drawer-label">⚖️ Abstimmungen <span class="pv2-mob-drawer-badge" id="pvMobDecisionBadge"></span></span>
               </button>
-              <div class="pv2-mob-drawer-body" id="pvMobDrawerBody">
+              <div class="pv2-mob-drawer-body" id="pvMobDrawerBody" role="region" aria-label="Abstimmungen">
                 <div class="pv2-mob-drawer-content" id="pvMobDecisions"></div>
               </div>
             </div>
           </div>
-        </div>
-        <div class="pv2-mob-panel" id="pvMobPanelChar">
+        </section>
+        <section class="pv2-mob-panel" id="pvMobPanelChar" role="tabpanel" aria-labelledby="pvMobTabChar" hidden>
           <div class="pv2-mob-char-full" id="pvMobCharFull"></div>
-        </div>
-        <div class="pv2-mob-panel" id="pvMobPanelDice">
-          <div class="pv2-dice-card pv2-mob-dice-card">
+        </section>
+        <section class="pv2-mob-panel" id="pvMobPanelDice" role="tabpanel" aria-labelledby="pvMobTabDice" hidden>
+          <div class="pv2-dice-card pv2-mob-dice-card dk-panel dk-panel--leather">
             <div class="pv2-card-header"><span>🎲</span><h3>Würfel</h3></div>
             <div class="pv2-dice-body" id="pvMobDiceBody"></div>
           </div>
-        </div>
-        <div class="pv2-mob-panel" id="pvMobPanelParty">
-          <div class="pv2-party-card pv2-mob-party-card">
+        </section>
+        <section class="pv2-mob-panel" id="pvMobPanelParty" role="tabpanel" aria-labelledby="pvMobTabParty" hidden>
+          <div class="pv2-party-card pv2-mob-party-card dk-panel dk-panel--leather">
             <div class="pv2-card-header"><span>👥</span><h3>Gruppe</h3></div>
-            <div class="pv2-party-list" id="pvMobPartyList"></div>
+            <div class="pv2-party-list" id="pvMobPartyList" role="list" aria-label="Kampagnenmitglieder"></div>
           </div>
-          <div class="pv2-notes-card pv2-mob-notes-card">
+          <div class="pv2-notes-card pv2-mob-notes-card dk-panel dk-panel--leather">
             <div class="pv2-card-header"><span>📝</span><h3>Notizen</h3></div>
-            <textarea class="pv2-notes-area" id="pvMobNotesArea" placeholder="NPCs, Orte, Questziele…"></textarea>
-            <div class="pv2-notes-hint">💾 Automatisch gespeichert</div>
+            <textarea class="pv2-notes-area dk-field__control" id="pvMobNotesArea" aria-label="Kampagnen-Notizen" placeholder="NPCs, Orte, Questziele…"></textarea>
+            <div class="pv2-notes-hint" id="pvMobNotesHint">💾 Automatisch gespeichert</div>
           </div>
-        </div>
+        </section>
       </div>
-      <nav class="pv2-mob-tab-bar" id="pvMobTabBar">
-        <button class="pv2-mob-tab active" data-tab="pvMobPanelMap"><span class="pv2-mob-tab-icon">🗺️</span><span class="pv2-mob-tab-label">Karte</span></button>
-        <button class="pv2-mob-tab" data-tab="pvMobPanelChar"><span class="pv2-mob-tab-icon">⚔️</span><span class="pv2-mob-tab-label">Charakter</span></button>
-        <button class="pv2-mob-tab" data-tab="pvMobPanelDice"><span class="pv2-mob-tab-icon">🎲</span><span class="pv2-mob-tab-label">Würfel</span></button>
-        <button class="pv2-mob-tab" data-tab="pvMobPanelParty"><span class="pv2-mob-tab-icon">👥</span><span class="pv2-mob-tab-label">Gruppe</span></button>
+      <nav class="pv2-mob-tab-bar dk-tabs__list" id="pvMobTabBar" role="tablist" aria-label="Spielbereiche">
+        <button type="button" class="pv2-mob-tab dk-tab active is-selected" id="pvMobTabMap" role="tab" aria-selected="true" aria-controls="pvMobPanelMap" data-tab="pvMobPanelMap"><span class="pv2-mob-tab-icon" aria-hidden="true">🗺️</span><span class="pv2-mob-tab-label">Karte</span></button>
+        <button type="button" class="pv2-mob-tab dk-tab" id="pvMobTabChar" role="tab" aria-selected="false" aria-controls="pvMobPanelChar" data-tab="pvMobPanelChar"><span class="pv2-mob-tab-icon" aria-hidden="true">⚔️</span><span class="pv2-mob-tab-label">Charakter</span></button>
+        <button type="button" class="pv2-mob-tab dk-tab" id="pvMobTabDice" role="tab" aria-selected="false" aria-controls="pvMobPanelDice" data-tab="pvMobPanelDice"><span class="pv2-mob-tab-icon" aria-hidden="true">🎲</span><span class="pv2-mob-tab-label">Würfel</span></button>
+        <button type="button" class="pv2-mob-tab dk-tab" id="pvMobTabParty" role="tab" aria-selected="false" aria-controls="pvMobPanelParty" data-tab="pvMobPanelParty"><span class="pv2-mob-tab-icon" aria-hidden="true">👥</span><span class="pv2-mob-tab-label">Gruppe</span></button>
       </nav>
     </div>
 
     <!-- ===== DESKTOP: original 3-column layout ===== -->
-    <div class="pv2-shell" id="pvDesktop" style="display:none;">
+    <div class="pv2-shell" id="pvDesktop" aria-label="Desktop-Spielbereiche" style="display:none;">
       <!-- Left rail: character identity + core stats -->
       <aside class="pv2-rail" id="pvRail"></aside>
 
       <!-- Centre: map + decisions + dice -->
-      <main class="pv2-centre">
-        <div class="pv2-map-card" id="pvMapCard">
+      <section class="pv2-centre" aria-label="Karte, Abstimmungen und Würfel">
+        <section class="pv2-map-card dk-panel dk-panel--leather" id="pvMapCard" aria-labelledby="pvMapTitle">
           <div class="pv2-map-header">
-            <h3>🗺️ Karte</h3>
+            <h3 id="pvMapTitle">🗺️ Karte</h3>
             <div class="pv2-map-tools">
-              <button class="pv2-icon-btn" id="pvMapZoomIn" title="Zoom +">🔍+</button>
-              <button class="pv2-icon-btn" id="pvMapZoomOut" title="Zoom −">🔍−</button>
-              <button class="pv2-icon-btn" id="pvMapReset" title="Reset">↺</button>
+              <button type="button" class="pv2-icon-btn dk-button dk-button--ghost dk-button--compact" id="pvMapZoomIn" aria-label="Karte vergrößern" title="Zoom +">🔍+</button>
+              <button type="button" class="pv2-icon-btn dk-button dk-button--ghost dk-button--compact" id="pvMapZoomOut" aria-label="Karte verkleinern" title="Zoom −">🔍−</button>
+              <button type="button" class="pv2-icon-btn dk-button dk-button--ghost dk-button--compact" id="pvMapReset" aria-label="Kartenansicht zurücksetzen" title="Reset">↺</button>
             </div>
           </div>
-          <div class="pv2-map-canvas" id="pvMapCanvasBox"></div>
-        </div>
+          <div class="pv2-map-canvas" id="pvMapCanvasBox" aria-label="Fog-of-War-Karte"></div>
+        </section>
 
         <div class="pv2-bottom-row">
-          <div class="pv2-decisions-card">
-            <div class="pv2-card-header"><span>⚖️</span><h3>Abstimmungen</h3></div>
-            <div class="pv2-decisions-body" id="pvDecisions"></div>
-          </div>
+          <section class="pv2-decisions-card dk-panel dk-panel--leather" aria-labelledby="pvDecisionsTitle">
+            <div class="pv2-card-header"><span aria-hidden="true">⚖️</span><h3 id="pvDecisionsTitle">Abstimmungen</h3></div>
+            <div class="pv2-decisions-body" id="pvDecisions" role="region" aria-label="Abstimmungen"></div>
+          </section>
 
-          <div class="pv2-dice-card">
-            <div class="pv2-card-header"><span>🎲</span><h3>Würfel</h3></div>
+          <section class="pv2-dice-card dk-panel dk-panel--leather" aria-labelledby="pvDiceTitle">
+            <div class="pv2-card-header"><span aria-hidden="true">🎲</span><h3 id="pvDiceTitle">Würfel</h3></div>
             <div class="pv2-dice-body" id="pvDiceBody"></div>
-          </div>
+          </section>
         </div>
-      </main>
+      </section>
 
       <!-- Right rail: party + notes -->
       <aside class="pv2-right-rail">
-        <div class="pv2-party-card">
-          <div class="pv2-card-header"><span>👥</span><h3>Gruppe</h3></div>
-          <div class="pv2-party-list" id="pvPartyList"></div>
-        </div>
-        <div class="pv2-notes-card">
-          <div class="pv2-card-header"><span>📝</span><h3>Notizen</h3></div>
-          <textarea class="pv2-notes-area" id="pvNotesArea" placeholder="NPCs, Orte, Questziele…"></textarea>
-          <div class="pv2-notes-hint">💾 Automatisch gespeichert</div>
-        </div>
+        <section class="pv2-party-card dk-panel dk-panel--leather" aria-labelledby="pvPartyTitle">
+          <div class="pv2-card-header"><span aria-hidden="true">👥</span><h3 id="pvPartyTitle">Gruppe</h3></div>
+          <div class="pv2-party-list" id="pvPartyList" role="list" aria-label="Kampagnenmitglieder"></div>
+        </section>
+        <section class="pv2-notes-card dk-panel dk-panel--leather" aria-labelledby="pvNotesTitle">
+          <div class="pv2-card-header"><span aria-hidden="true">📝</span><h3 id="pvNotesTitle">Notizen</h3></div>
+          <textarea class="pv2-notes-area dk-field__control" id="pvNotesArea" aria-label="Kampagnen-Notizen" placeholder="NPCs, Orte, Questziele…"></textarea>
+          <div class="pv2-notes-hint" id="pvNotesHint">💾 Automatisch gespeichert</div>
+        </section>
       </aside>
     </div>
+    </main>
   `;
   initHeader();
 
@@ -155,7 +157,11 @@ export default async function PlayerView({ id }) {
   let mobileMapCanvas = null;
   let fogExplorationData = null;
   let activeMap = null;
-  const isMobile = () => window.innerWidth <= 768;
+  const isMobile = () => window.innerWidth <= 900;
+  let lastMobile = isMobile();
+  let mobileTabBindingsReady = false;
+  let notesBindings = new Set();
+  let resizeHandler = null;
 
   function getScore(name) {
     if (!character?.abilityScores) return 10;
@@ -404,16 +410,19 @@ export default async function PlayerView({ id }) {
       try { const r = await fetch('/api/campaign/' + campaignId + '/game/map-markers', { cache: 'no-store' }); if (r.ok) playerMapMarkers = await r.json(); } catch(e) {}
       try { const r = await fetch('/api/campaign/' + campaignId + '/game/fog-exploration', { cache: 'no-store' }); if (r.ok) { const d = await r.json(); if (d.data) fogExplorationData = d.data; } } catch(e) {}
 
+      setLayoutVisibility(isMobile());
       renderAll();
       connectSSE();
       document.getElementById('pvLoading').style.display = 'none';
-      if (isMobile()) {
-        document.getElementById('pvMobile').style.display = 'flex';
-        initMobileTabBar();
-      } else {
-        document.getElementById('pvDesktop').style.display = 'grid';
-      }
+      if (isMobile()) initMobileTabBar();
     } catch (err) { document.getElementById('pvLoading').innerHTML = 'Fehler beim Laden.'; }
+  }
+
+  function setLayoutVisibility(mobile) {
+    const mobileView = document.getElementById('pvMobile');
+    const desktopView = document.getElementById('pvDesktop');
+    if (mobileView) mobileView.style.display = mobile ? 'flex' : 'none';
+    if (desktopView) desktopView.style.display = mobile ? 'none' : 'grid';
   }
 
   function renderAll() {
@@ -433,6 +442,21 @@ export default async function PlayerView({ id }) {
       renderParty();
       renderNotes();
     }
+  }
+
+  function handleViewportChange() {
+    const mobile = isMobile();
+    if (mobile === lastMobile) {
+      const activeCanvas = mobile ? mobileMapCanvas : playerMapCanvas;
+      activeCanvas?.resize();
+      return;
+    }
+    lastMobile = mobile;
+    if (playerMapCanvas) { playerMapCanvas.destroy(); playerMapCanvas = null; }
+    if (mobileMapCanvas) { mobileMapCanvas.destroy(); mobileMapCanvas = null; }
+    setLayoutVisibility(mobile);
+    renderAll();
+    if (mobile) initMobileTabBar();
   }
 
   // ===== LEFT RAIL =====
@@ -493,7 +517,7 @@ export default async function PlayerView({ id }) {
       const pct = maxHP > 0 ? Math.round((currentHP / maxHP) * 100) : 0;
       let hpColor = 'var(--accent-green)'; if (pct <= 50) hpColor = 'var(--gold)'; if (pct <= 25) hpColor = 'var(--danger)';
       el.innerHTML = `
-        <div class="pv2-core-stat">
+        <div class="pv2-core-stat" role="status" aria-live="polite" aria-label="Trefferpunkte: ${currentHP} von ${maxHP}">
           <div class="pv2-core-icon" style="color:${hpColor}">❤️</div>
           <div class="pv2-core-val" style="color:${hpColor}">${currentHP}<span class="pv2-core-max">/${maxHP}</span></div>
           <div class="pv2-core-label">Trefferpunkte</div>
@@ -578,13 +602,13 @@ export default async function PlayerView({ id }) {
         html += `<div class="pv2-decision-result" style="color:${color}">Ergebnis: ${esc(result)}</div>`;
       } else if (!voted) {
         html += `<div class="pv2-vote-row">
-        <button class="pv2-vote-btn yes" data-did="${d.id}" data-v="yes">👍 Ja</button>
-        <button class="pv2-vote-btn no" data-did="${d.id}" data-v="no">👎 Nein</button>
+        <button type="button" class="pv2-vote-btn yes dk-button dk-button--success" data-did="${d.id}" data-v="yes" aria-label="Bei ${esc(d.title || 'dieser Abstimmung')} mit Ja stimmen">👍 Ja</button>
+        <button type="button" class="pv2-vote-btn no dk-button dk-button--danger" data-did="${d.id}" data-v="no" aria-label="Bei ${esc(d.title || 'dieser Abstimmung')} mit Nein stimmen">👎 Nein</button>
       </div>`;
       } else {
         html += `<div class="pv2-vote-row">
-        <button class="pv2-vote-btn yes voted" disabled>👍 ${d.yes}</button>
-        <button class="pv2-vote-btn no voted" disabled>👎 ${d.no}</button>
+        <button type="button" class="pv2-vote-btn yes voted dk-button dk-button--success" disabled aria-label="Ja-Stimmen: ${d.yes}">👍 ${d.yes}</button>
+        <button type="button" class="pv2-vote-btn no voted dk-button dk-button--danger" disabled aria-label="Nein-Stimmen: ${d.no}">👎 ${d.no}</button>
       </div>`;
       }
 
@@ -633,16 +657,17 @@ export default async function PlayerView({ id }) {
     const el = document.getElementById('pvDiceBody');
     const types = [4, 6, 8, 10, 12, 20, 100];
     el.innerHTML = `
-      <div class="pv2-dice-display"><div class="pv2-dice-type" id="pvDiceLabel">D20</div><div class="pv2-dice-value" id="pvDiceVal">—</div><div class="pv2-dice-fb" id="pvDiceFb"></div></div>
-      <div class="pv2-dice-chips">${types.map(s => `<button class="pv2-dice-chip${s === 20 ? ' active' : ''}" data-sides="${s}">d${s}</button>`).join('')}</div>
-      <button class="pv2-roll-btn" id="pvRollBtn">🎲 Würfeln</button>
-      <div class="pv2-dice-manual"><input type="number" id="pvManualIn" min="1" placeholder="Manuell…"><button class="pv2-manual-btn" id="pvManualSet">Setzen</button></div>
+      <div class="pv2-dice-display" aria-live="polite"><div class="pv2-dice-type" id="pvDiceLabel">D20</div><div class="pv2-dice-value" id="pvDiceVal">—</div><div class="pv2-dice-fb" id="pvDiceFb" role="status" aria-live="polite"></div></div>
+      <div class="pv2-dice-chips" role="group" aria-label="Würfeltyp">${types.map(s => `<button type="button" class="pv2-dice-chip dk-button dk-button--tertiary dk-button--compact${s === 20 ? ' active' : ''}" data-sides="${s}" aria-pressed="${s === 20}">d${s}</button>`).join('')}</div>
+      <button type="button" class="pv2-roll-btn dk-button dk-button--primary" id="pvRollBtn">🎲 Würfeln</button>
+      <div class="pv2-dice-manual"><label class="dk-field" for="pvManualIn"><span class="dk-field__label">Manuelles Ergebnis</span><input class="dk-field__control" type="number" id="pvManualIn" min="1" placeholder="Wert…"></label><button type="button" class="pv2-manual-btn dk-button dk-button--secondary" id="pvManualSet">Setzen</button></div>
       <div class="pv2-dice-history" id="pvDiceHist"><div class="pv2-hist-empty">Noch keine Würfe</div></div>
     `;
     el.querySelector('.pv2-dice-chips').addEventListener('click', e => {
       const c = e.target.closest('.pv2-dice-chip'); if (!c) return;
-      el.querySelectorAll('.pv2-dice-chip').forEach(x => x.classList.remove('active'));
+      el.querySelectorAll('.pv2-dice-chip').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
       c.classList.add('active'); selectedDiceSides = parseInt(c.dataset.sides);
+      c.setAttribute('aria-pressed', 'true');
       document.getElementById('pvDiceLabel').textContent = 'D' + selectedDiceSides;
     });
     function showFb(msg, color) { const fb = document.getElementById('pvDiceFb'); fb.textContent = msg; fb.style.color = color; fb.style.opacity = '1'; setTimeout(() => { fb.style.opacity = '0'; }, 3000); }
@@ -702,29 +727,47 @@ export default async function PlayerView({ id }) {
       const detail = isDM ? 'Spielleiter' : (ch ? [ch.race, ch.characterClass?.name].filter(Boolean).join(' · ') || 'Abenteurer' : 'Abenteurer');
       const isTurn = currentTurnPlayerId === cp.playerId;
       const isMe = cp.playerId === currentPlayer.id;
-      return `<div class="pv2-party-member ${isTurn ? 'on-turn' : ''} ${isMe ? 'is-me' : ''}">
+      return `<div role="listitem" class="pv2-party-member ${isTurn ? 'on-turn' : ''} ${isMe ? 'is-me' : ''}" aria-label="${esc(name)}${isMe ? ' (Du)' : ''}${isTurn ? ', am Zug' : ''}">
         <div class="pv2-party-avatar ${isDM ? 'dm' : ''}">${isDM ? '👑' : initials(name)}</div>
         <div class="pv2-party-info">
           <div class="pv2-party-name">${esc(name)}${isMe ? ' (Du)' : ''}</div>
           <div class="pv2-party-detail">${esc(detail)}</div>
         </div>
         ${isTurn && !isDM ? '<span class="pv2-turn-badge">Am Zug</span>' : ''}
-        <span class="pv2-party-role ${isDM ? 'dm' : 'player'}">${cp.role}</span>
+        <span class="pv2-party-role ${isDM ? 'dm' : 'player'}">${esc(cp.role)}</span>
       </div>`;
     }).join('');
   }
 
   // ===== NOTES =====
-  function renderNotes() {
-    const key = 'notes_' + campaignId + '_' + currentPlayer.id;
-    const area = document.getElementById('pvNotesArea');
+  function attachLocalNotes(areaId, hintId) {
+    if (notesBindings.has(areaId)) return;
+    const area = document.getElementById(areaId);
     if (!area) return;
-    area.value = localStorage.getItem(key) || '';
-    let t;
+    const hint = document.getElementById(hintId);
+    const key = 'notes_' + campaignId + '_' + currentPlayer.id;
+    try {
+      area.value = localStorage.getItem(key) || '';
+    } catch (e) {
+      area.value = '';
+      if (hint) hint.textContent = 'Lokale Speicherung nicht verfügbar';
+    }
+    let timer = null;
     area.addEventListener('input', function() {
-      clearTimeout(t); t = setTimeout(() => localStorage.setItem(key, this.value), 500);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        try {
+          localStorage.setItem(key, this.value);
+          if (hint) hint.textContent = '💾 Automatisch gespeichert';
+        } catch (e) {
+          if (hint) hint.textContent = 'Lokale Speicherung nicht verfügbar';
+        }
+      }, 500);
     });
+    notesBindings.add(areaId);
   }
+
+  function renderNotes() { attachLocalNotes('pvNotesArea', 'pvNotesHint'); }
 
   // =============================================
   //  MOBILE-SPECIFIC RENDERERS
@@ -732,14 +775,23 @@ export default async function PlayerView({ id }) {
 
   function initMobileTabBar() {
     const bar = document.getElementById('pvMobTabBar');
-    if (!bar) return;
+    if (!bar || mobileTabBindingsReady) return;
     bar.addEventListener('click', e => {
       const tab = e.target.closest('.pv2-mob-tab');
       if (!tab) return;
       const target = tab.dataset.tab;
-      bar.querySelectorAll('.pv2-mob-tab').forEach(t => t.classList.remove('active'));
+      bar.querySelectorAll('.pv2-mob-tab').forEach(t => {
+        const selected = t === tab;
+        t.classList.toggle('active', selected);
+        t.classList.toggle('is-selected', selected);
+        t.setAttribute('aria-selected', String(selected));
+      });
       tab.classList.add('active');
-      document.querySelectorAll('.pv2-mob-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.pv2-mob-panel').forEach(p => {
+        const selected = p.id === target;
+        p.classList.toggle('active', selected);
+        p.hidden = !selected;
+      });
       const panel = document.getElementById(target);
       if (panel) panel.classList.add('active');
       // resize map when switching to map tab
@@ -752,9 +804,11 @@ export default async function PlayerView({ id }) {
     const drawer = document.getElementById('pvMobDrawer');
     if (drawerToggle && drawer) {
       drawerToggle.addEventListener('click', () => {
-        drawer.classList.toggle('open');
+        const open = drawer.classList.toggle('open');
+        drawerToggle.setAttribute('aria-expanded', String(open));
       });
     }
+    mobileTabBindingsReady = true;
   }
 
   function renderMobHero() {
@@ -806,7 +860,7 @@ export default async function PlayerView({ id }) {
         <div class="pv2-level-badge">⭐ Stufe ${lvl}</div>
       </div>
       <div class="pv2-mob-char-hp">
-        <div class="pv2-core-stat">
+        <div class="pv2-core-stat" role="status" aria-live="polite" aria-label="Trefferpunkte: ${currentHP} von ${maxHP}">
           <div class="pv2-core-icon" style="color:${hpColor}">❤️</div>
           <div class="pv2-core-val" style="color:${hpColor}">${currentHP}<span class="pv2-core-max">/${maxHP}</span></div>
           <div class="pv2-core-label">Trefferpunkte</div>
@@ -915,8 +969,8 @@ export default async function PlayerView({ id }) {
         <div class="pv2-decision-title">${esc(d.title || '')}${resolved ? ' ✅' : ''}</div>
         <div class="pv2-decision-desc">${esc(d.text || '')}</div>`;
       if (resolved) html += `<div class="pv2-decision-result">Ergebnis: ${esc(d.decisionMade || (d.yes >= d.no ? 'Ja' : 'Nein'))}</div>`;
-      else if (!voted) html += `<div class="pv2-vote-row"><button class="pv2-vote-btn yes" data-did="${d.id}" data-v="yes">👍 Ja</button><button class="pv2-vote-btn no" data-did="${d.id}" data-v="no">👎 Nein</button></div>`;
-      else html += `<div class="pv2-vote-row"><button class="pv2-vote-btn yes voted" disabled>👍 ${d.yes}</button><button class="pv2-vote-btn no voted" disabled>👎 ${d.no}</button></div>`;
+      else if (!voted) html += `<div class="pv2-vote-row"><button type="button" class="pv2-vote-btn yes dk-button dk-button--success" data-did="${d.id}" data-v="yes" aria-label="Bei ${esc(d.title || 'dieser Abstimmung')} mit Ja stimmen">👍 Ja</button><button type="button" class="pv2-vote-btn no dk-button dk-button--danger" data-did="${d.id}" data-v="no" aria-label="Bei ${esc(d.title || 'dieser Abstimmung')} mit Nein stimmen">👎 Nein</button></div>`;
+      else html += `<div class="pv2-vote-row"><button type="button" class="pv2-vote-btn yes voted dk-button dk-button--success" disabled aria-label="Ja-Stimmen: ${d.yes}">👍 ${d.yes}</button><button type="button" class="pv2-vote-btn no voted dk-button dk-button--danger" disabled aria-label="Nein-Stimmen: ${d.no}">👎 ${d.no}</button></div>`;
       if (total > 0) html += `<div class="pv2-vote-bar"><div class="pv2-vote-yes" style="width:${yP}%"></div></div><div class="pv2-vote-labels"><span class="yes">${yP}%</span><span class="no">${nP}%</span></div>`;
       html += '</div>';
       return html;
@@ -938,17 +992,18 @@ export default async function PlayerView({ id }) {
     if (!el) return;
     const types = [4, 6, 8, 10, 12, 20, 100];
     el.innerHTML = `
-      <div class="pv2-dice-display"><div class="pv2-dice-type" id="pvMobDiceLabel">D20</div><div class="pv2-dice-value" id="pvMobDiceVal">—</div><div class="pv2-dice-fb" id="pvMobDiceFb"></div></div>
-      <div class="pv2-dice-chips">${types.map(s => `<button class="pv2-dice-chip${s === 20 ? ' active' : ''}" data-sides="${s}">d${s}</button>`).join('')}</div>
-      <button class="pv2-roll-btn" id="pvMobRollBtn">🎲 Würfeln</button>
-      <div class="pv2-dice-manual"><input type="number" id="pvMobManualIn" min="1" placeholder="Manuell…"><button class="pv2-manual-btn" id="pvMobManualSet">Setzen</button></div>
+      <div class="pv2-dice-display" aria-live="polite"><div class="pv2-dice-type" id="pvMobDiceLabel">D20</div><div class="pv2-dice-value" id="pvMobDiceVal">—</div><div class="pv2-dice-fb" id="pvMobDiceFb" role="status" aria-live="polite"></div></div>
+      <div class="pv2-dice-chips" role="group" aria-label="Würfeltyp">${types.map(s => `<button type="button" class="pv2-dice-chip dk-button dk-button--tertiary dk-button--compact${s === 20 ? ' active' : ''}" data-sides="${s}" aria-pressed="${s === 20}">d${s}</button>`).join('')}</div>
+      <button type="button" class="pv2-roll-btn dk-button dk-button--primary" id="pvMobRollBtn">🎲 Würfeln</button>
+      <div class="pv2-dice-manual"><label class="dk-field" for="pvMobManualIn"><span class="dk-field__label">Manuelles Ergebnis</span><input class="dk-field__control" type="number" id="pvMobManualIn" min="1" placeholder="Wert…"></label><button type="button" class="pv2-manual-btn dk-button dk-button--secondary" id="pvMobManualSet">Setzen</button></div>
       <div class="pv2-dice-history" id="pvMobDiceHist"><div class="pv2-hist-empty">Noch keine Würfe</div></div>
     `;
     let mobSelectedDice = 20;
     el.querySelector('.pv2-dice-chips').addEventListener('click', e => {
       const c = e.target.closest('.pv2-dice-chip'); if (!c) return;
-      el.querySelectorAll('.pv2-dice-chip').forEach(x => x.classList.remove('active'));
+      el.querySelectorAll('.pv2-dice-chip').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
       c.classList.add('active'); mobSelectedDice = parseInt(c.dataset.sides);
+      c.setAttribute('aria-pressed', 'true');
       selectedDiceSides = mobSelectedDice;
       document.getElementById('pvMobDiceLabel').textContent = 'D' + mobSelectedDice;
     });
@@ -1001,34 +1056,31 @@ export default async function PlayerView({ id }) {
       const detail = isDM ? 'Spielleiter' : (ch ? [ch.race, ch.characterClass?.name].filter(Boolean).join(' · ') || 'Abenteurer' : 'Abenteurer');
       const isTurn = currentTurnPlayerId === cp.playerId;
       const isMe = cp.playerId === currentPlayer.id;
-      return `<div class="pv2-party-member ${isTurn ? 'on-turn' : ''} ${isMe ? 'is-me' : ''}">
+      return `<div role="listitem" class="pv2-party-member ${isTurn ? 'on-turn' : ''} ${isMe ? 'is-me' : ''}" aria-label="${esc(name)}${isMe ? ' (Du)' : ''}${isTurn ? ', am Zug' : ''}">
         <div class="pv2-party-avatar ${isDM ? 'dm' : ''}">${isDM ? '👑' : initials(name)}</div>
         <div class="pv2-party-info">
           <div class="pv2-party-name">${esc(name)}${isMe ? ' (Du)' : ''}</div>
           <div class="pv2-party-detail">${esc(detail)}</div>
         </div>
         ${isTurn && !isDM ? '<span class="pv2-turn-badge">Am Zug</span>' : ''}
-        <span class="pv2-party-role ${isDM ? 'dm' : 'player'}">${cp.role}</span>
+        <span class="pv2-party-role ${isDM ? 'dm' : 'player'}">${esc(cp.role)}</span>
       </div>`;
     }).join('');
   }
 
   function renderMobNotes() {
-    const key = 'notes_' + campaignId + '_' + currentPlayer.id;
-    const area = document.getElementById('pvMobNotesArea');
-    if (!area) return;
-    area.value = localStorage.getItem(key) || '';
-    let t;
-    area.addEventListener('input', function() {
-      clearTimeout(t); t = setTimeout(() => localStorage.setItem(key, this.value), 500);
-    });
+    attachLocalNotes('pvMobNotesArea', 'pvMobNotesHint');
   }
 
+  resizeHandler = handleViewportChange;
+  window.addEventListener('resize', resizeHandler);
   loadGame();
 
   return () => {
     destroyHeader();
     liveStatus.destroy();
+    if (resizeHandler) { window.removeEventListener('resize', resizeHandler); resizeHandler = null; }
+    notesBindings.clear();
     if (eventSource) { eventSource.close(); eventSource = null; }
     if (playerMapCanvas) { playerMapCanvas.destroy(); playerMapCanvas = null; }
     if (mobileMapCanvas) { mobileMapCanvas.destroy(); mobileMapCanvas = null; }

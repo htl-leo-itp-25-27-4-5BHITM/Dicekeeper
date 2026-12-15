@@ -14,6 +14,7 @@
 | B-08 | READY | Komponenten-/View-Duplikation und globale `style.css` erhöhten Konfliktrisiko | 01–06 | Agent 01 finaler CSS-Owner; Shell-Anteil und Übergaberegel geprüft, finale Agent-02-Abnahme offen |
 | B-09 | READY | Vitest konnte im vorhandenen `node_modules` nicht starten: `.bin/vitest` war nicht ausführbar und die optionale Rolldown-Native-Bindung fehlte | 01, 02, 08 | optionale Abhängigkeiten kontrolliert installiert; npm-Testskripte verwenden direkte Node-Einstiege; 93/93 Unit-Tests grün |
 | B-10 | READY | Späte QA-Funde an MapCrop/MapCanvas, Touch-Zielen, 320-px-Reflow, Mascot-Alttext und Reduced Motion | 01, 08 | Fokusfalle/Escape/Fokus-Rückgabe, Tastaturbedienung, semantische Canvas-Attribute, Touch-Mindestgrößen, Box-Sizing, Alt-Fallback und Reduced-Motion-Regel ergänzt; 3 gezielte Tests plus Gesamtregression grün |
+| B-11 | IN_PROGRESS | Welle-3-Implementierungen liegen als REVIEW-fähige Patches vor, aber vollständige authentifizierte Journey-/Visual-/Keycloak-QA fehlt | 03–08 | Handover-Berichte erstellt; 99/99 JavaScript- und 15/15 Browser-Tests grün; sechs Zielbreiten, echte Keycloak-Renderläufe und alle Seitenjourneys noch prüfen |
 
 ## Keine Blocker
 
@@ -24,7 +25,7 @@
 
 ## Review-Hinweis
 
-Agent 01 steht nach der QA-Nachprüfung auf `APPROVED`. 93/93 Vitest-Tests, 1/1 Browser-Smoke, 12/12 Browser-E2E, Syntaxprüfungen und die responsive Matrix sind erfolgreich. B-08 ist für den bestätigten Shell-Scope aufgelöst; B-02 und B-05 bleiben als dokumentierte Asset-Einschränkungen bestehen.
+Agent 01 steht nach der QA-Nachprüfung auf `APPROVED`. Der aktuelle technische Stand ist 99/99 JavaScript-Tests, 15/15 Browser-E2E sowie ein grüner Keycloak-Theme-Validator. B-11 bleibt aktiv, bis die Welle-3-Scopes und Agent-03-Visualabweichungen vollständig geprüft sind; B-02 und B-05 bleiben als dokumentierte Asset-Einschränkungen bestehen.
 
 ## Umgang
 

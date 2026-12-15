@@ -17,6 +17,10 @@
 <#if realm?? && realm.displayName?? && realm.displayName?has_content>
     <#assign realmName = realm.displayName>
 </#if>
+<#assign appReturnUrl = properties.dicekeeperAppUrl!'https://dicekeeper.net/'>
+<#if client?? && client.baseUrl?? && client.baseUrl?has_content>
+    <#assign appReturnUrl = client.baseUrl>
+</#if>
 <!DOCTYPE html>
 <html lang="${currentLanguageTag}" dir="${textDirection}">
 <head>
@@ -45,18 +49,39 @@
     </#if>
 </head>
 <body class="dk-auth-page ${bodyClass}">
+<header class="dk-auth-nav">
+    <div class="dk-auth-nav-inner">
+        <a class="dk-auth-nav-brand" href="${appReturnUrl}" aria-label="${msg('backToApplication')}">
+            <span class="dk-auth-nav-dice" aria-hidden="true">D20</span>
+            <span>Dicekeeper</span>
+        </a>
+        <div class="dk-auth-nav-actions">
+            <#if realm.internationalizationEnabled && supportedLocales?size gt 1>
+                <nav class="dk-auth-locale" aria-label="${msg('dicekeeperLanguageSelector')}">
+                    <#list supportedLocales as supportedLocale>
+                        <a href="${supportedLocale.url}" class="<#if supportedLocale.languageTag = currentLanguageTag>is-active</#if>"<#if supportedLocale.languageTag = currentLanguageTag> aria-current="true"</#if>>${supportedLocale.label}</a>
+                    </#list>
+                </nav>
+            </#if>
+            <button id="dkAuthThemeToggle" class="dk-auth-theme-toggle" type="button" aria-pressed="false">
+                <span aria-hidden="true">◐</span>
+                <span>${msg('dicekeeperThemeToggle')}</span>
+            </button>
+        </div>
+    </div>
+</header>
 <div class="dk-auth-shell">
-    <aside class="dk-auth-showcase">
+    <aside class="dk-auth-showcase" aria-labelledby="dk-auth-showcase-title">
         <div class="dk-auth-showcase-inner">
             <p class="dk-auth-eyebrow">${msg("dicekeeperLoginEyebrow")}</p>
             <div class="dk-auth-brand">
-                <div class="dk-auth-badge">D20</div>
+                <div class="dk-auth-badge" aria-hidden="true">D20</div>
                 <div>
                     <div class="dk-auth-brand-name">Dicekeeper</div>
                     <div class="dk-auth-brand-tagline">${msg("dicekeeperLoginTagline")}</div>
                 </div>
             </div>
-            <h1 class="dk-auth-showcase-title">${msg("dicekeeperLoginShowcaseTitle")}</h1>
+            <h1 id="dk-auth-showcase-title" class="dk-auth-showcase-title">${msg("dicekeeperLoginShowcaseTitle")}</h1>
             <p class="dk-auth-showcase-body">${msg("dicekeeperLoginShowcaseBody")}</p>
             <div class="dk-auth-feature-list">
                 <div class="dk-auth-feature">
@@ -72,19 +97,12 @@
                     <p>${msg("dicekeeperLoginFeatureTableBody")}</p>
                 </div>
             </div>
+            <img class="dk-auth-mascot" src="${url.resourcesPath}/img/dragon-default.webp" alt="" aria-hidden="true">
         </div>
     </aside>
 
-    <main class="dk-auth-card-wrapper">
+    <main class="dk-auth-card-wrapper" aria-labelledby="dk-auth-page-title">
         <section class="dk-auth-card">
-            <#if realm.internationalizationEnabled && supportedLocales?size gt 1>
-                <div class="dk-auth-locale">
-                    <#list supportedLocales as supportedLocale>
-                        <a href="${supportedLocale.url}" class="<#if supportedLocale.languageTag = currentLanguageTag>is-active</#if>">${supportedLocale.label}</a>
-                    </#list>
-                </div>
-            </#if>
-
             <#if auth?has_content && auth.showUsername() && !auth.showResetCredentials()>
                 <div class="dk-auth-user-chip">
                     <span>${auth.attemptedUsername}</span>
@@ -96,7 +114,10 @@
                 <#if displayRequiredFields>
                     <div class="dk-auth-required">${msg("requiredFields")}</div>
                 </#if>
-                <h2 class="dk-auth-page-title"><#nested "header"></h2>
+                <div class="dk-auth-crest" aria-hidden="true">
+                    <img src="${url.resourcesPath}/img/dragon-crest-red.webp" alt="">
+                </div>
+                <h2 id="dk-auth-page-title" class="dk-auth-page-title"><#nested "header"></h2>
                 <p class="dk-auth-page-copy">${msg(cardIntroKey)}</p>
             </div>
 
@@ -126,7 +147,7 @@
             </#if>
         </section>
 
-        <p class="dk-auth-footer">${msg("dicekeeperLoginFooter")}</p>
+        <p class="dk-auth-footer">${msg("dicekeeperLoginFooter")} <a href="${appReturnUrl}">${msg("backToApplication")}</a></p>
     </main>
 </div>
 <script>

@@ -32,7 +32,7 @@ Agent 01 und Agent 02 sind `APPROVED`. Agent 04–07 bleiben bis zu ihren eigene
 
 ## Review-Nachweis 2026-12-15
 
-- Landing-Contract-Test bestanden; Gesamtstand nach Shared-UI-Nachtrag: 16 Testdateien/93 Tests grün, Browser 12/12.
+- Landing-Contract-Test bestanden; Gesamtstand nach Shared-UI-/Welle-3-Nachtrag: 18 Testdateien/99 Tests grün, Browser 15/15.
 - Browser-Suite: 12/12 bestanden.
 - Landing-Asset `/assets/dicekeeper/backgrounds/landing.webp` eingebunden; sechs Zielbreiten ohne Überlauf.
 - Campaigns-/Profile-DOM bei 320/480/768/1024/1440/1920 px ohne Überlauf und ohne sichtbare interaktive Ziele unter 44 px.

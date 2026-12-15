@@ -17,7 +17,7 @@ export function createDMWorkspace(container, { playerId, storage } = {}) {
     node === document || node === window || node === media ? { signal: lifetime.signal } : undefined);
   try { storage ??= window.localStorage; } catch { storage = null; }
   const key = 'dicekeeper.dm.workspace.v1.' + encodeURIComponent(playerId ?? 'local');
-  const media = window.matchMedia('(max-width: 700px)');
+  const media = window.matchMedia('(max-width: 767px)');
   let compact = media.matches;
   const storageKey = (custom = false) => key + (compact ? '.compact' : '.desktop') + (custom ? '.custom' : '.last');
   let state = readLayout(storage, storageKey()) || presetLayout('standard', compact);
@@ -40,7 +40,7 @@ export function createDMWorkspace(container, { playerId, storage } = {}) {
   for (const id of PANEL_IDS) {
     const node = container.querySelector(PANELS[id].selector);
     if (!node) throw new Error('Missing DM panel: ' + id);
-    node.classList.add('dm-panel-content');
+    node.classList.add('dm-panel-content', 'dk-panel');
     node.dataset.panel = id;
     node.id ||= 'dm-content-' + id;
     node.setAttribute('role', 'tabpanel');
@@ -50,17 +50,22 @@ export function createDMWorkspace(container, { playerId, storage } = {}) {
   container.replaceChildren(toolbar, hint, stage, parking);
   container.classList.add('dm-workspace');
   container.classList.remove('gm-main');
+  container.setAttribute('aria-label', 'Dungeon-Master-Arbeitsbereich');
+  stage.setAttribute('role', 'region');
+  stage.setAttribute('aria-label', 'Andockbare Spielpanels');
+  preview.setAttribute('role', 'status');
+  preview.setAttribute('aria-live', 'polite');
   // Preserve existing gm-main form/button styling only around game content.
   panels.forEach(node => node.classList.add('gm-main-content'));
 
   function button(label, action, text = label) {
-    const node = el('button', 'dm-workspace-button', text);
+    const node = el('button', 'dm-workspace-button dk-button dk-button--tertiary dk-button--compact', text);
     node.type = 'button'; node.title = label; node.setAttribute('aria-label', label);
     on(node, 'click', action);
     return node;
   }
   const layoutLabel = el('label', 'dm-layout-label', 'Layout');
-  const layoutSelect = el('select', 'dm-layout-select');
+  const layoutSelect = el('select', 'dm-layout-select dk-field__control');
   layoutSelect.setAttribute('aria-label', 'Layout auswählen');
   for (const [value, title] of [['standard', 'Standard'], ['combat', 'Kampf'], ['explore', 'Erkundung'], ['custom', 'Benutzerdefiniert']]) {
     const option = el('option', '', title); option.value = value; layoutSelect.append(option);
@@ -75,7 +80,8 @@ export function createDMWorkspace(container, { playerId, storage } = {}) {
     render(); persist();
   });
   const panelMenu = el('details', 'dm-panel-menu');
-  const summary = el('summary', '', '◫ Panels');
+  const summary = el('summary', 'dm-workspace-button dk-button dk-button--tertiary dk-button--compact', '◫ Panels');
+  summary.setAttribute('aria-label', 'Panels auswählen');
   panelMenu.append(summary);
   const panelOptions = el('div', 'dm-panel-options');
   const checks = new Map();
@@ -197,17 +203,17 @@ export function createDMWorkspace(container, { playerId, storage } = {}) {
 
   function panelActions(group, floating) {
     const menu = el('details', 'dm-group-menu');
-    const summary = el('summary', '', '⋯');
+    const summary = el('summary', 'dm-workspace-button dk-button dk-button--tertiary dk-button--compact', '⋯');
     summary.title = 'Panel anordnen'; summary.setAttribute('aria-label', 'Panel anordnen');
     menu.append(summary);
     const options = el('div', 'dm-group-options');
     options.append(button(floating ? 'Wieder andocken' : 'Als Fenster lösen', () => floating ? dockBack(group.active) : floatPanel(group.active)));
     // Keyboard and touch alternative to drag & drop.
-    const target = el('select'); target.setAttribute('aria-label', 'Zielbereich');
+    const target = el('select', 'dk-field__control'); target.setAttribute('aria-label', 'Zielbereich');
     groups(state).filter(item => item !== group).forEach(item => {
       const option = el('option', '', PANELS[item.active].title); option.value = item.id; target.append(option);
     });
-    const direction = el('select'); direction.setAttribute('aria-label', 'Docking-Position');
+    const direction = el('select', 'dk-field__control'); direction.setAttribute('aria-label', 'Docking-Position');
     [['center', 'Als Tab'], ['left', 'Links'], ['right', 'Rechts'], ['top', 'Oben'], ['bottom', 'Unten']].forEach(([value, title]) => {
       const option = el('option', '', title); option.value = value; direction.append(option);
     });
@@ -219,18 +225,20 @@ export function createDMWorkspace(container, { playerId, storage } = {}) {
   }
 
   function renderGroup(group, floating = false) {
-    const node = el('section', 'dm-dock-group'); node.dataset.group = group.id;
+    const node = el('section', 'dm-dock-group dk-panel dk-panel--parchment'); node.dataset.group = group.id;
+    node.setAttribute('role', 'region');
+    node.setAttribute('aria-label', 'Panelgruppe: ' + PANELS[group.active].title);
     const header = el('div', 'dm-dock-header');
-    const tabs = el('div', 'dm-dock-tabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Panels');
+    const tabs = el('div', 'dm-dock-tabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Panels in ' + PANELS[group.active].title);
     group.panels.forEach((id, index) => {
       const tab = el('button', 'dm-dock-tab' + (group.active === id ? ' is-active' : ''), PANELS[id].icon + ' ' + PANELS[id].title);
       tab.type = 'button'; tab.id = 'dm-tab-' + id; tab.dataset.tab = id;
       tab.title = PANELS[id].title + ' – ziehen zum Anordnen';
       tab.setAttribute('role', 'tab'); tab.setAttribute('aria-selected', String(group.active === id));
       tab.setAttribute('aria-controls', panels.get(id).id); tab.tabIndex = group.active === id ? 0 : -1;
-      on(tab, 'pointerdown', e => { if (e.button === 0) { e.preventDefault(); tab.focus(); beginTabDrag(e, id); } });
+      on(tab, 'pointerdown', e => { if (e.button === 0) { tab.focus(); beginTabDrag(e, id); } });
       // click also supports keyboard activation and assistive technology.
-      on(tab, 'click', e => { if (e.detail === 0) showPanel(id); });
+      on(tab, 'click', () => showPanel(id));
       on(tab, 'keydown', e => {
         let next;
         if (e.key === 'ArrowRight') next = (index + 1) % group.panels.length;
@@ -246,6 +254,7 @@ export function createDMWorkspace(container, { playerId, storage } = {}) {
     group.panels.forEach(id => {
       const panel = panels.get(id);
       panel.hidden = group.active !== id;
+      panel.setAttribute('aria-hidden', String(group.active !== id));
       panel.setAttribute('aria-labelledby', 'dm-tab-' + id);
       body.append(panel);
     });
@@ -256,6 +265,7 @@ export function createDMWorkspace(container, { playerId, storage } = {}) {
   function renderNode(node) {
     if (node.type === 'group') return renderGroup(node);
     const wrap = el('div', 'dm-dock-split dm-axis-' + node.axis);
+    wrap.setAttribute('role', 'group');
     const a = renderNode(node.first), b = renderNode(node.second);
     const handle = el('div', 'dm-dock-separator');
     handle.setAttribute('role', 'separator'); handle.tabIndex = 0;
@@ -320,7 +330,7 @@ export function createDMWorkspace(container, { playerId, storage } = {}) {
       node.classList.add('is-front');
     });
     const header = node.querySelector('.dm-dock-header');
-    const grip = el('button', 'dm-float-grip', '⠿');
+    const grip = el('button', 'dm-float-grip dk-button dk-button--ghost dk-button--compact', '⠿');
     grip.type = 'button'; grip.title = 'Fenster verschieben (ziehen oder Pfeiltasten)';
     grip.setAttribute('aria-label', 'Fenster verschieben');
     header.prepend(grip);

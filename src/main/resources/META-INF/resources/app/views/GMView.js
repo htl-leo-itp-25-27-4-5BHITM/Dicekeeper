@@ -20,54 +20,55 @@ export default async function GMView({ id }) {
   document.body.classList.add('has-header');
 
   app.innerHTML = renderHeader() + `
-    <div class="gm-page">
-      <div id="gmLiveStatus" class="live-status-slot"></div>
-      <div class="gm-main">
-        <div class="glass map-container">
+    <div class="gm-page" data-view="gm">
+      <div id="gmLiveStatus" class="live-status-slot" aria-live="polite"></div>
+      <main class="gm-main gm-cockpit" aria-label="Dungeon-Master-Kartentisch">
+        <section class="glass dk-panel dk-panel--parchment dk-panel--framed map-container" aria-labelledby="gmMapHeading">
           <div class="map-toolbar">
-            <select class="map-tb-btn" id="gmMapSelect" style="min-width:120px;"></select>
-            <button class="map-tb-btn" id="gmMapZoomIn" title="Zoom in">🔍+</button>
-            <button class="map-tb-btn" id="gmMapZoomOut" title="Zoom out">🔍−</button>
-            <button class="map-tb-btn" id="gmMapReset" title="Ansicht zurücksetzen">↺</button>
-            <button class="map-tb-btn" id="gmUndoMini" title="Rückgängig">↩</button>
-            <button class="map-tb-btn" id="gmTableView" title="Tischansicht öffnen" style="color:var(--accent-green) !important;border-color:rgba(var(--accent-green-rgb),0.3) !important;">📺 Tischansicht</button>
-            <button class="map-tb-btn map-tb-popout" id="gmMapPopout" title="Karte maximieren">⛶</button>
+            <label class="dk-field" for="gmMapSelect"><span class="dk-field__label">Aktive Karte</span><select class="map-tb-btn dk-field__control" id="gmMapSelect"></select></label>
+            <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmMapZoomIn" title="Zoom in" aria-label="Karte vergrößern">🔍+</button>
+            <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmMapZoomOut" title="Zoom out" aria-label="Karte verkleinern">🔍−</button>
+            <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmMapReset" title="Ansicht zurücksetzen" aria-label="Kartenansicht zurücksetzen">↺</button>
+            <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmUndoMini" title="Rückgängig" aria-label="Letzte Kartenänderung rückgängig">↩</button>
+            <button type="button" class="map-tb-btn dk-button dk-button--secondary" id="gmTableView" title="Tischansicht öffnen">📺 Tischansicht</button>
+            <button type="button" class="map-tb-btn map-tb-popout dk-button dk-button--primary" id="gmMapPopout" title="Karte maximieren" aria-label="Karte maximieren">⛶</button>
           </div>
+          <h2 class="dk-panel__title" id="gmMapHeading">Hauptkarte</h2>
           <div class="map-box" id="gmMapBox"></div>
-        </div>
-        <div class="center-column">
-          <div class="glass equal-box decisions-panel">
-            <div class="decisions-header"><h3>⚖️ Gruppenentscheidungen</h3><button class="new-decision-btn" id="gmNewDecBtn" title="Neue Entscheidung">+</button></div>
+        </section>
+        <div class="center-column" aria-label="Entscheidungen und Chat">
+          <section class="glass dk-panel dk-panel--parchment equal-box decisions-panel" aria-labelledby="gmDecisionsHeading">
+            <div class="decisions-header"><h2 class="dk-panel__title" id="gmDecisionsHeading">⚖️ Gruppenentscheidungen</h2><button type="button" class="new-decision-btn dk-button dk-button--primary" id="gmNewDecBtn" title="Neue Entscheidung" aria-label="Neue Gruppenentscheidung erstellen">+</button></div>
             <div id="gmDecisionList"></div>
-          </div>
-          <div class="glass equal-box chat-box">
-            <h3>Dungeon Master Chat</h3>
+          </section>
+          <section class="glass dk-panel dk-panel--parchment equal-box chat-box" aria-labelledby="gmChatHeading">
+            <h2 class="dk-panel__title" id="gmChatHeading">Dungeon Master Chat</h2>
             <div class="chat-messages" id="gmChat"></div>
-            <input type="text" id="gmChatInput" placeholder="Nachricht eingeben">
-            <button id="gmChatSend">Senden</button>
-          </div>
+            <label class="dk-field" for="gmChatInput"><span class="dk-field__label">Nachricht an die Spielrunde</span><input type="text" id="gmChatInput" placeholder="Nachricht eingeben"></label>
+            <button type="button" class="dk-button dk-button--primary" id="gmChatSend">Senden</button>
+          </section>
         </div>
-        <div class="right-column">
-          <div class="glass player-container"><h3>Spieler</h3><div id="gmPlayerList"></div></div>
-          <div class="glass dice-section">
-            <h3>🎲 Würfel</h3>
+        <div class="right-column" aria-label="Spieler und Würfel">
+          <section class="glass dk-panel dk-panel--parchment player-container" aria-labelledby="gmPlayersHeading"><h2 class="dk-panel__title" id="gmPlayersHeading">Spieler</h2><div id="gmPlayerList"></div></section>
+          <section class="glass dk-panel dk-panel--parchment dice-section" aria-labelledby="gmDiceHeading">
+            <h2 class="dk-panel__title" id="gmDiceHeading">🎲 Würfel</h2>
             <div class="dice-display"><div class="dice-type-label" id="gmDiceLabel">D20</div><div class="dice-result-value" id="gmDiceResult">—</div><div class="dice-feedback-text" id="gmDiceFb"></div></div>
             <div class="dice-chip-row" id="gmDiceChips">
-              <button class="dice-chip" data-sides="4">d4</button><button class="dice-chip" data-sides="6">d6</button>
-              <button class="dice-chip" data-sides="8">d8</button><button class="dice-chip" data-sides="10">d10</button>
-              <button class="dice-chip" data-sides="12">d12</button><button class="dice-chip selected" data-sides="20">d20</button>
-              <button class="dice-chip" data-sides="100">d100</button>
+              <button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="4">d4</button><button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="6">d6</button>
+              <button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="8">d8</button><button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="10">d10</button>
+              <button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="12">d12</button><button type="button" class="dice-chip selected dk-button dk-button--tertiary" data-sides="20">d20</button>
+              <button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="100">d100</button>
             </div>
-            <button class="roll-btn" id="gmRollBtn">🎲 Würfeln</button>
+            <button type="button" class="roll-btn dk-button dk-button--primary" id="gmRollBtn">🎲 Würfeln</button>
             <div class="or-divider"><span>oder</span></div>
-            <div class="manual-row"><input type="number" id="gmManualInput" min="1" step="1" placeholder="Manuell…"><button class="manual-set-btn" id="gmManualSet">Setzen</button></div>
-          </div>
+            <div class="manual-row"><label class="dk-field" for="gmManualInput"><span class="dk-field__label">Ergebnis</span><input type="number" id="gmManualInput" min="1" step="1" placeholder="Manuell…"></label><button type="button" class="manual-set-btn dk-button dk-button--secondary" id="gmManualSet">Setzen</button></div>
+          </section>
         </div>
-      </div>
+      </main>
     </div>
-    <div id="gmMapOverlay" class="map-fullscreen-overlay">
+    <div id="gmMapOverlay" class="map-fullscreen-overlay" role="dialog" aria-modal="true" aria-labelledby="gmMapOverlayTitle" aria-hidden="true">
       <div class="map-fullscreen-header">
-        <h3>🗺️ Karte</h3>
+        <h2 id="gmMapOverlayTitle">🗺️ Karte</h2>
         <div class="map-fullscreen-toolbar">
           <button class="map-tb-btn" id="gmMaxZoomIn" title="Zoom in">🔍+</button>
           <button class="map-tb-btn" id="gmMaxZoomOut" title="Zoom out">🔍−</button>
@@ -84,7 +85,7 @@ export default async function GMView({ id }) {
           <div class="map-tb-separator"></div>
           <button class="map-tb-btn map-tb-undo" id="gmUndoMax" title="Letzte Änderung rückgängig">↩ Rückgängig</button>
         </div>
-        <button class="map-tb-btn map-close-btn" id="gmMapClose">✕</button>
+        <button type="button" class="map-tb-btn map-close-btn dk-button dk-button--secondary" id="gmMapClose" aria-label="Kartenansicht schließen">✕</button>
       </div>
       <div class="map-fullscreen-body">
         <div class="map-fullscreen-canvas" id="gmMaxMapBox"></div>

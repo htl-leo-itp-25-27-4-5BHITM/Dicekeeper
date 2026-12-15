@@ -9,6 +9,7 @@ import { renderAgentSkillsSection, bindAgentSkillsSection } from '../components/
 export default async function LandingView() {
   const app = document.getElementById('app');
   document.body.classList.remove('has-header');
+  document.body.classList.add('landing-page');
 
   if (getPlayer()) { navigate('/campaigns'); return; }
 
@@ -37,6 +38,7 @@ export default async function LandingView() {
         </div>
       </nav>
 
+      <main class="lp-main" id="lpMain" aria-labelledby="lpHeroHeading">
       <!-- Hero – full viewport -->
       <section class="lp-hero" aria-labelledby="lpHeroHeading">
         <div class="lp-hero-bg" style="background-image: linear-gradient(180deg, rgba(56,35,25,0.12), rgba(56,35,25,0.68)), url('/assets/dicekeeper/backgrounds/landing.webp');"></div>
@@ -132,6 +134,7 @@ ${renderAgentSkillsSection()}
         </div>
       </section>
 
+      </main>
       <!-- Footer -->
       <footer class="lp-footer">
         <div class="lp-footer-inner">
@@ -179,5 +182,6 @@ ${renderAgentSkillsSection()}
   return () => {
     document.removeEventListener('theme:changed', onThemeChanged);
     unbindAgentSkills();
+    document.body.classList.remove('landing-page');
   };
 }

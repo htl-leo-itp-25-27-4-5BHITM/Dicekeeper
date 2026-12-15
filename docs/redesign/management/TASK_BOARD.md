@@ -35,16 +35,16 @@ Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
 | PG-01 | Landing, Campaign-Dashboard, Profil | Agent 03 | REVIEW | Landing-/Dashboard-/Profil-Matrix grün; Handover-/Diff-Review offen |
-| PG-02 | Guide, Abenteuerverwaltung, Charakter/Review | Agent 04 | IN_PROGRESS | DS+SH APPROVED |
-| PG-03 | DM-Cockpit, GM und Docking | Agent 05 | IN_PROGRESS | DS+SH APPROVED; Live/Map Contracts |
-| PG-04 | Player und Table | Agent 06 | IN_PROGRESS | DS+SH APPROVED; Live/Map Contracts |
-| PG-05 | Keycloak Login-/Email-Theme | Agent 07 | IN_PROGRESS | Design-/Kontrast-Gate |
+| PG-02 | Guide, Abenteuerverwaltung, Charakter/Review | Agent 04 | REVIEW | Implementierung und Unit-Nachweis vorhanden; Journey-/Visual-QA offen |
+| PG-03 | DM-Cockpit, GM und Docking | Agent 05 | REVIEW | Implementierung und DM-Regression vorhanden; Visual-/Live-QA offen |
+| PG-04 | Player und Table | Agent 06 | REVIEW | Implementierung und Contract-Nachweis vorhanden; authentifizierte QA offen |
+| PG-05 | Keycloak Login-/Email-Theme | Agent 07 | REVIEW | Validator grün; echter Keycloak-Renderlauf offen |
 
 ## Welle 4 – QA
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| QA-01 | JS- und E2E-Regression | Agent 08 | PLANNED | PG-01–05 REVIEW |
+| QA-01 | JS- und E2E-Regression | Agent 08 | IN_PROGRESS | PG-01–05 REVIEW; 99/99 JS und 15/15 Browser aktuell grün |
 | QA-02 | Keyboard, Focus, Labels, Live Regions, Zoom | Agent 08 | PLANNED | QA-01 |
 | QA-03 | 320/480/768/1024/1440/1920 Responsive Matrix | Agent 08 | PLANNED | QA-01 |
 | QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | PLANNED | QA-02+03 |

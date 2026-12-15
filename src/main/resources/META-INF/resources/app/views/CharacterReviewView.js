@@ -15,14 +15,14 @@ export default async function CharacterReviewView({ id, cpId }) {
   document.body.classList.add('has-header');
 
   app.innerHTML = renderHeader() + `
-    <div class="character-review-page">
-      <div class="container"><div class="card">
-        <a href="#/campaign/${id}" class="back-link">← Back to Campaign</a>
-        <div class="card-header"><h1 class="card-title">Character Review</h1><p class="card-subtitle">Review this player's submitted character</p></div>
-        <div id="crStatus" style="display:none"></div>
-        <div id="crContent"><div class="loading">Loading character details...</div></div>
+    <main class="character-review-page" aria-labelledby="crPageTitle">
+      <div class="container"><div class="card dk-panel dk-panel--parchment" style="background:var(--dk-surface-page);background-image:var(--dk-asset-parchment);background-size:cover;color:var(--dk-text-primary);">
+        <a href="#/campaign/${id}" class="back-link dk-button dk-button--ghost" style="min-height:44px;">← Zur Kampagne</a>
+        <div class="card-header"><h1 class="card-title dk-panel__title" id="crPageTitle">Charakterprüfung</h1><p class="card-subtitle">Prüfe den eingereichten Charakter und entscheide über seine Freigabe.</p></div>
+        <div id="crStatus" class="dk-status" role="status" aria-live="polite" style="display:none"></div>
+        <div id="crContent"><div class="loading dk-loader dk-loader--page" role="status">Charakterdetails werden geladen ...</div></div>
       </div></div>
-    </div>
+    </main>
   `;
   initHeader();
 
@@ -54,9 +54,9 @@ export default async function CharacterReviewView({ id, cpId }) {
 
     const content = document.getElementById('crContent');
     if (!character) {
-      content.innerHTML = `<div style="text-align:center;padding:40px;">
-        <div style="font-size:48px;">📝</div><h3>No Character Submitted</h3>
-        <button class="btn btn-secondary" onclick="window.location.hash='#/campaign/${id}'">Back</button>
+      content.innerHTML = `<div class="dk-empty-state" role="status">
+        <div aria-hidden="true" style="font-size:48px;">📝</div><div class="dk-empty-state__copy"><h2>Kein Charakter eingereicht</h2><p>Für diesen Eintrag liegt aktuell kein Charakterbogen vor.</p></div>
+        <a class="btn btn-secondary dk-button dk-button--ghost" href="#/campaign/${id}">Zur Kampagne</a>
       </div>`;
       return;
     }
@@ -86,15 +86,15 @@ export default async function CharacterReviewView({ id, cpId }) {
     });
 
     content.innerHTML = `
-      <div class="player-info">
+      <section class="player-info dk-panel dk-panel--chapter" aria-label="Spieler und Reviewstatus">
         <div class="player-avatar" style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg, var(--avatar-start), var(--avatar-end));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:var(--avatar-text);overflow:hidden;">${avatarHtml}</div>
         <div style="flex:1;"><div style="font-size:16px;font-weight:600;">${esc(reviewerLoginName)}</div><div style="font-size:13px;opacity:0.7;">${esc(playerData.email || '')}</div></div>
-        <span class="character-status status-${cp.characterStatus === 'PENDING' ? 'pending' : cp.characterStatus === 'APPROVED' ? 'approved' : 'rejected'}">${cp.characterStatus}</span>
-      </div>
-      <div class="section" style="margin-top:20px">
+        <span class="character-status dk-badge dk-badge--${cp.characterStatus === 'PENDING' ? 'warning' : cp.characterStatus === 'APPROVED' ? 'success' : 'danger'} status-${cp.characterStatus === 'PENDING' ? 'pending' : cp.characterStatus === 'APPROVED' ? 'approved' : 'rejected'}">${cp.characterStatus}</span>
+      </section>
+      <section class="section" style="margin-top:20px" aria-labelledby="crCharacterTitle">
         <div class="section-title">Character Information</div>
-        <div style="background:rgba(0,0,0,0.2);padding:20px;border-radius:12px;">
-          <div style="font-size:22px;font-weight:700;margin-bottom:6px;">${esc(character.name || 'Unnamed')}</div>
+        <div class="dk-panel dk-panel--chapter" style="padding:20px;">
+          <h2 id="crCharacterTitle" style="font-size:22px;font-weight:700;margin:0 0 6px;">${esc(character.name || 'Unnamed')}</h2>
           <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;opacity:0.85;">
             <span>📜 Level ${character.level || 1}</span>
             ${character.race ? `<span>🧬 ${esc(character.race)}</span>` : ''}
@@ -103,22 +103,23 @@ export default async function CharacterReviewView({ id, cpId }) {
             ${character.alignment ? `<span>⚖️ ${esc(character.alignment)}</span>` : ''}
           </div>
         </div>
-      </div>
-      <div class="section" style="margin-top:16px"><div class="section-title">Ability Scores</div><div class="stats-grid">${statsHtml}</div></div>
-      ${character.info ? `<div class="section"><div class="section-title">Background Story</div><div style="background:rgba(0,0,0,0.2);padding:16px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-wrap;">${esc(character.info)}</div></div>` : ''}
-      ${cp.dmNotes ? `<div style="background:rgba(244,67,54,0.15);border:1px solid rgba(244,67,54,0.3);border-radius:12px;padding:14px;margin-top:16px;"><div style="font-size:12px;text-transform:uppercase;color:var(--danger);margin-bottom:8px;">Previous DM Notes</div><div style="font-size:14px;white-space:pre-wrap;">${esc(cp.dmNotes)}</div></div>` : ''}
+      </section>
+      <section class="section" style="margin-top:16px" aria-labelledby="crAbilityTitle"><h2 class="section-title" id="crAbilityTitle">Fähigkeitswerte</h2><div class="stats-grid">${statsHtml}</div></section>
+      ${character.info ? `<section class="section" aria-labelledby="crStoryTitle"><h2 class="section-title" id="crStoryTitle">Hintergrundgeschichte</h2><div class="dk-panel dk-panel--chapter" style="padding:16px;font-size:14px;line-height:1.5;white-space:pre-wrap;">${esc(character.info)}</div></section>` : ''}
+      ${cp.dmNotes ? `<section class="dk-status dk-status--danger" role="note" style="margin-top:16px;"><strong>Vorherige DM-Notiz</strong><div style="font-size:14px;white-space:pre-wrap;">${esc(cp.dmNotes)}</div></section>` : ''}
       ${isPending ? `
-        <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.2);">
-          <div class="section-title">DM Review</div>
-          <textarea id="crNotes" placeholder="Add notes for the player..." style="width:100%;min-height:120px;background:rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:12px;padding:14px;color:white;font-size:14px;resize:vertical;outline:none;"></textarea>
+        <section style="margin-top:24px;padding-top:24px;border-top:1px solid var(--dk-color-antique-brass);" aria-labelledby="crReviewTitle">
+          <h2 class="section-title" id="crReviewTitle">DM-Prüfung</h2>
+          <label class="dk-field__label" for="crNotes">Notiz für den Spieler</label>
+          <textarea class="dk-field__control" id="crNotes" placeholder="Notiz für den Spieler ..." style="width:100%;min-height:120px;resize:vertical;"></textarea>
           <div class="actions" style="display:flex;gap:12px;margin-top:20px;">
-            <button class="btn btn-danger" id="crReject" style="flex:1;padding:14px;border-radius:999px;font-weight:600;cursor:pointer;border:none;background:linear-gradient(135deg,#f44336,#c62828);color:white;">Reject & Request Changes</button>
-            <button class="btn btn-success" id="crApprove" style="flex:1;padding:14px;border-radius:999px;font-weight:600;cursor:pointer;border:none;background:linear-gradient(135deg, var(--success), #2e7d32);color:white;">Approve Character</button>
+            <button type="button" class="btn btn-danger dk-button dk-button--danger" id="crReject" style="flex:1;">Ablehnen und Änderungen anfordern</button>
+            <button type="button" class="btn btn-success dk-button dk-button--success" id="crApprove" style="flex:1;">Charakter freigeben</button>
           </div>
-        </div>
+        </section>
       ` : `<div style="text-align:center;padding:30px;margin-top:16px;">
-        <div style="font-size:48px;">${cp.characterStatus === 'APPROVED' ? '✅' : '❌'}</div>
-        <h3>Character ${cp.characterStatus === 'APPROVED' ? 'Approved' : 'Rejected'}</h3>
+        <div aria-hidden="true" style="font-size:48px;">${cp.characterStatus === 'APPROVED' ? '✅' : '❌'}</div>
+        <h2>${cp.characterStatus === 'APPROVED' ? 'Charakter freigegeben' : 'Charakter abgelehnt'}</h2>
       </div>`}
     `;
 

@@ -17,7 +17,7 @@ export default async function CockpitView({ id }) {
   document.body.classList.add('has-header');
 
   app.innerHTML = renderHeader() + `
-    <div class="cockpit-page">
+    <main class="cockpit-page" aria-label="Dungeon-Master-Cockpit">
       <div class="cockpit-layout" id="ckContent">
         <div class="ck-loading"><span class="loading-spinner"></span> Cockpit wird geladen…</div>
       </div>
@@ -47,17 +47,17 @@ export default async function CockpitView({ id }) {
     const canStart = allApproved && playerCount > 0;
 
     content.innerHTML = `
-      <div class="ck-hero">
+      <section class="ck-hero dk-panel dk-panel--wood" aria-labelledby="ckTitle">
         <div class="ck-hero-bg"></div>
         <div class="ck-hero-content">
           <div class="ck-hero-top">
-            <button class="ck-back-btn" id="ckBack">← Zurück</button>
+             <button type="button" class="ck-back-btn dk-button dk-button--ghost" id="ckBack">← Zurück</button>
             <div class="ck-hero-badges">
               <span class="ck-badge ck-badge-role">🎲 Spielleiter</span>
               ${campaign.isPublic ? '<span class="ck-badge ck-badge-public">🌍 Öffentlich</span>' : '<span class="ck-badge ck-badge-private">🔒 Privat</span>'}
             </div>
           </div>
-          <h1 class="ck-title">${esc(campaign.name)}</h1>
+           <h1 class="ck-title" id="ckTitle">${esc(campaign.name)}</h1>
           <p class="ck-desc">${esc(campaign.description || 'Keine Beschreibung vorhanden.')}</p>
           <div class="ck-stats-row">
             <div class="ck-stat"><span class="ck-stat-value">${playerCount}</span><span class="ck-stat-label">Spieler</span></div>
@@ -65,54 +65,55 @@ export default async function CockpitView({ id }) {
             <div class="ck-stat"><span class="ck-stat-value">${canStart ? '✓' : '⏳'}</span><span class="ck-stat-label">Status</span></div>
           </div>
           <div class="ck-hero-actions">
-            <button class="ck-btn ck-btn-edit" id="ckEdit">✏️ Bearbeiten</button>
-            <button class="ck-btn ck-btn-edit" id="ckTableView" title="Tischansicht in neuem Tab öffnen">📺 Tischansicht</button>
-            <button class="ck-btn ck-btn-start" id="ckStartGame" ${!canStart ? 'disabled' : ''}>
+             <button type="button" class="ck-btn ck-btn-edit dk-button dk-button--ghost" id="ckEdit">✏️ Bearbeiten</button>
+             <button type="button" class="ck-btn ck-btn-edit dk-button dk-button--ghost" id="ckTableView" title="Tischansicht in neuem Tab öffnen">📺 Tischansicht</button>
+             <button type="button" class="ck-btn ck-btn-start dk-button dk-button--primary" id="ckStartGame" ${!canStart ? 'disabled' : ''}>
               <span class="ck-btn-icon">⚔️</span> Kampagne starten
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
       <div class="ck-grid">
-        <div class="ck-card ck-story-card">
+        <section class="ck-card dk-panel dk-panel--parchment ck-story-card" aria-labelledby="ckStoryHeading">
           <div class="ck-card-header">
-            <span class="ck-card-icon">📖</span>
-            <h3>Story & Hintergrund</h3>
+            <span class="ck-card-icon" aria-hidden="true">📖</span>
+            <h2 id="ckStoryHeading">Story & Hintergrund</h2>
           </div>
           <div class="ck-story-content">${esc(campaign.story || 'Noch keine Story hinterlegt. Bearbeite die Kampagne, um eine Geschichte hinzuzufügen.')}</div>
-        </div>
+        </section>
 
-        <div class="ck-card ck-players-card">
+        <section class="ck-card dk-panel dk-panel--parchment ck-players-card" aria-labelledby="ckPlayersHeading">
           <div class="ck-card-header">
-            <span class="ck-card-icon">👥</span>
-            <h3>Spieler <span class="ck-player-count">${playerCount}</span></h3>
+            <span class="ck-card-icon" aria-hidden="true">👥</span>
+            <h2 id="ckPlayersHeading">Spieler <span class="ck-player-count">${playerCount}</span></h2>
           </div>
           ${!canStart && playerCount > 0 ? '<div class="ck-warning">⚠️ Alle Charaktere müssen genehmigt werden, bevor das Spiel gestartet werden kann.</div>' : ''}
           ${playerCount === 0 ? '<div class="ck-empty">Noch keine Spieler beigetreten. Teile den Kampagnenlink!</div>' : ''}
           <div class="ck-player-list" id="ckPlayers"></div>
-        </div>
+        </section>
 
-        <div class="ck-card ck-map-card">
+        <section class="ck-card dk-panel dk-panel--parchment ck-map-card" aria-labelledby="ckMapHeading">
           <div class="ck-card-header">
-            <span class="ck-card-icon">🗺️</span>
-            <h3>Karte</h3>
+            <span class="ck-card-icon" aria-hidden="true">🗺️</span>
+            <h2 id="ckMapHeading">Karte</h2>
             <div class="ck-map-tools">
-              <select id="ckMapSelect" style="min-width:120px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);">
+              <label class="dk-field" for="ckMapSelect"><span class="dk-field__label">Aktive Karte</span><select id="ckMapSelect" class="dk-field__control">
                 ${getCampaignMaps(campaign).map(m => `<option value="${m.index}" ${activeMap && activeMap.path === m.path ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
-              </select>
-              <button class="ck-map-btn" id="ckMapZoomIn" title="Zoom +">🔍+</button>
-              <button class="ck-map-btn" id="ckMapZoomOut" title="Zoom −">🔍−</button>
-              <button class="ck-map-btn" id="ckMapReset" title="Reset">↺</button>
-              <button class="ck-map-btn ck-map-add" id="ckMapAddPoint" title="Punkt hinzufügen">+ Punkt</button>
+              </select></label>
+              <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapZoomIn" title="Zoom +" aria-label="Karte vergrößern">🔍+</button>
+              <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapZoomOut" title="Zoom −" aria-label="Karte verkleinern">🔍−</button>
+              <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapReset" title="Reset" aria-label="Kartenansicht zurücksetzen">↺</button>
+              <button type="button" class="ck-map-btn ck-map-add dk-button dk-button--primary" id="ckMapAddPoint" title="Punkt hinzufügen">+ Punkt</button>
             </div>
           </div>
-          <div class="ck-map-box" id="ckMapBox">
+          <div class="ck-map-box" id="ckMapBox" aria-label="Interaktive DM-Karte">
             ${activeMap ? '' : '<div class="ck-empty" style="padding:40px;">Keine Karte hochgeladen. Bearbeite die Kampagne, um eine Karte hinzuzufügen.</div>'}
           </div>
           <div class="ck-map-marker-list" id="ckMarkerList"></div>
-        </div>
+        </section>
       </div>
+    </main>
 
       <div id="ckAddPointModal" class="modal">
         <div class="modal-content decision-modal">
@@ -153,6 +154,11 @@ export default async function CockpitView({ id }) {
 
       const div = document.createElement('div');
       div.className = 'ck-player-item' + (isClickable ? ' clickable' : '');
+      if (isClickable) {
+        div.setAttribute('role', 'button');
+        div.tabIndex = 0;
+        div.setAttribute('aria-label', name + ' – Charakterreview öffnen');
+      }
 
       div.innerHTML = `
         <div class="ck-player-avatar${isDM ? ' dm' : ''}">${isDM ? '👑' : initials(name)}</div>
@@ -163,13 +169,16 @@ export default async function CockpitView({ id }) {
             ${statusHTML}
           </div>
         </div>
-        ${!isDM ? `<button class="ck-kick-btn" data-pid="${cp.playerId}" title="Spieler entfernen">✕</button>` : ''}
+        ${!isDM ? `<button type="button" class="ck-kick-btn" data-pid="${cp.playerId}" title="Spieler entfernen" aria-label="${esc(name)} entfernen">✕</button>` : ''}
       `;
 
       if (isClickable) {
         div.addEventListener('click', (e) => {
           if (e.target.closest('.ck-kick-btn')) return;
           navigate('/campaign/' + campaignId + '/review/' + cp.id);
+        });
+        div.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('/campaign/' + campaignId + '/review/' + cp.id); }
         });
       }
 
@@ -250,7 +259,7 @@ export default async function CockpitView({ id }) {
         return `<div class="ck-marker-item">
           <span class="ck-marker-icon">${icon}</span>
           <span class="ck-marker-label">${esc(m.label || m.type)}</span>
-          <button class="ck-marker-del" data-mid="${m.id}" title="Entfernen">✕</button>
+          <button type="button" class="ck-marker-del" data-mid="${m.id}" title="Entfernen" aria-label="${esc(m.label || m.type)} entfernen">✕</button>
         </div>`;
       }).join('');
       list.querySelectorAll('.ck-marker-del').forEach(btn => {

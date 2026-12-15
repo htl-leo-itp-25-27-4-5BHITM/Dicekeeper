@@ -21,34 +21,34 @@ export default async function TableView({ id }) {
   document.body.classList.add('table-view-active');
 
   app.innerHTML = `
-    <div class="table-view">
-      <div class="table-sidebar">
+    <main class="table-view dk-game-view dk-game-view--table" aria-label="Gemeinsame Spielansicht">
+      <aside class="table-sidebar dk-panel dk-panel--leather" aria-labelledby="tvSidebarTitle">
         <div class="table-sidebar-header">
-          <span class="table-sidebar-icon">⚔️</span>
+          <span class="table-sidebar-icon" aria-hidden="true">⚔️</span>
           <h2 class="table-sidebar-title" id="tvCampaignName">Kampagne</h2>
         </div>
-        <div id="tvLiveStatus" class="live-status-slot live-status-slot--table"></div>
-        <div class="table-turn-header">
-          <span class="table-section-icon">🎯</span>
-          <h3>Spieler Reihenfolge</h3>
+        <div id="tvLiveStatus" class="live-status-slot live-status-slot--table" aria-label="Verbindungsstatus"></div>
+        <div class="table-turn-header" aria-labelledby="tvSidebarTitle">
+          <span class="table-section-icon" aria-hidden="true">🎯</span>
+          <h3 id="tvSidebarTitle">Spieler-Reihenfolge</h3>
         </div>
-        <div class="table-player-list" id="tvPlayerList">
-          <div class="table-loading"><span class="loading-spinner"></span> Lade Spieler…</div>
+        <div class="table-player-list" id="tvPlayerList" role="list" aria-label="Spieler und Trefferpunkte">
+          <div class="table-loading" role="status" aria-live="polite"><span class="loading-spinner" aria-hidden="true"></span> Lade Spieler…</div>
         </div>
-        <div class="table-dice-display" id="tvDiceDisplay" style="display:none;">
+        <section class="table-dice-display" id="tvDiceDisplay" aria-labelledby="tvDiceTitle" aria-live="polite" style="display:none;">
           <div class="table-dice-header">
-            <span class="table-section-icon">🎲</span>
-            <h3>Letzter Wurf</h3>
+            <span class="table-section-icon" aria-hidden="true">🎲</span>
+            <h3 id="tvDiceTitle">Letzter Wurf</h3>
           </div>
           <div class="table-dice-content" id="tvDiceContent"></div>
+        </section>
+      </aside>
+      <section class="table-map-area" aria-label="Aktive Karte">
+        <div class="table-map-container dk-panel dk-panel--wood" id="tvMapBox" aria-label="Fog-of-War-Karte">
+          <div class="table-loading" role="status" aria-live="polite"><span class="loading-spinner" aria-hidden="true"></span> Karte wird geladen…</div>
         </div>
-      </div>
-      <div class="table-map-area">
-        <div class="table-map-container" id="tvMapBox">
-          <div class="table-loading"><span class="loading-spinner"></span> Karte wird geladen…</div>
-        </div>
-      </div>
-    </div>
+      </section>
+    </main>
   `;
 
   let campaign = null;
@@ -167,7 +167,7 @@ export default async function TableView({ id }) {
       if (pct <= 25) hpColor = 'var(--danger)';
       const inactive = !p.active;
       return `
-        <div class="table-player-card ${isActive ? 'active-turn' : ''} ${inactive ? 'inactive' : ''}">
+        <div role="listitem" class="table-player-card dk-panel dk-panel--leather ${isActive ? 'active-turn' : ''} ${inactive ? 'inactive' : ''}" aria-current="${isActive ? 'true' : 'false'}" aria-label="${esc(p.name)}: ${p.hp} von ${p.maxHp} Trefferpunkten${isActive ? ', am Zug' : ''}${inactive ? ', inaktiv' : ''}">
           <div class="table-player-order">${i + 1}</div>
           <div class="table-player-avatar">${isActive ? '⚔️' : '🧙'}</div>
           <div class="table-player-info">
@@ -176,7 +176,7 @@ export default async function TableView({ id }) {
               <div class="table-hp-bar">
                 <div class="table-hp-fill" style="width:${pct}%;background:${hpColor};"></div>
               </div>
-              <span class="table-hp-text" style="color:${hpColor};">${p.hp}/${p.maxHp}</span>
+              <span class="table-hp-text" style="color:${hpColor};" aria-label="${p.hp} von ${p.maxHp} Trefferpunkten">${p.hp}/${p.maxHp}</span>
             </div>
           </div>
           ${isActive ? '<div class="table-turn-indicator"><span class="table-turn-pulse"></span></div>' : ''}
@@ -199,7 +199,7 @@ export default async function TableView({ id }) {
   function initMap() {
     const box = document.getElementById('tvMapBox');
     if (!mapImageUrl) {
-      box.innerHTML = '<div class="table-no-map"><span>🗺️</span><p>Keine Karte verfügbar</p></div>';
+      box.innerHTML = '<div class="table-no-map" role="status"><span aria-hidden="true">🗺️</span><p>Keine Karte verfügbar</p></div>';
       return;
     }
     mapCanvas = createMapCanvas(box, {
@@ -213,14 +213,8 @@ export default async function TableView({ id }) {
       fogSolid: true,
       fogPositions: getPlayerMarkerPositions(),
       initialExplorationData: fogExplorationData,
-      gameStarted: true,
-      onExplorationChange: (dataUrl) => {
-        fetch('/api/campaign/' + campaignId + '/game/fog-exploration', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data: dataUrl })
-        }).catch(() => {});
-      }
+      gameStarted: true
+      // Table map viewport is local. Fog exploration remains DM-owned/read-only.
     });
   }
 

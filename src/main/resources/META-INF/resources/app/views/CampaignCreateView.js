@@ -32,38 +32,40 @@ export default async function CampaignCreateView({ id }) {
   document.body.classList.add('has-header');
 
   app.innerHTML = renderHeader() + `
-    <div class="campaign-create-page">
-      <div class="card">
-        <div class="card-header"><div class="card-title">${isEdit ? 'Kampagne bearbeiten' : 'Kampagne erstellen'}</div></div>
+    <main class="campaign-create-page" aria-labelledby="ccPageTitle">
+      <div class="card dk-panel dk-panel--parchment" style="max-width:960px;background:var(--dk-surface-page);background-image:var(--dk-asset-parchment);background-size:cover;color:var(--dk-text-primary);">
+        <div class="card-header dk-panel__header" style="padding:0 0 var(--dk-space-4);"><h1 class="card-title dk-panel__title" id="ccPageTitle">${isEdit ? 'Kampagne bearbeiten' : 'Kampagne erstellen'}</h1><p class="card-subtitle dk-panel__subtitle">Deine nächste Chronik beginnt mit einem klaren Kapitel.</p></div>
         <div class="form-row">
-          <div class="form-group" style="flex:1;">
-            <label for="ccName">Titel</label>
-            <input type="text" id="ccName" placeholder="Titel der Kampagne" />
+          <div class="form-group dk-field" style="flex:1;">
+            <label class="dk-field__label" for="ccName">Titel</label>
+            <input class="dk-field__control" type="text" id="ccName" placeholder="Titel der Kampagne" />
           </div>
-          <div class="form-group" style="max-width:140px;">
+          <div class="form-group dk-field" style="max-width:180px;">
             <label for="ccMaxPlayers">Max Spieler</label>
-            <input type="number" id="ccMaxPlayers" min="1" step="1" value="4" aria-describedby="ccMaxPlayersError" />
-            <div id="ccMaxPlayersError" role="alert" style="display:none;color:var(--danger);font-size:12px;margin-top:4px;"></div>
+            <input class="dk-field__control" type="number" id="ccMaxPlayers" min="1" step="1" value="4" aria-describedby="ccMaxPlayersError" />
+            <div id="ccMaxPlayersError" class="dk-field__error" role="alert" style="display:none;"></div>
           </div>
         </div>
-        <div class="form-group">
+        <div class="form-group dk-field">
           <label for="ccStory">Beschreibung</label>
-          <textarea id="ccStory" maxlength="1000" placeholder="Kurze Beschreibung deiner Kampagne..."></textarea>
-          <div class="char-info" id="ccDescChars">Zeichen: 1000</div>
+          <textarea class="dk-field__control" id="ccStory" maxlength="1000" placeholder="Kurze Beschreibung deiner Kampagne..."></textarea>
+          <div class="char-info dk-field__help" id="ccDescChars">Zeichen: 1000</div>
         </div>
-        <div class="form-group story-group">
+        <div class="form-group story-group dk-field">
           <label for="ccDmStory">Story (nur für dich sichtbar)</label>
-          <textarea id="ccDmStory" maxlength="5000" placeholder="Deine private Storyline, Notizen, Plot-Punkte..."></textarea>
-          <div class="char-info">🔒 Diese Story ist nur für den DM sichtbar</div>
+          <textarea class="dk-field__control" id="ccDmStory" maxlength="5000" placeholder="Deine private Storyline, Notizen, Plot-Punkte..."></textarea>
+          <div class="char-info dk-field__help">🔒 Diese Story ist nur für den DM sichtbar</div>
         </div>
-        <label style="font-size:13px;color:#e5e7eb;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;display:block;">Karte</label>
-        <div class="image-upload" id="ccMapUpload">
-          <span class="image-upload-icon">+</span>
+        <div class="dk-field">
+          <span class="dk-field__label" id="ccMapLabel">Kartenbuch</span>
+          <div class="image-upload dk-panel dk-panel--plain" id="ccMapUpload" role="button" tabindex="0" aria-controls="ccMapFile" aria-labelledby="ccMapLabel ccMapUploadText">
+          <span class="image-upload-icon" aria-hidden="true">+</span>
           <span>
-            <span class="image-upload-text-main">Karte hochladen</span><br>
+            <span class="image-upload-text-main" id="ccMapUploadText">Karte hochladen</span><br>
             <span class="image-upload-text-sub">Klicke, um eine Karte auszuwählen</span>
           </span>
           <input type="file" accept="image/jpeg,image/png" multiple style="display:none" id="ccMapFile" />
+          </div>
         </div>
         <div id="ccMapPreview" style="display:none;">
           <div id="ccMapSelector" style="display:none;margin-bottom:8px;"></div>
@@ -72,11 +74,11 @@ export default async function CampaignCreateView({ id }) {
           </div>
           <p id="ccMapFileName" style="margin-top:8px;font-size:0.85rem;color:#9ca3af;"></p>
         </div>
-        <div class="footer">
+        <div class="footer dk-panel__actions">
           <div>
             <div class="switch-label">Sichtbarkeit</div>
             <div class="switch-wrapper">
-              <div class="switch public" id="ccVisibilitySwitch">
+              <div class="switch public" id="ccVisibilitySwitch" role="switch" tabindex="0" aria-checked="true" aria-label="Kampagnensichtbarkeit">
                 <div class="switch-thumb"></div>
                 <div class="switch-option option-public">Public</div>
                 <div class="switch-option option-private">Private</div>
@@ -85,13 +87,13 @@ export default async function CampaignCreateView({ id }) {
             </div>
           </div>
           <div class="button-row">
-            <button class="btn btn-secondary" id="ccBackBtn">Abbrechen</button>
-            <button class="btn btn-primary" id="ccCreateBtn">${isEdit ? 'Aktualisieren' : 'Speichern'}</button>
+            <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="ccBackBtn">Abbrechen</button>
+            <button type="button" class="btn btn-primary dk-button dk-button--primary" id="ccCreateBtn">${isEdit ? 'Aktualisieren' : 'Speichern'}</button>
           </div>
         </div>
-        <div id="ccStatus" style="margin-top:12px;font-size:0.9rem;color:#98a2b3;"></div>
+        <div id="ccStatus" class="dk-panel__status" role="status" aria-live="polite"></div>
       </div>
-    </div>
+    </main>
   `;
 
   initHeader();
@@ -124,12 +126,25 @@ export default async function CampaignCreateView({ id }) {
     isPublic = !isPublic;
     switchEl.classList.toggle('public', isPublic);
     switchEl.classList.toggle('private', !isPublic);
+    switchEl.setAttribute('aria-checked', String(isPublic));
     visibilityText.textContent = isPublic ? 'Kampagne ist öffentlich' : 'Kampagne ist privat';
     updateEditDirtyState();
     saveCreateDraft();
   });
+  switchEl.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      switchEl.click();
+    }
+  });
 
   document.getElementById('ccMapUpload').addEventListener('click', () => mapInput.click());
+  document.getElementById('ccMapUpload').addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      mapInput.click();
+    }
+  });
 
   function getEditableMaps() {
     return isEdit ? getCampaignMaps(campaignState) : pendingMaps;
@@ -171,7 +186,7 @@ export default async function CampaignCreateView({ id }) {
     preview.style.display = 'block';
     selector.style.display = maps.length > 1 ? 'block' : 'none';
     selector.innerHTML = maps.length > 1
-      ? `<select id="ccMapSelect" style="width:100%;">${maps.map((m, index) => {
+      ? `<label class="dk-field__label" for="ccMapSelect">Aktive Karte</label><select class="dk-field__control" id="ccMapSelect" style="width:100%;">${maps.map((m, index) => {
           const value = isEdit ? m.index : index;
           const selected = active && (isEdit ? m.path === active.path : index === selectedMapIndex) ? 'selected' : '';
           return `<option value="${value}" ${selected}>${esc(m.name || ('Karte ' + (index + 1)))}</option>`;
@@ -240,6 +255,7 @@ export default async function CampaignCreateView({ id }) {
 
     switchEl.classList.toggle('public', isPublic);
     switchEl.classList.toggle('private', !isPublic);
+    switchEl.setAttribute('aria-checked', String(isPublic));
     visibilityText.textContent = isPublic ? 'Kampagne ist öffentlich' : 'Kampagne ist privat';
     descChars.textContent = 'Zeichen: ' + (storyInput.maxLength - storyInput.value.length);
 

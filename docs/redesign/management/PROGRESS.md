@@ -29,11 +29,11 @@ Stand: 2026-12-15, Implementierungskoordination.
 | 01 | APPROVED | Späte Map-/Crop-/Mascot-/Reduced-Motion-Funde behoben; Nachprüfung bestanden |
 | 02 | APPROVED | Shell-Implementierung, Contract-Tests und Abhängigkeit auf Agent 01 geprüft |
 | 03 | REVIEW | Landing-/Dashboard-/Profil-Scope implementiert; Handover-/Diff-Review offen |
-| 04 | IN_PROGRESS | freigegeben; arbeitet in disjunkten View-/Guide-Dateien |
-| 05 | IN_PROGRESS | freigegeben; arbeitet in DM-/Docking-Dateien |
-| 06 | IN_PROGRESS | freigegeben; arbeitet in Player-/Table-Dateien |
-| 07 | IN_PROGRESS | freigegeben; arbeitet ausschließlich im Keycloak-Theme |
-| 08 | PLANNED | wartet auf REVIEW-fähige Implementierung |
+| 04 | REVIEW | Implementierung und 3 Contract-/Guide-Tests grün |
+| 05 | REVIEW | DM-Unit-/E2E-Regression grün; zwei Integrationsfehler behoben |
+| 06 | REVIEW | Player/Table-Contracts grün; Fog-Exploration-Vertrag bewahrt |
+| 07 | REVIEW | Theme-Validator und 1 Contract-Test grün |
+| 08 | REVIEW | Agent-03-QA-Befund liegt vor; Gesamt-QA offen |
 
 ## Noch nicht abgeschlossen
 
@@ -44,5 +44,5 @@ Stand: 2026-12-15, Implementierungskoordination.
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03 steht nach Implementierung und Matrixprüfung auf `REVIEW`. Agent 04–07 sind für Welle 3 freigegeben und arbeiten parallel in disjunkten Scopes. Der aktuelle automatisierte Stand beträgt 16/93 JavaScript-Tests und 12/12 Browser-Tests; neue Agentenänderungen benötigen vor `APPROVED` eine separate Prüfung.
+Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/99 JavaScript-Tests und 15/15 Browser-Tests. Kein Agent 03–08 ist `APPROVED`.
 

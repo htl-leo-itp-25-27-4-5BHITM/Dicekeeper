@@ -23,11 +23,11 @@ function renderList(items, className) {
 
 function renderSection(section, index) {
   return `
-    <article class="guide-section" id="guide-${esc(section.id)}">
-      <div class="guide-section-marker">${index + 1}</div>
+    <article class="guide-section" id="guide-${esc(section.id)}" aria-labelledby="guide-${esc(section.id)}-title">
+      <div class="guide-section-marker" aria-hidden="true">${esc(section.visual?.icon || String(index + 1))}</div>
       <div class="guide-section-body">
         <div class="guide-section-kicker">${esc(roleLabel(section.audience))}</div>
-        <h2>${esc(section.title)}</h2>
+        <h2 id="guide-${esc(section.id)}-title">${esc(section.title)}</h2>
         ${section.summary ? `<p class="guide-section-summary">${esc(section.summary)}</p>` : ''}
         ${renderList(section.steps, 'guide-steps-list')}
         <div class="guide-section-meta">
@@ -35,6 +35,14 @@ function renderSection(section, index) {
             <div>
               <span class="guide-meta-label">Funktionen</span>
               ${renderList(section.capabilities, 'guide-feature-list')}
+            </div>
+          ` : ''}
+          ${section.routes?.length ? `
+            <div>
+              <span class="guide-meta-label">Einstieg</span>
+              <div class="guide-chip-row" aria-label="Zugehörige Routen">
+                ${section.routes.map(route => `<code>${esc(route)}</code>`).join('')}
+              </div>
             </div>
           ` : ''}
         </div>
@@ -54,17 +62,17 @@ export default async function GuideView() {
   const header = player ? renderHeader() : '';
 
   app.innerHTML = header + `
-    <div class="guide-page">
-      <nav class="guide-topbar">
-        <button class="guide-back-btn" id="guideBackBtn">${player ? 'Zur Kampagnenübersicht' : 'Zur Startseite'}</button>
+    <div class="guide-page" data-guide-role="${player ? 'authenticated' : 'public'}">
+      <nav class="guide-topbar" aria-label="Abenteuerbuch-Navigation">
+        <button type="button" class="guide-back-btn dk-button dk-button--ghost" id="guideBackBtn">${player ? 'Zur Kampagnenübersicht' : 'Zur Startseite'}</button>
         <a class="guide-brand" href="#/">Dicekeeper</a>
       </nav>
 
-      <main class="guide-shell">
-        <section class="guide-hero">
+      <main class="guide-shell" aria-labelledby="guidePageTitle">
+        <section class="guide-hero" aria-labelledby="guidePageTitle">
           <div class="guide-hero-copy">
-            <p class="guide-eyebrow">Getting Started / User Guide</p>
-            <h1>Von Account bis Abenteuer</h1>
+            <p class="guide-eyebrow">The Living Chronicle · Abenteuerbuch</p>
+            <h1 id="guidePageTitle">Von Account bis Abenteuer</h1>
             <p>Diese Anleitung gibt dir einen klaren Überblick über Dicekeeper: vom ersten Login über Kampagnen und Charaktere bis zum gemeinsamen Spieltisch.</p>
             <div class="guide-stats" aria-label="Guide Umfang">
               <span><strong>${stats.sections}</strong> Kapitel</span>
@@ -72,15 +80,15 @@ export default async function GuideView() {
               <span><strong>${stats.features}</strong> Funktionen</span>
             </div>
             <div class="guide-hero-actions">
-              <button class="guide-primary-link" data-guide-target="guide-account">Loslegen</button>
-              <button class="guide-secondary-link" data-guide-target="guide-player-play">Zum Spielen</button>
+              <button type="button" class="guide-primary-link dk-button dk-button--primary" data-guide-target="guide-account">Loslegen</button>
+              <button type="button" class="guide-secondary-link dk-button dk-button--ghost" data-guide-target="guide-player-play">Zum Spielen</button>
             </div>
           </div>
-          <div class="guide-hero-visual" aria-label="Dicekeeper Ablaufgrafik">
-            <img src="/images/Wuerfel20.png" alt="W20 Würfel" class="guide-dice-img">
+          <div class="guide-hero-visual dk-panel dk-panel--chapter" aria-label="Dicekeeper Ablaufgrafik">
+            <img src="/assets/dicekeeper/mascot/dragon-reading.webp" alt="Dicekeeper-Drache liest im Abenteuerbuch" class="guide-dice-img">
             <div class="guide-flow">
               ${quickSteps.map(step => `
-                <button data-guide-target="guide-${esc(step.id)}">
+                <button type="button" class="dk-button dk-button--tertiary" data-guide-target="guide-${esc(step.id)}">
                   <strong>${esc(step.title)}</strong>
                   <span>${esc(step.summary || '')}</span>
                 </button>
@@ -90,9 +98,9 @@ export default async function GuideView() {
         </section>
 
         <div class="guide-layout">
-          <aside class="guide-toc">
+          <aside class="guide-toc dk-panel dk-panel--leather" aria-label="Kapitelübersicht">
             <div class="guide-toc-title">Inhalt</div>
-            ${sections.map((section, index) => `<button data-guide-target="guide-${esc(section.id)}"><span>${index + 1}</span>${esc(section.title)}</button>`).join('')}
+            ${sections.map((section, index) => `<button type="button" class="dk-button dk-button--ghost" data-guide-target="guide-${esc(section.id)}"><span aria-hidden="true">${esc(section.visual?.icon || String(index + 1))}</span>${esc(section.title)}</button>`).join('')}
           </aside>
           <div class="guide-content">
             ${sections.map(renderSection).join('')}

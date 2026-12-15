@@ -18,11 +18,12 @@ export default async function CampaignDetailView({ id }) {
   const app = document.getElementById('app');
   document.body.classList.add('has-header');
   app.innerHTML = renderHeader() + `
-    <div class="campaign-detail-page">
-      <div class="card" id="cdCard">
-        <div id="cdContent" style="text-align:center;padding:40px;opacity:0.7;">Lade...</div>
+    <main class="campaign-detail-page" aria-labelledby="cdPageTitle">
+      <div class="card dk-panel dk-panel--parchment" id="cdCard" style="max-width:960px;background:var(--dk-surface-page);background-image:var(--dk-asset-parchment);background-size:cover;color:var(--dk-text-primary);">
+        <h1 id="cdPageTitle" class="dk-panel__title" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Kampagnendetails</h1>
+        <div id="cdContent" class="dk-loader dk-loader--page" role="status">Kampagne wird geladen ...</div>
       </div>
-    </div>
+    </main>
   `;
   initHeader();
 
@@ -48,8 +49,8 @@ export default async function CampaignDetailView({ id }) {
           <div class="dk-confirm-title" id="dkConfirmTitle">Karte löschen?</div>
           <div class="dk-confirm-copy">Soll ${esc(mapName)} wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.</div>
           <div class="dk-confirm-actions">
-            <button class="btn btn-secondary" type="button" id="dkConfirmCancel">Abbrechen</button>
-            <button class="btn btn-danger" type="button" id="dkConfirmDelete">Löschen</button>
+            <button class="btn btn-secondary dk-button dk-button--ghost" type="button" id="dkConfirmCancel">Abbrechen</button>
+            <button class="btn btn-danger dk-button dk-button--danger" type="button" id="dkConfirmDelete">Löschen</button>
           </div>
         </div>
       `;
@@ -98,16 +99,16 @@ export default async function CampaignDetailView({ id }) {
     const mapList = maps.length === 0
       ? '<div style="font-size:12px;opacity:0.65;margin-top:8px;">Noch keine Karte hochgeladen.</div>'
       : `<div style="display:flex;gap:8px;align-items:center;margin:8px 0;">
-          <select id="cdMapSelect" style="flex:1;">${options}</select>
-          <button class="btn btn-danger" id="cdDeleteMap" type="button" style="padding:8px 12px;">Löschen</button>
+          <label class="dk-field" style="flex:1;"><span class="dk-field__label">Aktive Karte</span><select class="dk-field__control" id="cdMapSelect">${options}</select></label>
+          <button class="btn btn-danger dk-button dk-button--danger" id="cdDeleteMap" type="button">Löschen</button>
         </div>`;
     const preview = active
       ? `<div class="map-section" style="margin-top:12px"><div id="cdMapMedia">${renderPreviewMap(active.path, 'cdMapImg')}</div></div>`
       : '<div class="map-section" style="display:none;margin-top:12px"><div id="cdMapMedia"></div></div>';
     return `
-      <div class="form-group" id="cdMapManager"><label>Karten (${maps.length}/${MAX_CAMPAIGN_MAPS})</label>
-        <div class="map-upload ${maps.length >= MAX_CAMPAIGN_MAPS ? 'disabled' : ''}" id="cdMapUploadArea" style="${maps.length >= MAX_CAMPAIGN_MAPS ? 'opacity:0.55;pointer-events:none;' : ''}">
-          <span class="map-upload-icon">+</span><span class="map-upload-text">${maps.length >= MAX_CAMPAIGN_MAPS ? 'Maximal 5 Karten erreicht' : 'Karten hochladen'}</span>
+      <div class="form-group dk-field" id="cdMapManager"><span class="dk-field__label" id="cdMapLabel">Karten (${maps.length}/${MAX_CAMPAIGN_MAPS})</span>
+        <div class="map-upload dk-panel dk-panel--plain ${maps.length >= MAX_CAMPAIGN_MAPS ? 'disabled' : ''}" id="cdMapUploadArea" role="button" tabindex="0" aria-controls="cdMapFile" aria-labelledby="cdMapLabel cdMapUploadText" style="${maps.length >= MAX_CAMPAIGN_MAPS ? 'opacity:0.55;pointer-events:none;' : ''}">
+          <span class="map-upload-icon" aria-hidden="true">+</span><span class="map-upload-text" id="cdMapUploadText">${maps.length >= MAX_CAMPAIGN_MAPS ? 'Maximal 5 Karten erreicht' : 'Karten hochladen'}</span>
           <input type="file" id="cdMapFile" accept=".jpg,.png,.svg" multiple style="display:none;" />
         </div>
         ${mapList}
@@ -206,6 +207,12 @@ export default async function CampaignDetailView({ id }) {
       }
       fileInput.click();
     });
+    uploadArea.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        uploadArea.click();
+      }
+    });
 
     fileInput.addEventListener('change', async (e) => {
       const files = Array.from(e.target.files || []);
@@ -246,9 +253,9 @@ export default async function CampaignDetailView({ id }) {
   // --- Not Joined View ---
   function renderNotJoinedView() {
     content.innerHTML = `
-      <div class="preview">
-        <div class="preview-title">${esc(campaign.name)}</div>
-        ${campaign.isPublic ? '<span class="badge-public">Public</span>' : ''}
+      <section class="preview dk-panel dk-panel--chapter" aria-labelledby="cdCampaignTitle">
+        <h2 class="preview-title" id="cdCampaignTitle">${esc(campaign.name)}</h2>
+        ${campaign.isPublic ? '<span class="badge-public dk-badge dk-badge--success">Public</span>' : ''}
         <div class="preview-desc">${esc(campaign.description || 'Keine Beschreibung')}</div>
         <div class="preview-divider"></div>
         <div class="preview-info">
@@ -259,10 +266,10 @@ export default async function CampaignDetailView({ id }) {
         <div class="preview-divider"></div>
         <div class="players-title">Beigetretene Spieler</div>
         <div class="players-horizontal">${renderPlayersCompact()}</div>
-      </div>
-      <div class="footer">
-        <button class="btn btn-secondary" id="cdBack">Zurück</button>
-        <button class="btn btn-success" id="cdJoin">Beitreten</button>
+      </section>
+      <div class="footer dk-panel__actions">
+        <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="cdBack">Zurück</button>
+        <button type="button" class="btn btn-success dk-button dk-button--success" id="cdJoin">Beitreten</button>
       </div>
     `;
     document.getElementById('cdBack').onclick = () => navigate('/campaigns');
@@ -284,9 +291,9 @@ export default async function CampaignDetailView({ id }) {
   // --- Player View ---
   function renderPlayerView() {
     content.innerHTML = `
-      <div class="preview">
-        <div class="preview-title">${esc(campaign.name)}</div>
-        ${campaign.isPublic ? '<span class="badge-public">Public</span>' : ''}
+      <section class="preview dk-panel dk-panel--chapter" aria-labelledby="cdCampaignTitle">
+        <h2 class="preview-title" id="cdCampaignTitle">${esc(campaign.name)}</h2>
+        ${campaign.isPublic ? '<span class="badge-public dk-badge dk-badge--success">Public</span>' : ''}
         <div class="your-role">Deine Rolle: <span class="player-role role-player">PLAYER</span></div>
         <div class="preview-desc" style="margin-top:12px">${esc(campaign.description || 'Keine Beschreibung')}</div>
         <div class="preview-divider"></div>
@@ -299,10 +306,10 @@ export default async function CampaignDetailView({ id }) {
         <div class="players-title">Beigetretene Spieler</div>
         <div class="players-horizontal">${renderPlayersCompact()}</div>
         ${getActiveCampaignMap(campaign) ? `<div class="map-section" style="margin-top:16px"><div class="players-title" style="margin-bottom:10px">Kampagnenkarte</div>${renderPreviewMap(getActiveCampaignMap(campaign).path)}</div>` : ''}
-      </div>
-      <div class="footer">
-        <button class="btn btn-secondary" id="cdBack">Abbrechen</button>
-        <button class="btn btn-danger" id="cdLeave">Verlassen</button>
+      </section>
+      <div class="footer dk-panel__actions">
+        <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="cdBack">Abbrechen</button>
+        <button type="button" class="btn btn-danger dk-button dk-button--danger" id="cdLeave">Verlassen</button>
       </div>
     `;
     document.getElementById('cdBack').onclick = () => navigate('/campaigns');
@@ -320,14 +327,14 @@ export default async function CampaignDetailView({ id }) {
   // --- DM View ---
   function renderDMView() {
     content.innerHTML = `
-      <div class="your-role" style="margin-bottom:16px;">Deine Rolle: <span class="player-role role-dm">DM</span></div>
-      <div class="form-group"><label>Titel</label><input type="text" id="cdTitle" value="${esc(campaign.name || '')}" /></div>
-      <div class="form-group"><label>Beschreibung</label><textarea id="cdDesc">${esc(campaign.description || '')}</textarea></div>
-      <div class="form-group"><label>Story (nur für dich)</label><textarea id="cdStory" class="story" maxlength="5000">${esc(campaign.story || '')}</textarea><div style="font-size:11px;opacity:0.6;margin-top:4px;">🔒 Nur für den DM sichtbar</div></div>
-      <div class="form-group"><label>Max. Spieler</label><input type="number" id="cdMaxPlayers" min="1" step="1" value="${campaign.maxPlayerCount ?? ''}" aria-describedby="cdMaxPlayersError" style="max-width:150px;" /><div id="cdMaxPlayersError" role="alert" style="display:none;color:var(--danger);font-size:12px;margin-top:4px;"></div></div>
+      <div class="your-role dk-badge dk-badge--role" style="margin-bottom:16px;">Deine Rolle: <span class="player-role role-dm">DM</span></div>
+      <div class="form-group dk-field"><label class="dk-field__label" for="cdTitle">Titel</label><input class="dk-field__control" type="text" id="cdTitle" value="${esc(campaign.name || '')}" /></div>
+      <div class="form-group dk-field"><label class="dk-field__label" for="cdDesc">Beschreibung</label><textarea class="dk-field__control" id="cdDesc">${esc(campaign.description || '')}</textarea></div>
+      <div class="form-group dk-field"><label class="dk-field__label" for="cdStory">Story (nur für dich)</label><textarea class="dk-field__control story" id="cdStory" maxlength="5000">${esc(campaign.story || '')}</textarea><div class="dk-field__help">🔒 Nur für den DM sichtbar</div></div>
+      <div class="form-group dk-field"><label class="dk-field__label" for="cdMaxPlayers">Max. Spieler</label><input class="dk-field__control" type="number" id="cdMaxPlayers" min="1" step="1" value="${campaign.maxPlayerCount ?? ''}" aria-describedby="cdMaxPlayersError" style="max-width:180px;" /><div id="cdMaxPlayersError" class="dk-field__error" role="alert" style="display:none;"></div></div>
       <div class="switch-wrapper">
         <span class="switch-label-text">Sichtbarkeit</span>
-        <div class="switch ${campaign.isPublic ? 'public' : 'private'}" id="cdSwitch">
+        <div class="switch ${campaign.isPublic ? 'public' : 'private'}" id="cdSwitch" role="switch" tabindex="0" aria-checked="${Boolean(campaign.isPublic)}" aria-label="Kampagnensichtbarkeit">
           <div class="switch-thumb"></div>
           <div class="switch-option option-public">Public</div>
           <div class="switch-option option-private">Private</div>
@@ -336,10 +343,10 @@ export default async function CampaignDetailView({ id }) {
       ${renderMapManager()}
       <div class="players-section"><div class="players-title">Beigetretene Spieler</div><div class="players" id="cdPlayersList"></div></div>
       <div class="footer">
-        <button class="btn btn-secondary" id="cdCancel">Abbrechen</button>
-        <button class="btn btn-danger" id="cdDelete">Löschen</button>
-        <button class="btn btn-primary" id="cdCockpit">🎮 Cockpit</button>
-        <button class="btn btn-primary" id="cdUpdate">Aktualisieren</button>
+        <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="cdCancel">Abbrechen</button>
+        <button type="button" class="btn btn-danger dk-button dk-button--danger" id="cdDelete">Löschen</button>
+        <button type="button" class="btn btn-primary dk-button dk-button--secondary" id="cdCockpit">🎮 Cockpit</button>
+        <button type="button" class="btn btn-primary dk-button dk-button--primary" id="cdUpdate">Aktualisieren</button>
       </div>
     `;
 
@@ -349,8 +356,15 @@ export default async function CampaignDetailView({ id }) {
       isPublic = !isPublic;
       switchEl.classList.toggle('public', isPublic);
       switchEl.classList.toggle('private', !isPublic);
+      switchEl.setAttribute('aria-checked', String(isPublic));
       updateDmDirtyState();
     };
+    switchEl.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        switchEl.click();
+      }
+    });
 
     bindMapManagerEvents();
     const maxPlayersInput = document.getElementById('cdMaxPlayers');
@@ -370,10 +384,10 @@ export default async function CampaignDetailView({ id }) {
 
       let statusBadge = '';
       if (cp.role !== 'DM') {
-        if (cp.characterStatus === 'PENDING') statusBadge = '<span class="character-status status-pending">⏳ Pending</span>';
-        else if (cp.characterStatus === 'APPROVED') statusBadge = '<span class="character-status status-approved">✓ Approved</span>';
-        else if (cp.characterStatus === 'REJECTED') statusBadge = '<span class="character-status status-rejected">✗ Rejected</span>';
-        else statusBadge = '<span class="character-status status-none">No Character</span>';
+        if (cp.characterStatus === 'PENDING') statusBadge = '<span class="character-status dk-badge dk-badge--warning status-pending">⏳ Ausstehend</span>';
+        else if (cp.characterStatus === 'APPROVED') statusBadge = '<span class="character-status dk-badge dk-badge--success status-approved">✓ Freigegeben</span>';
+        else if (cp.characterStatus === 'REJECTED') statusBadge = '<span class="character-status dk-badge dk-badge--danger status-rejected">✗ Änderungen nötig</span>';
+        else statusBadge = '<span class="character-status dk-badge dk-badge--neutral status-none">Kein Charakter</span>';
       }
 
       div.innerHTML = `
@@ -384,7 +398,7 @@ export default async function CampaignDetailView({ id }) {
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
           <span class="player-role ${roleClass}">${cp.role}</span>
-          ${cp.role !== 'DM' ? `<button class="kick-btn" data-pid="${cp.playerId}">KICK</button>` : ''}
+          ${cp.role !== 'DM' ? `<button type="button" class="kick-btn dk-button dk-button--danger" data-pid="${cp.playerId}">Entfernen</button>` : ''}
         </div>
       `;
 

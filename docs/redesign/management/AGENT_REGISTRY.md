@@ -9,11 +9,11 @@ Statuswerte: `PLANNED`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `APPROVED`,
 | 01 | Design System und gemeinsame Komponenten | **APPROVED** | Shared-UI-Review und responsive Contract-Prüfung abgeschlossen; A-Archiv nur eingeschränkt nachvollziehbar | Tokens, gemeinsame UI-Muster, visuelle Shared Components, Contract-Tests |
 | 02 | App Shell, Navigation und Layout | **APPROVED** | Implementierung, Fokus-Rückgabe, Shell-Matrix und Regression geprüft | Header, Router-/Shell-Lifecycle, responsive Grundlayout |
 | 03 | Startseite und Dashboard | **REVIEW** | Landing-/Dashboard-/Profil-Implementierung und Matrix geprüft; Handover offen | Landing, Kampagnenübersicht, Profil, Agent-Skills-Anbindung |
-| 04 | Abenteuerverwaltung, Bücher und Charaktere | **IN_PROGRESS** | Agent 01+02 APPROVED; Campaign-/Character-Verträge | Guide, Campaign Create/Detail, Character-Flows und Review |
-| 05 | DM-Cockpit, GM-Ansicht und Docking | **IN_PROGRESS** | Agent 01+02 APPROVED; Map/Live Contracts | Cockpit, GM, Docking-/Panel-UI ohne Lifecycle-Verlust |
-| 06 | Player-Ansicht und gemeinsame Spielansicht | **IN_PROGRESS** | Agent 01+02 APPROVED; Map/Live Contracts | Player und Table, konsistente Live-/read-only Projektionen |
-| 07 | Keycloak-Theme | **IN_PROGRESS** | Design Tokens/Mockup 07; kein App-Code | Login-/Recovery-/Email-Theme ohne Auth-Flussänderung |
-| 08 | QA, Accessibility und Responsive | PLANNED | Agenten 01–07 REVIEW | Testmatrix, Regression, Responsive-/A11y-Prüfung, Gate-Bericht |
+| 04 | Abenteuerverwaltung, Bücher und Charaktere | **REVIEW** | Implementierung vorhanden; Journey-/Visual-QA offen | Guide, Campaign Create/Detail, Character-Flows und Review |
+| 05 | DM-Cockpit, GM-Ansicht und Docking | **REVIEW** | Implementierung vorhanden; Visual-/Live-QA offen | Cockpit, GM, Docking-/Panel-UI ohne Lifecycle-Verlust |
+| 06 | Player-Ansicht und gemeinsame Spielansicht | **REVIEW** | Implementierung vorhanden; authentifizierte Journey-QA offen | Player und Table, konsistente Live-/read-only Projektionen |
+| 07 | Keycloak-Theme | **REVIEW** | Validator grün; echter Keycloak-Renderlauf offen | Login-/Recovery-/Email-Theme ohne Auth-Flussänderung |
+| 08 | QA, Accessibility und Responsive | **REVIEW** | Agent-03-Befundbericht und Welle-3-Prüfung laufen | Testmatrix, Regression, Responsive-/A11y-Prüfung, Gate-Bericht |
 
 ## Agent 01 – Design System und gemeinsame Komponenten
 

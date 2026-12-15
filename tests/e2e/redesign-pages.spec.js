@@ -1,0 +1,65 @@
+import { expect, test } from '@playwright/test';
+
+const shell = '/src/main/resources/META-INF/resources/index.html';
+
+async function seedPlayer(page) {
+  await page.addInitScript(() => {
+    sessionStorage.setItem('player', JSON.stringify({ id: 1, username: 'DM', name: 'Dungeon Master', email: 'dm@example.test' }));
+  });
+}
+
+async function mockPageApis(page) {
+  await page.route('**/api/**', async route => {
+    const url = new URL(route.request().url());
+    let body = {};
+    if (url.pathname === '/api/campaign/player/1') body = [{ id: 7, name: 'Die Chronik', description: 'Eine Reise', isPublic: false, started: false }];
+    else if (url.pathname === '/api/campaign/public/all') body = [];
+    else if (url.pathname === '/api/campaign-player/player/1') body = [];
+    else if (url.pathname === '/api/player/id/1') body = { id: 1, username: 'DM', name: 'Dungeon Master', email: 'dm@example.test' };
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+  });
+}
+
+test('public landing exposes the semantic main and approved root assets', async ({ page, request }) => {
+  await page.goto(shell);
+  await expect(page.locator('main#lpMain')).toBeVisible();
+  await expect(page.locator('#lpHeroHeading')).toHaveCSS('font-family', /Cinzel|Georgia|serif/i);
+  for (const path of [
+    '/assets/dicekeeper/backgrounds/landing.webp',
+    '/llms.txt',
+    '/skills/dicekeeper-stories/SKILL.md'
+  ]) {
+    expect((await request.get(path)).ok()).toBe(true);
+  }
+});
+
+test('campaign and profile pages expose landmarks, token surfaces and keyboard navigation', async ({ page }) => {
+  await seedPlayer(page);
+  await mockPageApis(page);
+
+  await page.goto(`${shell}#/campaigns`);
+  await expect(page.locator('main[aria-labelledby="campaignsHeading"]')).toBeVisible();
+  const campaign = page.locator('.campaign').first();
+  await expect(campaign).toHaveAttribute('role', 'button');
+  await expect(campaign).toHaveAttribute('tabindex', '0');
+  await campaign.focus();
+  await campaign.press('Enter');
+  await expect(page).toHaveURL(/#\/campaign\/7$/);
+
+  await page.goto(`${shell}#/profile`);
+  await expect(page.locator('main[aria-labelledby="profileHeading"]')).toBeVisible();
+  await expect(page.locator('#pvStatus')).toHaveAttribute('role', 'status');
+  await expect(page.locator('#pvUsername')).not.toHaveCSS('border-radius', '999px');
+});
+
+test('redesign dashboard remains usable across the approved responsive matrix', async ({ page }) => {
+  await seedPlayer(page);
+  await mockPageApis(page);
+  for (const width of [320, 480, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${shell}#/campaigns`);
+    await expect(page.locator('main[aria-labelledby="campaignsHeading"]')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await expect(page.locator('.campaigns-quick')).toBeVisible();
+  }
+});

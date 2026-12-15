@@ -14,16 +14,16 @@ export default async function CharacterSelectView({ campaignId }) {
   document.body.classList.add('has-header');
 
   app.innerHTML = renderHeader() + `
-    <div class="character-select-page">
-      <div class="container"><div class="card">
+    <main class="character-select-page" aria-labelledby="csPageTitle">
+      <div class="container"><div class="card dk-panel dk-panel--parchment" style="background:var(--dk-surface-page);background-image:var(--dk-asset-parchment);background-size:cover;color:var(--dk-text-primary);">
         <div class="card-header" style="text-align:center;">
-          <h1 class="card-title">Select Your Character</h1>
-          <p class="card-subtitle">Choose a character to use in this campaign</p>
+          <h1 class="card-title dk-panel__title" id="csPageTitle">Charakter für die Kampagne wählen</h1>
+          <p class="card-subtitle">Wähle einen Charakter oder beginne eine neue Chronik.</p>
         </div>
-        <div id="csStatus" style="display:none"></div>
-        <div id="csContent"><div class="loading">Loading...</div></div>
+        <div id="csStatus" class="dk-status" role="status" aria-live="polite" style="display:none"></div>
+        <div id="csContent"><div class="loading dk-loader dk-loader--page" role="status">Kampagne und Charaktere werden geladen ...</div></div>
       </div></div>
-    </div>
+    </main>
   `;
   initHeader();
 
@@ -31,7 +31,7 @@ export default async function CharacterSelectView({ campaignId }) {
 
   function showStatus(msg, isError) {
     const el = document.getElementById('csStatus');
-    el.className = 'status-message ' + (isError ? 'error' : 'success');
+    el.className = 'status-message dk-status ' + (isError ? 'dk-status--danger error' : 'dk-status--success success');
     el.textContent = msg;
     el.style.display = 'block';
   }
@@ -53,21 +53,21 @@ export default async function CharacterSelectView({ campaignId }) {
     const content = document.getElementById('csContent');
     const charListHtml = characters.length > 0
       ? characters.map(c => `
-        <div class="character-item" data-id="${c.id}">
+        <button type="button" class="character-item dk-panel dk-panel--chapter" data-id="${c.id}" aria-pressed="false">
           <div class="character-item-name">${esc(c.name) || 'Unnamed'}</div>
           <div class="character-item-meta">${esc(c.characterClass?.name || 'No class')} • Level ${c.level || 1}</div>
-        </div>`).join('')
-      : '<div class="empty-message">You don\'t have any characters yet.</div>';
+        </button>`).join('')
+      : '<div class="empty-message dk-empty-state"><div class="dk-empty-state__copy"><h2>Noch keine Charaktere</h2><p>Erstelle deinen ersten Charakter für diese Kampagne.</p></div></div>';
 
     content.innerHTML = `
-      <div class="campaign-info-box"><div class="campaign-name">${esc(campaign.name)}</div><div class="campaign-dm">DM: ${esc(dmName)}</div></div>
-      <div class="section-title">Your Characters</div>
+      <section class="campaign-info-box dk-panel dk-panel--chapter" aria-labelledby="csCampaignTitle"><div class="campaign-name" id="csCampaignTitle">${esc(campaign.name)}</div><div class="campaign-dm">DM: ${esc(dmName)}</div></section>
+      <div class="section-title">Deine Charaktere</div>
       <div class="character-list" id="charList">${charListHtml}</div>
-      <div class="divider"><span>or</span></div>
-      <button class="create-new-btn" id="createNewBtn">+ Create New Character</button>
+      <div class="divider dk-divider dk-divider--ornate" aria-hidden="true"><span>oder</span></div>
+      <button type="button" class="create-new-btn dk-button dk-button--tertiary" id="createNewBtn">+ Neuen Charakter erstellen</button>
       <div class="actions">
-        <button class="btn btn-secondary" id="csCancelBtn">Cancel</button>
-        <button class="btn btn-primary" id="csSubmitBtn" disabled>Submit Character</button>
+        <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="csCancelBtn">Abbrechen</button>
+        <button type="button" class="btn btn-primary dk-button dk-button--primary" id="csSubmitBtn" disabled>Charakter einreichen</button>
       </div>
     `;
 
@@ -79,6 +79,7 @@ export default async function CharacterSelectView({ campaignId }) {
       if (!item) return;
       charList.querySelectorAll('.character-item').forEach(el => el.classList.remove('selected'));
       item.classList.add('selected');
+      charList.querySelectorAll('.character-item').forEach(el => el.setAttribute('aria-pressed', String(el === item)));
       selectedCharacterId = item.dataset.id;
       submitBtn.disabled = false;
     });
@@ -90,8 +91,8 @@ export default async function CharacterSelectView({ campaignId }) {
     document.getElementById('csCancelBtn').addEventListener('click', () => navigate('/campaigns'));
 
     submitBtn.addEventListener('click', async () => {
-      if (!selectedCharacterId) { showStatus('Please select a character.', true); return; }
-      submitBtn.disabled = true; submitBtn.textContent = 'Submitting...';
+      if (!selectedCharacterId) { showStatus('Bitte wähle einen Charakter.', true); return; }
+      submitBtn.disabled = true; submitBtn.textContent = 'Wird eingereicht ...';
       try {
         const res = await fetch(`/api/campaign-player/${campaignId}/${player.id}/submit-character`, {
           method: 'POST',
@@ -99,15 +100,15 @@ export default async function CharacterSelectView({ campaignId }) {
           body: JSON.stringify({ characterId: parseInt(selectedCharacterId) })
         });
         if (!res.ok) throw new Error(await res.text() || 'Failed');
-        showStatus('Character submitted for DM approval!', false);
+        showStatus('Charakter zur Prüfung durch den DM eingereicht.', false);
         setTimeout(() => navigate('/campaign/' + campaignId), 1500);
       } catch (err) {
-        showStatus('Error: ' + err.message, true);
-        submitBtn.disabled = false; submitBtn.textContent = 'Submit Character';
+        showStatus('Fehler: ' + err.message, true);
+        submitBtn.disabled = false; submitBtn.textContent = 'Charakter einreichen';
       }
     });
   } catch (err) {
-    showStatus('Error: ' + err.message, true);
+    showStatus('Fehler: ' + err.message, true);
   }
 
   return () => { destroyHeader(); };
