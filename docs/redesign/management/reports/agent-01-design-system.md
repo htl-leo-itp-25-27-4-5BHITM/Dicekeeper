@@ -34,9 +34,9 @@ Owner: Agent 01 / Master-Agent-Review
 
 - Q1 Shared UI: `APPROVED`.
 - Q3 Accessibility: vollständige Seiten-/Keycloak-Prüfung bleibt offen; Shared-UI-Verträge sind geprüft.
-- Q4 Responsive: Shared-UI-Matrix `APPROVED`; globale Seitenmatrix bleibt offen.
+- Q4 Responsive: Shared-UI-Matrix `APPROVED`; die geprüfte Seitenmatrix ist für die bereits umgesetzten Landing-/Dashboard-/Profilbereiche grün, globale Seiten-/Keycloak-Abnahme bleibt offen.
 - Paket-A-Originalarchiv und semantische SVG-Symbolsätze bleiben externe Abhängigkeiten.
 
 ## Nicht enthalten
 
-Keine View-, Router-, Header-, API-, Auth-, SSE-, Backend- oder Spiellogikänderung. Agent 02 ist nach diesem Handover im bestätigten Shell-Scope `IN_PROGRESS`; Agent 03 bleibt bis zur Agent-02-Abnahme gesperrt.
+Keine View-, Router-, Header-, API-, Auth-, SSE-, Backend- oder Spiellogikänderung. QA-Nachtrag: MapCrop/MapCanvas wurden ausschließlich um semantische, Tastatur-, Fokus- und Responsive-Verträge ergänzt; die Spiellogik blieb unverändert. Gesamtstand nach Nachtrag: 16 Testdateien/93 JavaScript-Tests und 12/12 Browser-E2E grün.

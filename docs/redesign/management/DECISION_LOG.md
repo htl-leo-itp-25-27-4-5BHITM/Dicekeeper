@@ -83,7 +83,7 @@
 
 - Datum: 2026-12-15
 - Entscheidung: Agent 01 wechselt nach Implementierung und Contract-Tests auf `REVIEW`; Agent 02 und Agent 03 bleiben bis `APPROVED` gesperrt.
-- Begründung: 79/79 Vitest-Tests, 1/1 Browser-Smoke und 12/12 Browser-E2E sind grün, aber manuelle Accessibility-/Responsive-/Visual-Gates fehlen noch.
+- Begründung: 93/93 Vitest-Tests, 1/1 Browser-Smoke und 12/12 Browser-E2E sind grün, aber manuelle Accessibility-/Responsive-/Visual-Gates fehlten zu diesem historischen Zeitpunkt noch.
 
 ## D-014 – Shared-UI-Gate und Agent-02-Freigabe
 
@@ -108,4 +108,16 @@
 - Datum: 2026-12-15
 - Entscheidung: Agent 02 ist nach bestandenem Shell-Gate `APPROVED`; Agent 03 wird für Landing, Campaign-Dashboard, Profil und Agent-Skills-Anbindung `IN_PROGRESS` freigegeben.
 - Begründung: Agent-03-Dateien sind disjunkt zu Shared UI/Shell und ihre Abhängigkeiten DS+SH sind erfüllt. Agent 04–07 bleiben bis zu ihren jeweiligen Verträgen gestaffelt.
+
+## D-018 – Gemeinsame Touchziel-Nachschärfung
+
+- Datum: 2026-12-15
+- Entscheidung: Header-, Notification-, Profile- und Landing-Controls erhalten mindestens 44 px sichtbare Touchfläche; bestehende IDs, Navigation und API-Verträge bleiben unverändert.
+- Begründung: Die sechsbreitige authentifizierte Seitenmatrix hat konkrete Untergrenzen gefunden. Die Korrektur ist rein semantisch/visuell und schließt keine Funktion ein.
+
+## D-019 – QA-Nachtrag für Map-/Crop-/Shared-UI-Verträge
+
+- Datum: 2026-12-15
+- Entscheidung: Die späten Accessibility- und Responsive-Funde werden innerhalb der Agent-01-Dateihoheit behoben und vor der erneuten Freigabe mit gezielten Tests sowie der Gesamtregression geprüft.
+- Ergebnis: Fokusfalle, Escape/Fokus-Rückgabe, Tastaturbedienung, semantische Canvas-Attribute, 44-px-Ziele, 320-px-Box-Sizing, Mascot-Alt-Fallback und Reduced-Motion-Toast-Regel sind umgesetzt; 93/93 JavaScript- und 12/12 Browser-Tests sind grün. Agent 01 und der bestätigte Agent-02-Scope bleiben `APPROVED`; Agent 03 bleibt `REVIEW`.
 

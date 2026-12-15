@@ -66,7 +66,7 @@ export function renderAgentSkillsSection(origin = currentOrigin()) {
             <div class="lp-agent-actions">
               <button type="button" class="lp-btn-primary" id="lpAgentCopy">Prompt kopieren</button>
               <a class="lp-btn-secondary" id="lpAgentDownload" href="${SKILL_PATH}" download="${SKILL_DOWNLOAD_NAME}">Skill herunterladen</a>
-              <a class="lp-agent-link" id="lpAgentLlms" href="${LLMS_TXT_PATH}" target="_blank" rel="noopener">llms.txt ansehen ↗</a>
+            <a class="lp-agent-link" id="lpAgentLlms" href="${LLMS_TXT_PATH}" target="_blank" rel="noopener" style="display:inline-flex;min-height:44px;align-items:center;">llms.txt ansehen ↗</a>
             </div>
             <p class="lp-agent-hint">Den heruntergeladenen Skill unter <code>.claude/skills/dicekeeper-stories/SKILL.md</code> speichern oder in deinem KI-Chat hochladen.</p>
           </div>

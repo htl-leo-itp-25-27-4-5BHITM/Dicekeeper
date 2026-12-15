@@ -231,7 +231,7 @@ export function renderTooltip(label, content, { position = 'top', id = '' } = {}
 }
 
 export function renderMascot({ src, alt = '', state = 'default', decorative = true, className = '' } = {}) {
-  const safeAlt = decorative ? '' : alt;
+  const safeAlt = decorative ? '' : (alt || 'Dicekeeper-Maskottchen');
   return `<img class="dk-mascot dk-mascot--${escapeHtml(state)} ${escapeHtml(className)}" src="${escapeHtml(src)}" alt="${escapeHtml(safeAlt)}"${decorative ? ' aria-hidden="true"' : ''} loading="lazy" decoding="async">`;
 }
 

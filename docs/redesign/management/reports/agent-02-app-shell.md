@@ -38,13 +38,13 @@
 
 ## Abhängigkeiten und Risiken
 
-- Agent-01-Dateien lagen beim historischen Handover im Working Tree; der Master-Agent hat Agent 01 inzwischen auf `APPROVED` gesetzt. Agent 02 ist zentral `IN_PROGRESS` und muss diesen Handover noch gegen den aktuellen Shell-/CSS-Stand prüfen.
+- Agent-01-Dateien lagen beim historischen Handover im Working Tree; der Master-Agent hat Agent 01 nach der QA-Nachprüfung auf `APPROVED` gesetzt. Agent 02 ist für den bestätigten Shell-Scope geprüft und `APPROVED`; spätere Map-/Crop-Fixes lagen außerhalb seiner Dateihoheit.
 - Der Working Tree enthält bereits zahlreiche unabhängige Änderungen. Es wurde nichts zurückgesetzt oder überschrieben.
 - Die Shell nutzt vorhandene Runtime-Assets und ändert keine API-, Authentifizierungs- oder Spiellogik.
 
 ## Übergabeentscheidung
 
-- Empfohlen: `APPROVED`
+- Entscheidung: `APPROVED`
 - Begründung: Shell, Navigation, Layout-Kontext und Lifecycle-Anpassungen sind implementiert und geprüft; globale Seiten-/Keycloak-QA bleibt ein separates späteres Gate.
 - Nächster Owner: Master-Agent / Agent 08 für formale Freigabe und visuelle Regression.
 - Rollback-/Recovery-Hinweis: nur die in diesem Bericht genannten Shell-Dateien prüfen; keine destruktiven Git-Befehle verwenden.

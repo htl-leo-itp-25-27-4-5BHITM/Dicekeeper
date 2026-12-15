@@ -30,13 +30,13 @@ Keine View-Implementierung, keine Änderung an API-/SSE-/Auth-/Backend-/Spiellog
 
 ## Abhängigkeit
 
-Agent 01 ist `APPROVED`; Agent 03 bleibt bis zur Agent-02-Abnahme gesperrt.
+Agent 01 ist nach der QA-Nachprüfung `APPROVED`; Agent 03 bleibt bis zu seinem eigenen Diff-/Journey-Review auf `REVIEW`.
 
 ## Review-Nachweis 2026-12-15
 
 - 10 Shell-Contract-Tests bestanden.
-- Vollständige JavaScript-Suite: 14 Testdateien/89 Tests bestanden.
+- Vollständige JavaScript-Suite: 16 Testdateien/93 Tests bestanden.
 - Browser-Suite: 12/12 bestanden; Smoke: 1/1 bestanden.
 - Authentifizierte Header-Matrix bei 320/480/768/1024/1440/1920 px ohne horizontales Überlaufen; Drawer öffnet, fokussiert den ersten Link und gibt Fokus an den Toggle zurück.
 - `getShellLayoutForPath('/campaign/:id/play')` ordnet Player korrekt dem Workspace-Kontext zu.
-- `APPROVED` erteilt: Shell-Scope ist geprüft; globale Seiten-/Keycloak-QA bleibt dem späteren QA-Gate vorbehalten.
+- `APPROVED` erteilt: Shell-Scope ist geprüft; die spätere Shared-UI-Nachprüfung ist grün, globale Seiten-/Keycloak-QA bleibt dem späteren QA-Gate vorbehalten.

@@ -55,5 +55,9 @@ Vor einer Freigabe nach `REVIEW` muss Agent 01 liefern:
 
 ## Review-Ergebnis 2026-12-15
 
-Agent 01 wurde nach erfolgreicher Prüfung durch den Master-Agent auf `APPROVED` gesetzt. Nachweise: 79/79 Vitest-Tests, 1/1 Browser-Smoke, 12/12 Browser-E2E, `node --check` für sieben Shared-JavaScript-Dateien, `git diff --check`, Responsive-Matrix 320/480/768/1024/1440/1920 ohne Überlauf, keine interaktiven Ziele unter 44 px und Reduced-Motion-Prüfung ohne laufende Animationen. Der zuvor gefundene 36-px-Compact-Button wurde auf das verbindliche 44-px-Touchziel korrigiert.
+Agent 01 wurde nach erfolgreicher Prüfung durch den Master-Agent auf `APPROVED` gesetzt. Nachweise: 93/93 Vitest-Tests, 1/1 Browser-Smoke, 12/12 Browser-E2E, `node --check` für die betroffenen Shared-JavaScript-Dateien, `git diff --check`, Responsive-Matrix 320/480/768/1024/1440/1920 ohne Überlauf, keine sichtbaren interaktiven Ziele unter 44 px und Reduced-Motion-Prüfung ohne laufende Animationen. Der zuvor gefundene 36-px-Compact-Button wurde auf das verbindliche 44-px-Touchziel korrigiert.
+
+## QA-Nachtrag 2026-12-15
+
+Die nachgelagerte QA-Prüfung hatte P1-Funde an MapCrop/MapCanvas gemeldet. Diese wurden innerhalb der Agent-01-Dateihoheit behoben: Dialog-Fokusfalle mit Escape und Fokus-Rückgabe, Tastaturbedienung für Crop/Map, semantische Canvas-Attribute, 44-px-Ziele für Crop-Aktionen/Slider, 320-px-Box-Sizing, dekorativer Mascot-Alt-Fallback und Reduced-Motion-Toast-Regel. Der gezielte Nachweis umfasst drei zusätzliche Tests; die Gesamtregression ist grün.
 

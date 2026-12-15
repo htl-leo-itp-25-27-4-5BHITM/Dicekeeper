@@ -16,37 +16,38 @@ export default async function LandingView() {
     <div class="lp">
 
       <!-- Navbar -->
-      <nav class="lp-nav">
+      <nav class="lp-nav" aria-label="Öffentliche Navigation">
         <div class="lp-nav-inner">
-          <div class="lp-nav-brand">
+          <a class="lp-nav-brand" href="#/" aria-label="Dicekeeper Startseite" style="min-width:44px;min-height:44px;display:inline-flex;align-items:center;">
             <svg viewBox="0 0 100 100" class="lp-nav-dice">
               <polygon points="50,2 95,27 95,73 50,98 5,73 5,27" fill="none" stroke="rgba(var(--primary-rgb),0.6)" stroke-width="2.5"/>
               <text x="50" y="58" text-anchor="middle" fill="rgba(var(--primary-rgb),0.9)" font-size="26" font-weight="700" font-family="system-ui">20</text>
             </svg>
             <span>Dicekeeper</span>
-          </div>
+          </a>
           <div class="lp-nav-right">
-            <button class="lp-a11y-toggle" id="lpThemeToggle" title="Barrierefreie Farben">
+            <button type="button" class="lp-a11y-toggle" id="lpThemeToggle" title="Barrierefreie Farben" aria-label="Barrierefreie Farben umschalten" aria-pressed="false" style="min-width:44px;min-height:44px;">
               <span class="lp-a11y-icon">👁</span>
               <span class="lp-a11y-label">Barrierefreie Farben</span>
             </button>
-            <button class="lp-nav-guide" id="lpNavGuide">Getting Started</button>
+            <button type="button" class="lp-nav-guide" id="lpNavGuide" style="min-height:44px;">Abenteuerbuch</button>
             <a class="lp-nav-guide lp-nav-agent" id="lpNavAgent" href="#agent-skills">KI-Skills</a>
-            <button class="lp-nav-login" id="lpNavLogin">Anmelden</button>
+            <button type="button" class="lp-nav-login" id="lpNavLogin" style="min-height:44px;">Anmelden</button>
           </div>
         </div>
       </nav>
 
       <!-- Hero – full viewport -->
-      <section class="lp-hero">
-        <div class="lp-hero-bg"></div>
+      <section class="lp-hero" aria-labelledby="lpHeroHeading">
+        <div class="lp-hero-bg" style="background-image: linear-gradient(180deg, rgba(56,35,25,0.12), rgba(56,35,25,0.68)), url('/assets/dicekeeper/backgrounds/landing.webp');"></div>
         <div class="lp-hero-content">
-          <h1>Dein digitaler<br>Spieltisch</h1>
+          <p class="dk-eyebrow">The Living Chronicle</p>
+          <h1 id="lpHeroHeading">Deine Welt für<br>Pen-&amp;-Paper-Abenteuer</h1>
           <div class="lp-hero-line animated-line" aria-hidden="true"></div>
           <p>Pen&nbsp;&&nbsp;Paper Abenteuer online erleben. Kampagnen leiten, Helden erschaffen, gemeinsam w\u00fcrfeln\u00a0\u2013 alles an einem Ort.</p>
           <div class="lp-hero-actions">
-            <button class="lp-btn-primary" id="lpHeroCta">Kostenlos starten</button>
-            <button class="lp-btn-secondary" id="lpHeroGuide">User Guide</button>
+            <button type="button" class="lp-btn-primary" id="lpHeroCta">Dein Abenteuer beginnen</button>
+            <button type="button" class="lp-btn-secondary" id="lpHeroGuide">Mehr erfahren</button>
           </div>
         </div>
         <div class="lp-hero-scroll">
@@ -55,28 +56,28 @@ export default async function LandingView() {
       </section>
 
       <!-- Features -->
-      <section class="lp-section lp-features-section">
+      <section class="lp-section lp-features-section" aria-labelledby="lpFeaturesHeading">
         <div class="lp-container">
-          <h2 class="lp-heading">Alles was du brauchst</h2>
+          <h2 class="lp-heading" id="lpFeaturesHeading">Alles für deine Chronik</h2>
           <p class="lp-subheading">Vier Werkzeuge, ein Spieltisch.</p>
           <div class="lp-features">
             <div class="lp-feature-card">
-              <div class="lp-feature-icon">\u2694\uFE0F</div>
+            <div class="lp-feature-icon" aria-hidden="true">\u2694\uFE0F</div>
               <h3>Kampagnen</h3>
               <p>Erstelle Welten, lade Spieler ein und steuere den gesamten Spielverlauf als Spielleiter.</p>
             </div>
             <div class="lp-feature-card">
-              <div class="lp-feature-icon">\uD83E\uDDD9</div>
+            <div class="lp-feature-icon" aria-hidden="true">\uD83E\uDDD9</div>
               <h3>Charaktere</h3>
               <p>Klasse, Hintergrund, F\u00e4higkeiten \u2013 baue deinen Helden Schritt f\u00fcr Schritt zusammen.</p>
             </div>
             <div class="lp-feature-card">
-              <div class="lp-feature-icon">\uD83D\uDDFA\uFE0F</div>
+            <div class="lp-feature-icon" aria-hidden="true">\uD83D\uDDFA\uFE0F</div>
               <h3>Karten & Tokens</h3>
               <p>Lade Battlemap hoch, platziere Tokens und bewege sie live f\u00fcr alle Spieler sichtbar.</p>
             </div>
             <div class="lp-feature-card">
-              <div class="lp-feature-icon">\uD83C\uDFB2</div>
+            <div class="lp-feature-icon" aria-hidden="true">\uD83C\uDFB2</div>
               <h3>W\u00fcrfeln & K\u00e4mpfen</h3>
               <p>W\u00fcrfelproben, Initiative und Kampfrunden\u00a0\u2013 direkt am digitalen Tisch.</p>
             </div>
@@ -85,9 +86,9 @@ export default async function LandingView() {
       </section>
 
       <!-- How it works -->
-      <section class="lp-section lp-steps-section">
+      <section class="lp-section lp-steps-section" aria-labelledby="lpStepsHeading">
         <div class="lp-container">
-          <h2 class="lp-heading">So funktioniert\u2019s</h2>
+          <h2 class="lp-heading" id="lpStepsHeading">So funktioniert\u2019s</h2>
           <div class="lp-steps">
             <div class="lp-step">
             <div class="lp-step-num">1</div>
@@ -125,8 +126,8 @@ ${renderAgentSkillsSection()}
           <h2>Bereit f\u00fcr dein n\u00e4chstes Abenteuer?</h2>
           <p>Erstelle deinen Account in Sekunden und starte deine erste Kampagne.</p>
           <div class="lp-cta-actions">
-            <button class="lp-btn-primary" id="lpBottomCta">Jetzt loslegen</button>
-            <button class="lp-btn-secondary" id="lpBottomGuide">How It Works</button>
+            <button type="button" class="lp-btn-primary" id="lpBottomCta">Jetzt loslegen</button>
+            <button type="button" class="lp-btn-secondary" id="lpBottomGuide">Mehr erfahren</button>
           </div>
         </div>
       </section>

@@ -1,9 +1,10 @@
 export function showMapCropModal(imageFile) {
   return new Promise((resolve, reject) => {
+    const restoreFocus = document.activeElement;
     const reader = new FileReader();
     reader.onload = (e) => {
       const img = new Image();
-      img.onload = () => openCropUI(img, resolve, reject);
+      img.onload = () => openCropUI(img, resolve, reject, restoreFocus);
       img.src = e.target.result;
     };
     reader.onerror = () => reject(new Error('Failed to read file'));
@@ -11,7 +12,7 @@ export function showMapCropModal(imageFile) {
   });
 }
 
-function openCropUI(img, resolve, reject) {
+function openCropUI(img, resolve, reject, restoreFocus) {
   const overlay = document.createElement('div');
   overlay.className = 'map-crop-overlay';
 
@@ -23,7 +24,7 @@ function openCropUI(img, resolve, reject) {
       </div>
 
       <div class="map-crop-canvas-wrap">
-        <canvas class="map-crop-canvas" id="mcCanvas"></canvas>
+        <canvas class="map-crop-canvas" id="mcCanvas" tabindex="0" role="application" aria-label="Interaktiver Karten-Zuschneidebereich" aria-describedby="map-crop-description" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight + -"></canvas>
       </div>
 
       <div class="map-crop-controls">
@@ -36,7 +37,7 @@ function openCropUI(img, resolve, reject) {
         </div>
         <label class="map-crop-size-label" for="mcSizeSlider">
           Größe
-          <input type="range" id="mcSizeSlider" min="5" max="100" value="80">
+          <input type="range" id="mcSizeSlider" min="5" max="100" value="80" aria-label="Größe des Zuschnitts">
         </label>
       </div>
 
@@ -77,6 +78,44 @@ function openCropUI(img, resolve, reject) {
   let resizeDir = null;
   let dragStart = {};
   let userMoved = false;
+  let closed = false;
+
+  const focusableElements = () => [...overlay.querySelectorAll('button, input, [tabindex]:not([tabindex="-1"])')]
+    .filter(element => !element.disabled && element.getAttribute('aria-hidden') !== 'true');
+  const restoreOpenerFocus = () => {
+    if (restoreFocus?.isConnected && typeof restoreFocus.focus === 'function') restoreFocus.focus();
+  };
+  const removeOverlay = () => {
+    if (closed) return;
+    closed = true;
+    overlay.removeEventListener('keydown', onDialogKeydown);
+    overlay.remove();
+    restoreOpenerFocus();
+  };
+  const cancel = () => {
+    removeOverlay();
+    reject(new Error('Cancelled'));
+  };
+  const onDialogKeydown = event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      cancel();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusables = focusableElements();
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+  overlay.addEventListener('keydown', onDialogKeydown);
 
   const slider = overlay.querySelector('#mcSizeSlider');
 
@@ -220,6 +259,20 @@ function openCropUI(img, resolve, reject) {
     }
   });
 
+  canvas.addEventListener('keydown', event => {
+    const step = event.shiftKey ? 50 : 10;
+    if (event.key === 'ArrowLeft') { cropX -= step; event.preventDefault(); }
+    else if (event.key === 'ArrowRight') { cropX += step; event.preventDefault(); }
+    else if (event.key === 'ArrowUp') { cropY -= step; event.preventDefault(); }
+    else if (event.key === 'ArrowDown') { cropY += step; event.preventDefault(); }
+    else if (event.key === '+' || event.key === '=') { slider.value = Math.min(100, Number(slider.value) + 5); updateCropFromSlider(); event.preventDefault(); return; }
+    else if (event.key === '-' || event.key === '_') { slider.value = Math.max(5, Number(slider.value) - 5); updateCropFromSlider(); event.preventDefault(); return; }
+    else return;
+    userMoved = true;
+    clamp();
+    draw();
+  });
+
   window.addEventListener('mousemove', e => {
     const { mx, my } = getMousePos(e);
 
@@ -280,7 +333,7 @@ function openCropUI(img, resolve, reject) {
 
   window.addEventListener('mouseup', () => { dragging = false; resizing = false; });
 
-  overlay.querySelector('#mcCancel').onclick = () => { overlay.remove(); reject(new Error('Cancelled')); };
+  overlay.querySelector('#mcCancel').onclick = cancel;
   overlay.querySelector('#mcConfirm').onclick = () => {
     const srcX = Math.floor(cropX / scale);
     const srcY = Math.floor(cropY / scale);
@@ -294,7 +347,7 @@ function openCropUI(img, resolve, reject) {
     const outCtx = outCanvas.getContext('2d');
     outCtx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, srcW, srcH);
 
-    outCanvas.toBlob(blob => { overlay.remove(); resolve(blob); }, 'image/png', 0.92);
+    outCanvas.toBlob(blob => { removeOverlay(); resolve(blob); }, 'image/png', 0.92);
   };
 
   function draw() {

@@ -125,6 +125,12 @@ export function createMapCanvas(container, opts = {}) {
 
   const canvas = document.createElement('canvas');
   canvas.className = 'map-interactive-canvas';
+  canvas.tabIndex = 0;
+  canvas.setAttribute('role', 'application');
+  canvas.setAttribute('aria-label', readOnly
+    ? 'Karte, schreibgeschützte Ansicht. Mit den Pfeiltasten verschieben, mit Plus und Minus zoomen.'
+    : 'Interaktive Karte. Mit den Pfeiltasten verschieben, mit Plus und Minus zoomen.');
+  canvas.setAttribute('aria-keyshortcuts', 'ArrowUp ArrowDown ArrowLeft ArrowRight + -');
   wrap.appendChild(canvas);
 
   container.innerHTML = '';
@@ -894,6 +900,19 @@ export function createMapCanvas(container, opts = {}) {
     zoom = Math.max(0.5, Math.min(5, zoom + delta));
     draw();
   }, { passive: false });
+
+  canvas.addEventListener('keydown', event => {
+    const step = event.shiftKey ? 48 : 24;
+    if (event.key === 'ArrowLeft') panX -= step;
+    else if (event.key === 'ArrowRight') panX += step;
+    else if (event.key === 'ArrowUp') panY -= step;
+    else if (event.key === 'ArrowDown') panY += step;
+    else if (event.key === '+' || event.key === '=') zoom = Math.min(5, zoom + 0.1);
+    else if (event.key === '-' || event.key === '_') zoom = Math.max(0.5, zoom - 0.1);
+    else return;
+    event.preventDefault();
+    draw();
+  });
 
   // MOUSE events
   canvas.addEventListener('mousedown', (e) => {

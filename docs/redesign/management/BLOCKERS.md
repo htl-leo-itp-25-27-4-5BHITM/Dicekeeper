@@ -12,7 +12,8 @@
 | B-06 | READY | Historische Breakpoints und GM/Table-Mobile-IA mussten gegen freigegebene Richtlinien vereinheitlicht werden | 02, 05, 06, 08 | DESIGN_TOKENS/RESPONSIVE_GUIDELINES als verbindliche Matrix verwenden |
 | B-07 | READY | `index.html` blockierte Browser-Zoom mit `maximum-scale=1.0, user-scalable=no` | 02, 08 | Shell-Patch entfernt die Einschränkung; QA muss Reflow prüfen |
 | B-08 | READY | Komponenten-/View-Duplikation und globale `style.css` erhöhten Konfliktrisiko | 01–06 | Agent 01 finaler CSS-Owner; Shell-Anteil und Übergaberegel geprüft, finale Agent-02-Abnahme offen |
-| B-09 | READY | Vitest konnte im vorhandenen `node_modules` nicht starten: `.bin/vitest` war nicht ausführbar und die optionale Rolldown-Native-Bindung fehlte | 01, 02, 08 | optionale Abhängigkeiten kontrolliert installiert; npm-Testskripte verwenden direkte Node-Einstiege; 79/79 Unit-Tests grün |
+| B-09 | READY | Vitest konnte im vorhandenen `node_modules` nicht starten: `.bin/vitest` war nicht ausführbar und die optionale Rolldown-Native-Bindung fehlte | 01, 02, 08 | optionale Abhängigkeiten kontrolliert installiert; npm-Testskripte verwenden direkte Node-Einstiege; 93/93 Unit-Tests grün |
+| B-10 | READY | Späte QA-Funde an MapCrop/MapCanvas, Touch-Zielen, 320-px-Reflow, Mascot-Alttext und Reduced Motion | 01, 08 | Fokusfalle/Escape/Fokus-Rückgabe, Tastaturbedienung, semantische Canvas-Attribute, Touch-Mindestgrößen, Box-Sizing, Alt-Fallback und Reduced-Motion-Regel ergänzt; 3 gezielte Tests plus Gesamtregression grün |
 
 ## Keine Blocker
 
@@ -23,7 +24,7 @@
 
 ## Review-Hinweis
 
-Agent 01 steht nach Implementierung und Contract-Tests auf `APPROVED`. 79/79 Vitest-Tests, 1/1 Browser-Smoke, 12/12 Browser-E2E und die responsive Galerie-Matrix sind erfolgreich. B-08 bleibt bis zur Shell-Integration aktiv.
+Agent 01 steht nach der QA-Nachprüfung auf `APPROVED`. 93/93 Vitest-Tests, 1/1 Browser-Smoke, 12/12 Browser-E2E, Syntaxprüfungen und die responsive Matrix sind erfolgreich. B-08 ist für den bestätigten Shell-Scope aufgelöst; B-02 und B-05 bleiben als dokumentierte Asset-Einschränkungen bestehen.
 
 ## Umgang
 

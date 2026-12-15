@@ -15,12 +15,12 @@ export default async function CampaignsView() {
 
   app.innerHTML = renderHeader() + `
     <div class="campaigns-page">
-      <div class="container">
-        <h1>Deine Kampagne</h1>
-        <div id="status" style="color:#98a2b3;text-align:center;margin-bottom:16px;font-size:0.9rem;"></div>
-        <div class="top-bar">
-          <button id="newBtn" class="add-btn" title="Neue Kampagne erstellen">+</button>
-          <button id="backLogin" class="logout-btn">Logout</button>
+      <div class="container dk-panel dk-panel--parchment">
+        <h1 class="dk-panel__title" style="color:var(--dk-text-primary);">Deine Abenteuer</h1>
+        <div id="status" role="status" aria-live="polite" style="margin-bottom:16px;font-size:0.9rem;"></div>
+        <div class="top-bar dk-panel__actions">
+          <button type="button" id="newBtn" class="add-btn dk-button dk-button--primary" title="Neue Kampagne erstellen" aria-label="Neue Kampagne erstellen">+</button>
+          <button type="button" id="backLogin" class="logout-btn dk-button dk-button--ghost">Abmelden</button>
         </div>
         <div id="myCampaignsList"></div>
         <div class="divider"><span>Öffentlich</span></div>
@@ -42,7 +42,7 @@ export default async function CampaignsView() {
 
   function createCampaignCard(campaign, campaignPlayerData = null, isDM = false) {
     const card = document.createElement('div');
-    card.className = 'campaign';
+    card.className = 'campaign dk-panel dk-panel--chapter';
 
     const infoDiv = document.createElement('div');
     infoDiv.className = 'campaign-info';
@@ -155,7 +155,7 @@ export default async function CampaignsView() {
 
       myCampaignsListEl.innerHTML = '';
       if (allMyCampaigns.length === 0) {
-        myCampaignsListEl.innerHTML = '<div class="empty">Noch keine Kampagnen.</div>';
+        myCampaignsListEl.innerHTML = '<div class="empty dk-empty-state"><div class="dk-empty-state__copy"><h2>Noch keine Kampagnen</h2><p>Beginne eine neue Chronik oder tritt einer öffentlichen Kampagne bei.</p></div></div>';
       } else {
         for (const c of allMyCampaigns) {
           const cpd = joinedCampaignMap.get(c.id) || null;
@@ -166,7 +166,7 @@ export default async function CampaignsView() {
       const filteredPublic = publicCampaigns.filter(c => !myCampaignIds.has(c.id));
       publicGamesListEl.innerHTML = '';
       if (filteredPublic.length === 0) {
-        publicGamesListEl.innerHTML = '<div class="empty">Keine öffentlichen Kampagnen verfügbar.</div>';
+        publicGamesListEl.innerHTML = '<div class="empty dk-empty-state"><div class="dk-empty-state__copy"><h2>Keine öffentlichen Kampagnen</h2><p>Öffentliche Abenteuer erscheinen hier, sobald sie verfügbar sind.</p></div></div>';
       } else {
         for (const c of filteredPublic) {
           publicGamesListEl.appendChild(createCampaignCard(c));
