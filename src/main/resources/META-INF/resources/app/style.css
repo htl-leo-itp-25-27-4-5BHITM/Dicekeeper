@@ -4260,3 +4260,142 @@ body.landing-page .lp-hero-bg {
 @media (prefers-reduced-motion: reduce) {
   .profile-avatar__overlay { transition: none; }
 }
+
+/* Welle-3 visual convergence: keep legacy view markup functional while the
+   approved medieval token system remains the final visual authority. */
+.campaign-create-page,
+.campaign-detail-page,
+.character-select-page,
+.character-review-page,
+.cockpit-page {
+  min-height: calc(100vh - var(--dk-header-height, 4.75rem));
+  box-sizing: border-box;
+  color: var(--dk-text-primary);
+  background-color: var(--dk-color-dark-leather);
+  background-image: linear-gradient(rgba(38, 22, 14, 0.3), rgba(38, 22, 14, 0.42)), var(--dk-asset-wood);
+  background-size: cover;
+  font-family: var(--dk-font-body);
+}
+.campaign-create-page .container,
+.campaign-detail-page .container,
+.character-select-page .container,
+.character-review-page .container,
+.cockpit-page .ck-card,
+.cockpit-page .ck-hero {
+  border: 2px solid var(--dk-color-antique-brass);
+  border-radius: var(--dk-radius-panel);
+  background-color: var(--dk-surface-page);
+  background-image: var(--dk-asset-parchment);
+  background-size: cover;
+  color: var(--dk-text-primary);
+  box-shadow: var(--dk-shadow-panel);
+}
+.campaign-create-page .card,
+.campaign-detail-page .card,
+.character-select-page .card,
+.character-review-page .card {
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+.campaign-create-page .dk-panel__title,
+.campaign-detail-page .dk-panel__title,
+.character-select-page .dk-panel__title,
+.character-review-page .dk-panel__title,
+.cockpit-page h1,
+.cockpit-page h2,
+.cockpit-page h3 {
+  color: var(--dk-text-primary);
+  font-family: var(--dk-font-heading);
+}
+.campaign-create-page .dk-field__control,
+.campaign-detail-page .dk-field__control,
+.character-select-page .dk-field__control,
+.character-review-page .dk-field__control,
+.cockpit-page .dk-field__control {
+  min-height: var(--dk-control-height);
+  border: 1px solid var(--dk-color-antique-brass);
+  border-radius: var(--dk-radius-control);
+  background: var(--dk-surface-panel);
+  color: var(--dk-text-primary);
+  font: inherit;
+}
+.campaign-create-page .dk-button,
+.campaign-detail-page .dk-button,
+.character-select-page .dk-button,
+.character-review-page .dk-button,
+.cockpit-page .dk-button { min-height: var(--dk-touch-target); }
+.campaign-create-page .step.active,
+.campaign-detail-page .campaign-info-box,
+.character-select-page .campaign-info-box,
+.character-review-page .player-info,
+.character-review-page .dk-panel--chapter,
+.cockpit-page .ck-player-item,
+.cockpit-page .ck-map-box {
+  border-color: var(--dk-color-antique-brass);
+  background-color: var(--dk-surface-chapter);
+  background-image: var(--dk-asset-parchment-aged);
+  color: var(--dk-text-primary);
+}
+.gm-page,
+.dk-game-view--player,
+.dk-game-view--table,
+body.table-view-active {
+  color: var(--dk-text-on-dark);
+  background-color: var(--dk-color-dark-leather);
+  background-image: linear-gradient(rgba(38, 22, 14, 0.34), rgba(38, 22, 14, 0.52)), var(--dk-asset-wood);
+  background-size: cover;
+  font-family: var(--dk-font-body);
+}
+.gm-page .glass,
+.gm-page .dk-panel,
+.dk-game-view--player .dk-panel,
+.dk-game-view--table .dk-panel,
+.table-view .table-sidebar,
+.table-view .table-map-container {
+  border-color: var(--dk-color-antique-brass);
+  background-color: var(--dk-color-dark-leather);
+  background-image: var(--dk-asset-dark-wood);
+  color: var(--dk-text-on-dark);
+  box-shadow: var(--dk-shadow-panel);
+}
+.gm-page .dk-panel__title,
+.dk-game-view--player h2,
+.dk-game-view--player h3,
+.dk-game-view--table h2,
+.dk-game-view--table h3,
+.table-view .table-sidebar-title {
+  color: var(--dk-color-light-parchment);
+  font-family: var(--dk-font-heading);
+}
+.gm-page .dk-button,
+.dk-game-view--player .dk-button,
+.dk-game-view--table .dk-button,
+.table-view .dk-button { min-height: var(--dk-touch-target); }
+.gm-page input,
+.gm-page select,
+.gm-page textarea,
+.dk-game-view--player input,
+.dk-game-view--player textarea {
+  border-color: var(--dk-color-antique-brass);
+  border-radius: var(--dk-radius-control);
+  background: rgba(36, 22, 15, 0.72);
+  color: var(--dk-text-on-dark);
+}
+.gm-page :focus-visible,
+.dk-game-view--player :focus-visible,
+.dk-game-view--table :focus-visible { outline: var(--dk-focus-ring); outline-offset: 3px; }
+
+@media (max-width: 479px) {
+  .campaign-create-page,
+  .campaign-detail-page,
+  .character-select-page,
+  .character-review-page,
+  .cockpit-page { padding-inline: var(--dk-space-3); }
+  .campaign-create-page .container,
+  .campaign-detail-page .container,
+  .character-select-page .container,
+  .character-review-page .container { padding: var(--dk-panel-padding-compact); }
+}
