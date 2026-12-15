@@ -7,11 +7,73 @@ import {
   getPlayer
 } from '../services/auth.js';
 import { esc, playerLoginName, renderAvatarPicture, timeAgo } from '../services/utils.js';
-import { navigate } from '../router.js';
+import { getCurrentPath, navigate } from '../router.js';
 import { getTheme, toggleTheme } from '../services/theme.js';
 
 let pollInterval = null;
 let stopAuthSubscription = null;
+let headerTeardown = null;
+
+const SHELL_LAYOUTS = Object.freeze({
+  PUBLIC: 'public',
+  APPLICATION: 'application',
+  WORKSPACE: 'workspace',
+  SHARED_DISPLAY: 'shared-display'
+});
+
+export function getShellLayoutForPath(path = getCurrentPath()) {
+  const pathname = String(path).split('?')[0] || '/';
+  if (pathname === '/campaign' || pathname.endsWith('/gm') || pathname.endsWith('/cockpit')) {
+    return SHELL_LAYOUTS.WORKSPACE;
+  }
+  if (pathname.endsWith('/table')) return SHELL_LAYOUTS.SHARED_DISPLAY;
+  if (pathname === '/' || pathname === '/login') return SHELL_LAYOUTS.PUBLIC;
+  return SHELL_LAYOUTS.APPLICATION;
+}
+
+function setShellLayout(layout = SHELL_LAYOUTS.APPLICATION) {
+  const body = document.body;
+  const safeLayout = Object.values(SHELL_LAYOUTS).includes(layout)
+    ? layout
+    : SHELL_LAYOUTS.APPLICATION;
+  body.classList.add('app-shell-active', `shell-layout-${safeLayout}`);
+  body.dataset.shellLayout = safeLayout;
+  return safeLayout;
+}
+
+function markMainContent() {
+  const app = document.getElementById('app');
+  if (!app) return null;
+  const content = [...app.children].find(node =>
+    !node.matches('.skip-link, .app-header, .app-nav-overlay, .notification-overlay, .notification-sidebar')
+  );
+  if (!content) return null;
+  if (!content.id) content.id = 'app-content';
+  content.classList.add('app-shell__content');
+  if (!content.hasAttribute('tabindex')) content.setAttribute('tabindex', '-1');
+  return content;
+}
+
+/**
+ * Shared frame for new views. Existing views may continue to own their
+ * feature-specific markup while using the same shell variant and heading
+ * contract.
+ */
+export function renderShellFrame({
+  content = '',
+  variant = SHELL_LAYOUTS.APPLICATION,
+  eyebrow = '',
+  title = '',
+  breadcrumbs = ''
+} = {}) {
+  const safeVariant = Object.values(SHELL_LAYOUTS).includes(variant)
+    ? variant
+    : SHELL_LAYOUTS.APPLICATION;
+  const heading = eyebrow || title || breadcrumbs
+    ? `<header class="app-shell__heading">${eyebrow ? `<p class="app-shell__eyebrow">${esc(eyebrow)}</p>` : ''}${title ? `<h1>${esc(title)}</h1>` : ''}${breadcrumbs ? `<nav class="app-shell__breadcrumbs" aria-label="Brotkrümel">${breadcrumbs}</nav>` : ''}</header>`
+    : '';
+  return `<main class="app-shell app-shell--${safeVariant}" data-layout="${safeVariant}">${heading}${content}</main>`;
+}
 
 function getNotificationIcon(type) {
   switch (type) {
@@ -26,21 +88,31 @@ export function renderHeader() {
   const player = getPlayer();
   if (!player) return '';
   const loginName = playerLoginName(player, 'User');
+  const currentPath = getCurrentPath().split('?')[0] || '/';
+  const isActive = matcher => matcher(currentPath);
 
   return `
-    <header class="app-header">
+    <a class="skip-link" href="#app-content">Zum Inhalt springen</a>
+    <header class="app-header" data-shell-header>
       <div class="header-left">
-        <a href="#/campaigns" class="header-logo">🎲 Dicekeeper</a>
+        <button type="button" class="app-nav-toggle" id="appNavToggle" aria-controls="appNav" aria-expanded="false" aria-label="Hauptnavigation öffnen">☰</button>
+        <a href="#/campaigns" class="header-logo" aria-label="Dicekeeper – Kampagnen"><img class="header-logo-crest" src="/assets/dicekeeper/heraldry/dragon-crest-red.webp" alt="" aria-hidden="true" width="36" height="36" decoding="async"><span aria-hidden="true">🎲</span> Dicekeeper</a>
       </div>
+      <nav class="app-nav" id="appNav" aria-label="Hauptnavigation">
+        <a class="app-nav-link${isActive(path => path === '/campaigns' || path.startsWith('/campaign/')) ? ' is-active' : ''}" href="#/campaigns"${isActive(path => path === '/campaigns' || path.startsWith('/campaign/')) ? ' aria-current="page"' : ''}>Kampagnen</a>
+        <a class="app-nav-link${isActive(path => path === '/guide') ? ' is-active' : ''}" href="#/guide"${isActive(path => path === '/guide') ? ' aria-current="page"' : ''}>Abenteuerbuch</a>
+        <a class="app-nav-link${isActive(path => path === '/profile') ? ' is-active' : ''}" href="#/profile"${isActive(path => path === '/profile') ? ' aria-current="page"' : ''}>Profil</a>
+      </nav>
+      <div class="app-nav-overlay" id="appNavOverlay" hidden></div>
       <div class="header-right">
-        <button class="header-a11y-btn${getTheme() === 'accessible' ? ' active' : ''}" id="headerThemeToggle" title="Barrierefreie Farben" aria-pressed="${getTheme() === 'accessible'}">
+        <button type="button" class="header-a11y-btn${getTheme() === 'accessible' ? ' active' : ''}" id="headerThemeToggle" title="Barrierefreie Farben" aria-label="Barrierefreie Farben umschalten" aria-pressed="${getTheme() === 'accessible'}">
           <span class="header-a11y-icon">👁</span>
         </button>
-        <button class="notification-btn" id="notificationBtn" title="Notifications">
+        <button type="button" class="notification-btn" id="notificationBtn" title="Notifications" aria-label="Benachrichtigungen öffnen" aria-controls="notificationSidebar" aria-expanded="false">
           🔔
           <span class="notification-badge hidden" id="notificationBadge">0</span>
         </button>
-        <div class="user-profile" id="userProfile">
+        <div class="user-profile" id="userProfile" role="button" tabindex="0" aria-label="Profil von ${esc(loginName)} öffnen">
           <div class="user-avatar" id="userAvatar">
             ${player.profilePicture
               ? renderAvatarPicture(player.profilePicture, { cssSize: 40, alt: 'Avatar', loading: 'eager' })
@@ -50,11 +122,11 @@ export function renderHeader() {
         </div>
       </div>
     </header>
-    <div class="notification-overlay" id="notificationOverlay"></div>
-    <aside class="notification-sidebar" id="notificationSidebar">
+    <div class="notification-overlay" id="notificationOverlay" hidden></div>
+    <aside class="notification-sidebar" id="notificationSidebar" aria-label="Benachrichtigungen" aria-hidden="true">
       <div class="notification-sidebar-header">
         <span class="notification-sidebar-title">Notifications</span>
-        <button class="notification-close-btn" id="notificationCloseBtn">×</button>
+        <button type="button" class="notification-close-btn" id="notificationCloseBtn" aria-label="Benachrichtigungen schließen">×</button>
       </div>
       <div class="notification-actions">
         <button class="mark-all-read-btn" id="markAllReadBtn">Mark all as read</button>
@@ -71,6 +143,14 @@ export function initHeader() {
   const player = getPlayer();
   if (!player) return;
 
+  setShellLayout(getShellLayoutForPath());
+  const mainContent = markMainContent();
+  const cleanup = [];
+  const listen = (target, type, handler, options) => {
+    target?.addEventListener(type, handler, options);
+    cleanup.push(() => target?.removeEventListener(type, handler, options));
+  };
+
   const notificationBtn = document.getElementById('notificationBtn');
   const notificationBadge = document.getElementById('notificationBadge');
   const notificationSidebar = document.getElementById('notificationSidebar');
@@ -85,28 +165,82 @@ export function initHeader() {
   function openSidebar() {
     notificationSidebar.classList.add('open');
     notificationOverlay.classList.add('open');
+    notificationOverlay.hidden = false;
+    notificationBtn.setAttribute('aria-expanded', 'true');
+    notificationSidebar.setAttribute('aria-hidden', 'false');
     loadNotifications();
   }
 
   function closeSidebar() {
     notificationSidebar.classList.remove('open');
     notificationOverlay.classList.remove('open');
+    notificationOverlay.hidden = true;
+    notificationBtn.setAttribute('aria-expanded', 'false');
+    notificationSidebar.setAttribute('aria-hidden', 'true');
   }
 
-  notificationBtn.addEventListener('click', openSidebar);
-  notificationCloseBtn.addEventListener('click', closeSidebar);
-  notificationOverlay.addEventListener('click', closeSidebar);
+  listen(notificationBtn, 'click', openSidebar);
+  listen(notificationCloseBtn, 'click', closeSidebar);
+  listen(notificationOverlay, 'click', closeSidebar);
 
   if (userProfile) {
-    userProfile.addEventListener('click', () => navigate('/profile'));
+    const openProfile = () => navigate('/profile');
+    listen(userProfile, 'click', openProfile);
+    listen(userProfile, 'keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openProfile();
+      }
+    });
   }
+
+  const navToggle = document.getElementById('appNavToggle');
+  const appNav = document.getElementById('appNav');
+  const navOverlay = document.getElementById('appNavOverlay');
+  const navLinks = [...(appNav?.querySelectorAll('.app-nav-link') || [])];
+  const closeNav = () => {
+    appNav?.classList.remove('is-open');
+    if (navOverlay) {
+      navOverlay.hidden = true;
+      navOverlay.classList.remove('is-open');
+    }
+    navToggle?.setAttribute('aria-expanded', 'false');
+    navToggle?.setAttribute('aria-label', 'Hauptnavigation öffnen');
+  };
+  const openNav = () => {
+    appNav?.classList.add('is-open');
+    if (navOverlay) {
+      navOverlay.hidden = false;
+      navOverlay.classList.add('is-open');
+    }
+    navToggle?.setAttribute('aria-expanded', 'true');
+    navToggle?.setAttribute('aria-label', 'Hauptnavigation schließen');
+    navLinks[0]?.focus();
+  };
+  listen(navToggle, 'click', () => appNav?.classList.contains('is-open') ? closeNav() : openNav());
+  listen(navOverlay, 'click', closeNav);
+  navLinks.forEach(link => listen(link, 'click', closeNav));
+
+  const onKeyDown = event => {
+    if (event.key === 'Escape') {
+      closeNav();
+      closeSidebar();
+      navToggle?.focus();
+    }
+  };
+  listen(document, 'keydown', onKeyDown);
+  listen(window, 'resize', () => {
+    if (window.innerWidth > 1024) closeNav();
+  });
+  listen(document.querySelector('.skip-link'), 'click', () => mainContent?.focus());
 
   const headerThemeToggle = document.getElementById('headerThemeToggle');
   if (headerThemeToggle) {
-    headerThemeToggle.addEventListener('click', () => {
+    const onThemeToggle = () => {
       const next = toggleTheme();
       headerThemeToggle.classList.toggle('active', next === 'accessible');
-    });
+    };
+    listen(headerThemeToggle, 'click', onThemeToggle);
 
     // Sync aria/visual when other toggles change theme
     function onThemeChangedHeader(e) {
@@ -115,8 +249,7 @@ export function initHeader() {
       headerThemeToggle.setAttribute('aria-pressed', theme === 'accessible');
     }
     document.addEventListener('theme:changed', onThemeChangedHeader);
-    // store for cleanup
-    headerThemeToggle._onThemeChanged = onThemeChangedHeader;
+    cleanup.push(() => document.removeEventListener('theme:changed', onThemeChangedHeader));
   }
 
   async function loadNotificationCount() {
@@ -191,7 +324,7 @@ export function initHeader() {
     }
   }
 
-  markAllReadBtn.addEventListener('click', async () => {
+  listen(markAllReadBtn, 'click', async () => {
     try {
       await fetch(`/api/notification/player/${player.id}/read-all`, { method: 'PATCH' });
       loadNotifications();
@@ -217,15 +350,17 @@ export function initHeader() {
     }
   });
   startPolling({ immediate: true });
+
+  headerTeardown = () => {
+    cleanup.splice(0).forEach(remove => remove());
+    closeNav();
+    closeSidebar();
+  };
 }
 export function destroyHeader() {
+  headerTeardown?.();
+  headerTeardown = null;
   if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
   stopAuthSubscription?.();
   stopAuthSubscription = null;
-  // remove theme listener if present
-  const headerToggle = document.getElementById('headerThemeToggle');
-  if (headerToggle && headerToggle._onThemeChanged) {
-    document.removeEventListener('theme:changed', headerToggle._onThemeChanged);
-    delete headerToggle._onThemeChanged;
-  }
 }

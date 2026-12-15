@@ -19,30 +19,41 @@ export function showToast(message, type = 'success', duration = 3500) {
   ensureContainer();
 
   const toast = document.createElement('div');
-  toast.className = `app-toast app-toast-${type}`;
+  const safeType = ['success', 'error', 'info', 'warning'].includes(type) ? type : 'info';
+  toast.className = `app-toast app-toast-${safeType}`;
+  toast.setAttribute('role', safeType === 'error' ? 'alert' : 'status');
+  toast.setAttribute('aria-live', safeType === 'error' ? 'assertive' : 'polite');
+  toast.setAttribute('aria-atomic', 'true');
 
   const icons = { success: '✓', error: '✕', info: 'ℹ', warning: '⚠' };
-  const icon = icons[type] || icons.success;
+  const icon = icons[safeType];
 
   const iconEl = document.createElement('span');
   iconEl.className = 'app-toast-icon';
   iconEl.textContent = icon;
+  iconEl.setAttribute('aria-hidden', 'true');
 
   const messageEl = document.createElement('span');
   messageEl.className = 'app-toast-msg';
   messageEl.textContent = message;
 
-  toast.append(iconEl, messageEl);
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.className = 'app-toast-close';
+  closeButton.setAttribute('aria-label', 'Hinweis schließen');
+  closeButton.textContent = '×';
+
+  toast.append(iconEl, messageEl, closeButton);
 
   toastContainer.appendChild(toast);
 
   // Trigger enter animation
   requestAnimationFrame(() => toast.classList.add('visible'));
 
-  const timer = setTimeout(() => dismissToast(toast), duration);
+  const timer = duration > 0 ? setTimeout(() => dismissToast(toast), duration) : null;
 
-  toast.addEventListener('click', () => {
-    clearTimeout(timer);
+  closeButton.addEventListener('click', () => {
+    if (timer) clearTimeout(timer);
     dismissToast(toast);
   });
 }

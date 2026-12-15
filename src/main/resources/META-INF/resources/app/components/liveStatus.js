@@ -44,10 +44,11 @@ export function createLiveStatus(target, {
     element.setAttribute('role', 'status');
     element.setAttribute('aria-live', 'polite');
     element.setAttribute('aria-atomic', 'true');
+    element.setAttribute('aria-busy', ['connecting', 'reconnecting', 'reconciling', 'reauthenticating'].includes(state) ? 'true' : 'false');
     element.innerHTML = `
       <span class="live-status__indicator" aria-hidden="true"></span>
       <span class="live-status__text">${content.label}</span>
-      ${content.action ? `<button type="button" class="live-status__action" data-live-status-action="${content.action}">${content.actionLabel}</button>` : ''}
+      ${content.action ? `<button type="button" class="live-status__action dk-button dk-button--compact" data-live-status-action="${content.action}" aria-label="${content.actionLabel}">${content.actionLabel}</button>` : ''}
     `;
   }
 

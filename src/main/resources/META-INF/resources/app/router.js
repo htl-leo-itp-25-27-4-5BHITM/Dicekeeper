@@ -34,7 +34,17 @@ async function resolve() {
   }
 
   // Reset state between views
-  document.body.classList.remove('has-header');
+  document.body.classList.remove(
+    'has-header',
+    'table-view-active',
+    'app-shell-active',
+    'shell-layout-public',
+    'shell-layout-application',
+    'shell-layout-workspace',
+    'shell-layout-shared-display'
+  );
+  delete document.body.dataset.shellLayout;
+  document.body.dataset.route = path;
   window.scrollTo(0, 0);
 
   for (const route of routes) {

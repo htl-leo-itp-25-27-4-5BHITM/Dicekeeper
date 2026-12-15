@@ -1,0 +1,55 @@
+# Agent 01 – Implementierungsfreigabe
+
+## Freigabe
+
+Agent 01 erhält hiermit die ausdrückliche Freigabe, die Implementierung des Design-Systems und der gemeinsamen UI-Komponenten zu beginnen bzw. die bereits begonnenen Änderungen kontrolliert fortzuführen.
+
+Status: `IN_PROGRESS` – nicht `APPROVED`.
+
+## Verbindlicher Arbeitsbereich
+
+Agent 01 ist finaler Owner für:
+
+- `src/main/resources/META-INF/resources/app/style.css`
+- `src/main/resources/META-INF/resources/app/components/toast.js`
+- `src/main/resources/META-INF/resources/app/components/liveStatus.js`
+- `src/main/resources/META-INF/resources/app/components/mapCanvas.js`
+- `src/main/resources/META-INF/resources/app/components/mapCropModal.js`
+- `src/main/resources/META-INF/resources/app/services/diceIcons.js` für Markup-/Icon-Verträge
+- `src/main/resources/META-INF/resources/app/components/ui/**`
+
+In `style.css` liegen bereits Shell-Anteile von Agent 02. Diese dürfen nicht blind entfernt werden; Agent 01 muss sie bei der Shared-CSS-Review erhalten, integrieren oder als konkreten Konflikt an den Master-Agent melden.
+
+## Erfüllte Voraussetzungen
+
+- Design-System-, Token-, Komponenten-, Animations-, Responsive- und Mascot-Dokumentation vorhanden.
+- Paket-E-Varianten und Paket-F-Maskottchen hashgleich in den autorisierten Runtime-Pfad kopiert.
+- Runtime-Pfade und Mockup-Zuordnung dokumentiert.
+- Dateizuständigkeit bestätigt.
+
+## Offene Einschränkungen
+
+- Paket-A-Originalarchiv fehlt weiterhin.
+- Semantische SVG-Symbolsätze fehlen weiterhin; bis dahin müssen zugängliche Text-/HTML-Fallbacks bestehen bleiben.
+- Arbeitskopie ist nicht sauber. Keine destruktiven Git-Befehle, kein Stash und kein Überschreiben fremder Änderungen.
+
+## Nicht erlaubt
+
+- Änderungen an `index.html`, `router.js`, `main.js` oder `header.js` außer nach Master-Entscheidung.
+- Änderungen an Views, Backend, APIs, Auth-, SSE-, Snapshot- oder Spiellogik.
+- Neue Produktfunktionen aus Mockups, Assets oder OpenSpec-Changes ableiten.
+- Agent-02-Änderungen in `style.css` ohne Review entfernen.
+
+## Mindestübergabe
+
+Vor einer Freigabe nach `REVIEW` muss Agent 01 liefern:
+
+1. aktualisierten Handover-Bericht nach `HANDOVER_TEMPLATE.md`;
+2. `git diff --name-only` gegen diesen Scope;
+3. `node --check` für alle geänderten JavaScript-Dateien;
+4. `git diff --check`;
+5. Unit-/Contract-Test-Ergebnis oder reproduzierbare Blocker;
+6. dokumentierte Prüfung von Fokus, Live-Status, Dialogen, Reduced Motion, 44-px-Zielen und 320-px-Reflow.
+
+`APPROVED` darf erst nach erfolgreicher Prüfung durch Master-Agent/Agent 08 gesetzt werden.
+

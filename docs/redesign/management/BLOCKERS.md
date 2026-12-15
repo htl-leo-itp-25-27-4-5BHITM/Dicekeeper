@@ -1,0 +1,27 @@
+# Dicekeeper – Blockers
+
+## Aktive Blocker und Abhängigkeiten
+
+| ID | Status | Thema | Betroffene Agenten | Auflösung/Gate |
+|---|---|---|---|---|
+| B-01 | BLOCKED | Worktree enthält bereits Änderungen außerhalb der Planung; Eigentum/Baseline ungeklärt | alle | Snapshot dokumentiert; für echte Isolation muss der Eigentümer Baseline bestätigen oder sauberen Commit bereitstellen |
+| B-02 | BLOCKED | Paket A: acht Originalquellen fehlen im Source-Archiv | 01, 03–07, 08 | nachliefern oder bewusst als eingeschränkt nachvollziehbar akzeptieren |
+| B-03 | READY | Paket F: acht Maskottchen waren nur im Staging | 01, 03, 04, 07, 08 | hashgleich in Runtime gespiegelt; QA prüft Pfad/Rendering |
+| B-04 | READY | Paket E: sechs Varianten waren nur im Staging-Pfad | 03, 04, 07, 08 | hashgleich in Runtime gespiegelt; View-Nutzung bleibt Entscheidung |
+| B-05 | BLOCKED | Semantische SVG-Symbolsätze fehlen für kritische Controls | 01, 05, 06, 08 | Symbolsatz spezifizieren/liefern; WebP nicht als alleinige A11y-Lösung verwenden |
+| B-06 | BLOCKED | Historische Breakpoints und GM/Table-Mobile-IA sind nicht final entschieden | 02, 05, 06, 08 | Decision Request vor deren Implementierung |
+| B-07 | READY | `index.html` blockierte Browser-Zoom mit `maximum-scale=1.0, user-scalable=no` | 02, 08 | Shell-Patch entfernt die Einschränkung; QA muss Reflow prüfen |
+| B-08 | BLOCKED | Komponenten-/View-Duplikation und globale `style.css` erhöhen Konfliktrisiko | 01–06 | Agent 01 finaler CSS-Owner; Shell-Anteil bleibt bis Review markiert |
+| B-09 | BLOCKED | Vitest kann im vorhandenen `node_modules` nicht starten: `.bin/vitest` ist nicht ausführbar und die optionale Rolldown-Native-Bindung fehlt | 01, 02, 08 | Repository-Eigentümer muss den aktuellen `package-lock.json`-Stand bestätigen und danach die Linux-Node-Abhängigkeiten kontrolliert neu installieren; nichts automatisch löschen |
+
+## Keine Blocker
+
+- Die sieben Mockups sind vollständig vorhanden; nur der Singular/Plural-Pfadname weicht von der Anforderung ab.
+- Die vierzehn geforderten Redesign-Dokumente sind vorhanden.
+- Die bestehenden B/C/D/E/F/G-Laufzeitassets sind technisch verwendbar; Paket E/F wurden zusätzlich aus Staging in Runtime gespiegelt.
+- OpenSpec-Changes blockieren das Redesign nicht, solange sie nicht als Implementierungsbeleg verwendet werden.
+
+## Umgang
+
+`BLOCKED` bedeutet klärungsbedürftig oder nicht abnahmereif. `READY` bedeutet, dass die technische Vorbedingung erfüllt ist, nicht dass die Implementierung abgeschlossen ist. Ein Agent wird nur dann `BLOCKED`, wenn sein konkreter Scope ohne die Abhängigkeit nicht korrekt oder nicht abnahmereif umgesetzt werden kann. Blocker werden nicht stillschweigend durch neue Funktion oder Designentscheidung umgangen.
+

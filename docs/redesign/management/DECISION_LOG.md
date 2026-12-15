@@ -1,0 +1,69 @@
+# Dicekeeper – Decision Log
+
+## D-001 – Planungsphase ohne Implementierung
+
+- Datum: 2026-12-14
+- Entscheidung: Dieser Auftrag erstellt ausschließlich Planung und Management-Dokumentation.
+- Begründung: Der Nutzer hat ausdrücklich verlangt, noch nicht zu implementieren.
+- Auswirkung: Produktionscode und Tests bleiben unverändert.
+
+## D-002 – Quellenpriorität
+
+- Datum: 2026-12-14
+- Entscheidung: Tatsächliche technische Verträge haben Vorrang vor Mockup- oder Asset-Annahmen; Mockups bestimmen Komposition, nicht Funktion.
+- Begründung: `DESIGN_SYSTEM.md` und `FRONTEND_AUDIT.md` definieren diese Reihenfolge.
+
+## D-003 – Mockup-Pfad
+
+- Datum: 2026-12-14
+- Entscheidung: Der tatsächliche Pfad `docs/redesign/mockup/` wird verwendet.
+- Befund: Die Anforderung nennt `mockups/` (Plural), das Repository enthält sieben vollständige Dateien unter `mockup/` (Singular). Es liegt kein Inhaltsverlust vor; keine Umbenennung in der Planungsphase.
+
+## D-004 – Keine AGENTS.md
+
+- Datum: 2026-12-14
+- Befund: Es wurde keine `AGENTS.md` gefunden. `.agents/skills/` enthält nur OpenSpec-Arbeitsanweisungen.
+- Entscheidung: `docs/redesign/management/` ist die gemeinsame Redesign-Planung, bis eine höher priorisierte Arbeitsanweisung hinzukommt.
+
+## D-005 – Agent 01 Freigabe
+
+- Datum: 2026-12-14
+- Entscheidung: Agent 01 ist für den Design-System-Kern `READY`.
+- Einschränkung: Assetabhängige Abschlussarbeiten für Mascot, sechs E-Varianten und fehlende SVG-Symbolsätze bleiben offen bzw. `BLOCKED`; Kernkomponenten dürfen mit dokumentiertem Fallback vorbereitet werden.
+
+## D-006 – Worktree-Strategie
+
+- Datum: 2026-12-14
+- Entscheidung: Für die Umsetzung werden isolierte Branches/Worktrees pro Agent empfohlen; vorher muss der aktuell bereits veränderte Worktree-Eigentum geklärt werden.
+- Verbot: kein destruktives Zurücksetzen und kein Überschreiben fremder Änderungen.
+
+## D-007 – OpenSpec-Abgrenzung
+
+- Datum: 2026-12-14
+- Entscheidung: Aktive OpenSpec-Changes bleiben Planungs-/Abgrenzungskontext. Campaign Content, Session Records, Combat Automation, Character Progression, AI Assistance, Recaps, Rule Assistance, Audio Transcription und Discord werden nicht als vorhandene Redesign-Features dargestellt.
+
+## D-008 – Sichere Asset-Promotion
+
+- Datum: 2026-12-14
+- Entscheidung: Die acht Paket-F-Maskottchen und sechs zusätzlichen Paket-E-Hintergründe wurden kollisionsfrei und hashgleich in den autorisierten Runtime-Pfad kopiert.
+- Begründung: Die Zieldateien waren nicht vorhanden; die Staging-Quellen bleiben erhalten; keine bestehende Datei wurde überschrieben.
+
+## D-009 – Agent-01-Freigabe und Agent-02/03-Sperre
+
+- Datum: 2026-12-14
+- Entscheidung: Agent 01 ist für seinen Scope `IN_PROGRESS` freigegeben. Agent 02 und Agent 03 bleiben `BLOCKED`.
+- Begründung: Agent-01-Kernarbeit und Runtime-Assets sind vorhanden, aber Handover/QA fehlen. Agent 02 hat einen REVIEW-Beitrag mit Abhängigkeit auf Agent 01; Agent 03 hängt von beiden ab.
+
+## D-010 – Kontrollierte Dirty-Baseline
+
+- Datum: 2026-12-14
+- Entscheidung: Der aktuelle `main`-Worktree wird als koordinierter Review-Snapshot dokumentiert, nicht als sauberer Git-Baseline-Commit.
+- Begründung: Zahlreiche unabhängige Änderungen sind bereits vorhanden. Ohne Eigentümerbestätigung wären Stash, Reset, Commit oder Worktree-Erstellung mit Risiko verbunden.
+
+## Offene Entscheidungen
+
+- Zusammenführung historischer Breakpoints.
+- Korrektur des Viewport-Meta-Tags.
+- genaue Mobile-Informationsarchitektur für GM/Table.
+- Umgang mit fehlendem Paket-A-Source-Archiv und den fehlenden SVG-Symbolsätzen; Paket E/F sind in Runtime verfügbar.
+

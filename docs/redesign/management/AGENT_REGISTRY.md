@@ -1,0 +1,105 @@
+# Dicekeeper – Agent Registry
+
+Statuswerte: `PLANNED`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `APPROVED`, `INTEGRATED`.
+
+## Agentenübersicht
+
+| Agent | Zuständigkeit | Status | Abhängigkeiten | Ergebnis |
+|---|---|---|---|---|
+| 01 | Design System und gemeinsame Komponenten | **IN_PROGRESS** | Design-System-Dokumente; Runtime-Assets E/F bereit; A/SVG offen | Tokens, gemeinsame UI-Muster, visuelle Shared Components, Contract-Tests |
+| 02 | App Shell, Navigation und Layout | **BLOCKED** | Agent 01 APPROVED; Shell-Patch liegt bereits in REVIEW | Header, Router-/Shell-Lifecycle, responsive Grundlayout |
+| 03 | Startseite und Dashboard | **BLOCKED** | Agent 01+02 APPROVED | Landing, Kampagnenübersicht, Profil, Agent-Skills-Anbindung |
+| 04 | Abenteuerverwaltung, Bücher und Charaktere | PLANNED | Agent 01+02 APPROVED | Guide, Campaign Create/Detail, Character-Flows und Review |
+| 05 | DM-Cockpit, GM-Ansicht und Docking | PLANNED | Agent 01+02 APPROVED; Map/Live Contracts | Cockpit, GM, Docking-/Panel-UI ohne Lifecycle-Verlust |
+| 06 | Player-Ansicht und gemeinsame Spielansicht | PLANNED | Agent 01+02 APPROVED; Map/Live Contracts | Player und Table, konsistente Live-/read-only Projektionen |
+| 07 | Keycloak-Theme | PLANNED | Design Tokens/Mockup 07; kein App-Code | Login-/Recovery-/Email-Theme ohne Auth-Flussänderung |
+| 08 | QA, Accessibility und Responsive | PLANNED | Agenten 01–07 REVIEW | Testmatrix, Regression, Responsive-/A11y-Prüfung, Gate-Bericht |
+
+## Agent 01 – Design System und gemeinsame Komponenten
+
+**Freigabeentscheidung 2026-12-14:** Implementierung ausdrücklich freigegeben; Status bleibt `IN_PROGRESS`, da die vorhandenen Änderungen noch nicht vollständig geprüft sind. Die finale Dateihoheit liegt bei Agent 01. Der Agent-02-Shell-Anteil in `style.css` ist als überlappender Review-Beitrag markiert und darf nicht blind überschrieben werden.
+
+**Erlaubt:**
+
+- `src/main/resources/META-INF/resources/app/style.css` exklusiv;
+- `src/main/resources/META-INF/resources/app/components/{toast,liveStatus,mapCanvas,mapCropModal}.js` exklusiv für visuelle, semantische und responsive Anpassungen;
+- `src/main/resources/META-INF/resources/app/services/diceIcons.js` nur für Markup-/Icon-Verträge, nicht für Würfellogik;
+- neue klar abgegrenzte gemeinsame UI-Dateien unter `app/components/ui/`;
+- zugehörige Contract-/Unit-Tests nur nach Absprache mit Agent 08 oder als Übergabe-Patch.
+
+**Nicht erlaubt:** Header-/Router-Lifecycle, Views, DM-Workspace-Lifecycle, API-/SSE-/Auth-Logik, Backend, Keycloak-Theme, eigenmächtige neue Produktfunktionen.
+
+**Abhängigkeiten:** verbindliche Tokens/Komponentenspezifikation; Paket B/C/D/E/F/G sind im Runtime-Pfad nutzbar; Paket-A-Source-Archiv und SVG-Symbolsätze bleiben offene Einschränkungen, dürfen den Kern nicht durch unzugängliche Bild-Fallbacks ersetzen.
+
+**Abnahme:** bestehende Map-, LiveStatus-, Crop-, Toast- und Dice-Verträge bleiben erhalten; Fokus, Labels, `aria-live`, Reduced Motion, 44-px-Ziele und 320-px-Reflow werden geprüft; keine unkontrolliert gestreckten Rahmen. `APPROVED` erst nach Handover und QA.
+
+## Agent 02 – App Shell, Navigation und Layout
+
+**Erlaubt:** `index.html`, `app/main.js`, `app/router.js`, `app/components/header.js` sowie ausschließlich Shell-/Navigation-Markup und deren Tests.
+
+**Nicht erlaubt:** `style.css`-Grundsystem, View-Dateien, Live-/Map-/DM-Logik, Auth-/API-Services, Backend, Keycloak-Theme. Styling erfolgt über Agent-01-Verträge; notwendige Tokenergänzungen werden als Übergabe gemeldet.
+
+**Abhängigkeiten:** Agent 01 APPROVED; `renderHeader/initHeader/destroyHeader`, Table-Ausnahme und sichere Hash-Routen dokumentiert.
+
+**Abnahme:** Header-Polling/Auth-Recovery/Notification-Navigation, Theme Toggle, Profile, responsive Drawer/Focus-Return und Router-Cleanup sind funktional unverändert.
+
+## Agent 03 – Startseite und Dashboard
+
+**Erlaubt:** `views/LandingView.js`, `views/CampaignsView.js`, `views/ProfileView.js`, `components/agentSkills.js`.
+
+**Nicht erlaubt:** Header-Komponente, Router, zentrale CSS-Datei, Campaign-Detail/Create, Character-, GM-, Player- oder Table-Views, Backend/API-Verträge.
+
+**Abhängigkeiten:** Shell und gemeinsame Komponenten; Landing-Mockup 01, Dashboard-Mockup 02; geplante KI-Funktionen dürfen nicht als produktiv dargestellt werden.
+
+**Abnahme:** öffentliche Einstiegspfade, Campaign-Listen/Empty/Error/Delete, Profil/Theme/Logout/Account-Deletion und Agent-Skills-Fallback bleiben erhalten.
+
+## Agent 04 – Abenteuerverwaltung, Bücher und Charaktere
+
+**Erlaubt:** `views/GuideView.js`, `views/CampaignCreateView.js`, `views/CampaignDetailView.js`, `views/CharacterCreateView.js`, `views/CharacterSelectView.js`, `views/CharacterReviewView.js`, `guide/guideContent.js`.
+
+**Nicht erlaubt:** gemeinsame Komponenten, Router/Header, Live-Spiel-Views, Backend, OpenSpec-Features außerhalb des aktuellen Funktionsbestands.
+
+**Abhängigkeiten:** Agent 01+02; Campaign-/Character-/Review-Verträge; Mockup 03 und relevante Assets.
+
+**Abnahme:** Drafts, Upload/Crop/bis zu fünf Maps, Sichtbarkeit/Capacity, Rollen-/Reviewstatus, Edit-Locks, Approve/Reject/Resubmission, Referenzdaten und Notification-Navigation bleiben erhalten.
+
+## Agent 05 – DM-Cockpit, GM und Docking
+
+**Erlaubt:** `views/CockpitView.js`, `views/GMView.js`, `components/dmWorkspace.js`, `services/dmLayout.js`, `dmWorkspace.css` sowie zugehörige DM-Tests.
+
+**Nicht erlaubt:** `mapCanvas.js` intern, `campaignEvents.js`, `liveSnapshots.js`, Backend, Player/Table-Views, zentrale `style.css`-Tokens oder Keycloak.
+
+**Abhängigkeiten:** Agent 01+02; Map-/LiveStatus-Vertrag; Mockup 04.
+
+**Abnahme:** Lobby/Startvoraussetzungen, Map-/Fog-/Marker-/Group-/Undo-Funktionen, Decisions/Votes, Chat/Notizen, Roster/HP/Turn/Dice, Table-Öffnung und alle Docking-Operationen inklusive Persistenz bleiben erhalten.
+
+## Agent 06 – Player und Table
+
+**Erlaubt:** `views/PlayerView.js`, `views/TableView.js` sowie view-spezifische Markup-/Klassenanpassungen und zugehörige Tests.
+
+**Nicht erlaubt:** Map-/Live-Komponenten intern, Campaign-/GM-Views, Header, zentrale Tokens, Backend/API-/SSE-Services.
+
+**Abhängigkeiten:** Agent 01+02; Mockups 05/06; gemeinsame Map-/LiveStatus-Verträge.
+
+**Abnahme:** Player-Desktop/Mobile ohne widersprüchliche Zustände, Character/HP/Party/Turn/Decision/Dice/Notes/Map, lokale Notes sowie Table read-only ohne App-Header und mit Live-Recovery.
+
+## Agent 07 – Keycloak-Theme
+
+**Erlaubt:** `keycloak/themes/dicekeeper-email/**` und theme-spezifische Tests/Validatoren.
+
+**Nicht erlaubt:** App-SPA, Backend, Keycloak-Realm-Konfiguration, Auth-Redirects oder neue Auth-Funktionen.
+
+**Abhängigkeiten:** Mockup 07, Token-/Kontrastvorgaben, bestehende FTL- und Message-Verträge.
+
+**Abnahme:** Login, Registrierung, Reset, Verify, Error/Info, Logout/Recovery und Email-Templates funktionieren in Deutsch/Englisch; kein Text-/Formverlust bei Zoom und Reduced Motion.
+
+## Agent 08 – Qualitätssicherung, Accessibility und Responsive
+
+**Erlaubt:** `tests/**`, testbezogene Konfiguration nach Rücksprache, Prüfberichte unter `docs/redesign/management/reports/agent-08-*.md`.
+
+**Nicht erlaubt:** eigenmächtige Produktionsfixes, API-/Backend-Änderungen, Agentenbereiche überschreiben, Designentscheidungen ohne Decision-Log.
+
+**Abhängigkeiten:** implementierte Agenten-Patches, laufbare Testumgebung, geklärte Asset-Gates.
+
+**Abnahme:** Testmatrix für Funktion, A11y, Responsive, Visual und Performance; reproduzierbare Befunde; finaler Gate-Bericht mit `APPROVED` oder konkreten Blockern.
+

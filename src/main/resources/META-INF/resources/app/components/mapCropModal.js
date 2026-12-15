@@ -16,25 +16,10 @@ function openCropUI(img, resolve, reject) {
   overlay.className = 'map-crop-overlay';
 
   overlay.innerHTML = `
-    <style>
-      .ratio-box {
-        display: inline-block;
-        padding: 4px 8px;
-        margin: 2px;
-        border: 1px solid #ccc;
-        cursor: pointer;
-        user-select: none;
-        transition: all 0.2s;
-      }
-      .ratio-box.active {
-        color: #fff;
-      }
-    </style>
-
-    <div class="map-crop-modal">
+    <div class="map-crop-modal" role="dialog" aria-modal="true" aria-labelledby="map-crop-title" aria-describedby="map-crop-description">
       <div class="map-crop-header">
-        <h3>🗺️ Karte zuschneiden</h3>
-        <p>Ziehe den Rahmen oder nutze Custom.</p>
+        <h3 id="map-crop-title">🗺️ Karte zuschneiden</h3>
+        <p id="map-crop-description">Ziehe den Rahmen oder wähle ein Seitenverhältnis.</p>
       </div>
 
       <div class="map-crop-canvas-wrap">
@@ -42,27 +27,29 @@ function openCropUI(img, resolve, reject) {
       </div>
 
       <div class="map-crop-controls">
-        <span>Seitenverhältnis:</span>
-        <div class="ratio-box" data-ratio="1">1:1</div>
-        <div class="ratio-box" data-ratio="16/4">16:4</div>
-        <div class="ratio-box" data-ratio="21/9">21:9</div>
-        <div class="ratio-box" id="customBtn">Custom</div>
-        <label style="margin-left:12px;">
-          Größe:
+        <span id="map-crop-ratio-label">Seitenverhältnis:</span>
+        <div class="map-crop-ratios" role="group" aria-labelledby="map-crop-ratio-label">
+          <button type="button" class="ratio-box" data-ratio="1">1:1</button>
+          <button type="button" class="ratio-box" data-ratio="16/4">16:4</button>
+          <button type="button" class="ratio-box" data-ratio="21/9">21:9</button>
+          <button type="button" class="ratio-box" id="customBtn">Benutzerdefiniert</button>
+        </div>
+        <label class="map-crop-size-label" for="mcSizeSlider">
+          Größe
           <input type="range" id="mcSizeSlider" min="5" max="100" value="80">
         </label>
       </div>
 
       <div class="map-crop-actions">
-        <button class="btn btn-secondary" id="mcCancel">Abbrechen</button>
-        <button class="btn btn-primary" id="mcConfirm">✓ Bestätigen</button>
+        <button type="button" class="btn btn-secondary" id="mcCancel">Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="mcConfirm">✓ Bestätigen</button>
       </div>
     </div>
   `;
 
   document.body.appendChild(overlay);
 
-  const canvas = document.getElementById('mcCanvas');
+  const canvas = overlay.querySelector('#mcCanvas');
   const ctx = canvas.getContext('2d');
   const ratioBoxes = overlay.querySelectorAll('.ratio-box');
 
@@ -91,7 +78,7 @@ function openCropUI(img, resolve, reject) {
   let dragStart = {};
   let userMoved = false;
 
-  const slider = document.getElementById('mcSizeSlider');
+  const slider = overlay.querySelector('#mcSizeSlider');
 
   function centerCrop() {
     cropX = Math.floor((dispW - cropW) / 2);
@@ -143,23 +130,10 @@ function openCropUI(img, resolve, reject) {
 
   // Theme-Farben
   function getThemeColor() {
-    const theme = localStorage.getItem('dicekeeper-theme') || 'default';
-    if (theme === 'accessible') return '#7708c7b8';
-    return '#69f0ae';
+    return getComputedStyle(overlay).getPropertyValue('--dk-color-royal-gold').trim() || '#d9aa49';
   }
 
-  function getLightThemeColor() {
-    const theme = localStorage.getItem('dicekeeper-theme') || 'default';
-    if (theme === 'accessible') return '#caa1f3';
-    return '#b2f5d4';
-  }
-
-  // Initiale hellen Farben setzen
-  ratioBoxes.forEach(div => {
-    div.style.backgroundColor = getLightThemeColor();
-    div.style.borderColor = getLightThemeColor();
-    div.style.color = '#000';
-  });
+  ratioBoxes.forEach(div => div.setAttribute('aria-pressed', 'false'));
 
   let activeBox = ratioBoxes[0]; // start active
   setActiveBox(activeBox);
@@ -167,18 +141,13 @@ function openCropUI(img, resolve, reject) {
   function setActiveBox(div) {
     // alte Box zurücksetzen
     if (activeBox && activeBox !== div) {
-      activeBox.style.backgroundColor = getLightThemeColor();
-      activeBox.style.borderColor = getLightThemeColor();
-      activeBox.style.color = '#000';
       activeBox.classList.remove('active');
+      activeBox.setAttribute('aria-pressed', 'false');
     }
 
     activeBox = div;
-    const accent = getThemeColor();
     div.classList.add('active');
-    div.style.backgroundColor = accent;
-    div.style.borderColor = accent;
-    div.style.color = '#fff';
+    div.setAttribute('aria-pressed', 'true');
   }
 
   ratioBoxes.forEach(div => {
@@ -311,8 +280,8 @@ function openCropUI(img, resolve, reject) {
 
   window.addEventListener('mouseup', () => { dragging = false; resizing = false; });
 
-  document.getElementById('mcCancel').onclick = () => { overlay.remove(); reject(new Error('Cancelled')); };
-  document.getElementById('mcConfirm').onclick = () => {
+  overlay.querySelector('#mcCancel').onclick = () => { overlay.remove(); reject(new Error('Cancelled')); };
+  overlay.querySelector('#mcConfirm').onclick = () => {
     const srcX = Math.floor(cropX / scale);
     const srcY = Math.floor(cropY / scale);
     const srcW = Math.floor(cropW / scale);
@@ -350,4 +319,6 @@ function openCropUI(img, resolve, reject) {
   }
 
   updateCropFromSlider();
+
+  overlay.querySelector('#mcCancel')?.focus();
 }
