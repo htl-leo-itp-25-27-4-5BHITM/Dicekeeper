@@ -70,7 +70,7 @@ Geprüft, aber in diesem Follow-up nicht geändert:
 - `npm run test:browser`: 16/16 bestanden.
 - Fokussiert: `tests/js/dmWorkspace.test.js` und `tests/js/playerTableViews.test.js`: 11/11 bestanden.
 - Fokussiert: DM-Workspace- und Redesign-E2E: 8/8 bestanden.
-- `node --check` für alle fünf geänderten JavaScript-Views: bestanden.
+- `node --check` für die vier geänderten JavaScript-Views sowie den unveränderten Workspace: bestanden.
 - `git diff --check`: bestanden.
 
 ## Offene Nachweise und Abnahme
