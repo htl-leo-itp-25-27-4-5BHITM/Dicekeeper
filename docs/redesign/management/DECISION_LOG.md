@@ -165,3 +165,11 @@
 - Begründung: Die bestehende Funktionalität und die View-/API-Verträge bleiben unverändert; die Maßnahme reduziert die dokumentierte Legacy-Neon-/Inline-Visualabweichung ohne neue Produktlogik.
 - Konsequenz: Relevante Browser-/Responsive-Tests bleiben grün. Q5 bleibt `REVIEW`, bis reproduzierbare Screenshots/Mockup-Abgleiche und die vollständige Asset-/A11y-Prüfung vorliegen.
 
+## D-027 – Dashboard-Legacy-Flexregel durch Responsive-Grid ersetzen
+
+- Datum: 2026-12-15
+- Befund: Der reproduzierbare Screenshot-Lauf zeigte bei 320 px eine abgeschnittene Dashboard-Komposition, obwohl die bisherige `scrollWidth`-Prüfung keinen Überlauf meldete. Ursache war die alte globale `display:flex`-Regel für `.campaigns-page` sowie die historische 46-px-Beschränkung der Aktionsbuttons.
+- Entscheidung: Die freigegebene Token-/Grid-Schicht setzt `.campaigns-page` auf Blockfluss, begrenzt das Dashboard-Grid explizit und gibt den bestehenden Buttons ihre semantische Mindestbreite zurück. Formularbeschriftungen bleiben auf der Pergamentfläche kontrastreich.
+- Nachweis: 48/48 Screenshot-Routen bei sechs Breiten ohne Pageerrors oder `html`-/`body`-Überlauf; 101/101 JavaScript- und 22/22 Browser-Tests grün.
+- Konsequenz: QA-03 wechselt auf `REVIEW`; Q4 bleibt wegen offener Touch-/Dialog-/Echtserver-Prüfungen offen. Es wurden keine API-, DOM- oder Spiellogikverträge geändert.
+

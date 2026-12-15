@@ -49,7 +49,7 @@ Stand: 2026-12-15.
 | Q1 Shared UI | APPROVED | Agent-01-Handover, 93 Contract-/Unit-Tests, Map-/Crop-/Mascot-/Reduced-Motion-Nachprüfung grün |
 | Q2 Functional | REVIEW | 18 Testdateien/101 Unit-Tests, 22/22 Browser-E2E und 1/1 Smoke grün; echte Server-/SSE-Journeys und vollständige Seitenabnahme folgen |
 | Q3 Accessibility | REVIEW | Shared UI geprüft; vollständige Seiten-/Keycloak-Accessibility-Prüfung offen |
-| Q4 Responsive | REVIEW | Rollen-Fixture-Matrix für Campaign/Character/Cockpit/GM/Player/Table bei 320/480/768/1024/1440/1920 px ohne Überlauf; manuelle Screenshots, Touch-/Dialog- und echte Datenzustände fehlen |
-| Q5 Visual/Assets | REVIEW | Welle-3-Flächen token-konvergiert und Runtime-Assets geprüft; versionierter Mockup-/Screenshot-/Route-Abgleich sowie Live-Keycloak-Render offen |
+| Q4 Responsive | REVIEW | 48 reproduzierbare Screenshots für acht Routen bei sechs Breiten, 48/48 ohne `scrollWidth`-Überlauf und Dashboard-Flex-Befund behoben; Touch-/Dialog- und echte Datenzustände fehlen |
+| Q5 Visual/Assets | REVIEW | Welle-3-Flächen token-konvergiert, Runtime-Assets geprüft und repräsentative Screenshotprüfung dokumentiert; vollständiger Mockup-/Overlay-Abgleich, semantische Assetprüfung und Live-Keycloak-Render offen |
 | Q6 Integration | PLANNED | erst nach Agenten- und QA-Gates |
 

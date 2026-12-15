@@ -1,0 +1,178 @@
+import { createHash } from 'node:crypto';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { join } from 'node:path';
+import { chromium } from '@playwright/test';
+
+const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:4173';
+const shell = '/src/main/resources/META-INF/resources/index.html';
+const outputDir = process.env.REDESIGN_VISUAL_OUTPUT || 'test-results/redesign-visual-evidence-2026-12-15';
+const widths = [320, 480, 768, 1024, 1440, 1920];
+
+const player = { id: 1, username: 'DM', name: 'Dungeon Master', email: 'dm@example.test' };
+const otherPlayer = { id: 2, username: 'Spieler', name: 'Spieler Eins', email: 'player@example.test' };
+const campaign = {
+  id: 7,
+  name: 'Die Chronik',
+  description: 'Eine Reise durch vergessene Reiche.',
+  story: 'Die erste Seite ist noch unbeschrieben.',
+  isPublic: false,
+  started: false,
+  playerId: 1,
+  maps: []
+};
+const character = {
+  id: 5,
+  name: 'Aria',
+  level: 1,
+  backstory: 'Eine neugierige Wanderin.',
+  characterClass: { name: 'Ranger' },
+  abilityScores: [
+    { abilityName: 'Strength', score: 12 },
+    { abilityName: 'Dexterity', score: 14 },
+    { abilityName: 'Constitution', score: 10 },
+    { abilityName: 'Intelligence', score: 10 },
+    { abilityName: 'Wisdom', score: 13 },
+    { abilityName: 'Charisma', score: 10 }
+  ],
+  skills: []
+};
+
+const routes = [
+  { id: 'landing', path: '/', player: null },
+  { id: 'dashboard', path: '/campaigns', player },
+  { id: 'campaign-create', path: '/campaign/new', player },
+  { id: 'character-select', path: '/campaign/7/select-character', player: otherPlayer },
+  { id: 'cockpit', path: '/campaign/7/cockpit', player },
+  { id: 'gm', path: '/campaign/7/gm', player },
+  { id: 'player', path: '/campaign/7/play', player: otherPlayer },
+  { id: 'table', path: '/campaign/7/table', player: otherPlayer }
+];
+
+function waitForServer(url, timeoutMs = 10000) {
+  const start = Date.now();
+  return new Promise((resolve, reject) => {
+    const poll = async () => {
+      try {
+        const response = await fetch(url);
+        if (response.ok) return resolve();
+      } catch {
+        // The static server may still be starting.
+      }
+      if (Date.now() - start > timeoutMs) return reject(new Error(`Timed out waiting for ${url}`));
+      setTimeout(poll, 100);
+    };
+    poll();
+  });
+}
+
+async function seedPage(page, sessionPlayer) {
+  await page.addInitScript((seedPlayer) => {
+    if (seedPlayer) sessionStorage.setItem('player', JSON.stringify(seedPlayer));
+    window.confirm = () => true;
+    window.EventSource = class extends EventTarget {
+      constructor(url) {
+        super();
+        this.url = url;
+        this.readyState = 1;
+      }
+      close() { this.readyState = 2; }
+      retry() {}
+      reconcile() {}
+    };
+  }, sessionPlayer);
+
+  await page.route('**/api/**', async route => {
+    const path = new URL(route.request().url()).pathname;
+    let body = {};
+    if (path === '/api/campaign/7' || path === '/api/campaign/7/') body = campaign;
+    else if (path === '/api/campaign/player/1') body = [campaign];
+    else if (path === '/api/campaign/public/all') body = [];
+    else if (path === '/api/campaign-player/player/1') body = [];
+    else if (path === '/api/campaign-player/7') body = [
+      { id: 3, campaignId: 7, playerId: 2, role: 'PLAYER', characterId: 5, characterStatus: 'PENDING' },
+      { id: 4, campaignId: 7, playerId: 1, role: 'DM', characterId: null, characterStatus: null }
+    ];
+    else if (path === '/api/campaign-player/7/1/role') body = { role: 'DM' };
+    else if (path === '/api/campaign-player/7/2/role') body = { role: 'PLAYER' };
+    else if (path === '/api/player/id/1') body = player;
+    else if (path === '/api/player/id/2') body = otherPlayer;
+    else if (path === '/api/character/5') body = character;
+    else if (path === '/api/character/all') body = [character];
+    else if (path === '/api/classes') body = [{ id: 1, name: 'Ranger', description: 'Waldläufer' }];
+    else if (path === '/api/background/all') body = [{ id: 1, name: 'Wanderer', description: 'Kennt viele Wege.' }];
+    else if (path.endsWith('/selected-map')) body = null;
+    else if (path.endsWith('/game/map-markers')) body = [];
+    else if (path.endsWith('/game/decisions') || path.endsWith('/game/chat')) body = [];
+    else if (path.endsWith('/game/fog-exploration')) body = {};
+    else if (path.endsWith('/game/state')) body = {
+      playerHp: { 2: 10 },
+      playerMaxHp: { 2: 10 },
+      playerActive: { 2: true },
+      currentTurnPlayerId: 2,
+      currentTurnPlayerName: 'Spieler Eins'
+    };
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+  });
+}
+
+async function main() {
+  mkdirSync(outputDir, { recursive: true });
+  let server;
+  let startedServer = false;
+  try {
+    try {
+      await waitForServer(`${baseURL}${shell}`);
+    } catch {
+      server = spawn('node', ['scripts/serve-client.mjs'], { stdio: 'ignore' });
+      startedServer = true;
+      await waitForServer(`${baseURL}${shell}`);
+    }
+
+    const browser = await chromium.launch({ headless: true });
+    const manifest = [];
+    for (const width of widths) {
+      for (const route of routes) {
+        const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await seedPage(page, route.player);
+        await page.goto(`${baseURL}${shell}#${route.path}`, { waitUntil: 'networkidle' });
+        await page.waitForTimeout(150);
+        const layout = await page.evaluate(() => ({
+          viewportWidth: window.innerWidth,
+          htmlScrollWidth: document.documentElement.scrollWidth,
+          bodyScrollWidth: document.body.scrollWidth,
+          overflowFree: document.documentElement.scrollWidth <= window.innerWidth
+            && document.body.scrollWidth <= window.innerWidth
+        }));
+        const filename = `${route.id}-${width}.png`;
+        const filepath = join(outputDir, filename);
+        await page.screenshot({ path: filepath, fullPage: true });
+        const bytes = await (await import('node:fs/promises')).readFile(filepath);
+        manifest.push({
+          route: route.path,
+          id: route.id,
+          width,
+          height: 900,
+          file: filepath,
+          sha256: createHash('sha256').update(bytes).digest('hex'),
+          layout,
+          pageErrors: errors
+        });
+        await page.close();
+      }
+    }
+    writeFileSync(join(outputDir, 'manifest.json'), JSON.stringify({ baseURL, shell, widths, routes: routes.map(({ id, path }) => ({ id, path })), screenshots: manifest }, null, 2));
+    await browser.close();
+    console.log(`Captured ${manifest.length} screenshots in ${outputDir}`);
+    if (manifest.some(item => item.pageErrors.length > 0)) process.exitCode = 1;
+  } finally {
+    if (startedServer && server) server.kill('SIGTERM');
+  }
+}
+
+main().catch(error => {
+  console.error(error.stack || error.message);
+  process.exitCode = 1;
+});

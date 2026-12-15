@@ -4077,6 +4077,7 @@ body.landing-page .lp-nav-agent { min-height: var(--dk-touch-target); display: i
 
 .campaigns-page,
 .profile-page {
+  display: block;
   min-height: calc(100vh - 76px);
   box-sizing: border-box;
   padding: var(--dk-space-7) var(--dk-space-4);
@@ -4094,13 +4095,15 @@ body.landing-page .lp-nav-agent { min-height: var(--dk-touch-target); display: i
   box-shadow: var(--dk-shadow-panel);
   font-family: var(--dk-font-body);
 }
-.campaigns-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: var(--dk-space-5); width: min(100%, var(--dk-content-max)); margin-inline: auto; }
+.campaigns-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: var(--dk-space-5); width: min(100%, var(--dk-content-max)); min-width: 0; margin-inline: auto; }
 .campaigns-page .container { width: 100%; box-sizing: border-box; margin-inline: auto; padding: var(--dk-panel-padding); }
 .campaigns-welcome { width: min(100%, var(--dk-content-max)); box-sizing: border-box; margin: 0 auto var(--dk-space-5); padding: clamp(2rem, 5vw, 4rem); border: 2px solid var(--dk-color-antique-brass); color: var(--dk-text-on-dark); text-align: center; }
 .campaigns-welcome h1 { margin: 0; font-family: var(--dk-font-display); font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.05; color: var(--dk-color-light-parchment); }
 .campaigns-welcome p:not(.dk-eyebrow) { margin: var(--dk-space-3) 0 0; font-size: var(--dk-type-section); }
 .campaigns-heading-row { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--dk-space-4); margin-bottom: var(--dk-space-4); }
-.campaigns-heading-row .dk-panel__actions { padding: 0; }
+.campaigns-heading-row .dk-panel__actions { padding: 0; min-width: 0; justify-content: flex-end; }
+.campaigns-heading-row .add-btn,
+.campaigns-heading-row .logout-btn { width: auto; height: auto; }
 .campaigns-quick { align-self: start; padding: var(--dk-panel-padding); }
 .campaigns-quick-links { display: grid; gap: var(--dk-space-3); margin-top: var(--dk-space-4); }
 .campaigns-quick-links .dk-button { min-height: var(--dk-touch-target); justify-content: flex-start; text-decoration: none; }
@@ -4322,6 +4325,14 @@ body.landing-page .lp-hero-bg {
   color: var(--dk-text-primary);
   font: inherit;
 }
+.campaign-create-page label,
+.campaign-create-page .switch-label,
+.campaign-create-page .switch-label-text,
+.campaign-create-page .char-info,
+.campaign-create-page .image-upload-text-main { color: var(--dk-text-primary); }
+.campaign-create-page .dk-field__help,
+.campaign-create-page .image-upload-text-sub,
+.campaign-create-page #ccVisibilityText { color: var(--dk-text-secondary) !important; }
 .campaign-create-page .dk-button,
 .campaign-detail-page .dk-button,
 .character-select-page .dk-button,

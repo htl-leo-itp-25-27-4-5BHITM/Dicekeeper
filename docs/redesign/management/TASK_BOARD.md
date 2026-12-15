@@ -45,15 +45,15 @@ Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
 | QA-01 | JS- und E2E-Regression | Agent 08 | IN_PROGRESS | PG-01–05 REVIEW; 101/101 JS und 22/22 Browser aktuell grün |
-| QA-02 | Keyboard, Focus, Labels, Live Regions, Zoom | Agent 08 | PLANNED | QA-01 |
-| QA-03 | 320/480/768/1024/1440/1920 Responsive Matrix | Agent 08 | PLANNED | QA-01 |
-| QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | PLANNED | QA-02+03 |
+| QA-02 | Keyboard, Focus, Labels, Live Regions, Zoom | Agent 08 | IN_PROGRESS | QA-01; Shared-UI-Nachweis vorhanden, vollständige Seiten-/Keycloak-Prüfung offen |
+| QA-03 | 320/480/768/1024/1440/1920 Responsive Matrix | Agent 08 | REVIEW | 48 Screenshot-/Layout-Nachweise grün; Touch-/Dialog- und reale Datenzustände offen |
+| QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | IN_PROGRESS | QA-02+03; repräsentativer Visual-Nachweis erstellt, vollständiger Mockup-/Asset-Abgleich offen |
 
 ## Welle 5 – Integration
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| IN-01 | Agentenberichte und Diff-Scopes prüfen | Master-Agent | PLANNED | QA-01–04 |
+| IN-01 | Agentenberichte und Diff-Scopes prüfen | Master-Agent | IN_PROGRESS | QA-01–04; kontrollierter Redesign-Diff wird gegen Ownership geprüft |
 | IN-02 | Merge in Wellenreihenfolge, Konflikte isolieren | Master-Agent | PLANNED | IN-01 |
 | IN-03 | Full test suite, Smoke, E2E, manual visual review | Master-Agent + 08 | PLANNED | IN-02 |
 | IN-04 | Final acceptance and handover | Master-Agent | PLANNED | IN-03 ohne P0-Blocker |

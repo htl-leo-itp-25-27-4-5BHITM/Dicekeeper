@@ -14,7 +14,7 @@
 | B-08 | READY | Komponenten-/View-Duplikation und globale `style.css` erhöhten Konfliktrisiko | 01–06 | Agent 01 finaler CSS-Owner; Shell-Anteil und Übergaberegel geprüft, finale Agent-02-Abnahme offen |
 | B-09 | READY | Vitest konnte im vorhandenen `node_modules` nicht starten: `.bin/vitest` war nicht ausführbar und die optionale Rolldown-Native-Bindung fehlte | 01, 02, 08 | optionale Abhängigkeiten kontrolliert installiert; npm-Testskripte verwenden direkte Node-Einstiege; 93/93 Unit-Tests grün |
 | B-10 | READY | Späte QA-Funde an MapCrop/MapCanvas, Touch-Zielen, 320-px-Reflow, Mascot-Alttext und Reduced Motion | 01, 08 | Fokusfalle/Escape/Fokus-Rückgabe, Tastaturbedienung, semantische Canvas-Attribute, Touch-Mindestgrößen, Box-Sizing, Alt-Fallback und Reduced-Motion-Regel ergänzt; 3 gezielte Tests plus Gesamtregression grün |
-| B-11 | IN_PROGRESS | Welle-3-Implementierungen liegen als REVIEW-fähige Patches vor, aber vollständige authentifizierte Journey-/Visual-/Keycloak-QA fehlt | 03–08 | Route-/Responsive-Fixture-Nachweis erstellt; 101/101 JavaScript- und 22/22 Browser-Tests grün; echte Server-/SSE-/Visual-/Live-Keycloak-Abnahme noch offen |
+| B-11 | IN_PROGRESS | Welle-3-Implementierungen liegen als REVIEW-fähige Patches vor, aber vollständige authentifizierte Journey-/Visual-/Keycloak-QA fehlt | 03–08 | 48 Screenshot-/Responsive-Fixture-Nachweise ohne Pageerrors oder Überlauf erstellt; Dashboard-Flex-/Button-Befund behoben; echte Server-/SSE-/Visual-/Live-Keycloak-Abnahme noch offen |
 
 ## Keine Blocker
 

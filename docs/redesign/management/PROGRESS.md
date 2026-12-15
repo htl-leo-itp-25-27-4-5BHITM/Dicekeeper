@@ -26,6 +26,7 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Agent-07-Follow-up: Theme-Validator um Login-/Email-/Account-Deletion-Verträge erweitert; Live-Keycloak-Render zeigt noch einen älteren ausgelieferten CSS-Stand.
 - Master-Route-Matrix: Campaign-/Character-/Cockpit-/GM-/Player-/Table-Routen bei sechs Zielbreiten als kontrollierte Browser-Fixture geprüft; 22/22 Browser-E2E grün.
 - Master-Visual-Patch: Welle-3-Flächen in der finalen `style.css` auf Holz/Pergament/Leder-, Typografie-, Fokus- und Touch-Token konvergiert; keine API-/DOM-/Spiellogik geändert.
+- Master-Visual-/Responsive-Nachweis: 48 Screenshots für acht Routen bei sechs Zielbreiten ohne Pageerrors oder horizontalen Überlauf erzeugt; ein echter Dashboard-Flex-/Button-Responsive-Befund wurde behoben und durch zusätzliche Browser-Geometrieprüfungen abgesichert.
 
 ## Aktueller Status nach Agent
 
@@ -45,9 +46,9 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Kontrollierter Integrationsbranch `codex/redesign/integration` ist aktiv; unabhängige Dirty-Dateien bleiben außerhalb der Redesign-Commits.
 - Assets E/F wurden kollisionsfrei in Runtime gespiegelt.
 - Agent-01-Implementierung ist im bestätigten Scope abgeschlossen und nach QA-Nachtrag wieder `APPROVED`.
-- Visuelle und responsive Prüfungen sind noch nicht abgeschlossen; der vorhandene Agent-02-Report enthält den historischen Vor-Reparatur-Befund.
+- Visuelle und responsive Prüfungen sind teilweise nachgewiesen; vollständige Mockup-/Overlay-, Touch-/Dialog-, Screenreader- und Live-Keycloak-Prüfung bleibt offen. Der aktuelle Nachweis steht unter `reports/master-visual-responsive-2026-12-15.md`.
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/101 JavaScript-Tests und 22/22 Browser-Tests. Kein Agent 03–08 ist `APPROVED`.
+Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/101 JavaScript-Tests und 22/22 Browser-Tests; die Visual-/Responsive-Evidenz umfasst 48/48 fehlerfreie, überlauffreie Screenshots. Kein Agent 03–08 ist `APPROVED`.
 
