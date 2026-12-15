@@ -46,7 +46,7 @@ Die Integration bringt acht isolierte Agentenbeiträge in die bestehende Dicekee
 | I1 Shared Contract | Agent 01 APPROVED | gemeinsame Tokens/Komponenten stabil |
 | I2 Shell | Agent 02 APPROVED | Header/Router/Cleanup stabil |
 | I3 Page Integration | Agent 03–07 APPROVED | `REVIEW`: lokale Implementierungen und Contract-Tests grün, authentifizierte Journeys und Visual-QA offen |
-| I4 Quality | Agent 08 APPROVED | `REVIEW`: 101/101 JavaScript- und 22/22 Browser-Tests grün, vollständige Accessibility-/Responsive-/Live-Theme-Evidenz offen |
+| I4 Quality | Agent 08 APPROVED | `REVIEW`: 101/101 JavaScript- und 23/23 Browser-Tests grün, browsernaher Accessibility-/Responsive-Nachweis vorhanden, vollständige Screenreader-/Live-Theme-Evidenz offen |
 | I5 Release | Master-Agent final | Full suite, Smoke, E2E, visual sign-off |
 
 ## Abnahmebericht

@@ -47,7 +47,7 @@ Stand: 2026-12-15.
 |---|---|---|
 | Q0 Scope | APPROVED | Kontrollierte Baseline; unabhängige Dirty-Dateien ausgeschlossen |
 | Q1 Shared UI | APPROVED | Agent-01-Handover, 93 Contract-/Unit-Tests, Map-/Crop-/Mascot-/Reduced-Motion-Nachprüfung grün |
-| Q2 Functional | REVIEW | 18 Testdateien/101 Unit-Tests, 22/22 Browser-E2E und 1/1 Smoke grün; echte Server-/SSE-Journeys und vollständige Seitenabnahme folgen |
+| Q2 Functional | REVIEW | 18 Testdateien/101 Unit-Tests, 23/23 Browser-E2E und 1/1 Smoke grün; echte Server-/SSE-Journeys und vollständige Seitenabnahme folgen |
 | Q3 Accessibility | REVIEW | 8/8 repräsentative Routen bestehen den browsernahen Landmark-/Control-/Label-/Alt-/Dialog-Audit ohne Pageerrors; echter Screenreader-/axe-/Keycloak-Lauf und reale Zustände bleiben offen |
 | Q4 Responsive | REVIEW | 48 reproduzierbare Screenshots für acht Routen bei sechs Breiten, 48/48 ohne `scrollWidth`-Überlauf und Dashboard-Flex-Befund behoben; Touch-/Dialog- und echte Datenzustände fehlen |
 | Q5 Visual/Assets | REVIEW | Welle-3-Flächen token-konvergiert, Runtime-Assets geprüft und repräsentative Screenshotprüfung dokumentiert; vollständiger Mockup-/Overlay-Abgleich, semantische Assetprüfung und Live-Keycloak-Render offen |
