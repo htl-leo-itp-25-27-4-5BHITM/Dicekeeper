@@ -7,7 +7,7 @@ Statuswerte: `PLANNED`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `APPROVED`,
 | Agent | Zuständigkeit | Status | Abhängigkeiten | Ergebnis |
 |---|---|---|---|---|
 | 01 | Design System und gemeinsame Komponenten | **APPROVED** | Shared-UI-Review und responsive Contract-Prüfung abgeschlossen; A-Archiv nur eingeschränkt nachvollziehbar | Tokens, gemeinsame UI-Muster, visuelle Shared Components, Contract-Tests |
-| 02 | App Shell, Navigation und Layout | **IN_PROGRESS** | Agent 01 APPROVED; vorhandener Shell-Patch wird geprüft und integriert | Header, Router-/Shell-Lifecycle, responsive Grundlayout |
+| 02 | App Shell, Navigation und Layout | **REVIEW** | Implementierung, Fokus-Rückgabe und Shell-Matrix geprüft; formale Abnahme offen | Header, Router-/Shell-Lifecycle, responsive Grundlayout |
 | 03 | Startseite und Dashboard | **BLOCKED** | Agent 02 APPROVED erforderlich | Landing, Kampagnenübersicht, Profil, Agent-Skills-Anbindung |
 | 04 | Abenteuerverwaltung, Bücher und Charaktere | PLANNED | Agent 01+02 APPROVED | Guide, Campaign Create/Detail, Character-Flows und Review |
 | 05 | DM-Cockpit, GM-Ansicht und Docking | PLANNED | Agent 01+02 APPROVED; Map/Live Contracts | Cockpit, GM, Docking-/Panel-UI ohne Lifecycle-Verlust |

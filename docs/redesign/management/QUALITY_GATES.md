@@ -47,7 +47,7 @@ Stand: 2026-12-15.
 |---|---|---|
 | Q0 Scope | APPROVED | Kontrollierte Baseline; unabhängige Dirty-Dateien ausgeschlossen |
 | Q1 Shared UI | APPROVED | Agent-01-Handover, 79 Contract-/Unit-Tests, Fokus-/ARIA-/Dialogprüfung grün |
-| Q2 Functional | READY | 12/12 Browser-E2E und 1/1 Smoke grün; vollständige Seitenabnahme folgt |
+| Q2 Functional | REVIEW | 14 Testdateien/89 Unit-Tests, 12/12 Browser-E2E und 1/1 Smoke grün; vollständige Seitenabnahme folgt |
 | Q3 Accessibility | REVIEW | Shared UI geprüft; vollständige Seiten-/Keycloak-Accessibility-Prüfung offen |
 | Q4 Responsive | APPROVED | Shared-UI-Matrix 320/480/768/1024/1440/1920 px ohne Überlauf und unter 44 px |
 | Q5 Visual/Assets | REVIEW | Assets hashgleich geprüft; Mockup-/Route-Review offen |

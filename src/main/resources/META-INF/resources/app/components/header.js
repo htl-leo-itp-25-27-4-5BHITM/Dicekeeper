@@ -23,7 +23,7 @@ const SHELL_LAYOUTS = Object.freeze({
 
 export function getShellLayoutForPath(path = getCurrentPath()) {
   const pathname = String(path).split('?')[0] || '/';
-  if (pathname === '/campaign' || pathname.endsWith('/gm') || pathname.endsWith('/cockpit')) {
+  if (pathname === '/campaign' || pathname.endsWith('/gm') || pathname.endsWith('/cockpit') || pathname.endsWith('/play')) {
     return SHELL_LAYOUTS.WORKSPACE;
   }
   if (pathname.endsWith('/table')) return SHELL_LAYOUTS.SHARED_DISPLAY;
@@ -159,10 +159,13 @@ export function initHeader() {
   const notificationList = document.getElementById('notificationList');
   const markAllReadBtn = document.getElementById('markAllReadBtn');
   const userProfile = document.getElementById('userProfile');
+  let sidebarFocusReturn = null;
+  let navFocusReturn = null;
 
   if (!notificationBtn) return;
 
   function openSidebar() {
+    sidebarFocusReturn = document.activeElement;
     notificationSidebar.classList.add('open');
     notificationOverlay.classList.add('open');
     notificationOverlay.hidden = false;
@@ -171,12 +174,15 @@ export function initHeader() {
     loadNotifications();
   }
 
-  function closeSidebar() {
+  function closeSidebar({ restoreFocus = true } = {}) {
+    const focusTarget = sidebarFocusReturn || notificationBtn;
     notificationSidebar.classList.remove('open');
     notificationOverlay.classList.remove('open');
     notificationOverlay.hidden = true;
     notificationBtn.setAttribute('aria-expanded', 'false');
     notificationSidebar.setAttribute('aria-hidden', 'true');
+    sidebarFocusReturn = null;
+    if (restoreFocus && focusTarget?.isConnected) focusTarget.focus();
   }
 
   listen(notificationBtn, 'click', openSidebar);
@@ -198,7 +204,8 @@ export function initHeader() {
   const appNav = document.getElementById('appNav');
   const navOverlay = document.getElementById('appNavOverlay');
   const navLinks = [...(appNav?.querySelectorAll('.app-nav-link') || [])];
-  const closeNav = () => {
+  const closeNav = ({ restoreFocus = true } = {}) => {
+    const focusTarget = navFocusReturn || navToggle;
     appNav?.classList.remove('is-open');
     if (navOverlay) {
       navOverlay.hidden = true;
@@ -206,8 +213,11 @@ export function initHeader() {
     }
     navToggle?.setAttribute('aria-expanded', 'false');
     navToggle?.setAttribute('aria-label', 'Hauptnavigation öffnen');
+    navFocusReturn = null;
+    if (restoreFocus && focusTarget?.isConnected) focusTarget.focus();
   };
   const openNav = () => {
+    navFocusReturn = document.activeElement;
     appNav?.classList.add('is-open');
     if (navOverlay) {
       navOverlay.hidden = false;
@@ -225,7 +235,6 @@ export function initHeader() {
     if (event.key === 'Escape') {
       closeNav();
       closeSidebar();
-      navToggle?.focus();
     }
   };
   listen(document, 'keydown', onKeyDown);
@@ -353,8 +362,8 @@ export function initHeader() {
 
   headerTeardown = () => {
     cleanup.splice(0).forEach(remove => remove());
-    closeNav();
-    closeSidebar();
+    closeNav({ restoreFocus: false });
+    closeSidebar({ restoreFocus: false });
   };
 }
 export function destroyHeader() {

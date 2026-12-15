@@ -97,3 +97,9 @@
 - Entscheidung: Die fehlenden Paket-A-Originalquellen und SVG-Symbolsätze blockieren die Implementierung nicht. Es sind nachvollziehbare HTML-/CSS-/Text-Fallbacks zu verwenden und als Einschränkung zu dokumentieren.
 - Begründung: Diese Vorgehensweise ist durch die autonome Freigabe autorisiert und erhält Barrierefreiheit sowie Runtime-Nutzbarkeit.
 
+## D-016 – Agent-02-Shell-Review
+
+- Datum: 2026-12-15
+- Entscheidung: Agent 02 wechselt nach Shell-Contract-Tests und Browser-/Responsive-Prüfung auf `REVIEW`; Agent 03 bleibt bis Agent 02 `APPROVED` gesperrt.
+- Begründung: Header, Drawer, Fokus-Rückgabe, Player-Workspace-Klassifikation, Browser-Zoom und Router-Cleanup sind nachgewiesen; vollständige authentifizierte Seitenabnahme bleibt offen.
+

@@ -1,7 +1,7 @@
 # Agent 02 – Implementierungsfreigabe App Shell
 
 Stand: 2026-12-15 19:18 Europe/Vienna
-Status: `IN_PROGRESS`
+Historischer Startstatus: `IN_PROGRESS`. Reviewstatus 2026-12-15: `REVIEW`.
 
 Agent 02 ist nach dem `APPROVED`-Gate von Agent 01 ausdrücklich freigegeben. Der vorhandene Shell-Beitrag bleibt ein Review-/Integrationsbeitrag; er darf nur innerhalb des folgenden Scopes fortgeführt werden.
 
@@ -31,3 +31,12 @@ Keine View-Implementierung, keine Änderung an API-/SSE-/Auth-/Backend-/Spiellog
 ## Abhängigkeit
 
 Agent 01 ist `APPROVED`; Agent 03 bleibt bis zur Agent-02-Abnahme gesperrt.
+
+## Review-Nachweis 2026-12-15
+
+- 10 Shell-Contract-Tests bestanden.
+- Vollständige JavaScript-Suite: 14 Testdateien/89 Tests bestanden.
+- Browser-Suite: 12/12 bestanden; Smoke: 1/1 bestanden.
+- Authentifizierte Header-Matrix bei 320/480/768/1024/1440/1920 px ohne horizontales Überlaufen; Drawer öffnet, fokussiert den ersten Link und gibt Fokus an den Toggle zurück.
+- `getShellLayoutForPath('/campaign/:id/play')` ordnet Player korrekt dem Workspace-Kontext zu.
+- `APPROVED` bleibt bis zur formalen QA-/Journey-Abnahme ausgesetzt.

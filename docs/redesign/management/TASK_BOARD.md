@@ -26,9 +26,9 @@ Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| SH-01 | index viewport/Stylesheet-Lifecycle gemäß Entscheidung | Agent 02 | IN_PROGRESS | DS APPROVED; vorhandener Shell-Patch in REVIEW |
-| SH-02 | Header, Navigation, Notifications, Theme Toggle | Agent 02 | IN_PROGRESS | SH-01; Agent 02 freigegeben |
-| SH-03 | Router-/View-Cleanup und Table-Ausnahme prüfen | Agent 02 | IN_PROGRESS | SH-01; Agent 02 freigegeben |
+| SH-01 | index viewport/Stylesheet-Lifecycle gemäß Entscheidung | Agent 02 | REVIEW | Viewport-Zoom, Shell-Klassifikation und Routing-Cleanup geprüft |
+| SH-02 | Header, Navigation, Notifications, Theme Toggle | Agent 02 | REVIEW | Header-/Drawer-/Fokus-Verträge geprüft; formale Abnahme offen |
+| SH-03 | Router-/View-Cleanup und Table-Ausnahme prüfen | Agent 02 | REVIEW | Table-Ausnahme und Cleanup statisch/E2E geprüft |
 
 ## Welle 3 – Seiten und Keycloak
 

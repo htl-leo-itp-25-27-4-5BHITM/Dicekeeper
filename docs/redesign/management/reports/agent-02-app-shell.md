@@ -6,7 +6,7 @@
 - Verantwortungsbereich: App Shell, Navigation und Layout
 - Branch/Worktree: bestehender Working Tree (`main`)
 - Startdatum / Enddatum: 2026-12-14 / 2026-12-14
-- Status: `REVIEW`
+- Status: `REVIEW` (aktueller Master-Agent-Stand)
 
 ## Scope
 
@@ -34,7 +34,7 @@
 - `git diff --check` für die Shell-Dateien: erfolgreich.
 - `npm run test:js -- --run tests/js/headerPolling.test.js`: nicht ausführbar, da `node_modules/.bin/vitest` keine Ausführungsberechtigung besitzt.
 - Direkter Vitest-Aufruf: ebenfalls blockiert, da die optionale `@rolldown`-Native-Bindung im vorhandenen `node_modules` fehlt.
-- E2E-/visuelle Prüfung: offen, bis die lokale Node-Abhängigkeit repariert und die Anwendung gestartet werden kann.
+- E2E-/responsive Prüfung nach Toolchain-Reparatur: 12/12 Browser-E2E grün; authentifizierte Header-Matrix bei 320/480/768/1024/1440/1920 px ohne Überlauf, Drawer öffnet und gibt Fokus an den Toggle zurück.
 
 ## Abhängigkeiten und Risiken
 
@@ -45,6 +45,6 @@
 ## Übergabeentscheidung
 
 - Empfohlen: `REVIEW`
-- Begründung: Shell, Navigation, Layout-Kontext und Lifecycle-Anpassungen sind implementiert und statisch geprüft; Testausführung und manuelle Responsive-Prüfung sind wegen der beschädigten lokalen Node-Abhängigkeiten noch offen.
+- Begründung: Shell, Navigation, Layout-Kontext und Lifecycle-Anpassungen sind implementiert und geprüft; die formale Agent-02-Abnahme benötigt noch den abschließenden Master-/QA-Blick auf alle authentifizierten Journeys.
 - Nächster Owner: Master-Agent / Agent 08 für formale Freigabe und visuelle Regression.
 - Rollback-/Recovery-Hinweis: nur die in diesem Bericht genannten Shell-Dateien prüfen; keine destruktiven Git-Befehle verwenden.
