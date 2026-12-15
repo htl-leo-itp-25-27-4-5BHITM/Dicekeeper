@@ -4,7 +4,7 @@
 
 | ID | Status | Thema | Betroffene Agenten | Auflösung/Gate |
 |---|---|---|---|---|
-| B-01 | BLOCKED | Worktree enthält bereits Änderungen außerhalb der Planung; Eigentum/Baseline ungeklärt | alle | Snapshot dokumentiert; für echte Isolation muss der Eigentümer Baseline bestätigen oder sauberen Commit bereitstellen |
+| B-01 | READY | Worktree enthält weiterhin unabhängige Änderungen außerhalb der Planung; kontrollierte Redesign-Baseline ist versioniert | alle | Integrationsbranch `codex/redesign/integration` mit Commit `a1c46fc`; ungestaged Fremdänderungen weder anfassen noch integrieren |
 | B-02 | BLOCKED | Paket A: acht Originalquellen fehlen im Source-Archiv | 01, 03–07, 08 | nachliefern oder bewusst als eingeschränkt nachvollziehbar akzeptieren |
 | B-03 | READY | Paket F: acht Maskottchen waren nur im Staging | 01, 03, 04, 07, 08 | hashgleich in Runtime gespiegelt; QA prüft Pfad/Rendering |
 | B-04 | READY | Paket E: sechs Varianten waren nur im Staging-Pfad | 03, 04, 07, 08 | hashgleich in Runtime gespiegelt; View-Nutzung bleibt Entscheidung |
@@ -12,7 +12,7 @@
 | B-06 | BLOCKED | Historische Breakpoints und GM/Table-Mobile-IA sind nicht final entschieden | 02, 05, 06, 08 | Decision Request vor deren Implementierung |
 | B-07 | READY | `index.html` blockierte Browser-Zoom mit `maximum-scale=1.0, user-scalable=no` | 02, 08 | Shell-Patch entfernt die Einschränkung; QA muss Reflow prüfen |
 | B-08 | BLOCKED | Komponenten-/View-Duplikation und globale `style.css` erhöhen Konfliktrisiko | 01–06 | Agent 01 finaler CSS-Owner; Shell-Anteil bleibt bis Review markiert |
-| B-09 | READY | Vitest konnte im vorhandenen `node_modules` nicht starten: `.bin/vitest` war nicht ausführbar und die optionale Rolldown-Native-Bindung fehlte | 01, 02, 08 | optionale Abhängigkeiten kontrolliert installiert; npm-Testskripte verwenden direkte Node-Einstiege; 75/75 Unit-Tests grün |
+| B-09 | READY | Vitest konnte im vorhandenen `node_modules` nicht starten: `.bin/vitest` war nicht ausführbar und die optionale Rolldown-Native-Bindung fehlte | 01, 02, 08 | optionale Abhängigkeiten kontrolliert installiert; npm-Testskripte verwenden direkte Node-Einstiege; 79/79 Unit-Tests grün |
 
 ## Keine Blocker
 

@@ -23,10 +23,17 @@ Dieser Snapshot friert den beobachteten Ausgangszustand für die Koordination ei
 
 **Dokumentation/Reports:** Redesign-Dokumente, Management-Dokumente und der vorhandene Agent-02-Report.
 
+## Update 2026-12-15
+
+- Kontrollierter Integrationsbranch: `codex/redesign/integration`.
+- Baseline-Commit: `a1c46fc chore(redesign): establish controlled baseline`.
+- Nachfolgende geprüfte Koordinations-Commits: `46d6217` (Testumgebung) und `3d30a91` (Agent-01-Shared-UI-Review).
+- Unabhängige Änderungen in Build-/Devbox-/Deploy-/Backend-/Lockfile-Dateien bleiben im Arbeitsbaum ungestaged und wurden nicht überschrieben.
+
 ## Verbindliche Konsequenz
 
-- Dieser Stand wird als koordinierter, aber nicht sauberer Review-Baseline behandelt und im Integrationsbranch versioniert.
+- Der Redesign-Kern wird als koordinierter Review-Baseline im Integrationsbranch versioniert; die Arbeitskopie bleibt wegen unabhängiger Änderungen bewusst nicht sauber.
 - Kein `reset`, `checkout`, `clean`, Stash oder Überschreiben ohne Eigentümerbestätigung.
 - Agent 01 besitzt die finale Hoheit über `style.css` und Shared UI; Agent-02-Shell-CSS bleibt dort bis zur gemeinsamen Review ein markierter Übergabeteil.
-- Ein echter isolierter Worktree für weitere Agenten benötigt eine bestätigte Baseline-Entscheidung des Repository-Eigentümers.
+- Weitere Agenten-Worktrees dürfen ausschließlich vom kontrollierten Integrationsbranch abgeleitet werden und müssen vor jeder Arbeit ihre Dateilisten gegen `FILE_OWNERSHIP.md` prüfen.
 

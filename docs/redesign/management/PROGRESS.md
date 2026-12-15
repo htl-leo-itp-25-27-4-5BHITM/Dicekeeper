@@ -13,7 +13,7 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Keine `AGENTS.md` gefunden.
 - Dreizehn Management-/Koordinationsdateien unter `docs/redesign/management/` erstellt.
 - Bestehenden Agent-02-Handover gefunden: Shell-Patch ist `REVIEW`, aber zentral wegen fehlender Agent-01-Abnahme weiterhin `BLOCKED`.
-- Baseline-Snapshot unter `BASELINE_SNAPSHOT_2026-12-14.md` erstellt; der Worktree bleibt bewusst unverändert und nicht sauber.
+- Baseline-Snapshot unter `BASELINE_SNAPSHOT_2026-12-14.md` erstellt; kontrollierter Integrationsbranch mit `a1c46fc` aufgebaut, unabhängige Worktree-Änderungen bleiben bewusst unberührt.
 - Paket F und die sechs Paket-E-Varianten hashgleich in den Runtime-Pfad kopiert; Staging-Quellen bleiben erhalten.
 - Statische Agent-01-/Agent-02-Syntaxprüfungen, Shared-UI-Import und `git diff --check` erfolgreich.
 - Linux-Node-Testumgebung repariert: optionale Abhängigkeiten installiert, Playwright-Chromium bereitgestellt und Testaufrufe auf direkte Node-Einstiege umgestellt.
