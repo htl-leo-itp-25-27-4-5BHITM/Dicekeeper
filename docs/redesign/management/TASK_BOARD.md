@@ -45,7 +45,7 @@ Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
 | QA-01 | JS- und E2E-Regression | Agent 08 | IN_PROGRESS | PG-01–05 REVIEW; 101/101 JS und 24/24 Browser aktuell grün |
-| QA-02 | Keyboard, Focus, Labels, Live Regions, Zoom | Agent 08 | REVIEW | 13/13 Routen bestehen den browsernahen Accessibility-Audit; Screenreader-/axe-/Keycloak- und reale Zustandsprüfung offen |
+| QA-02 | Keyboard, Focus, Labels, Live Regions, Zoom | Agent 08 | REVIEW | 13/13 Routen bestehen DOM- und nativen Chromium-AX-Audit; Screenreader-/axe-/Keycloak- und reale Zustandsprüfung offen |
 | QA-03 | 320/480/768/1024/1440/1920 Responsive Matrix | Agent 08 | REVIEW | 78 Screenshot-/Layout-Nachweise grün; CampaignDetail-, Character-/Profile-/Visibility- und Cockpit-Compact-Befunde behoben; Touch-/Dialog- und reale Datenzustände offen |
 | QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | IN_PROGRESS | QA-02+03; repräsentativer Visual-Nachweis erstellt, vollständiger Mockup-/Asset-Abgleich offen |
 

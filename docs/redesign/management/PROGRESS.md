@@ -31,7 +31,7 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Visual-Convergence-Follow-up: Legacy-violette Charakter-/Profilaktionen wurden auf die freigegebenen Gold-, Grün- und Rot-Tokens zurückgeführt; Cockpit-Header, Kartenwerkzeuge und Review-Aktionen sind auf 320 px gestapelt bzw. gerastert. Ein gezielter Browservertrag für diese Regeln ist grün; die erneute 78er-Matrix bleibt fehler- und überlauffrei.
 - Kampagnen-Sichtbarkeit: Der aktive Public-/Private-Schalter in Create und Detail verwendet nun ebenfalls den freigegebenen Gold-Aktionstoken; der Compact-Browservertrag deckt den Selector ab.
 - Security-Nachtrag: `npm audit --omit=dev` meldet keine Produktionsrisiken; der vollständige Audit findet jedoch zwei moderate Vitest-/`@vitest/mocker`-Advisories und ein transitive `ws`-High-Risiko. Wegen unabhängiger Lockfile-Änderungen wurde keine automatische Dependency-Reparatur ausgeführt; B-12 ist dokumentiert.
-- Master-Accessibility-Routen-Audit: 13/13 repräsentative Routen bestehen den DOM-/Semantik-Audit für sichtbare Landmarks, Controls, Formularlabels, Bildalternativen und Dialognamen ohne Pageerrors; Screenreader-/axe-/Keycloak-Gates bleiben offen.
+- Master-Accessibility-Routen-Audit: 13/13 repräsentative Routen bestehen den DOM-/Semantik-Audit und den nativen Chromium-AX-Tree-Audit für sichtbare Landmarks, Controls, Formularlabels, Bildalternativen und Dialognamen ohne Pageerrors; Screenreader-/axe-/Keycloak-Gates bleiben offen.
 
 ## Aktueller Status nach Agent
 

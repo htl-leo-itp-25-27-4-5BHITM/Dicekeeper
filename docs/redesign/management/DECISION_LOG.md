@@ -211,3 +211,10 @@
 - Entscheidung: Der Schalter-Thumb wird für beide Kampagnenansichten scoped auf `--dk-action-primary` gesetzt. Rollen-/DM-Akzente außerhalb des Sichtbarkeitsschalters bleiben unverändert, weil sie im bestehenden Domänenvertrag verwendet werden.
 - Nachweis: Der gezielte Compact-Token-Test und die vollständige 24/24-Browser-Suite sind grün; die nächste 78er Visual-Matrix prüft Create und Detail erneut bei sechs Breiten.
 
+## D-033 – Native Chromium-Accessibility-Tree als Q3-Nachweis
+
+- Datum: 2026-12-15
+- Entscheidung: Der bestehende browsernahe DOM-Audit wird um `Accessibility.getFullAXTree` erweitert. Für jede der 13 Fixture-Routen werden genau ein natives `main`-Landmark sowie benannte interaktive AX-Rollen geprüft.
+- Begründung: Der zusätzliche Nachweis prüft die tatsächliche Browser-Accessibility-Exposition stärker als reine HTML-Attributsuche, ohne einen echten Screenreader-Lauf zu behaupten.
+- Nachweis: 13/13 Routen bestanden den erweiterten Audit; die gezielte Accessibility-Suite ist grün. Q3 bleibt `REVIEW`, bis Screenreader, axe, Live-Keycloak und reale Auth-/Datenzustände geprüft sind.
+

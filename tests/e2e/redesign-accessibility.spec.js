@@ -148,8 +148,26 @@ test('redesign routes expose accessible visible controls and landmarks', async (
       return violations;
     });
 
+    const axSession = await routePage.context().newCDPSession(routePage);
+    const { nodes: axNodes } = await axSession.send('Accessibility.getFullAXTree');
+    const liveAxNodes = axNodes.filter(node => !node.ignored);
+    const axAudit = [];
+    const mainNodes = liveAxNodes.filter(node => node.role?.value === 'main');
+    if (mainNodes.length !== 1) axAudit.push(`expected one AX main, got ${mainNodes.length}`);
+    const namedInteractiveRoles = new Set([
+      'button', 'link', 'checkbox', 'combobox', 'radio', 'switch', 'tab',
+      'textbox', 'spinbutton'
+    ]);
+    for (const node of liveAxNodes) {
+      if (!namedInteractiveRoles.has(node.role?.value)) continue;
+      if (!String(node.name?.value || '').trim()) {
+        axAudit.push(`AX ${node.role.value} has no accessible name`);
+      }
+    }
+
     expect(pageErrors, `${route.path} page errors`).toEqual([]);
     expect(audit, `${route.path} accessibility audit`).toEqual([]);
+    expect(axAudit, `${route.path} native accessibility tree audit`).toEqual([]);
     await routePage.close();
   }
 });

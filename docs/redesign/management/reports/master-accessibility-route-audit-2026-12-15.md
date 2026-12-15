@@ -10,7 +10,7 @@
 - Cockpit und GM-Docking
 - Player und Table
 
-Für jede Route werden genau ein sichtbares `main`-Landmark, Pageerrors, sichtbare interaktive Namen, explizite oder implizite Formularlabels, Bild-Alternativen und sichtbare Dialognamen geprüft.
+Für jede Route werden genau ein sichtbares `main`-Landmark, Pageerrors, sichtbare interaktive Namen, explizite oder implizite Formularlabels, Bild-Alternativen und sichtbare Dialognamen geprüft. Zusätzlich wird über den Chromium DevTools Accessibility Tree geprüft, dass genau ein natives `main`-Landmark und benannte interaktive AX-Rollen (`button`, `link`, `textbox`, `combobox`, `switch` usw.) exponiert werden.
 
 ## Ergebnis
 
@@ -20,8 +20,9 @@ Für jede Route werden genau ein sichtbares `main`-Landmark, Pageerrors, sichtba
 - Keine unbeschrifteten sichtbaren Formularelemente.
 - Keine sichtbaren Bilder ohne `alt`-Attribut.
 - Keine sichtbaren Dialoge ohne zugänglichen Namen.
-- Gesamtregression: 101/101 JavaScript-Tests und 23/23 Browser-E2E grün.
+- Native AX-Prüfung: 13/13 Routen ohne unbenannte interaktive Rollen oder fehlendes `main`-Landmark.
+- Gesamtregression: 101/101 JavaScript-Tests und 24/24 Browser-E2E grün.
 
 ## Grenzen
 
-Der Audit ist ein browsernaher DOM-/Semantiktest und ersetzt keinen echten Screenreader-, axe- oder Live-Keycloak-Lauf. Q3 bleibt deshalb `REVIEW`, bis Seitenzustände, Keycloak-Flows und reale Authentifizierungsdaten zusätzlich geprüft sind.
+Der Audit ist ein browsernaher DOM-/Chromium-AX-Semantiktest und ersetzt keinen echten Screenreader-, axe- oder Live-Keycloak-Lauf. Q3 bleibt deshalb `REVIEW`, bis Seitenzustände, Keycloak-Flows und reale Authentifizierungsdaten zusätzlich geprüft sind.
