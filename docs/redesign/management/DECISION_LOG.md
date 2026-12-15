@@ -197,3 +197,10 @@
 - Nachweis: 78/78 Visual-Fixture-Screenshots, 0 Pageerrors, 0/78 Overflow-Befunde; 101/101 JavaScript-Tests, 24/24 Browser-E2E, gezielter Compact-Token-Vertrag, Keycloak-Validator und Theme-Contract grün.
 - Konsequenz: Die konkreten lokalen Visualbefunde sind geschlossen; Q2–Q5 und Agent 03–08 bleiben wegen authentifizierter Realjourneys, Screenreader/axe, Live-Keycloak und vollständigem Mockup-/Overlay-Abgleich auf `REVIEW`.
 
+## D-031 – Dependency-Audit ohne Lockfile-Überschreibung
+
+- Datum: 2026-12-15
+- Befund: `npm audit --omit=dev` ist sauber. Der vollständige Audit meldet zwei moderate Advisories für Vitest/`@vitest/mocker` sowie ein transitive `ws`-High-Risiko im Dev-/Test-Graph.
+- Entscheidung: Keine automatische `npm audit fix`- oder Lockfile-Reparatur im Integrationsworktree, weil `package-lock.json` bereits als unabhängige Änderung vorliegt. Die Produktionsabhängigkeiten bleiben unverändert; die gezielte Dependency-Aktualisierung wird dem Dependency-Owner als B-12 übergeben.
+- Nachweis: Audit-Ausgaben wurden read-only erfasst; die Frontend- und Theme-Regression bleibt mit 101/101 JavaScript- und 24/24 Browser-Tests grün.
+

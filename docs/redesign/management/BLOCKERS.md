@@ -15,6 +15,7 @@
 | B-09 | READY | Vitest konnte im vorhandenen `node_modules` nicht starten: `.bin/vitest` war nicht ausführbar und die optionale Rolldown-Native-Bindung fehlte | 01, 02, 08 | optionale Abhängigkeiten kontrolliert installiert; npm-Testskripte verwenden direkte Node-Einstiege; 101/101 Unit-Tests grün |
 | B-10 | READY | Späte QA-Funde an MapCrop/MapCanvas, Touch-Zielen, 320-px-Reflow, Mascot-Alttext und Reduced Motion | 01, 08 | Fokusfalle/Escape/Fokus-Rückgabe, Tastaturbedienung, semantische Canvas-Attribute, Touch-Mindestgrößen, Box-Sizing, Alt-Fallback und Reduced-Motion-Regel ergänzt; 3 gezielte Tests plus Gesamtregression grün |
 | B-11 | IN_PROGRESS | Welle-3-Implementierungen liegen als REVIEW-fähige Patches vor, aber vollständige authentifizierte Journey-/Visual-/Keycloak-QA fehlt | 03–08 | 78 Screenshot-/Responsive-Fixture-Nachweise, 13/13 browsernahe Accessibility-Routen und 24/24 Browser-E2E ohne Pageerrors; Dashboard-/Guide-/CampaignDetail-/Character-/Profile-/Cockpit-Befunde behoben; echte Server-/SSE-/Visual-/Live-Keycloak-Abnahme noch offen |
+| B-12 | REVIEW | Der lokale vollständige npm-Audit meldet zwei moderate Vitest-/`@vitest/mocker`-Risiken und ein transitive `ws`-High-Risiko im Test-/Dev-Stack | Master / Dependency-Owner | `npm audit --omit=dev` ist sauber; `package-lock.json` enthält unabhängige Änderungen und darf nicht automatisch überschrieben werden. Dependency-Owner muss Vitest mindestens auf eine gepatchte Version und `ws` auf >=8.23.0 aktualisieren und danach die Testmatrix wiederholen |
 
 ## Keine Blocker
 
