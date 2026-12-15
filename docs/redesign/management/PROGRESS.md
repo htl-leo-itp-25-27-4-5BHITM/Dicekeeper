@@ -29,20 +29,20 @@ Stand: 2026-12-15, Implementierungskoordination.
 | 01 | APPROVED | Späte Map-/Crop-/Mascot-/Reduced-Motion-Funde behoben; Nachprüfung bestanden |
 | 02 | APPROVED | Shell-Implementierung, Contract-Tests und Abhängigkeit auf Agent 01 geprüft |
 | 03 | REVIEW | Landing-/Dashboard-/Profil-Scope implementiert; Handover-/Diff-Review offen |
-| 04 | PLANNED | wartet auf Agent 01+02 |
-| 05 | PLANNED | wartet auf Agent 01+02 und Live/Map-Verträge |
-| 06 | PLANNED | wartet auf Agent 01+02 und Live/Map-Verträge |
-| 07 | PLANNED | wartet auf Design-/Kontrast-Gate |
+| 04 | IN_PROGRESS | freigegeben; arbeitet in disjunkten View-/Guide-Dateien |
+| 05 | IN_PROGRESS | freigegeben; arbeitet in DM-/Docking-Dateien |
+| 06 | IN_PROGRESS | freigegeben; arbeitet in Player-/Table-Dateien |
+| 07 | IN_PROGRESS | freigegeben; arbeitet ausschließlich im Keycloak-Theme |
 | 08 | PLANNED | wartet auf REVIEW-fähige Implementierung |
 
 ## Noch nicht abgeschlossen
 
-- Keine neuen Branches oder Worktrees angelegt; nur die bestehende `main`-Arbeitskopie ist vorhanden.
+- Kontrollierter Integrationsbranch `codex/redesign/integration` ist aktiv; unabhängige Dirty-Dateien bleiben außerhalb der Redesign-Commits.
 - Assets E/F wurden kollisionsfrei in Runtime gespiegelt.
 - Agent-01-Implementierung ist im bestätigten Scope abgeschlossen und nach QA-Nachtrag wieder `APPROVED`.
 - Visuelle und responsive Prüfungen sind noch nicht abgeschlossen; der vorhandene Agent-02-Report enthält den historischen Vor-Reparatur-Befund.
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03 steht nach Implementierung und Matrixprüfung auf `REVIEW`. Agent 04–07 bleiben bis zu ihren Abhängigkeiten gestaffelt. Der aktuelle automatisierte Stand beträgt 16/93 JavaScript-Tests und 12/12 Browser-Tests.
+Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03 steht nach Implementierung und Matrixprüfung auf `REVIEW`. Agent 04–07 sind für Welle 3 freigegeben und arbeiten parallel in disjunkten Scopes. Der aktuelle automatisierte Stand beträgt 16/93 JavaScript-Tests und 12/12 Browser-Tests; neue Agentenänderungen benötigen vor `APPROVED` eine separate Prüfung.
 

@@ -35,10 +35,10 @@ Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
 | PG-01 | Landing, Campaign-Dashboard, Profil | Agent 03 | REVIEW | Landing-/Dashboard-/Profil-Matrix grün; Handover-/Diff-Review offen |
-| PG-02 | Guide, Abenteuerverwaltung, Charakter/Review | Agent 04 | PLANNED | DS+SH APPROVED |
-| PG-03 | DM-Cockpit, GM und Docking | Agent 05 | PLANNED | DS+SH APPROVED; Live/Map Contracts |
-| PG-04 | Player und Table | Agent 06 | PLANNED | DS+SH APPROVED; Live/Map Contracts |
-| PG-05 | Keycloak Login-/Email-Theme | Agent 07 | PLANNED | Design-/Kontrast-Gate |
+| PG-02 | Guide, Abenteuerverwaltung, Charakter/Review | Agent 04 | IN_PROGRESS | DS+SH APPROVED |
+| PG-03 | DM-Cockpit, GM und Docking | Agent 05 | IN_PROGRESS | DS+SH APPROVED; Live/Map Contracts |
+| PG-04 | Player und Table | Agent 06 | IN_PROGRESS | DS+SH APPROVED; Live/Map Contracts |
+| PG-05 | Keycloak Login-/Email-Theme | Agent 07 | IN_PROGRESS | Design-/Kontrast-Gate |
 
 ## Welle 4 – QA
 
