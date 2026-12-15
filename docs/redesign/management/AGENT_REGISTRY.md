@@ -41,7 +41,7 @@ Statuswerte: `PLANNED`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `APPROVED`,
 
 **Abhängigkeiten:** Agent 01 APPROVED; `renderHeader/initHeader/destroyHeader`, Table-Ausnahme und sichere Hash-Routen dokumentiert.
 
-**Review-Ergebnis 2026-12-15:** `APPROVED` nach 10 Shell-Contract-Tests, 16/93 JavaScript-Tests, 12/12 Browser-E2E, sechs Zielbreiten sowie Drawer-/Fokus-Rückgabeprüfung. Die nachgelagerte Shared-UI-Accessibility-Nachprüfung ist ebenfalls grün.
+**Review-Ergebnis 2026-12-15:** `APPROVED` nach 10 Shell-Contract-Tests, 16/93 JavaScript-Tests, 12/12 Browser-E2E, sechs Zielbreiten sowie Drawer-/Fokus-Rückgabeprüfung. Die nachgelagerte Shared-UI-Accessibility-Nachprüfung ist ebenfalls grün. Die spätere CampaignDetail-Layoutkorrektur bleibt als scoped Master-/Agent-01-Integrationspatch innerhalb der bestätigten `style.css`-Dateihoheit und wurde mit der vollständigen Regression sowie der 78er Visual-Matrix geprüft.
 
 **Abnahme:** Header-Polling/Auth-Recovery/Notification-Navigation, Theme Toggle, Profile, responsive Drawer/Focus-Return und Router-Cleanup sind funktional unverändert.
 

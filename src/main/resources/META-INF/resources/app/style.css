@@ -4412,3 +4412,51 @@ body.table-view-active {
   .character-select-page .container,
   .character-review-page .container { padding: var(--dk-panel-padding-compact); }
 }
+
+/* CampaignDetailView reuses the page-loader element as its render mount.
+   Once the async content is mounted it must become a normal block flow
+   container; otherwise the loader's inline-flex layout places every form
+   section beside one another and causes severe overlap at desktop widths. */
+.campaign-detail-page #cdCard {
+  width: min(100%, 960px);
+  box-sizing: border-box;
+}
+.campaign-detail-page #cdContent {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.campaign-detail-page #cdContent > * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.campaign-detail-page #cdContent .form-group,
+.campaign-detail-page #cdContent .players-section,
+.campaign-detail-page #cdContent #cdMapManager {
+  width: 100%;
+  min-width: 0;
+}
+.campaign-detail-page #cdContent .dk-field__control {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 479px) {
+  .campaign-detail-page #cdContent .player {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--dk-space-2);
+  }
+  .campaign-detail-page #cdContent .player > .player-left {
+    flex: 1 1 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .campaign-detail-page #cdContent .player > div:last-child {
+    flex: 1 1 100%;
+    min-width: 0;
+    margin-left: 2.375rem;
+    justify-content: space-between;
+  }
+}

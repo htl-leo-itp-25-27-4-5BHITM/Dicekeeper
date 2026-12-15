@@ -2,13 +2,13 @@
 
 ## Umfang
 
-Der reproduzierbare Lauf `npm run capture:redesign-visual` verwendet die bestehende statische Frontend-Shell mit kontrollierten API-Fixtures. Er erfasst 13 repräsentative Routen bei allen sechs freigegebenen Breiten:
+Der reproduzierbare Lauf `npm run capture:redesign-visual` verwendet die bestehende statische Frontend-Shell mit kontrollierten API-Fixtures. Der finale Nachlauf `redesign-visual-evidence-2026-12-15-campaign-detail-responsive` erfasst 13 repräsentative Routen bei allen sechs freigegebenen Breiten:
 
 | Breiten | Routen |
 |---|---|
 | 320, 480, 768, 1024, 1440, 1920 px | Landing, Guide, Dashboard, Profile, Campaign Create/Detail, Character Create/Select/Review, Cockpit, GM, Player, Table |
 
-Damit wurden 78 Screenshots erzeugt. Das Manifest enthält je Bild SHA-256, Seitenfehler und `scrollWidth`-/Viewport-Metriken. Die aktuelle Evidenz liegt lokal unter `test-results/redesign-visual-evidence-2026-12-15-full-fixed/`.
+Damit wurden 78 Screenshots erzeugt. Das Manifest enthält je Bild SHA-256, Seitenfehler und `scrollWidth`-/Viewport-Metriken. Die aktuelle Evidenz liegt lokal unter `test-results/redesign-visual-evidence-2026-12-15-campaign-detail-responsive/`.
 
 ## Ergebnis
 
@@ -17,6 +17,7 @@ Damit wurden 78 Screenshots erzeugt. Das Manifest enthält je Bild SHA-256, Seit
 - 78/78 Ansichten ohne horizontalen Layoutüberlauf (`html.scrollWidth` und `body.scrollWidth` jeweils höchstens Viewportbreite).
 - Repräsentativ manuell geprüft: Landing 1440, Dashboard 320/1440, Campaign Create 1440, Character Select 320, Guide 320, GM 320/1440, Player 320 und Table 320/1440.
 - Echte Responsive-Befunde im Dashboard und Guide wurden gefunden und behoben: Die alte `display:flex`-Regel für `.campaigns-page`, die Aktionsbutton-Beschränkung, kontrastarme Formularbeschriftungen und die ungültige mobile Guide-Breite wurden durch die freigegebene Block-/Grid-/Token-Komposition korrigiert.
+- Der CampaignDetail-Befund wurde auf 1440 px und 320 px nachgeprüft: Der `dk-loader`-Render-Mount bleibt nach dem Laden im Blockfluss; Spielerstatus, Rolle und Entfernen-Aktion werden mobil ohne abgeschnittene Inhalte zweizeilig dargestellt.
 
 ## Reproduzierbarkeit
 

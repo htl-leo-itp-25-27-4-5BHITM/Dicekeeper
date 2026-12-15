@@ -27,6 +27,7 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Master-Route-Matrix: Campaign-/Character-/Cockpit-/GM-/Player-/Table-Routen bei sechs Zielbreiten als kontrollierte Browser-Fixture geprüft; 22/22 Browser-E2E grün.
 - Master-Visual-Patch: Welle-3-Flächen in der finalen `style.css` auf Holz/Pergament/Leder-, Typografie-, Fokus- und Touch-Token konvergiert; keine API-/DOM-/Spiellogik geändert.
 - Master-Visual-/Responsive-Nachweis: 78 Screenshots für 13 Routen bei sechs Zielbreiten ohne Pageerrors oder horizontalen Überlauf erzeugt; echte Dashboard-/Guide-Responsive-Befunde wurden behoben und durch zusätzliche Browser-Geometrieprüfungen abgesichert.
+- CampaignDetail-Follow-up: Der visuelle Desktop-Befund durch den weiterverwendeten `dk-loader`-Flex-Container wurde in der scoped Design-System-Schicht behoben; der Spielerblock wird auf 320/480 px zweizeilig und ohne abgeschnittene Aktionen gerendert. Die erneute Matrix bestätigt 78/78 fehlerfreie, überlauffreie Screenshots.
 - Master-Accessibility-Routen-Audit: 13/13 repräsentative Routen bestehen den DOM-/Semantik-Audit für sichtbare Landmarks, Controls, Formularlabels, Bildalternativen und Dialognamen ohne Pageerrors; Screenreader-/axe-/Keycloak-Gates bleiben offen.
 
 ## Aktueller Status nach Agent

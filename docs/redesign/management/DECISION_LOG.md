@@ -181,3 +181,11 @@
 - Nachweis: 8/8 Routen grün; die Gesamt-Browser-Suite umfasst 23/23 Tests.
 - Konsequenz: QA-02 wechselt auf `REVIEW`; Q3 bleibt bis zur Prüfung realer Zustände und externer Auth-Flows offen.
 
+## D-029 – CampaignDetail-Render-Mount und Mobile-Spielerblock
+
+- Datum: 2026-12-15
+- Befund: `CampaignDetailView` verwendete nach dem asynchronen Laden weiterhin die `dk-loader`-`inline-flex`-Layoutregeln am Render-Mount. Dadurch wurden die Detailfelder bei 1440 px horizontal zusammengedrängt; bei 320 px war der Spielerstatus innerhalb der Zeile abgeschnitten.
+- Entscheidung: Die finale scoped CSS-Schicht setzt `#cdContent` nach dem Laden auf Blockfluss, begrenzt Detailfelder auf die verfügbare Breite und stapelt Spielerstatus/Rollen auf kleinen Viewports. Bestehende IDs, Navigation, API-/Upload-/Map-/Review-Verträge und Spiellogik bleiben unverändert.
+- Nachweis: 78/78 Visual-Fixture-Screenshots, 0 Pageerrors, 0/78 Overflow-Befunde; 101/101 JavaScript-Tests, 23/23 Browser-E2E, Keycloak-Validator und Theme-Contract grün.
+- Konsequenz: Der konkrete CampaignDetail-Visualbefund ist geschlossen; QA-02–QA-04 und Q2–Q5 bleiben wegen ihrer ausdrücklich dokumentierten externen/realen Zustandsgrenzen auf `REVIEW`.
+
