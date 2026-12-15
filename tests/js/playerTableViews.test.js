@@ -25,6 +25,12 @@ describe('Player- und Table-View-Redesign-Verträge', () => {
     expect(source).toContain('onExplorationChange');
     expect(source).toContain("'/game/fog-exploration'");
     expect(source).toContain("method: 'PUT'");
+    expect(source).toContain('applyFogExploration(snapshot.state.fogExploration || null)');
+    expect(source).toContain('fogExplorationData = dataUrl');
+    expect(source).toContain('desktopMapControlsBound');
+    expect(source).toContain('mobileMapControlsBound');
+    expect(source).toContain("['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End']");
+    expect(source).toContain('clearTurnBanner()');
   });
 
   it('behält die headerlose Table-Projektion als read-only Live-Recovery-Ansicht', () => {
@@ -45,6 +51,10 @@ describe('Player- und Table-View-Redesign-Verträge', () => {
     expect(source).not.toContain('initHeader(');
     expect(source).not.toContain('onExplorationChange');
     expect(source).not.toMatch(/method:\s*'(POST|PUT|PATCH|DELETE)'/);
+    expect(source).toContain('gameStateData?.lastDiceRoll');
+    expect(source).toContain('clearDiceRoll()');
+    expect(source).toContain('applyFogExploration(snapshot.state.fogExploration || null)');
+    expect(source).toContain("currentTurnPlayerId = existingTurn !== undefined && existingTurn !== null && existingTurn !== -1");
   });
 
   it('stellt responsive Umschaltung und zugängliche Live-/Turn-/HP-Anzeigen bereit', () => {

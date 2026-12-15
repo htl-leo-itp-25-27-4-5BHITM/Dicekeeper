@@ -160,6 +160,8 @@ export default async function PlayerView({ id }) {
   const isMobile = () => window.innerWidth <= 900;
   let lastMobile = isMobile();
   let mobileTabBindingsReady = false;
+  let desktopMapControlsBound = false;
+  let mobileMapControlsBound = false;
   let notesBindings = new Set();
   let resizeHandler = null;
 
@@ -184,14 +186,20 @@ export default async function PlayerView({ id }) {
     const nextTurn = snapshot.state.currentTurnPlayerId;
     currentHP = snapshot.state.playerHp?.[currentPlayer.id] ?? currentHP;
     maxHP = snapshot.state.playerMaxHp?.[currentPlayer.id] ?? maxHP;
-    if (nextTurn !== undefined && nextTurn !== -1) currentTurnPlayerId = nextTurn;
+    currentTurnPlayerId = nextTurn !== undefined && nextTurn !== null && nextTurn !== -1 ? nextTurn : null;
     decisions = snapshot.decisions;
     playerMapMarkers = snapshot.markers;
     campaign = snapshot.campaign;
     activeMap = getActiveCampaignMap(campaign);
 
+    if (Object.prototype.hasOwnProperty.call(snapshot.state, 'fogExploration')) {
+      applyFogExploration(snapshot.state.fogExploration || null);
+    }
+
     if (currentTurnPlayerId !== null) {
       updateTurnBanner(currentTurnPlayerId, playerNameMap[currentTurnPlayerId] || 'Ein Spieler');
+    } else {
+      clearTurnBanner();
     }
     renderCoreStats();
     renderParty();
@@ -254,14 +262,10 @@ export default async function PlayerView({ id }) {
       },
       undo: d => {
       if (d.allMarkers) { playerMapMarkers = d.allMarkers; syncPlayerMap(); }
-      if (d.fogExploration) {
-        if (playerMapCanvas) playerMapCanvas.loadExplorationData(d.fogExploration);
-        if (mobileMapCanvas) mobileMapCanvas.loadExplorationData(d.fogExploration);
-      }
+      if (Object.prototype.hasOwnProperty.call(d, 'fogExploration')) applyFogExploration(d.fogExploration || null);
       },
       fog_updated: d => {
-        if (playerMapCanvas && d.data) playerMapCanvas.loadExplorationData(d.data);
-        if (mobileMapCanvas && d.data) mobileMapCanvas.loadExplorationData(d.data);
+        if (Object.prototype.hasOwnProperty.call(d, 'data')) applyFogExploration(d.data || null);
       },
       player_active: () => {
       renderParty();
@@ -285,6 +289,12 @@ export default async function PlayerView({ id }) {
     }
   }
 
+  function applyFogExploration(dataUrl) {
+    fogExplorationData = dataUrl || null;
+    if (playerMapCanvas) playerMapCanvas.loadExplorationData(fogExplorationData || '');
+    if (mobileMapCanvas) mobileMapCanvas.loadExplorationData(fogExplorationData || '');
+  }
+
   let turnBannerTimeout = null;
   function updateTurnBanner(playerId, playerName) {
     const b = document.getElementById('pvTurnBanner');
@@ -303,6 +313,14 @@ export default async function PlayerView({ id }) {
         b.classList.remove('visible');
       }, delay);
     }
+  }
+
+  function clearTurnBanner() {
+    const b = document.getElementById('pvTurnBanner');
+    if (!b) return;
+    clearTimeout(turnBannerTimeout);
+    b.className = 'pv2-turn-banner';
+    b.textContent = '';
   }
 
   function resolveEventPlayerName(event) {
@@ -399,9 +417,11 @@ export default async function PlayerView({ id }) {
           const state = await stateRes.json();
           if (state.playerHp?.[currentPlayer.id] !== undefined) currentHP = state.playerHp[currentPlayer.id];
           if (state.playerMaxHp?.[currentPlayer.id] !== undefined) maxHP = state.playerMaxHp[currentPlayer.id];
-          if (state.currentTurnPlayerId && state.currentTurnPlayerId !== -1) {
+          if (state.currentTurnPlayerId !== undefined && state.currentTurnPlayerId !== null && state.currentTurnPlayerId !== -1) {
             currentTurnPlayerId = state.currentTurnPlayerId;
             updateTurnBanner(currentTurnPlayerId, playerNameMap[currentTurnPlayerId] || 'Ein Spieler');
+          } else {
+            clearTurnBanner();
           }
         }
       } catch(e) {}
@@ -537,6 +557,7 @@ export default async function PlayerView({ id }) {
 
   // ===== MAP =====
   function renderMap() {
+    bindDesktopMapControls();
     const box = document.getElementById('pvMapCanvasBox');
     const map = activeMap || getActiveCampaignMap(campaign);
     if (!map) {
@@ -559,6 +580,7 @@ export default async function PlayerView({ id }) {
       initialExplorationData: fogExplorationData,
       gameStarted: true,
       onExplorationChange: (dataUrl) => {
+        fogExplorationData = dataUrl;
         fetch('/api/campaign/' + campaignId + '/game/fog-exploration', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
@@ -567,9 +589,18 @@ export default async function PlayerView({ id }) {
       }
     });
 
-    document.getElementById('pvMapZoomIn').addEventListener('click', () => { if (playerMapCanvas) playerMapCanvas.setZoom(Math.min(5, playerMapCanvas.getZoom() + 0.3)); });
-    document.getElementById('pvMapZoomOut').addEventListener('click', () => { if (playerMapCanvas) playerMapCanvas.setZoom(Math.max(0.5, playerMapCanvas.getZoom() - 0.3)); });
-    document.getElementById('pvMapReset').addEventListener('click', () => { if (playerMapCanvas) playerMapCanvas.resetView(); });
+  }
+
+  function bindDesktopMapControls() {
+    if (desktopMapControlsBound) return;
+    const zoomIn = document.getElementById('pvMapZoomIn');
+    const zoomOut = document.getElementById('pvMapZoomOut');
+    const reset = document.getElementById('pvMapReset');
+    if (!zoomIn || !zoomOut || !reset) return;
+    zoomIn.addEventListener('click', () => { if (playerMapCanvas) playerMapCanvas.setZoom(Math.min(5, playerMapCanvas.getZoom() + 0.3)); });
+    zoomOut.addEventListener('click', () => { if (playerMapCanvas) playerMapCanvas.setZoom(Math.max(0.5, playerMapCanvas.getZoom() - 0.3)); });
+    reset.addEventListener('click', () => { if (playerMapCanvas) playerMapCanvas.resetView(); });
+    desktopMapControlsBound = true;
   }
 
 // ===== DECISIONS =====
@@ -776,8 +807,7 @@ export default async function PlayerView({ id }) {
   function initMobileTabBar() {
     const bar = document.getElementById('pvMobTabBar');
     if (!bar || mobileTabBindingsReady) return;
-    bar.addEventListener('click', e => {
-      const tab = e.target.closest('.pv2-mob-tab');
+    const activateTab = tab => {
       if (!tab) return;
       const target = tab.dataset.tab;
       bar.querySelectorAll('.pv2-mob-tab').forEach(t => {
@@ -798,6 +828,17 @@ export default async function PlayerView({ id }) {
       if (target === 'pvMobPanelMap' && mobileMapCanvas) {
         setTimeout(() => mobileMapCanvas.resize(), 50);
       }
+    };
+    bar.addEventListener('click', e => activateTab(e.target.closest('.pv2-mob-tab')));
+    bar.addEventListener('keydown', e => {
+      const tabs = [...bar.querySelectorAll('.pv2-mob-tab')];
+      const current = tabs.indexOf(document.activeElement);
+      if (current < 0 || !['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1
+        : (current + (['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : -1) + tabs.length) % tabs.length;
+      activateTab(tabs[next]);
+      tabs[next].focus();
     });
     // Drawer toggle
     const drawerToggle = document.getElementById('pvMobDrawerToggle');
@@ -906,6 +947,7 @@ export default async function PlayerView({ id }) {
   }
 
   function renderMobMap() {
+    bindMobileMapControls();
     const box = document.getElementById('pvMobMapCanvasBox');
     if (!box) return;
     const map = activeMap || getActiveCampaignMap(campaign);
@@ -933,6 +975,7 @@ export default async function PlayerView({ id }) {
       initialExplorationData: fogExplorationData,
       gameStarted: true,
       onExplorationChange: (dataUrl) => {
+        fogExplorationData = dataUrl;
         fetch('/api/campaign/' + campaignId + '/game/fog-exploration', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
@@ -941,12 +984,18 @@ export default async function PlayerView({ id }) {
       }
     });
 
+  }
+
+  function bindMobileMapControls() {
+    if (mobileMapControlsBound) return;
     const zoomIn = document.getElementById('pvMobMapZoomIn');
     const zoomOut = document.getElementById('pvMobMapZoomOut');
     const reset = document.getElementById('pvMobMapReset');
-    if (zoomIn) zoomIn.addEventListener('click', () => { if (mobileMapCanvas) mobileMapCanvas.setZoom(Math.min(5, mobileMapCanvas.getZoom() + 0.3)); });
-    if (zoomOut) zoomOut.addEventListener('click', () => { if (mobileMapCanvas) mobileMapCanvas.setZoom(Math.max(0.5, mobileMapCanvas.getZoom() - 0.3)); });
-    if (reset) reset.addEventListener('click', () => { if (mobileMapCanvas) mobileMapCanvas.resetView(); });
+    if (!zoomIn || !zoomOut || !reset) return;
+    zoomIn.addEventListener('click', () => { if (mobileMapCanvas) mobileMapCanvas.setZoom(Math.min(5, mobileMapCanvas.getZoom() + 0.3)); });
+    zoomOut.addEventListener('click', () => { if (mobileMapCanvas) mobileMapCanvas.setZoom(Math.max(0.5, mobileMapCanvas.getZoom() - 0.3)); });
+    reset.addEventListener('click', () => { if (mobileMapCanvas) mobileMapCanvas.resetView(); });
+    mobileMapControlsBound = true;
   }
 
   function renderMobDecisions() {

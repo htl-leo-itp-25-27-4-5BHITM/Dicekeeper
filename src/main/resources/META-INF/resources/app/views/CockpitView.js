@@ -21,7 +21,6 @@ export default async function CockpitView({ id }) {
       <div class="cockpit-layout" id="ckContent">
         <div class="ck-loading"><span class="loading-spinner"></span> Cockpit wird geladen…</div>
       </div>
-    </div>
   `;
   initHeader();
 
@@ -115,20 +114,20 @@ export default async function CockpitView({ id }) {
       </div>
     </main>
 
-      <div id="ckAddPointModal" class="modal">
+      <div id="ckAddPointModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ckAddPointTitle">
         <div class="modal-content decision-modal">
-          <div class="decision-modal-header"><span>📍</span><h3>Punkt hinzufügen</h3></div>
-          <label class="modal-label">Typ</label>
+          <div class="decision-modal-header"><span>📍</span><h3 id="ckAddPointTitle">Punkt hinzufügen</h3></div>
+          <label class="modal-label" for="ckPointType">Typ</label>
           <select id="ckPointType" style="width:100%;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);margin-bottom:12px;">
             <option value="structure">🏠 Gebäude</option>
             <option value="quest">❗ Quest</option>
             <option value="checkpoint">🚩 Checkpoint</option>
           </select>
-          <label class="modal-label">Name</label>
+          <label class="modal-label" for="ckPointLabel">Name</label>
           <input type="text" id="ckPointLabel" placeholder="z.B. Taverne" maxlength="40" style="width:100%;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);margin-bottom:12px;">
           <div class="decision-modal-actions">
-            <button class="modal-cancel-btn" id="ckPointCancel">Abbrechen</button>
-            <button class="modal-save-btn" id="ckPointSave">✓ Hinzufügen</button>
+            <button type="button" class="modal-cancel-btn" id="ckPointCancel">Abbrechen</button>
+            <button type="button" class="modal-save-btn" id="ckPointSave">✓ Hinzufügen</button>
           </div>
         </div>
       </div>

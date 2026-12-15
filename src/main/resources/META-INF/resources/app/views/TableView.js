@@ -60,6 +60,7 @@ export default async function TableView({ id }) {
   let activeMap = null;
   let mapMarkers = [];
   let eventSource = null;
+  let fogExplorationData = null;
   const liveStatus = createLiveStatus('tvLiveStatus', {
     onRetry: () => eventSource?.retry()
   });
@@ -131,11 +132,9 @@ export default async function TableView({ id }) {
   } catch (e) {}
 
   // Determine current turn
-  if (existingTurn && existingTurn !== -1) {
-    currentTurnPlayerId = existingTurn;
-  } else if (players.length > 0) {
-    currentTurnPlayerId = players[0].id;
-  }
+  currentTurnPlayerId = existingTurn !== undefined && existingTurn !== null && existingTurn !== -1
+    ? existingTurn
+    : null;
 
   // Load map markers
   try {
@@ -144,7 +143,6 @@ export default async function TableView({ id }) {
   } catch (e) {}
 
   // Load fog exploration memory
-  let fogExplorationData = null;
   try {
     const r = await fetch('/api/campaign/' + campaignId + '/game/fog-exploration', { cache: 'no-store' });
     if (r.ok) { const d = await r.json(); if (d.data) fogExplorationData = d.data; }
@@ -218,6 +216,18 @@ export default async function TableView({ id }) {
     });
   }
 
+  function applyFogExploration(dataUrl) {
+    fogExplorationData = dataUrl || null;
+    if (mapCanvas) mapCanvas.loadExplorationData(fogExplorationData || '');
+  }
+
+  function clearDiceRoll() {
+    const display = document.getElementById('tvDiceDisplay');
+    const content = document.getElementById('tvDiceContent');
+    if (display) display.style.display = 'none';
+    if (content) content.replaceChildren();
+  }
+
   function syncMap() {
     if (mapCanvas) {
       mapCanvas.updateMarkers(mapMarkers);
@@ -232,13 +242,14 @@ export default async function TableView({ id }) {
     const content = document.getElementById('tvDiceContent');
     if (!display || !content) return;
     display.style.display = 'block';
-    const isCrit = result === 20 && diceType === 'd20';
-    const isFail = result === 1 && diceType === 'd20';
+    const normalizedDiceType = String(diceType || '').toLowerCase();
+    const isCrit = result === 20 && normalizedDiceType === 'd20';
+    const isFail = result === 1 && normalizedDiceType === 'd20';
     content.innerHTML = `
       <div class="table-dice-roll ${isCrit ? 'crit' : ''} ${isFail ? 'fail' : ''}">
         <div class="table-dice-player">${esc(playerName)}</div>
-        <div class="table-dice-type">${esc(diceType)}</div>
-        <div class="table-dice-value">${result}</div>
+        <div class="table-dice-type">${esc(normalizedDiceType)}</div>
+        <div class="table-dice-value">${esc(String(result))}</div>
         ${isCrit ? '<div class="table-dice-label crit">Kritischer Treffer! 🔥</div>' : ''}
         ${isFail ? '<div class="table-dice-label fail">Kritischer Fehlschlag! 💀</div>' : ''}
       </div>
@@ -268,18 +279,25 @@ export default async function TableView({ id }) {
       maxHp: snapshot.state.playerMaxHp?.[existing.id] ?? existing.maxHp,
       active: snapshot.state.playerActive?.[existing.id] ?? existing.active
     }));
-    if (nextTurn !== undefined && nextTurn !== -1) currentTurnPlayerId = nextTurn;
+    currentTurnPlayerId = nextTurn !== undefined && nextTurn !== null && nextTurn !== -1 ? nextTurn : null;
     players = nextPlayers;
     mapMarkers = snapshot.markers;
     campaign = snapshot.campaign;
     activeMap = getActiveCampaignMap(campaign);
     mapImageUrl = activeMap ? resolveMapUrl(activeMap.path, { variant: 'canvas' }) : '';
     mapFallbackImageUrl = activeMap ? resolveOriginalImageUrl(activeMap.path) : '';
+    applyFogExploration(snapshot.state.fogExploration || null);
 
     renderPlayers();
     syncMap();
     document.getElementById('tvCampaignName').textContent = campaign.name || 'Kampagne';
     if (mapCanvas) mapCanvas.updateMapImage(mapImageUrl, mapFallbackImageUrl);
+    if (snapshot.state.lastDiceRoll) {
+      const roll = snapshot.state.lastDiceRoll;
+      showDiceRoll(roll.playerName || 'Ein Spieler', roll.diceType, roll.result);
+    } else {
+      clearDiceRoll();
+    }
   }
 
   function connectSSE() {
@@ -343,12 +361,10 @@ export default async function TableView({ id }) {
         mapMarkers = d.allMarkers;
         syncMap();
       }
-      if (mapCanvas && d.fogExploration) {
-        mapCanvas.loadExplorationData(d.fogExploration);
-      }
+      if (Object.prototype.hasOwnProperty.call(d, 'fogExploration')) applyFogExploration(d.fogExploration || null);
       },
       fog_updated: d => {
-        if (mapCanvas && d.data) mapCanvas.loadExplorationData(d.data);
+        if (Object.prototype.hasOwnProperty.call(d, 'data')) applyFogExploration(d.data || null);
       },
 
       campaign_updated: () => eventSource?.reconcile('campaign-updated'),
@@ -363,6 +379,10 @@ export default async function TableView({ id }) {
   // ===== INIT =====
   renderPlayers();
   initMap();
+  if (gameStateData?.lastDiceRoll) {
+    const roll = gameStateData.lastDiceRoll;
+    showDiceRoll(roll.playerName || 'Ein Spieler', roll.diceType, roll.result);
+  }
   connectSSE();
 
   // Cleanup
