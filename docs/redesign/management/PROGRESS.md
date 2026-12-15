@@ -25,6 +25,7 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Agent-04-Follow-up: Guide-/Campaign-/Character-Fokus, Fehlerzustände und Dialogverträge nachgebessert; 5/5 Scoped-Tests grün.
 - Agent-07-Follow-up: Theme-Validator um Login-/Email-/Account-Deletion-Verträge erweitert; Live-Keycloak-Render zeigt noch einen älteren ausgelieferten CSS-Stand.
 - Master-Route-Matrix: Campaign-/Character-/Cockpit-/GM-/Player-/Table-Routen bei sechs Zielbreiten als kontrollierte Browser-Fixture geprüft; 22/22 Browser-E2E grün.
+- Master-Visual-Patch: Welle-3-Flächen in der finalen `style.css` auf Holz/Pergament/Leder-, Typografie-, Fokus- und Touch-Token konvergiert; keine API-/DOM-/Spiellogik geändert.
 
 ## Aktueller Status nach Agent
 

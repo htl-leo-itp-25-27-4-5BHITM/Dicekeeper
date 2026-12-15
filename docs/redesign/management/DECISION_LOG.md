@@ -158,3 +158,10 @@
 - Begründung: 22/22 Browser-E2E und sechs Zielbreiten ohne Überlauf belegen Client-/Layout-Verträge, verwenden aber Session-/API-Fixtures und ersetzen daher keine echte Server-, SSE- oder visuelle Abnahme.
 - Konsequenz: Q2–Q5 bleiben `REVIEW`; Q6 bleibt `PLANNED`.
 
+## D-026 – Welle-3-Flächen über finale Token-Schicht konvergiert
+
+- Datum: 2026-12-15
+- Entscheidung: Eine nachgelagerte, gescopte CSS-Schicht in `app/style.css` vereinheitlicht Campaign-, Character-, Cockpit-, GM-, Player- und Table-Flächen mit den freigegebenen Holz-, Pergament-, Leder-, Typografie-, Fokus- und Touch-Tokens.
+- Begründung: Die bestehende Funktionalität und die View-/API-Verträge bleiben unverändert; die Maßnahme reduziert die dokumentierte Legacy-Neon-/Inline-Visualabweichung ohne neue Produktlogik.
+- Konsequenz: Relevante Browser-/Responsive-Tests bleiben grün. Q5 bleibt `REVIEW`, bis reproduzierbare Screenshots/Mockup-Abgleiche und die vollständige Asset-/A11y-Prüfung vorliegen.
+

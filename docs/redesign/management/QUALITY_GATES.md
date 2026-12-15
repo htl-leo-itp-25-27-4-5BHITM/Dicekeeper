@@ -50,6 +50,6 @@ Stand: 2026-12-15.
 | Q2 Functional | REVIEW | 18 Testdateien/101 Unit-Tests, 22/22 Browser-E2E und 1/1 Smoke grün; echte Server-/SSE-Journeys und vollständige Seitenabnahme folgen |
 | Q3 Accessibility | REVIEW | Shared UI geprüft; vollständige Seiten-/Keycloak-Accessibility-Prüfung offen |
 | Q4 Responsive | REVIEW | Rollen-Fixture-Matrix für Campaign/Character/Cockpit/GM/Player/Table bei 320/480/768/1024/1440/1920 px ohne Überlauf; manuelle Screenshots, Touch-/Dialog- und echte Datenzustände fehlen |
-| Q5 Visual/Assets | REVIEW | Assets hashgleich geprüft; Mockup-/Route-Review offen |
+| Q5 Visual/Assets | REVIEW | Welle-3-Flächen token-konvergiert und Runtime-Assets geprüft; versionierter Mockup-/Screenshot-/Route-Abgleich sowie Live-Keycloak-Render offen |
 | Q6 Integration | PLANNED | erst nach Agenten- und QA-Gates |
 
