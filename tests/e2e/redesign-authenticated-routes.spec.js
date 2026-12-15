@@ -122,6 +122,27 @@ test('cockpit route renders campaign controls and map fallback', async ({ page }
   await expect(page.locator('#ckMapBox')).toBeVisible();
 });
 
+test('migrated compact controls keep the medieval token contract', async ({ page }) => {
+  await seedAuthenticatedPage(page);
+  await page.setViewportSize({ width: 320, height: 900 });
+
+  await openRoute(page, '/character/create', 'main[aria-labelledby="ccCharacterPageTitle"]');
+  await expect(page.locator('#ccNext1')).toHaveCSS('background-color', 'rgb(217, 170, 73)');
+
+  await openRoute(page, '/profile', 'main[aria-labelledby="profileHeading"]');
+  await expect(page.locator('#pvSave')).toHaveCSS('background-color', 'rgb(217, 170, 73)');
+
+  await openRoute(page, '/campaign/7/cockpit', 'main[aria-label="Dungeon-Master-Cockpit"]');
+  await expect(page.locator('.ck-hero-top')).toHaveCSS('flex-direction', 'column');
+  await expect(page.locator('.ck-map-tools')).toHaveCSS('display', 'grid');
+  const heroLayout = await page.locator('.ck-hero').evaluate(hero => {
+    const badges = hero.querySelector('.ck-hero-badges').getBoundingClientRect();
+    const title = hero.querySelector('.ck-title').getBoundingClientRect();
+    return { badgesBottom: badges.bottom, titleTop: title.top };
+  });
+  expect(heroLayout.badgesBottom).toBeLessThanOrEqual(heroLayout.titleTop + 1);
+});
+
 test('GM route renders docking panels, chat and dice controls', async ({ page }) => {
   await seedAuthenticatedPage(page);
   await openRoute(page, '/campaign/7/gm', 'main[aria-label="Dungeon-Master-Arbeitsbereich"]');

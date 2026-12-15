@@ -189,3 +189,11 @@
 - Nachweis: 78/78 Visual-Fixture-Screenshots, 0 Pageerrors, 0/78 Overflow-Befunde; 101/101 JavaScript-Tests, 23/23 Browser-E2E, Keycloak-Validator und Theme-Contract grün.
 - Konsequenz: Der konkrete CampaignDetail-Visualbefund ist geschlossen; QA-02–QA-04 und Q2–Q5 bleiben wegen ihrer ausdrücklich dokumentierten externen/realen Zustandsgrenzen auf `REVIEW`.
 
+## D-030 – Compact-Visual-Convergence für Charakter, Profil und Cockpit
+
+- Datum: 2026-12-15
+- Befund: Die vollständige Sichtprüfung der 78er Matrix zeigte verbleibende legacy-violette Primäraktionen in Charaktererstellung und Profil sowie eine überlagerte Cockpit-Kopfzeile und zu enge Kartenwerkzeuge bei 320 px. Die Character-Review-Aktionen waren auf kleinen Breiten unnötig zusammengedrängt.
+- Entscheidung: Die scoped Design-System-Schicht überschreibt ausschließlich die betroffenen `dk-button`-Tokenregeln, stapelt Cockpit-Header/Aktionen, rastert Kartenwerkzeuge und stapelt Review-Aktionen mobil. Bestehende IDs, Navigation, API-/SSE-/Auth-Verträge und Spiellogik bleiben unverändert.
+- Nachweis: 78/78 Visual-Fixture-Screenshots, 0 Pageerrors, 0/78 Overflow-Befunde; 101/101 JavaScript-Tests, 24/24 Browser-E2E, gezielter Compact-Token-Vertrag, Keycloak-Validator und Theme-Contract grün.
+- Konsequenz: Die konkreten lokalen Visualbefunde sind geschlossen; Q2–Q5 und Agent 03–08 bleiben wegen authentifizierter Realjourneys, Screenreader/axe, Live-Keycloak und vollständigem Mockup-/Overlay-Abgleich auf `REVIEW`.
+

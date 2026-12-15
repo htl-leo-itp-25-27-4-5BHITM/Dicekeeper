@@ -4460,3 +4460,67 @@ body.table-view-active {
     justify-content: space-between;
   }
 }
+
+/* Close the remaining legacy accent overrides on migrated wizard/profile
+   actions and keep the cockpit controls usable at compact widths. */
+.character-create-page .nav-buttons .dk-button--primary,
+.character-create-page .nav-buttons .dk-button--success {
+  border-color: var(--dk-color-antique-brass);
+  color: var(--dk-color-dark-ink);
+  box-shadow: 0 2px 0 rgba(66, 39, 25, 0.2);
+}
+.character-create-page .nav-buttons .dk-button--primary { background: var(--dk-action-primary); }
+.character-create-page .nav-buttons .dk-button--success {
+  background: var(--dk-status-success);
+  color: var(--dk-text-on-dark);
+}
+.profile-page .btn-primary.dk-button--primary {
+  background: var(--dk-action-primary);
+  border-color: var(--dk-color-antique-brass);
+  color: var(--dk-color-dark-ink);
+  box-shadow: 0 2px 0 rgba(66, 39, 25, 0.2);
+}
+.profile-page .btn-danger.dk-button--secondary {
+  background: var(--dk-action-secondary);
+  border-color: var(--dk-color-dark-leather);
+  color: var(--dk-text-on-dark);
+}
+.profile-page .btn-danger.dk-button--danger {
+  background: var(--dk-status-danger);
+  border-color: var(--dk-status-danger);
+  color: var(--dk-text-on-dark);
+}
+.cockpit-page .ck-map-tools .dk-field__label { color: var(--dk-text-primary); }
+.cockpit-page .ck-map-tools .dk-field__control { min-width: 0; }
+
+@media (max-width: 479px) {
+  .cockpit-page .ck-hero-content { padding: var(--dk-panel-padding-compact); }
+  .cockpit-page .ck-hero-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--dk-space-3);
+  }
+  .cockpit-page .ck-hero-badges { flex-wrap: wrap; justify-content: flex-start; }
+  .cockpit-page .ck-hero-actions { flex-direction: column; align-items: stretch; }
+  .cockpit-page .ck-hero-actions .ck-btn { width: 100%; justify-content: center; }
+  .cockpit-page .ck-map-card .ck-card-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cockpit-page .ck-map-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(44px, auto));
+    gap: var(--dk-space-2);
+  }
+  .cockpit-page .ck-map-tools .dk-field { grid-column: 1 / -1; }
+  .cockpit-page .ck-map-tools .ck-map-btn {
+    min-width: var(--dk-touch-target);
+    padding-inline: var(--dk-space-2);
+  }
+  .cockpit-page .ck-map-tools .ck-map-add { grid-column: 1 / -1; }
+  .character-review-page .actions { flex-direction: column; }
+  .character-review-page .actions .dk-button {
+    width: 100%;
+    flex: 1 1 auto !important;
+  }
+}
