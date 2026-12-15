@@ -129,6 +129,9 @@ test('migrated compact controls keep the medieval token contract', async ({ page
   await openRoute(page, '/character/create', 'main[aria-labelledby="ccCharacterPageTitle"]');
   await expect(page.locator('#ccNext1')).toHaveCSS('background-color', 'rgb(217, 170, 73)');
 
+  await openRoute(page, '/campaign/new', 'main[aria-labelledby="ccPageTitle"]');
+  await expect(page.locator('#ccVisibilitySwitch .switch-thumb')).toHaveCSS('background-color', 'rgb(217, 170, 73)');
+
   await openRoute(page, '/profile', 'main[aria-labelledby="profileHeading"]');
   await expect(page.locator('#pvSave')).toHaveCSS('background-color', 'rgb(217, 170, 73)');
 

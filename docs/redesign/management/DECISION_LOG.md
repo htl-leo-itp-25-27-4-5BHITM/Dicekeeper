@@ -204,3 +204,10 @@
 - Entscheidung: Keine automatische `npm audit fix`- oder Lockfile-Reparatur im Integrationsworktree, weil `package-lock.json` bereits als unabhängige Änderung vorliegt. Die Produktionsabhängigkeiten bleiben unverändert; die gezielte Dependency-Aktualisierung wird dem Dependency-Owner als B-12 übergeben.
 - Nachweis: Audit-Ausgaben wurden read-only erfasst; die Frontend- und Theme-Regression bleibt mit 101/101 JavaScript- und 24/24 Browser-Tests grün.
 
+## D-032 – Kampagnen-Sichtbarkeit im Medieval-Token-System
+
+- Datum: 2026-12-15
+- Befund: Der aktive Public-/Private-Schalter in Campaign Create und Campaign Detail verwendete trotz `dk-button`-Konvergenz weiterhin den globalen Legacy-`--accent-primary`-Wert und erschien violett.
+- Entscheidung: Der Schalter-Thumb wird für beide Kampagnenansichten scoped auf `--dk-action-primary` gesetzt. Rollen-/DM-Akzente außerhalb des Sichtbarkeitsschalters bleiben unverändert, weil sie im bestehenden Domänenvertrag verwendet werden.
+- Nachweis: Der gezielte Compact-Token-Test und die vollständige 24/24-Browser-Suite sind grün; die nächste 78er Visual-Matrix prüft Create und Detail erneut bei sechs Breiten.
+

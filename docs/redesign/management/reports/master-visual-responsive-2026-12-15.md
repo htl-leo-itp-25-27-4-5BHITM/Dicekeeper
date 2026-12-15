@@ -19,6 +19,7 @@ Damit wurden 78 Screenshots erzeugt. Das Manifest enthält je Bild SHA-256, Seit
 - Echte Responsive-Befunde im Dashboard und Guide wurden gefunden und behoben: Die alte `display:flex`-Regel für `.campaigns-page`, die Aktionsbutton-Beschränkung, kontrastarme Formularbeschriftungen und die ungültige mobile Guide-Breite wurden durch die freigegebene Block-/Grid-/Token-Komposition korrigiert.
 - Der CampaignDetail-Befund wurde auf 1440 px und 320 px nachgeprüft: Der `dk-loader`-Render-Mount bleibt nach dem Laden im Blockfluss; Spielerstatus, Rolle und Entfernen-Aktion werden mobil ohne abgeschnittene Inhalte zweizeilig dargestellt.
 - Die anschließende Sichtprüfung fand legacy-violette Aktionen in Charaktererstellung und Profil sowie eine überlagerte Cockpit-Kopfzeile/Kartenwerkzeugleiste bei 320 px. Scoped Token-Regeln und Compact-Layouts wurden ergänzt und bei 320/1440 px erneut visuell geprüft.
+- Im anschließenden Create-/Detail-Abgleich wurde der aktive Public-/Private-Schalter als weiterer Legacy-Purple-Fund identifiziert. Der Thumb folgt nun dem Gold-Aktionstoken; beide Routen werden im finalen Nachlauf erneut abgebildet.
 
 ## Reproduzierbarkeit
 

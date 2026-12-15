@@ -4490,6 +4490,8 @@ body.table-view-active {
   border-color: var(--dk-status-danger);
   color: var(--dk-text-on-dark);
 }
+.campaign-create-page .switch-thumb,
+.campaign-detail-page .switch-thumb { background: var(--dk-action-primary); }
 .cockpit-page .ck-map-tools .dk-field__label { color: var(--dk-text-primary); }
 .cockpit-page .ck-map-tools .dk-field__control { min-width: 0; }
 
