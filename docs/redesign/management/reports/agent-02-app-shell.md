@@ -38,7 +38,7 @@
 
 ## Abhängigkeiten und Risiken
 
-- Agent-01-Dateien liegen im Working Tree; die Management-Dokumente führen Agent 01 weiterhin als `READY` statt `APPROVED`. Die formale Statuspflege bleibt beim Master-Agent.
+- Agent-01-Dateien lagen beim historischen Handover im Working Tree; der Master-Agent hat Agent 01 inzwischen auf `APPROVED` gesetzt. Agent 02 ist zentral `IN_PROGRESS` und muss diesen Handover noch gegen den aktuellen Shell-/CSS-Stand prüfen.
 - Der Working Tree enthält bereits zahlreiche unabhängige Änderungen. Es wurde nichts zurückgesetzt oder überschrieben.
 - Die Shell nutzt vorhandene Runtime-Assets und ändert keine API-, Authentifizierungs- oder Spiellogik.
 

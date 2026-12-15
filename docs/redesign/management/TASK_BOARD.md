@@ -16,19 +16,19 @@ Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| DS-01 | Token- und semantische CSS-Grundlage | Agent 01 | REVIEW | Baseline-Snapshot erstellt; Shell-CSS-Überlappung dokumentiert |
-| DS-02 | Button/Panel/Form/Status/Toast/Dialog-Grundmuster | Agent 01 | REVIEW | Shared UI und Fokus-/ARIA-Verträge implementiert |
-| DS-03 | MapCanvas/LiveStatus/MapCrop visuell vereinheitlichen | Agent 01 | REVIEW | Verhalten unverändert; gezielte Regressionstests grün |
-| DS-04 | Asset-Fallbacks, Mascot- und SVG-Gate dokumentieren | Agent 01 | BLOCKED | SVG-Symbolsätze und Paket-A-Archiv bleiben offen |
-| DS-05 | Unit-/Contract-Tests übergeben | Agent 01 + 08 | REVIEW | 13 Vitest-Dateien, 79 Tests grün; Accessibility-/Visual-Gate offen |
+| DS-01 | Token- und semantische CSS-Grundlage | Agent 01 | APPROVED | Tokens, responsive Regeln und Shell-Überlappung geprüft |
+| DS-02 | Button/Panel/Form/Status/Toast/Dialog-Grundmuster | Agent 01 | APPROVED | Shared UI, Fokus-/ARIA- und Dialogverträge geprüft |
+| DS-03 | MapCanvas/LiveStatus/MapCrop visuell vereinheitlichen | Agent 01 | APPROVED | Verhalten unverändert; Regressionstests grün |
+| DS-04 | Asset-Fallbacks, Mascot- und SVG-Gate dokumentieren | Agent 01 | APPROVED | Autorisierte HTML/CSS/Text-Fallbacks und Asset-Einschränkungen dokumentiert |
+| DS-05 | Unit-/Contract-Tests übergeben | Agent 01 + 08 | APPROVED | 13 Vitest-Dateien/79 Tests, Browser 12/12, Responsive-Matrix grün |
 
 ## Welle 2 – Shell
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| SH-01 | index viewport/Stylesheet-Lifecycle gemäß Entscheidung | Agent 02 | BLOCKED | DS APPROVED; vorhandener Shell-Patch in REVIEW |
-| SH-02 | Header, Navigation, Notifications, Theme Toggle | Agent 02 | BLOCKED | SH-01; Agent 02 bleibt gesperrt |
-| SH-03 | Router-/View-Cleanup und Table-Ausnahme prüfen | Agent 02 | BLOCKED | SH-01; Agent 02 bleibt gesperrt |
+| SH-01 | index viewport/Stylesheet-Lifecycle gemäß Entscheidung | Agent 02 | IN_PROGRESS | DS APPROVED; vorhandener Shell-Patch in REVIEW |
+| SH-02 | Header, Navigation, Notifications, Theme Toggle | Agent 02 | IN_PROGRESS | SH-01; Agent 02 freigegeben |
+| SH-03 | Router-/View-Cleanup und Table-Ausnahme prüfen | Agent 02 | IN_PROGRESS | SH-01; Agent 02 freigegeben |
 
 ## Welle 3 – Seiten und Keycloak
 

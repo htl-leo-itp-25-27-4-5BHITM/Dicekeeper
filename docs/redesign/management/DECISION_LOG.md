@@ -85,3 +85,15 @@
 - Entscheidung: Agent 01 wechselt nach Implementierung und Contract-Tests auf `REVIEW`; Agent 02 und Agent 03 bleiben bis `APPROVED` gesperrt.
 - Begründung: 79/79 Vitest-Tests, 1/1 Browser-Smoke und 12/12 Browser-E2E sind grün, aber manuelle Accessibility-/Responsive-/Visual-Gates fehlen noch.
 
+## D-014 – Shared-UI-Gate und Agent-02-Freigabe
+
+- Datum: 2026-12-15
+- Entscheidung: Agent 01 ist nach bestandenem Shared-UI-/Responsive-Gate `APPROVED`; Agent 02 wird für seinen bestätigten Scope `IN_PROGRESS` freigegeben. Agent 03 bleibt bis Agent 02 `APPROVED` gesperrt.
+- Begründung: Die Shared-UI-Matrix ist bei allen sechs Zielbreiten ohne Überlauf und mit mindestens 44 px interaktiver Zielhöhe; die globale Seitenabnahme bleibt offen.
+
+## D-015 – Fallbacks für fehlende Paket-A-/SVG-Quellen
+
+- Datum: 2026-12-15
+- Entscheidung: Die fehlenden Paket-A-Originalquellen und SVG-Symbolsätze blockieren die Implementierung nicht. Es sind nachvollziehbare HTML-/CSS-/Text-Fallbacks zu verwenden und als Einschränkung zu dokumentieren.
+- Begründung: Diese Vorgehensweise ist durch die autonome Freigabe autorisiert und erhält Barrierefreiheit sowie Runtime-Nutzbarkeit.
+

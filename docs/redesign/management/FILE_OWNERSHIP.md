@@ -17,7 +17,7 @@
 
 ## Aktuelle Überlappung im Worktree
 
-`app/style.css` enthält neben dem Agent-01-Designsystem bereits Shell-Selektoren aus dem Agent-02-Beitrag. Agent 01 bleibt finaler Owner der Datei und muss diese Selektoren bei der Review bewahren, integrieren oder als Konflikt melden. Agent 02 darf die Datei bis zur Aufhebung seiner Sperre nicht weiter ändern.
+`app/style.css` enthält neben dem Agent-01-Designsystem bereits Shell-Selektoren aus dem Agent-02-Beitrag. Agent 01 bleibt finaler Owner der Datei und muss diese Selektoren bei der Review bewahren, integrieren oder als Konflikt melden. Agent 02 ist nach Agent-01-Approval für seinen Shell-Scope freigegeben, darf die Datei aber nur nach expliziter CSS-Abstimmung mit Agent 01 ändern.
 
 ## Nur Master-Agent
 

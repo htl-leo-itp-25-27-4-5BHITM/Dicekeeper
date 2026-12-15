@@ -1,7 +1,7 @@
 # Agent 01 – Handover Design System
 
 Stand: 2026-12-15 19:06 Europe/Vienna
-Status: `REVIEW`
+Status: `APPROVED`
 Owner: Agent 01 / Master-Agent-Review
 
 ## Ergebnis
@@ -27,14 +27,16 @@ Owner: Agent 01 / Master-Agent-Review
 - `npm run test:browser`: 12/12 bestanden.
 - `node --check`: 7 Shared-JavaScript-Dateien erfolgreich geprüft (`index.js`, `componentGallery.js`, `toast.js`, `liveStatus.js`, `mapCanvas.js`, `mapCropModal.js`, `diceIcons.js`).
 - `git diff --check`: erfolgreich; unabhängige Dirty-Worktree-Dateien bleiben ungestaged.
+- Responsive Galerie-Matrix bei 320/480/768/1024/1440/1920 px: kein horizontales Überlaufen, keine interaktiven Ziele unter 44 px.
+- `prefers-reduced-motion: reduce`: Galerieprüfung meldet 0 s Animationsdauer für die geprüften Loader-/Mascot-/Dialog-Animationen.
 
 ## Offene Gates
 
-- Q1 Shared UI: Master-/Accessibility-Review noch offen.
-- Q3 Accessibility: manuelle Tastatur-, Zoom- und Kontrastprüfung noch offen.
-- Q4 Responsive: 320/480/768/1024/1440/1920-Matrix noch offen.
+- Q1 Shared UI: `APPROVED`.
+- Q3 Accessibility: vollständige Seiten-/Keycloak-Prüfung bleibt offen; Shared-UI-Verträge sind geprüft.
+- Q4 Responsive: Shared-UI-Matrix `APPROVED`; globale Seitenmatrix bleibt offen.
 - Paket-A-Originalarchiv und semantische SVG-Symbolsätze bleiben externe Abhängigkeiten.
 
 ## Nicht enthalten
 
-Keine View-, Router-, Header-, API-, Auth-, SSE-, Backend- oder Spiellogikänderung. Agent 02 und Agent 03 bleiben bis zur Freigabe dieses Handover gesperrt.
+Keine View-, Router-, Header-, API-, Auth-, SSE-, Backend- oder Spiellogikänderung. Agent 02 ist nach diesem Handover im bestätigten Shell-Scope `IN_PROGRESS`; Agent 03 bleibt bis zur Agent-02-Abnahme gesperrt.

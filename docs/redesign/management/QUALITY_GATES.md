@@ -46,10 +46,10 @@ Stand: 2026-12-15.
 | Gate | Status | Nachweis / Restarbeit |
 |---|---|---|
 | Q0 Scope | APPROVED | Kontrollierte Baseline; unabhängige Dirty-Dateien ausgeschlossen |
-| Q1 Shared UI | REVIEW | Agent-01-Handover, 79 Contract-/Unit-Tests grün; Master-/A11y-Review offen |
+| Q1 Shared UI | APPROVED | Agent-01-Handover, 79 Contract-/Unit-Tests, Fokus-/ARIA-/Dialogprüfung grün |
 | Q2 Functional | READY | 12/12 Browser-E2E und 1/1 Smoke grün; vollständige Seitenabnahme folgt |
-| Q3 Accessibility | BLOCKED | Manuelle Tastatur-, Zoom-, Kontrast- und Screenreader-nahe Prüfung offen |
-| Q4 Responsive | BLOCKED | Matrix 320/480/768/1024/1440/1920 px offen |
+| Q3 Accessibility | REVIEW | Shared UI geprüft; vollständige Seiten-/Keycloak-Accessibility-Prüfung offen |
+| Q4 Responsive | APPROVED | Shared-UI-Matrix 320/480/768/1024/1440/1920 px ohne Überlauf und unter 44 px |
 | Q5 Visual/Assets | REVIEW | Assets hashgleich geprüft; Mockup-/Route-Review offen |
 | Q6 Integration | PLANNED | erst nach Agenten- und QA-Gates |
 

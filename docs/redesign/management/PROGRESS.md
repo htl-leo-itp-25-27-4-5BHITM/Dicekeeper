@@ -18,13 +18,14 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Statische Agent-01-/Agent-02-Syntaxprüfungen, Shared-UI-Import und `git diff --check` erfolgreich.
 - Linux-Node-Testumgebung repariert: optionale Abhängigkeiten installiert, Playwright-Chromium bereitgestellt und Testaufrufe auf direkte Node-Einstiege umgestellt.
 - Shared-UI-Contract-Tests ergänzt: 13 Vitest-Dateien/79 Tests grün; Browser-Smoke 1/1 und vollständige Browser-Suite 12/12 grün.
+- Agent-01-Gate abgeschlossen: 44-px-Touchziele, 320/480/768/1024/1440/1920 px ohne Überlauf, Reduced Motion und Fokus-/Dialogverträge geprüft; Compact-Button auf 44 px korrigiert.
 
 ## Aktueller Status nach Agent
 
 | Agent | Status | Bemerkung |
 |---|---|---|
-| 01 | REVIEW | Implementierung und Contract-Tests abgeschlossen; Shared-UI-/Accessibility-Gate offen |
-| 02 | BLOCKED | Shell-Änderungen vorhanden, aber Agent-01-Abhängigkeit und QA offen |
+| 01 | APPROVED | Shared-UI-, Accessibility- und Responsive-Prüfung bestanden |
+| 02 | IN_PROGRESS | Implementierungsfreigabe nach Agent-01-Approval erteilt; Shell-Handover/QA offen |
 | 03 | BLOCKED | wartet auf Agent 01+02 |
 | 04 | PLANNED | wartet auf Agent 01+02 |
 | 05 | PLANNED | wartet auf Agent 01+02 und Live/Map-Verträge |
@@ -36,10 +37,10 @@ Stand: 2026-12-15, Implementierungskoordination.
 
 - Keine neuen Branches oder Worktrees angelegt; nur die bestehende `main`-Arbeitskopie ist vorhanden.
 - Assets E/F wurden kollisionsfrei in Runtime gespiegelt.
-- Agent-01-Implementierung ist im bestätigten Scope abgeschlossen und zur Prüfung übergeben; noch nicht `APPROVED`.
+- Agent-01-Implementierung ist im bestätigten Scope abgeschlossen und `APPROVED`.
 - Visuelle und responsive Prüfungen sind noch nicht abgeschlossen; der vorhandene Agent-02-Report enthält den historischen Vor-Reparatur-Befund.
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 steht auf `REVIEW`; der Handover liegt unter `reports/agent-01-design-system.md`. Agent 02 und 03 bleiben bis zur `APPROVED`-Entscheidung für Agent 01 gesperrt.
+Agent 01 steht auf `APPROVED`; Agent 02 ist im bestätigten Scope `IN_PROGRESS` freigegeben. Agent 03 bleibt bis zur `APPROVED`-Entscheidung für Agent 02 gesperrt.
 

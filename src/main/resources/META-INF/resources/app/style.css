@@ -3731,7 +3731,7 @@ body.table-view-active {
 .dk-button--danger { background: var(--dk-status-danger); border-color: var(--dk-status-danger); color: var(--dk-text-on-dark); }
 .dk-button--ghost { border-color: var(--dk-color-antique-brass); color: var(--dk-text-primary); }
 .dk-button--ghost:hover:not(:disabled), .dk-button--tertiary:hover:not(:disabled) { background: rgba(217, 170, 73, 0.24); }
-.dk-button--compact { min-height: var(--dk-control-height-compact); padding: var(--dk-space-2) var(--dk-space-3); font-size: var(--dk-type-small); }
+.dk-button--compact { min-height: var(--dk-touch-target); padding: var(--dk-space-2) var(--dk-space-3); font-size: var(--dk-type-small); }
 
 .dk-panel {
   position: relative;
