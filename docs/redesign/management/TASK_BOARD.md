@@ -48,7 +48,7 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | QA-02 | Keyboard, Focus, Labels, Live Regions, Zoom | Agent 08 | REVIEW | 13/13 Routen bestehen DOM- und nativen Chromium-AX-Audit; Keyboard/Fokus/Reduced Motion und Kern-Tokenkontrast geprüft; Screenreader-/axe-/Keycloak- und reale Zustandsprüfung offen |
 | QA-03 | 320/480/768/1024/1440/1920 Responsive Matrix | Agent 08 | REVIEW | 78 Screenshot-/Layout-Nachweise grün; CampaignDetail-, Character-/Profile-/Visibility- und Cockpit-Compact-Befunde behoben; Touch-/Dialog- und reale Datenzustände offen |
 | QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | REVIEW | QA-02+03; 7/7 direkte Mockupvergleiche, 154 Runtime-WebP-Header, 14/14 E-/F-Hashes, 78 Screenshot-Nachweise und Token-Kontrastnachweis vorhanden; vollständiger Overlay-/Kontrastabgleich sowie SVG-Gate offen |
-| QA-05 | Phase 7.1 Landing visuelle Nachschärfung | Master-Agent + Agent 08 | REVIEW | Zweiter Review für Banner, Typografie, Maskottchen, Ornamente, Hintergrund und Scroll-Indikator; `verify:landing-visual`, 101/101 JavaScript und 25/25 Browser grün; persönliche visuelle Endfreigabe offen |
+| QA-05 | Phase 7.1 Landing visuelle Nachschärfung | Master-Agent + Agent 08 | REVIEW | Finale Layoutkorrektur für Hero/Nav-Fluss, Mittelachse, statischen Drachen und Ornamentgrenzen; fünf Viewports, `verify:landing-visual`, 101/101 JavaScript und 25/25 Browser grün; persönliche visuelle Endfreigabe offen |
 
 ## Welle 5 – Integration
 

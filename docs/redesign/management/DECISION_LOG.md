@@ -318,3 +318,11 @@
 - Entscheidung: Die freigegebenen Familien werden explizit über die Google-Fonts-CSS-Quelle geladen; lokale Fallbacks bleiben für blockierte externe Fontauslieferung bestehen.
 - Nachweis: `document.fonts` enthält geladene FontFace-Einträge für `Cinzel Decorative`, `Almendra` und `Alegreya`; `npm run verify:landing-visual` besteht bei 1440, 768 und 390 px.
 - Konsequenz: Die typografische Umsetzung ist technisch nachgewiesen; die persönliche visuelle Endfreigabe bleibt unabhängig davon `REVIEW`.
+
+## D-049 – Landing-Hero folgt der tatsächlichen Navigation
+
+- Datum: 2026-12-16
+- Befund: Die `fixed`-Navigation begann außerhalb des Dokumentflusses; dadurch endete der Hero vor der sichtbaren Bildschirmkante und die nächste Sektion erschien zu früh. Die Landing-Drachenanimation war ebenfalls noch aktiv.
+- Entscheidung: Die Landing-Navigation wird als `sticky`-Element im Dokumentfluss mit responsiver Höhe geführt. Der Hero erhält `100svh` abzüglich dieser Nav-Höhe; nur die Landing-Drachenanimation wird deaktiviert. Keine DOM-, API- oder Spiellogikänderung.
+- Nachweis: Fünf Viewports bestehen Hero-/Nav-Geometrie, Mittelachsen-, Ornament- und Statikprüfung; 101/101 JavaScript- und 25/25 Browser-Tests bestehen.
+- Konsequenz: Technischer Layoutstatus `REVIEW`; die persönliche visuelle Endfreigabe bleibt offen.

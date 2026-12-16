@@ -4484,6 +4484,15 @@ body.landing-page:not(.theme-accessible) {
   --hero-title-mid: var(--dk-color-royal-parchment);
 }
 
+/* Phase 7.1 final layout contract: the public landing page owns the viewport
+   below its navigation. Keep the nav in document flow so the hero never
+   reveals the following section at the initial scroll position. */
+body.landing-page {
+  --lp-nav-height: clamp(76px, calc(64px + 1.1vw), 90px);
+  margin: 0;
+  border-top: 0;
+}
+
 body.landing-page .lp {
   color: var(--dk-text-on-dark);
   background-color: var(--dk-color-dark-leather);
@@ -4491,7 +4500,10 @@ body.landing-page .lp {
 }
 
 body.landing-page .lp-nav {
-  min-height: 76px;
+  position: sticky;
+  top: 0;
+  height: var(--lp-nav-height);
+  min-height: var(--lp-nav-height);
   background-color: var(--dk-color-dark-leather);
   background-image: linear-gradient(rgba(66, 39, 25, 0.24), rgba(66, 39, 25, 0.24)), var(--dk-asset-dark-wood);
   background-size: cover, 420px auto;
@@ -4500,7 +4512,7 @@ body.landing-page .lp-nav {
 }
 
 body.landing-page .lp-nav-inner {
-  height: 76px;
+  height: 100%;
   max-width: 1320px;
   padding-inline: clamp(16px, 4vw, 48px);
 }
@@ -4576,7 +4588,8 @@ body.landing-page .lp-nav-login:hover {
 }
 
 body.landing-page .lp-hero {
-  min-height: calc(100vh - 76px);
+  height: calc(100svh - var(--lp-nav-height));
+  min-height: calc(100svh - var(--lp-nav-height));
   padding: clamp(86px, 10vh, 132px) 24px 72px;
   isolation: isolate;
 }
@@ -4654,7 +4667,8 @@ body.landing-page .lp-hero-mascot {
   height: auto;
   transform: translateX(-50%);
   filter: drop-shadow(0 8px 8px rgba(44, 18, 10, 0.48));
-  animation: dk-mascot-breath var(--dk-motion-dragon-breath) ease-in-out infinite;
+  animation: none;
+  transition: none;
 }
 
 @media (min-width: 769px) {
@@ -4750,17 +4764,17 @@ body.landing-page .lp-btn-secondary:hover {
 body.landing-page .lp-hero-corner {
   position: absolute;
   z-index: 1;
-  width: clamp(90px, 14vw, 220px);
-  height: clamp(90px, 14vw, 220px);
+  width: clamp(90px, 13vw, 220px);
+  height: clamp(90px, 13vw, 220px);
   pointer-events: none;
   background-size: contain;
   background-repeat: no-repeat;
   filter: drop-shadow(0 4px 5px rgba(42, 19, 10, 0.5));
 }
-body.landing-page .lp-hero-corner--tl { top: clamp(6px, 1vw, 16px); left: clamp(6px, 1vw, 16px); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left.webp'); }
-body.landing-page .lp-hero-corner--tr { top: clamp(6px, 1vw, 16px); right: clamp(6px, 1vw, 16px); transform: scaleX(-1); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left.webp'); }
-body.landing-page .lp-hero-corner--bl { bottom: clamp(8px, 1vw, 18px); left: clamp(6px, 1vw, 16px); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'); }
-body.landing-page .lp-hero-corner--br { right: clamp(6px, 1vw, 16px); bottom: clamp(8px, 1vw, 18px); transform: scaleX(-1); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'); }
+body.landing-page .lp-hero-corner--tl { top: clamp(10px, 1.2vw, 20px); left: clamp(10px, 1.2vw, 20px); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left.webp'); }
+body.landing-page .lp-hero-corner--tr { top: clamp(10px, 1.2vw, 20px); right: clamp(10px, 1.2vw, 20px); transform: scaleX(-1); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left.webp'); }
+body.landing-page .lp-hero-corner--bl { bottom: clamp(10px, 1.2vw, 20px); left: clamp(10px, 1.2vw, 20px); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'); }
+body.landing-page .lp-hero-corner--br { right: clamp(10px, 1.2vw, 20px); bottom: clamp(10px, 1.2vw, 20px); transform: scaleX(-1); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'); }
 
 body.landing-page .lp-hero-scroll {
   bottom: 14px;
@@ -4814,14 +4828,21 @@ body.landing-page .lp-feature-card h3 { font-family: var(--dk-font-heading); fon
 body.landing-page .lp-feature-icon { color: var(--dk-color-dragon-red); }
 
 @media (max-width: 768px) {
-  body.landing-page .lp-nav-inner { height: 68px; }
-  body.landing-page .lp-nav { min-height: 68px; }
+  body.landing-page { --lp-nav-height: 68px; }
+  body.landing-page .lp-nav-inner { height: 100%; }
+  body.landing-page .lp-nav { height: var(--lp-nav-height); min-height: var(--lp-nav-height); }
   body.landing-page .lp-nav-crest { width: 38px; height: 46px; }
   body.landing-page .lp-nav-brand-name { font-size: 1.1rem; }
-  body.landing-page .lp-hero { min-height: calc(100vh - 68px); padding-top: 100px; }
+  body.landing-page .lp-hero { height: calc(100svh - var(--lp-nav-height)); min-height: calc(100svh - var(--lp-nav-height)); padding-top: clamp(64px, 9vh, 100px); }
   body.landing-page .lp-hero-brand-lockup { height: 132px; }
   body.landing-page .lp-hero-mascot { top: -48px; }
   body.landing-page .lp-hero-corner { width: 110px; height: 110px; }
+}
+
+@media (max-height: 820px) and (min-width: 481px) {
+  body.landing-page .lp-hero {
+    padding-block: clamp(28px, 5vh, 64px) 48px;
+  }
 }
 
 @media (max-width: 480px) {
