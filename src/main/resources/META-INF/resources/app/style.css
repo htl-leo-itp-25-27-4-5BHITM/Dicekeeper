@@ -4633,16 +4633,16 @@ body.landing-page .lp-hero-brand-copy {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 18px 16% 4px;
+  padding: 24px 16% 6px;
   color: var(--dk-color-light-parchment);
   text-align: center;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.72);
-  transform: translateY(-6px);
+  transform: translateY(4px);
 }
 
 body.landing-page .lp-hero-brand-name {
   font-family: var(--dk-font-display);
-  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-size: clamp(1.8rem, 3.4vw, 2.72rem);
   line-height: 0.95;
   letter-spacing: 0.01em;
 }
@@ -4854,7 +4854,7 @@ body.landing-page .lp-feature-icon { color: var(--dk-color-dragon-red); }
   body.landing-page .lp-hero { padding-inline: 14px; }
   body.landing-page .lp-hero-brand-lockup { height: 112px; }
   body.landing-page .lp-hero-brand-copy { padding-inline: 13%; }
-  body.landing-page .lp-hero-brand-name { font-size: 2rem; }
+  body.landing-page .lp-hero-brand-name { font-size: 1.7rem; }
   body.landing-page .lp-hero-brand-subtitle { margin-top: 6px; font-size: 0.68rem; }
   body.landing-page .lp-hero-mascot { top: -48px; width: 100px; }
   body.landing-page .lp-hero h1 { font-size: 2rem; }

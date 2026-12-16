@@ -28,7 +28,25 @@ try {
     await page.screenshot({ path: `${outputDirectory}/${fileName}`, fullPage });
     await page.close();
   }
-  console.log(`Created ${cases.length} landing screenshots in ${outputDirectory}`);
+  const bannerPage = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+  await bannerPage.goto(`${appUrl}/#/`, { waitUntil: 'networkidle' });
+  await bannerPage.locator('.lp-hero').waitFor({ state: 'visible' });
+  await bannerPage.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(resolve => setTimeout(resolve, 700));
+  });
+  const banner = await bannerPage.locator('.lp-hero-brand-lockup').boundingBox();
+  await bannerPage.screenshot({
+    path: `${outputDirectory}/landing-title-banner-closeup.png`,
+    clip: {
+      x: Math.max(0, banner.x - 42),
+      y: Math.max(0, banner.y - 28),
+      width: banner.width + 84,
+      height: banner.height + 56
+    }
+  });
+  await bannerPage.close();
+  console.log(`Created ${cases.length + 1} landing screenshots in ${outputDirectory}`);
 } finally {
   await browser.close();
 }

@@ -54,3 +54,16 @@ Die erzeugten Bilder wurden visuell auf Bannerposition, Bildausschnitt, Mittelac
 Technische Layoutkorrektur: `REVIEW`.
 
 Die persönliche visuelle Endfreigabe der Startseite bleibt ausdrücklich `REVIEW` und wurde nicht vorweggenommen.
+
+## Nachtrag – gezielte Titelbannerkorrektur
+
+Die anschließende Bannerprüfung hatte noch eine Überlappung zwischen dem oberen DICEKEEPER-Schriftzug und der goldenen Mittelverzierung gezeigt. Ausschließlich die Texttypografie und -positionierung innerhalb des bestehenden Titelrahmens wurde angepasst:
+
+- DICEKEEPER von maximal `3.2rem` auf maximal `2.72rem` reduziert, entsprechend ungefähr 15 Prozent.
+- Gemeinsamen Textblock innerhalb der optisch sichtbaren roten Fläche durch angepasste Innenabstände und `translateY(4px)` nach unten verschoben.
+- Mobile Schriftgröße proportional auf `1.7rem` reduziert.
+- Titelbanner-Grafik, Drache, Hintergrund, Navigation, Hero-Layout, Buttons, Eckornamente und Funktionalität unverändert gelassen.
+
+Der vergrößerte Browser-Nachweis bestätigt einen klar sichtbaren Sicherheitsabstand: [Titelbanner-Close-up, 2×](./screenshots/phase-7-1-final-layout-2026-12-16/landing-title-banner-closeup.png). Kein Buchstabe berührt oder überdeckt die goldene Verzierung.
+
+Die aktualisierten Desktop-, Tablet- und Smartphone-Aufnahmen liegen weiterhin im oben verlinkten Screenshot-Satz. Die Prüfungen wurden nach dieser Korrektur vollständig wiederholt und bleiben grün. Die persönliche visuelle Freigabe bleibt `REVIEW`.
