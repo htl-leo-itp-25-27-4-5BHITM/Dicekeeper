@@ -1,6 +1,6 @@
 # Dicekeeper – Progress
 
-Stand: 2026-12-15, Implementierungskoordination.
+Stand: 2026-12-16, Implementierungskoordination.
 
 Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-WebP-Dateien, 14/14 hashgleiche E-/F-Staging-Kopien und 14/14 vorhandene verbindliche Redesign-Dokumente. Der Nachweis steht unter `reports/master-asset-validation-2026-12-16.md`.
 
@@ -39,7 +39,10 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 - Master-Asset-Audit: 154 Runtime-WebP-Dateien besitzen gültige Container-Header; 14/14 E-/F-Staging-Kopien sind SHA-256-hashgleich; alle 14 verbindlichen Redesign-Dokumente sind vorhanden. Paket-A-Archiv und semantische SVG-Symbolsätze bleiben offen.
 - Ownership-Audit: Der 94-Dateien-Redesign-Diff ist gegen die Dateihoheit geprüft; `scripts/serve-client.mjs` wurde als QA-Fixture-Infrastruktur Agent 08 zugeordnet, `app/style.css` bleibt die dokumentierte Agent-01/02-Überlappung mit Agent 01 als finalem Owner.
 - Live-Keycloak-Nachtrag: Der read-only Login-Check liefert HTTP 200, Formularfelder und 0 Browserfehler, aber das ausgelieferte CSS referenziert weiterhin nicht `login-daylight.webp`; Agent 07/Q5 bleiben deshalb `REVIEW`.
-- Umgebungsprüfung: Docker ist installiert, aber der Linux-Daemon nicht erreichbar; der Kubernetes-Kontext `leocloud` verweigert die clusterweite Podliste per RBAC. Damit bleibt die lokale echte Keycloak-/SSE-Abnahme extern blockiert; es wurde keine Deployment- oder Clusteränderung versucht.
+- Umgebungsprüfung: Der WSL-Docker-Socket bleibt nicht erreichbar, aber Docker Desktop konnte über die Windows-CLI gestartet und für den isolierten lokalen Keycloak-Smoke verwendet werden. Der Kubernetes-Kontext `leocloud` verweigert die clusterweite Podliste per RBAC; echte produktionsnahe SSE-/Cluster-Abnahme bleibt deshalb extern begrenzt. Es wurde keine Deployment- oder Clusteränderung versucht.
+- Lokale Abnahmeumgebung: Docker Desktop wurde gestartet; ein isolierter Keycloak-26.8.1-Container mit dem aktuellen Theme und Quarkus Dev auf Port 8080 laufen. Realm-/Client-/Testbenutzerkonfiguration blieb lokal und wurde nicht in Git gespeichert.
+- Lokale Authentifizierungsreise: App-Login, Keycloak-Login, `/api/auth/me`, `/campaigns`, `/profile`, `/guide` und Logout bestanden mit 0 Browser-/HTTP-Fehlern. Screenshots und Einzelbericht liegen unter `reports/screenshots/2026-12-16-local-auth/` und `reports/local-auth-journey-2026-12-16.md`.
+- Finaler lokaler Visual-Nachweis: Die echte Quarkus-Webroot-Matrix erzeugte 78 Screenshots bei sechs Zielbreiten, 0 Pageerrors und 0 Überläufe. Kritische Emoji-Glyphen wurden durch plattformstabile Text-/CSS-Fallbacks ersetzt; der zugehörige Browservertrag ist in 25/25 E2E enthalten. Nachweis: `reports/master-final-acceptance-2026-12-16.md` und `reports/screenshots/2026-12-16-final-local-stack-v2/manifest.json`.
 
 ## Aktueller Status nach Agent
 
@@ -52,7 +55,7 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 | 05 | REVIEW | DM-Unit-/E2E-Regression grün; zwei Integrationsfehler behoben |
 | 06 | REVIEW | Player/Table-Contracts grün; Fog-Exploration-Vertrag bewahrt |
 | 07 | REVIEW | Theme-Validator und 1 Contract-Test grün |
-| 08 | REVIEW | Agent-03-QA-Befund liegt vor; Gesamt-QA offen |
+| 08 | REVIEW | 25/25 Browser-E2E, 78er Visual-Matrix und lokale Auth-Reise grün; Screenreader/axe, echte Livezustände und vollständiger Mockup-Abgleich offen |
 
 ## Noch nicht abgeschlossen
 
@@ -63,5 +66,5 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/101 JavaScript-Tests und 24/24 Browser-Tests; die Visual-/Responsive-Evidenz umfasst 78/78 fehlerfreie, überlauffreie Screenshots, ergänzt um 13/13 bestandene Accessibility-Routen. Kein Agent 03–08 ist `APPROVED`.
+Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/101 JavaScript-Tests, 25/25 Browser-Tests und 50/50 Maven-Tests. Die Visual-/Responsive-Evidenz umfasst 78/78 fehlerfreie, überlauffreie Screenshots; die lokale Auth-Reise ist vollständig grün. Kein Agent 03–08 ist `APPROVED`; die finale Gesamtintegration bleibt offen.
 

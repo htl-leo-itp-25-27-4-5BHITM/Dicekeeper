@@ -24,12 +24,12 @@ export default async function TableView({ id }) {
     <main class="table-view dk-game-view dk-game-view--table" aria-label="Gemeinsame Spielansicht">
       <aside class="table-sidebar dk-panel dk-panel--leather" aria-labelledby="tvSidebarTitle">
         <div class="table-sidebar-header">
-          <span class="table-sidebar-icon" aria-hidden="true">⚔️</span>
+          <span class="table-sidebar-icon" aria-hidden="true">⚔</span>
           <h2 class="table-sidebar-title" id="tvCampaignName">Kampagne</h2>
         </div>
         <div id="tvLiveStatus" class="live-status-slot live-status-slot--table" aria-label="Verbindungsstatus"></div>
         <div class="table-turn-header" aria-labelledby="tvSidebarTitle">
-          <span class="table-section-icon" aria-hidden="true">🎯</span>
+          <span class="table-section-icon" aria-hidden="true">◎</span>
           <h3 id="tvSidebarTitle">Spieler-Reihenfolge</h3>
         </div>
         <div class="table-player-list" id="tvPlayerList" role="list" aria-label="Spieler und Trefferpunkte">
@@ -37,7 +37,7 @@ export default async function TableView({ id }) {
         </div>
         <section class="table-dice-display" id="tvDiceDisplay" aria-labelledby="tvDiceTitle" aria-live="polite" style="display:none;">
           <div class="table-dice-header">
-            <span class="table-section-icon" aria-hidden="true">🎲</span>
+            <span class="table-section-icon" aria-hidden="true">◆</span>
             <h3 id="tvDiceTitle">Letzter Wurf</h3>
           </div>
           <div class="table-dice-content" id="tvDiceContent"></div>
@@ -167,7 +167,7 @@ export default async function TableView({ id }) {
       return `
         <div role="listitem" class="table-player-card dk-panel dk-panel--leather ${isActive ? 'active-turn' : ''} ${inactive ? 'inactive' : ''}" aria-current="${isActive ? 'true' : 'false'}" aria-label="${esc(p.name)}: ${p.hp} von ${p.maxHp} Trefferpunkten${isActive ? ', am Zug' : ''}${inactive ? ', inaktiv' : ''}">
           <div class="table-player-order">${i + 1}</div>
-          <div class="table-player-avatar">${isActive ? '⚔️' : '🧙'}</div>
+          <div class="table-player-avatar">${isActive ? '⚔' : '♙'}</div>
           <div class="table-player-info">
             <div class="table-player-name">${esc(p.name)}</div>
             <div class="table-player-hp">
@@ -197,7 +197,7 @@ export default async function TableView({ id }) {
   function initMap() {
     const box = document.getElementById('tvMapBox');
     if (!mapImageUrl) {
-      box.innerHTML = '<div class="table-no-map" role="status"><span aria-hidden="true">🗺️</span><p>Keine Karte verfügbar</p></div>';
+      box.innerHTML = '<div class="table-no-map" role="status"><span aria-hidden="true">▦</span><p>Keine Karte verfügbar</p></div>';
       return;
     }
     mapCanvas = createMapCanvas(box, {
@@ -250,8 +250,8 @@ export default async function TableView({ id }) {
         <div class="table-dice-player">${esc(playerName)}</div>
         <div class="table-dice-type">${esc(normalizedDiceType)}</div>
         <div class="table-dice-value">${esc(String(result))}</div>
-        ${isCrit ? '<div class="table-dice-label crit">Kritischer Treffer! 🔥</div>' : ''}
-        ${isFail ? '<div class="table-dice-label fail">Kritischer Fehlschlag! 💀</div>' : ''}
+        ${isCrit ? '<div class="table-dice-label crit">Kritischer Treffer! ✦</div>' : ''}
+        ${isFail ? '<div class="table-dice-label fail">Kritischer Fehlschlag! ×</div>' : ''}
       </div>
     `;
     // Auto-hide after 8 seconds

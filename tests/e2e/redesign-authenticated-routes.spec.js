@@ -164,6 +164,23 @@ test('player and table routes render their role-specific shells', async ({ page 
   await expect(page.locator('#tvPlayerList')).toBeVisible();
 });
 
+test('critical role surfaces use platform-stable icon fallbacks', async ({ page }) => {
+  await seedAuthenticatedPage(page, player);
+  const routes = [
+    { path: '/campaign/7/cockpit', root: '.ck-hero' },
+    { path: '/campaign/7/gm', root: '.gm-page' },
+    { path: '/campaign/7/play', root: '#pvGameMain' },
+    { path: '/campaign/7/table', root: '.table-view' }
+  ];
+
+  for (const route of routes) {
+    await page.goto(`${shell}#${route.path}`);
+    await expect(page.locator(route.root)).toBeVisible({ timeout: 10000 });
+    const text = await page.locator(route.root).innerText();
+    expect(text, `${route.path} must not depend on unsupported emoji glyphs`).not.toMatch(/[\u{1F300}-\u{1FAFF}]/u);
+  }
+});
+
 test('role routes stay within the approved responsive width matrix', async ({ page }) => {
   const matrix = [320, 480, 768, 1024, 1440, 1920];
   const routes = [

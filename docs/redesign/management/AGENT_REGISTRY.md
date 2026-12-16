@@ -2,7 +2,7 @@
 
 Statuswerte: `PLANNED`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `APPROVED`, `INTEGRATED`.
 
-Koordinationsaudit 2026-12-16: Die Asset-Runtime ist technisch geprüft (154 gültige WebP-Dateien, 14/14 E-/F-Hashes); die dokumentierten Einschränkungen B-02/B-05 und die REVIEW-Status der Welle-3-/QA-Agenten bleiben unverändert.
+Koordinationsaudit 2026-12-16: Die Asset-Runtime ist technisch geprüft (154 gültige WebP-Dateien, 14/14 E-/F-Hashes). Die lokale Auth-/Browser-/Backend-Abnahme ist grün; die dokumentierten Einschränkungen B-02/B-05 und die REVIEW-Status der Welle-3-/QA-Agenten bleiben unverändert.
 
 ## Agentenübersicht
 
@@ -105,5 +105,5 @@ Koordinationsaudit 2026-12-16: Die Asset-Runtime ist technisch geprüft (154 gü
 
 **Abhängigkeiten:** implementierte Agenten-Patches, laufbare Testumgebung, geklärte Asset-Gates.
 
-**Abnahme:** Testmatrix für Funktion, A11y, Responsive, Visual und Performance; reproduzierbare Befunde; finaler Gate-Bericht mit `APPROVED` oder konkreten Blockern.
+**Abnahme:** Testmatrix für Funktion, A11y, Responsive, Visual und Performance; reproduzierbare Befunde; finaler Gate-Bericht mit `APPROVED` oder konkreten Blockern. Stand 2026-12-16: 101/101 JavaScript-, 25/25 Browser-, 50/50 Maven-Tests, 78 fehler-/überlauffreie Screenshots und lokale Auth-Reise grün; Screenreader/axe, echte Live-/SSE-Zustände und Live-Keycloak bleiben offen, daher `REVIEW`.
 

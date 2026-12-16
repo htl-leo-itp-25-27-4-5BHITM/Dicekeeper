@@ -26,11 +26,11 @@ export default async function GMView({ id }) {
         <section class="glass dk-panel dk-panel--parchment dk-panel--framed map-container" aria-labelledby="gmMapHeading">
           <div class="map-toolbar">
             <label class="dk-field" for="gmMapSelect"><span class="dk-field__label">Aktive Karte</span><select class="map-tb-btn dk-field__control" id="gmMapSelect"></select></label>
-            <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmMapZoomIn" title="Zoom in" aria-label="Karte vergrößern">🔍+</button>
-            <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmMapZoomOut" title="Zoom out" aria-label="Karte verkleinern">🔍−</button>
+            <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmMapZoomIn" title="Zoom in" aria-label="Karte vergrößern">+</button>
+            <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmMapZoomOut" title="Zoom out" aria-label="Karte verkleinern">−</button>
             <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmMapReset" title="Ansicht zurücksetzen" aria-label="Kartenansicht zurücksetzen">↺</button>
             <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmUndoMini" title="Rückgängig" aria-label="Letzte Kartenänderung rückgängig">↩</button>
-            <button type="button" class="map-tb-btn dk-button dk-button--secondary" id="gmTableView" title="Tischansicht öffnen">📺 Tischansicht</button>
+            <button type="button" class="map-tb-btn dk-button dk-button--secondary" id="gmTableView" title="Tischansicht öffnen">▣ Tischansicht</button>
             <button type="button" class="map-tb-btn map-tb-popout dk-button dk-button--primary" id="gmMapPopout" title="Karte maximieren" aria-label="Karte maximieren">⛶</button>
           </div>
           <h2 class="dk-panel__title" id="gmMapHeading">Hauptkarte</h2>
@@ -38,7 +38,7 @@ export default async function GMView({ id }) {
         </section>
         <div class="center-column" aria-label="Entscheidungen und Chat">
           <section class="glass dk-panel dk-panel--parchment equal-box decisions-panel" aria-labelledby="gmDecisionsHeading">
-            <div class="decisions-header"><h2 class="dk-panel__title" id="gmDecisionsHeading">⚖️ Gruppenentscheidungen</h2><button type="button" class="new-decision-btn dk-button dk-button--primary" id="gmNewDecBtn" title="Neue Entscheidung" aria-label="Neue Gruppenentscheidung erstellen">+</button></div>
+            <div class="decisions-header"><h2 class="dk-panel__title" id="gmDecisionsHeading">⚖ Gruppenentscheidungen</h2><button type="button" class="new-decision-btn dk-button dk-button--primary" id="gmNewDecBtn" title="Neue Entscheidung" aria-label="Neue Gruppenentscheidung erstellen">+</button></div>
             <div id="gmDecisionList"></div>
           </section>
           <section class="glass dk-panel dk-panel--parchment equal-box chat-box" aria-labelledby="gmChatHeading">
@@ -51,7 +51,7 @@ export default async function GMView({ id }) {
         <div class="right-column" aria-label="Spieler und Würfel">
           <section class="glass dk-panel dk-panel--parchment player-container" aria-labelledby="gmPlayersHeading"><h2 class="dk-panel__title" id="gmPlayersHeading">Spieler</h2><div id="gmPlayerList"></div></section>
           <section class="glass dk-panel dk-panel--parchment dice-section" aria-labelledby="gmDiceHeading">
-            <h2 class="dk-panel__title" id="gmDiceHeading">🎲 Würfel</h2>
+            <h2 class="dk-panel__title" id="gmDiceHeading">◆ Würfel</h2>
             <div class="dice-display"><div class="dice-type-label" id="gmDiceLabel">D20</div><div class="dice-result-value" id="gmDiceResult">—</div><div class="dice-feedback-text" id="gmDiceFb"></div></div>
             <div class="dice-chip-row" id="gmDiceChips">
               <button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="4">d4</button><button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="6">d6</button>
@@ -59,7 +59,7 @@ export default async function GMView({ id }) {
               <button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="12">d12</button><button type="button" class="dice-chip selected dk-button dk-button--tertiary" data-sides="20">d20</button>
               <button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="100">d100</button>
             </div>
-            <button type="button" class="roll-btn dk-button dk-button--primary" id="gmRollBtn">🎲 Würfeln</button>
+            <button type="button" class="roll-btn dk-button dk-button--primary" id="gmRollBtn">◆ Würfeln</button>
             <div class="or-divider"><span>oder</span></div>
             <div class="manual-row"><label class="dk-field" for="gmManualInput"><span class="dk-field__label">Ergebnis</span><input type="number" id="gmManualInput" min="1" step="1" placeholder="Manuell…"></label><button type="button" class="manual-set-btn dk-button dk-button--secondary" id="gmManualSet">Setzen</button></div>
           </section>
@@ -68,20 +68,20 @@ export default async function GMView({ id }) {
     </div>
     <div id="gmMapOverlay" class="map-fullscreen-overlay" role="dialog" aria-modal="true" aria-labelledby="gmMapOverlayTitle" aria-hidden="true">
       <div class="map-fullscreen-header">
-        <h2 id="gmMapOverlayTitle">🗺️ Karte</h2>
+        <h2 id="gmMapOverlayTitle">▦ Karte</h2>
         <div class="map-fullscreen-toolbar">
-          <button type="button" class="map-tb-btn" id="gmMaxZoomIn" title="Zoom in" aria-label="Karte vergrößern">🔍+</button>
-          <button type="button" class="map-tb-btn" id="gmMaxZoomOut" title="Zoom out" aria-label="Karte verkleinern">🔍−</button>
+          <button type="button" class="map-tb-btn" id="gmMaxZoomIn" title="Zoom in" aria-label="Karte vergrößern">+</button>
+          <button type="button" class="map-tb-btn" id="gmMaxZoomOut" title="Zoom out" aria-label="Karte verkleinern">−</button>
           <button type="button" class="map-tb-btn" id="gmMaxReset" title="Ansicht zurücksetzen" aria-label="Kartenansicht zurücksetzen">↺</button>
           <select class="map-tb-btn" id="gmMaxMapSelect" style="min-width:130px;"></select>
           <div class="map-tb-separator"></div>
-          <button type="button" class="map-tb-btn map-tb-add" id="gmAddStructure" title="Gebäude hinzufügen">🏛️+</button>
-          <button type="button" class="map-tb-btn map-tb-add" id="gmAddQuest" title="Quest hinzufügen">⭐+</button>
-          <button type="button" class="map-tb-btn map-tb-add" id="gmAddCheckpoint" title="Checkpoint hinzufügen">🚩+</button>
+          <button type="button" class="map-tb-btn map-tb-add" id="gmAddStructure" title="Gebäude hinzufügen">⌂+</button>
+          <button type="button" class="map-tb-btn map-tb-add" id="gmAddQuest" title="Quest hinzufügen">✦+</button>
+          <button type="button" class="map-tb-btn map-tb-add" id="gmAddCheckpoint" title="Checkpoint hinzufügen">⚑+</button>
           <div class="map-tb-separator"></div>
-          <button type="button" class="map-tb-btn map-tb-group" id="gmGroupMarkers" title="Ausgewählte gruppieren">👥 Gruppieren</button>
-          <button type="button" class="map-tb-btn map-tb-split" id="gmSplitGroup" title="Gruppe aufteilen">✂️ Aufteilen</button>
-          <button type="button" class="map-tb-btn map-tb-delete" id="gmDeleteMarker" title="Marker löschen">🗑️</button>
+          <button type="button" class="map-tb-btn map-tb-group" id="gmGroupMarkers" title="Ausgewählte gruppieren">♙ Gruppieren</button>
+          <button type="button" class="map-tb-btn map-tb-split" id="gmSplitGroup" title="Gruppe aufteilen">✂ Aufteilen</button>
+          <button type="button" class="map-tb-btn map-tb-delete" id="gmDeleteMarker" title="Marker löschen">×</button>
           <div class="map-tb-separator"></div>
           <button type="button" class="map-tb-btn map-tb-undo" id="gmUndoMax" title="Letzte Änderung rückgängig">↩ Rückgängig</button>
         </div>
@@ -99,7 +99,7 @@ export default async function GMView({ id }) {
     </div>
     <div id="gmAddMarkerModal" class="dk-modal" role="dialog" aria-modal="true" aria-labelledby="gmAddMarkerTitle"><div class="dk-modal-card">
       <button type="button" class="dk-modal-close" data-dismiss="modal" aria-label="Markerdialog schließen">✕</button>
-      <div class="dk-modal-icon-row"><span class="dk-modal-icon" id="gmAddMarkerIcon">🏛️</span></div>
+      <div class="dk-modal-icon-row"><span class="dk-modal-icon" id="gmAddMarkerIcon">⌂</span></div>
       <h3 class="dk-modal-title" id="gmAddMarkerTitle">Neuen Marker hinzufügen</h3>
       <div class="dk-modal-field"><label class="dk-modal-label" for="gmMarkerName">Name</label><input class="dk-modal-input" type="text" id="gmMarkerName" placeholder="z.B. Alte Ruine" maxlength="40"></div>
       <div class="dk-modal-field"><label class="dk-modal-label">Icon</label><div class="marker-icon-grid" id="gmMarkerIconGrid"></div></div>
@@ -107,15 +107,15 @@ export default async function GMView({ id }) {
     </div></div>
     <div id="gmSplitModal" class="dk-modal" role="dialog" aria-modal="true" aria-labelledby="gmSplitTitle"><div class="dk-modal-card">
       <button type="button" class="dk-modal-close" data-dismiss="modal" aria-label="Gruppendialog schließen">✕</button>
-      <div class="dk-modal-icon-row"><span class="dk-modal-icon">✂️</span></div>
+      <div class="dk-modal-icon-row"><span class="dk-modal-icon">✂</span></div>
       <h3 class="dk-modal-title" id="gmSplitTitle">Gruppe aufteilen</h3>
       <p class="dk-modal-desc">Wähle die Spieler aus, die abgespalten werden sollen:</p>
       <div id="gmSplitPlayerList" class="split-player-list"></div>
-      <div class="dk-modal-actions"><button class="dk-btn-ghost" id="gmSplitCancel">Abbrechen</button><button class="dk-btn-primary" id="gmSplitConfirm">✂️ Abspalten</button></div>
+      <div class="dk-modal-actions"><button class="dk-btn-ghost" id="gmSplitCancel">Abbrechen</button><button class="dk-btn-primary" id="gmSplitConfirm">✂ Abspalten</button></div>
     </div></div>
     <div id="gmDecModal" class="dk-modal" role="dialog" aria-modal="true" aria-labelledby="gmDecTitle"><div class="dk-modal-card">
       <button type="button" class="dk-modal-close" data-dismiss="modal" aria-label="Entscheidungsdialog schließen">✕</button>
-      <div class="dk-modal-icon-row"><span class="dk-modal-icon">⚖️</span></div>
+      <div class="dk-modal-icon-row"><span class="dk-modal-icon">⚖</span></div>
       <h3 class="dk-modal-title">Neue Gruppenentscheidung</h3>
       <p class="dk-modal-desc">Stelle deinen Spielern eine wichtige Entscheidung.</p>
       <div class="dk-modal-field">
@@ -126,7 +126,7 @@ export default async function GMView({ id }) {
         <label class="dk-modal-label" for="gmDecText">Beschreibung <span id="gmTextCnt" class="dk-char-counter">0 / 200</span></label>
         <textarea class="dk-modal-textarea" id="gmDecText" rows="4" placeholder="Beschreibe die Situation und die Optionen..." maxlength="200"></textarea>
       </div>
-      <div class="dk-modal-actions"><button class="dk-btn-ghost" id="gmDecCancel">Abbrechen</button><button class="dk-btn-primary" id="gmDecSave">⚖️ Erstellen</button></div>
+      <div class="dk-modal-actions"><button class="dk-btn-ghost" id="gmDecCancel">Abbrechen</button><button class="dk-btn-primary" id="gmDecSave">⚖ Erstellen</button></div>
     </div></div>
     <div id="gmCharOverlay" class="char-modal-overlay"><div class="char-modal" id="gmCharContent"></div></div>
   `;
@@ -150,7 +150,7 @@ export default async function GMView({ id }) {
   let mapMarkers = [];
   let isMaximized = false;
   let pendingMarkerType = null;
-  let pendingMarkerIcon = '📌';
+  let pendingMarkerIcon = '+';
 
   // Load campaign & map
   let campaign = null;
@@ -324,9 +324,9 @@ export default async function GMView({ id }) {
   document.getElementById('gmMaxReset').addEventListener('click', () => { if (mapCanvasMax) mapCanvasMax.resetView(); });
 
   // Add marker buttons (maximized view only)
-  const structureIcons = ['🏛️', '🏰', '🏚️', '⛪', '🏠', '🗿', '⚔️', '🛡️', '💀', '🔥', '🌲', '⛰️'];
-  const questIcons = ['⭐', '📜', '💎', '🗝️', '🧪', '📦', '🎯', '🏴'];
-  const checkpointIcons = ['🚩', '🏁', '📍', '🔔', '⚡', '🌀', '🔮', '💡'];
+  const structureIcons = ['⌂', '▣', '⌂', '✚', '⌂', '◇', '⚔', '♜', '!', '✦', '♣', '△'];
+  const questIcons = ['✦', '▤', '◇', '⌕', '⌁', '□', '◎', '⚑'];
+  const checkpointIcons = ['⚑', '▣', '+', '◉', '⚡', '◌', '◇', '✧'];
 
   function showAddMarkerModal(type, defaultIcon, defaultIcons) {
     pendingMarkerType = type;
@@ -350,9 +350,9 @@ export default async function GMView({ id }) {
     document.getElementById('gmAddMarkerModal').style.display = 'flex';
   }
 
-  document.getElementById('gmAddStructure').addEventListener('click', () => showAddMarkerModal('structure', '🏛️', structureIcons));
+  document.getElementById('gmAddStructure').addEventListener('click', () => showAddMarkerModal('structure', '⌂', structureIcons));
   document.getElementById('gmAddQuest').addEventListener('click', () => showAddMarkerModal('quest', '⭐', questIcons));
-  document.getElementById('gmAddCheckpoint').addEventListener('click', () => showAddMarkerModal('checkpoint', '🚩', checkpointIcons));
+  document.getElementById('gmAddCheckpoint').addEventListener('click', () => showAddMarkerModal('checkpoint', '⚑', checkpointIcons));
 
   document.getElementById('gmMarkerCancel').addEventListener('click', () => {
     document.getElementById('gmAddMarkerModal').style.display = 'none';
@@ -456,7 +456,7 @@ export default async function GMView({ id }) {
       markerList.innerHTML = '<div style="opacity:0.5;font-size:12px;padding:8px;">Keine Marker platziert.</div>';
     } else {
       markerList.innerHTML = mapMarkers.map(m => {
-        const icon = m.icon || '📌';
+        const icon = m.icon || '+';
         let label = m.label || m.type;
         if (m.type === 'player-group' && m.playerIds) {
           const pids = m.playerIds.split(',');
@@ -496,7 +496,7 @@ export default async function GMView({ id }) {
           return p ? p.name : 'Spieler ' + pid;
         });
         return `<div class="map-group-item">
-          <div class="map-group-title">👥 Gruppe (${pids.length} Spieler)</div>
+          <div class="map-group-title">♙ Gruppe (${pids.length} Spieler)</div>
           <div class="map-group-members">${names.map(n => '<span class="map-group-member">' + esc(n) + '</span>').join('')}</div>
         </div>`;
       }).join('');
@@ -658,7 +658,7 @@ export default async function GMView({ id }) {
         // SSE marker_add event will add it to mapMarkers
         await fetch('/api/campaign/' + campaignId + '/game/map-marker', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type: 'player-group', label: 'Gruppe', x: 0.5, y: 0.5, playerIds: allPids, icon: '👥' })
+          body: JSON.stringify({ type: 'player-group', label: 'Gruppe', x: 0.5, y: 0.5, playerIds: allPids, icon: '♙' })
         });
       }
     } catch (e) { document.getElementById('gmPlayerList').innerHTML = '<div style="opacity:0.6">Failed to load players.</div>'; }
@@ -744,13 +744,13 @@ export default async function GMView({ id }) {
     overlay.classList.add('visible');
     try {
       const r = await fetch('/api/character/' + p.characterId); const ch = await r.json();
-      const abilIcons = { Strength: '💪', Dexterity: '🏹', Constitution: '🛡️', Intelligence: '🧠', Wisdom: '🔮', Charisma: '✨' };
+      const abilIcons = { Strength: 'S', Dexterity: '⌁', Constitution: '▣', Intelligence: 'I', Wisdom: '◇', Charisma: '✦' };
       function gs(name) { const f = ch.abilityScores?.find(a => a.abilityName?.toLowerCase() === name.toLowerCase()); return f ? f.score : 10; }
       const statsHTML = Object.keys(abilIcons).map(name => {
         const s = gs(name); const m = calcMod(s);
         return '<div class="stat-box"><div class="stat-label">' + abilIcons[name] + ' ' + name.substring(0, 3).toUpperCase() + '</div><div class="stat-value">' + s + '</div><div class="stat-modifier">' + fmtMod(m) + '</div></div>';
       }).join('');
-      content.innerHTML = '<h2>' + esc(ch.name || 'Unnamed') + '</h2><div class="char-meta">👤 ' + esc(p.name) + '<br>🏆 Level ' + (ch.level || 1) + '<br>🧬 ' + esc(ch.race || 'Unknown') + '<br>⚔️ ' + esc(ch.characterClass?.name || 'No Class') + '<br>📖 ' + esc(ch.background?.name || 'No Background') + '</div><div style="font-weight:600;margin-bottom:8px;">Ability Scores</div><div class="stats-grid">' + statsHTML + '</div><div style="font-weight:600;margin-bottom:6px;margin-top:10px;">Background Story</div><div class="info-box">' + esc(ch.info || 'No story yet...') + '</div><button class="close-btn" id="gmCharClose">Close</button>';
+      content.innerHTML = '<h2>' + esc(ch.name || 'Unnamed') + '</h2><div class="char-meta">@ ' + esc(p.name) + '<br># Level ' + (ch.level || 1) + '<br>◇ ' + esc(ch.race || 'Unknown') + '<br>⚔ ' + esc(ch.characterClass?.name || 'No Class') + '<br>▤ ' + esc(ch.background?.name || 'No Background') + '</div><div style="font-weight:600;margin-bottom:8px;">Ability Scores</div><div class="stats-grid">' + statsHTML + '</div><div style="font-weight:600;margin-bottom:6px;margin-top:10px;">Background Story</div><div class="info-box">' + esc(ch.info || 'No story yet...') + '</div><button class="close-btn" id="gmCharClose">Close</button>';
     } catch (e) { content.innerHTML = '<h2>' + esc(p.name) + '</h2><div style="opacity:0.7;">Failed to load.</div><button class="close-btn" id="gmCharClose">Close</button>'; }
     document.getElementById('gmCharClose').onclick = () => overlay.classList.remove('visible');
   }
@@ -795,7 +795,7 @@ export default async function GMView({ id }) {
     const chat = document.getElementById('gmChat');
     if (chat) {
       const div = document.createElement('div');
-      div.innerHTML = '🎲 <strong>' + esc(eventPlayerName) + '</strong> würfelt ' + esc(d.diceType || '') + ': <strong>' + esc(String(d.result)) + '</strong>';
+      div.innerHTML = '◆ <strong>' + esc(eventPlayerName) + '</strong> würfelt ' + esc(d.diceType || '') + ': <strong>' + esc(String(d.result)) + '</strong>';
       div.style.color = 'var(--accent-purple)';
       chat.appendChild(div);
       chat.scrollTop = chat.scrollHeight;
@@ -815,9 +815,9 @@ export default async function GMView({ id }) {
         clearInterval(iv); const f = Math.floor(Math.random() * selectedDiceSides) + 1;
         resultEl.textContent = f; resultEl.classList.remove('rolling'); void resultEl.offsetWidth; resultEl.classList.add('rolling');
         rollBtn.disabled = false;
-        if (f === selectedDiceSides && selectedDiceSides === 20) showFb('🔥 Kritischer Treffer!', 'var(--accent-green)');
-        else if (f === 1 && selectedDiceSides === 20) showFb('💀 Kritischer Fehlschlag!', 'var(--danger)');
-        else showFb('🎲 Gewürfelt: ' + f, 'var(--accent-green)');
+        if (f === selectedDiceSides && selectedDiceSides === 20) showFb('✦ Kritischer Treffer!', 'var(--accent-green)');
+        else if (f === 1 && selectedDiceSides === 20) showFb('× Kritischer Fehlschlag!', 'var(--danger)');
+        else showFb('◆ Gewürfelt: ' + f, 'var(--accent-green)');
         fetch('/api/campaign/' + campaignId + '/game/dice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ playerId: null, playerName: dmLoginName, diceType: 'd' + selectedDiceSides, result: f }) });
       }
     }, 55);
@@ -897,8 +897,8 @@ export default async function GMView({ id }) {
           (total > 0
                   ? '<div class="vote-bar-container">' +
                   '<div class="vote-bar-labels">' +
-                  '<span class="vote-yes">👍 ' + yP + '% (' + d.yes + ')</span>' +
-                  '<span class="vote-no">👎 ' + nP + '% (' + d.no + ')</span>' +
+                  '<span class="vote-yes">+ ' + yP + '% (' + d.yes + ')</span>' +
+                  '<span class="vote-no">− ' + nP + '% (' + d.no + ')</span>' +
                   '</div>' +
                   '<div class="vote-bar">' +
                   '<div class="vote-bar-yes" style="width:' + yP + '%"></div>' +
@@ -907,8 +907,8 @@ export default async function GMView({ id }) {
                   '</div>'
                   : '<div class="vote-bar-container">' +
                   '<div class="vote-bar-labels">' +
-                  '<span class="vote-yes">👍 0% (0)</span>' +
-                  '<span class="vote-no">👎 0% (0)</span>' +
+                  '<span class="vote-yes">+ 0% (0)</span>' +
+                  '<span class="vote-no">− 0% (0)</span>' +
                   '</div>' +
                   '</div>'
           ) +

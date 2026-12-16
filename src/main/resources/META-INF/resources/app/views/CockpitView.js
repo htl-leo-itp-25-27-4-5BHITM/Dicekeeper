@@ -53,8 +53,8 @@ export default async function CockpitView({ id }) {
           <div class="ck-hero-top">
              <button type="button" class="ck-back-btn dk-button dk-button--ghost" id="ckBack">← Zurück</button>
             <div class="ck-hero-badges">
-              <span class="ck-badge ck-badge-role">🎲 Spielleiter</span>
-              ${campaign.isPublic ? '<span class="ck-badge ck-badge-public">🌍 Öffentlich</span>' : '<span class="ck-badge ck-badge-private">🔒 Privat</span>'}
+              <span class="ck-badge ck-badge-role">◆ Spielleiter</span>
+              ${campaign.isPublic ? '<span class="ck-badge ck-badge-public">◎ Öffentlich</span>' : '<span class="ck-badge ck-badge-private">▣ Privat</span>'}
             </div>
           </div>
            <h1 class="ck-title" id="ckTitle">${esc(campaign.name)}</h1>
@@ -65,10 +65,10 @@ export default async function CockpitView({ id }) {
             <div class="ck-stat"><span class="ck-stat-value">${canStart ? '✓' : '⏳'}</span><span class="ck-stat-label">Status</span></div>
           </div>
           <div class="ck-hero-actions">
-             <button type="button" class="ck-btn ck-btn-edit dk-button dk-button--ghost" id="ckEdit">✏️ Bearbeiten</button>
-             <button type="button" class="ck-btn ck-btn-edit dk-button dk-button--ghost" id="ckTableView" title="Tischansicht in neuem Tab öffnen">📺 Tischansicht</button>
+             <button type="button" class="ck-btn ck-btn-edit dk-button dk-button--ghost" id="ckEdit">✎ Bearbeiten</button>
+             <button type="button" class="ck-btn ck-btn-edit dk-button dk-button--ghost" id="ckTableView" title="Tischansicht in neuem Tab öffnen">▣ Tischansicht</button>
              <button type="button" class="ck-btn ck-btn-start dk-button dk-button--primary" id="ckStartGame" ${!canStart ? 'disabled' : ''}>
-              <span class="ck-btn-icon">⚔️</span> Kampagne starten
+              <span class="ck-btn-icon">⚔</span> Kampagne starten
             </button>
           </div>
         </div>
@@ -77,7 +77,7 @@ export default async function CockpitView({ id }) {
       <div class="ck-grid">
         <section class="ck-card dk-panel dk-panel--parchment ck-story-card" aria-labelledby="ckStoryHeading">
           <div class="ck-card-header">
-            <span class="ck-card-icon" aria-hidden="true">📖</span>
+            <span class="ck-card-icon" aria-hidden="true">▤</span>
             <h2 id="ckStoryHeading">Story & Hintergrund</h2>
           </div>
           <div class="ck-story-content">${esc(campaign.story || 'Noch keine Story hinterlegt. Bearbeite die Kampagne, um eine Geschichte hinzuzufügen.')}</div>
@@ -85,7 +85,7 @@ export default async function CockpitView({ id }) {
 
         <section class="ck-card dk-panel dk-panel--parchment ck-players-card" aria-labelledby="ckPlayersHeading">
           <div class="ck-card-header">
-            <span class="ck-card-icon" aria-hidden="true">👥</span>
+            <span class="ck-card-icon" aria-hidden="true">♙</span>
             <h2 id="ckPlayersHeading">Spieler <span class="ck-player-count">${playerCount}</span></h2>
           </div>
           ${!canStart && playerCount > 0 ? '<div class="ck-warning">⚠️ Alle Charaktere müssen genehmigt werden, bevor das Spiel gestartet werden kann.</div>' : ''}
@@ -95,14 +95,14 @@ export default async function CockpitView({ id }) {
 
         <section class="ck-card dk-panel dk-panel--parchment ck-map-card" aria-labelledby="ckMapHeading">
           <div class="ck-card-header">
-            <span class="ck-card-icon" aria-hidden="true">🗺️</span>
+            <span class="ck-card-icon" aria-hidden="true">▦</span>
             <h2 id="ckMapHeading">Karte</h2>
             <div class="ck-map-tools">
               <label class="dk-field" for="ckMapSelect"><span class="dk-field__label">Aktive Karte</span><select id="ckMapSelect" class="dk-field__control">
                 ${getCampaignMaps(campaign).map(m => `<option value="${m.index}" ${activeMap && activeMap.path === m.path ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
               </select></label>
-              <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapZoomIn" title="Zoom +" aria-label="Karte vergrößern">🔍+</button>
-              <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapZoomOut" title="Zoom −" aria-label="Karte verkleinern">🔍−</button>
+              <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapZoomIn" title="Zoom +" aria-label="Karte vergrößern">+</button>
+              <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapZoomOut" title="Zoom −" aria-label="Karte verkleinern">−</button>
               <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapReset" title="Reset" aria-label="Kartenansicht zurücksetzen">↺</button>
               <button type="button" class="ck-map-btn ck-map-add dk-button dk-button--primary" id="ckMapAddPoint" title="Punkt hinzufügen">+ Punkt</button>
             </div>
@@ -117,12 +117,12 @@ export default async function CockpitView({ id }) {
 
       <div id="ckAddPointModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ckAddPointTitle">
         <div class="modal-content decision-modal">
-          <div class="decision-modal-header"><span>📍</span><h3 id="ckAddPointTitle">Punkt hinzufügen</h3></div>
+          <div class="decision-modal-header"><span aria-hidden="true">+</span><h3 id="ckAddPointTitle">Punkt hinzufügen</h3></div>
           <label class="modal-label" for="ckPointType">Typ</label>
           <select id="ckPointType" style="width:100%;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);margin-bottom:12px;">
-            <option value="structure">🏠 Gebäude</option>
-            <option value="quest">❗ Quest</option>
-            <option value="checkpoint">🚩 Checkpoint</option>
+            <option value="structure">⌂ Gebäude</option>
+            <option value="quest">! Quest</option>
+            <option value="checkpoint">⚑ Checkpoint</option>
           </select>
           <label class="modal-label" for="ckPointLabel">Name</label>
           <input type="text" id="ckPointLabel" placeholder="z.B. Taverne" maxlength="40" style="width:100%;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);margin-bottom:12px;">
@@ -161,7 +161,7 @@ export default async function CockpitView({ id }) {
       }
 
       div.innerHTML = `
-        <div class="ck-player-avatar${isDM ? ' dm' : ''}">${isDM ? '👑' : initials(name)}</div>
+        <div class="ck-player-avatar${isDM ? ' dm' : ''}">${isDM ? 'DM' : initials(name)}</div>
         <div class="ck-player-info">
           <div class="ck-player-name">${esc(name)}</div>
           <div class="ck-player-role-line">
@@ -232,7 +232,7 @@ export default async function CockpitView({ id }) {
         navigate('/campaign/' + campaignId + '/gm');
       } catch (e) {
         showToast('Fehler beim Starten', 'error');
-        btn.disabled = false; btn.innerHTML = '<span class="ck-btn-icon">⚔️</span> Kampagne starten';
+        btn.disabled = false; btn.innerHTML = '<span class="ck-btn-icon">⚔</span> Kampagne starten';
       }
     });
 
@@ -253,9 +253,9 @@ export default async function CockpitView({ id }) {
         list.innerHTML = '<div class="ck-empty" style="padding:8px;font-size:12px;">Keine Punkte auf der Karte</div>';
         return;
       }
-      const typeIcons = { 'player-group': '👥', player: '🧙', structure: '🏠', quest: '❗', checkpoint: '🚩' };
+      const typeIcons = { 'player-group': '♙', player: '♙', structure: '⌂', quest: '!', checkpoint: '⚑' };
       list.innerHTML = ckMapMarkers.map(m => {
-        const icon = typeIcons[m.type] || m.icon || '📌';
+        const icon = typeIcons[m.type] || m.icon || '+';
         return `<div class="ck-marker-item">
           <span class="ck-marker-icon">${icon}</span>
           <span class="ck-marker-label">${esc(m.label || m.type)}</span>
@@ -289,7 +289,7 @@ export default async function CockpitView({ id }) {
         try {
           const res = await fetch('/api/campaign/' + campaignId + '/game/map-marker', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ type: 'player-group', label: 'Gruppe', x: 0.5, y: 0.5, playerIds: allPids, icon: '👥' })
+        body: JSON.stringify({ type: 'player-group', label: 'Gruppe', x: 0.5, y: 0.5, playerIds: allPids, icon: '♙' })
           });
           if (res.ok) {
             const marker = await res.json();
@@ -334,11 +334,11 @@ export default async function CockpitView({ id }) {
       const type = document.getElementById('ckPointType').value;
       const label = document.getElementById('ckPointLabel').value.trim();
       if (!label) { showToast('Name ist erforderlich', 'error'); return; }
-      const icons = { structure: '🏠', quest: '❗', checkpoint: '🚩' };
+      const icons = { structure: '⌂', quest: '!', checkpoint: '⚑' };
       try {
         const res = await fetch('/api/campaign/' + campaignId + '/game/map-marker', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type, label, x: 0.5, y: 0.5, icon: icons[type] || '📌' })
+          body: JSON.stringify({ type, label, x: 0.5, y: 0.5, icon: icons[type] || '+' })
         });
         if (res.ok) {
           const marker = await res.json();

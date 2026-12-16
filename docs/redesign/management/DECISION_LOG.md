@@ -252,9 +252,30 @@
 - Nachweis: Read-only Login-Check gegen `auth.dicekeeper.net` liefert HTTP 200, Login-Formular, Benutzername-/Passwortfelder und 0 Browserfehler. Das ausgelieferte CSS antwortet mit HTTP 200, referenziert aber nicht `login-daylight.webp`; der Verifikator schlägt ausschließlich an dieser Abweichung fehl.
 - Entscheidung: Keine Deployment-, Realm- oder Theme-Änderung durch den Master-Agent. Agent 07 und Q5 bleiben `REVIEW`, bis der autorisierte Betreiber das geprüfte Artefakt veröffentlicht und Login-, Recovery- und Email-Flows erneut rendert.
 
-## D-039 – Lokale Infrastruktur bleibt für echte Abnahme unzugänglich
+## D-039 – Lokale Infrastruktur bleibt für echte Abnahme unzugänglich (historischer Befund)
 
 - Datum: 2026-12-16
 - Nachweis: Docker CLI ist vorhanden, aber der Docker-Desktop-Linux-Daemon antwortet nicht. Der aktive Kubernetes-Kontext `leocloud` ist erreichbar, verweigert jedoch die clusterweite Podliste wegen fehlender RBAC-Berechtigung.
-- Entscheidung: Keine Infrastruktur-, Deployment- oder Clusteränderung. Q2–Q5 bleiben `REVIEW`; die nächste externe Voraussetzung ist entweder ein laufender lokaler Docker-/Keycloak-/Backend-/SSE-Stack oder ein vom Betreiber bereitgestellter, autorisierter Testzugang mit ausreichender Sichtbarkeit.
+- Entscheidung: Keine Infrastruktur-, Deployment- oder Clusteränderung. Der fehlende WSL-Socket wurde durch einen isolierten Docker-Desktop-Lauf über die Windows-CLI überbrückt; die Cluster-RBAC-Grenze und die fehlende echte Backend-/SSE-Sichtbarkeit bleiben bestehen. Q2–Q5 bleiben `REVIEW`.
+
+## D-040 – Lokaler Abnahmestack wird isoliert gestartet
+
+- Datum: 2026-12-16
+- Entscheidung: Für die lokale technische Abnahme wird ein isolierter Keycloak-26.8.1-Container mit dem aktuellen Theme zusammen mit Quarkus Dev verwendet. Realm-, Client- und Testbenutzerwerte bleiben außerhalb des Repositories.
+- Nachweis: Theme-Smoke, Theme-Validator, Theme-Contract, lokale Login-/Logout-Reise, `/api/auth/me`, Campaigns/Profile/Guide und Logout sind grün. Produktions- und Clusterumgebungen wurden nicht verändert.
+- Konsequenz: Der lokale Kernnachweis ist nicht mehr durch fehlenden Docker-Daemon blockiert. B-11 bleibt wegen echter SSE-/Spieldatenzustände und Live-Keycloak aktiv.
+
+## D-041 – Plattformstabile Icon-Fallbacks
+
+- Datum: 2026-12-16
+- Befund: Linux-Chromium zeigte auf kritischen Rollenflächen nicht unterstützte Emoji-Glyphen als leere Kästchen.
+- Entscheidung: Dekorative und statusbezogene Symbole in Landing, Shell, Cockpit, GM, Player und Table verwenden plattformstabile Text-/CSS-Fallbacks; IDs, API-Verträge, Navigation und Spiellogik bleiben unverändert.
+- Nachweis: 25/25 Browser-E2E, einschließlich eines dedizierten Vertrags gegen nicht unterstützte Emoji-Glyphen in Cockpit/GM/Player/Table, sowie 78 fehlerfreie Visual-/Responsive-Screenshots.
+
+## D-042 – Lokale technische Abnahme mit Restabhängigkeiten
+
+- Datum: 2026-12-16
+- Entscheidung: Der lokale Integrationsstand wird als technisch bestanden mit dokumentierten Restabhängigkeiten bewertet. Agent 01/02 bleiben `APPROVED`; Agent 03–08 bleiben `REVIEW`; Q2–Q5 bleiben `REVIEW` und Q6 `PLANNED`.
+- Nachweis: 101/101 JavaScript-, 25/25 Browser-, 50/50 Maven-Tests, lokale Auth-Reise, Theme-Verträge, 78 Screenshots ohne Pageerrors/Überlauf und Asset-Audit.
+- Restabhängigkeiten: autorisierte Live-Keycloak-Veröffentlichung, echte Player-/GM-/Table-SSE-Journey, vollständiger Mockup-/Overlay-/A11y-Abgleich, Paket-A-Quellen/SVG-Sätze und B-12-Dependency-Update.
 

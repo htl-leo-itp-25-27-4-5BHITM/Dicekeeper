@@ -28,7 +28,7 @@ export default async function LandingView() {
           </a>
           <div class="lp-nav-right">
             <button type="button" class="lp-a11y-toggle" id="lpThemeToggle" title="Barrierefreie Farben" aria-label="Barrierefreie Farben umschalten" aria-pressed="false">
-              <span class="lp-a11y-icon">👁</span>
+              <span class="lp-a11y-icon" aria-hidden="true">◉</span>
               <span class="lp-a11y-label">Barrierefreie Farben</span>
             </button>
             <button type="button" class="lp-nav-guide" id="lpNavGuide">Abenteuerbuch</button>
@@ -64,22 +64,22 @@ export default async function LandingView() {
           <p class="lp-subheading">Vier Werkzeuge, ein Spieltisch.</p>
           <div class="lp-features">
             <div class="lp-feature-card">
-            <div class="lp-feature-icon" aria-hidden="true">\u2694\uFE0F</div>
+            <div class="lp-feature-icon" aria-hidden="true">✦</div>
               <h3>Kampagnen</h3>
               <p>Erstelle Welten, lade Spieler ein und steuere den gesamten Spielverlauf als Spielleiter.</p>
             </div>
             <div class="lp-feature-card">
-            <div class="lp-feature-icon" aria-hidden="true">\uD83E\uDDD9</div>
+            <div class="lp-feature-icon" aria-hidden="true">♙</div>
               <h3>Charaktere</h3>
               <p>Klasse, Hintergrund, F\u00e4higkeiten \u2013 baue deinen Helden Schritt f\u00fcr Schritt zusammen.</p>
             </div>
             <div class="lp-feature-card">
-            <div class="lp-feature-icon" aria-hidden="true">\uD83D\uDDFA\uFE0F</div>
+            <div class="lp-feature-icon" aria-hidden="true">▦</div>
               <h3>Karten & Tokens</h3>
               <p>Lade Battlemap hoch, platziere Tokens und bewege sie live f\u00fcr alle Spieler sichtbar.</p>
             </div>
             <div class="lp-feature-card">
-            <div class="lp-feature-icon" aria-hidden="true">\uD83C\uDFB2</div>
+            <div class="lp-feature-icon" aria-hidden="true">◆</div>
               <h3>W\u00fcrfeln & K\u00e4mpfen</h3>
               <p>W\u00fcrfelproben, Initiative und Kampfrunden\u00a0\u2013 direkt am digitalen Tisch.</p>
             </div>

@@ -271,7 +271,7 @@ export function createMapCanvas(container, opts = {}) {
       ctx.font = `${Math.max(10, r * 0.9)}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('🧙', mx, my);
+      ctx.fillText('♙', mx, my);
 
     } else {
       // Structure/quest/checkpoint marker
@@ -296,7 +296,7 @@ export function createMapCanvas(container, opts = {}) {
       ctx.font = `${Math.max(10, r * 0.85)}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(marker.icon || '📌', mx, my);
+      ctx.fillText(marker.icon || '+', mx, my);
     }
 
     // Label below

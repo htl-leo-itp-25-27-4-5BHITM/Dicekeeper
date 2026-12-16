@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:4173';
-const shell = '/src/main/resources/META-INF/resources/index.html';
+const shell = process.env.PLAYWRIGHT_SHELL_PATH || '/src/main/resources/META-INF/resources/index.html';
 const outputDir = process.env.REDESIGN_VISUAL_OUTPUT || 'test-results/redesign-visual-evidence-2026-12-15';
 const widths = [320, 480, 768, 1024, 1440, 1920];
 
