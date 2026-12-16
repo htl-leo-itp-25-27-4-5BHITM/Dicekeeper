@@ -99,7 +99,7 @@ Koordinationsaudit 2026-12-16: Die Asset-Runtime ist technisch geprüft (154 gü
 
 ## Agent 08 – Qualitätssicherung, Accessibility und Responsive
 
-**Erlaubt:** `tests/**`, testbezogene Konfiguration nach Rücksprache, Prüfberichte unter `docs/redesign/management/reports/agent-08-*.md`.
+**Erlaubt:** `tests/**`, `scripts/serve-client.mjs`, testbezogene Konfiguration nach Rücksprache sowie Prüfberichte unter `docs/redesign/management/reports/agent-08-*.md`.
 
 **Nicht erlaubt:** eigenmächtige Produktionsfixes, API-/Backend-Änderungen, Agentenbereiche überschreiben, Designentscheidungen ohne Decision-Log.
 

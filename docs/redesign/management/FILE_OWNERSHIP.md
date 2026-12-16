@@ -13,7 +13,7 @@
 | `views/CockpitView.js`, `views/GMView.js`, `components/dmWorkspace.js`, `services/dmLayout.js`, `dmWorkspace.css` | Agent 05 | DM/GM/Docking |
 | `views/PlayerView.js`, `views/TableView.js` | Agent 06 | Player/Table |
 | `keycloak/themes/dicekeeper-email/**` | Agent 07 | Keycloak-Theme und zugehörige Theme-Assets |
-| `tests/**`, testbezogene Konfiguration | Agent 08 | QA-Artefakte; neue Tests nach Owner-Hinweis |
+| `tests/**`, `scripts/serve-client.mjs`, testbezogene Konfiguration (`package.json`) | Agent 08 | QA-Artefakte und Fixture-/Testserver; keine Produktions- oder API-Logik |
 
 ## Aktuelle Überlappung im Worktree
 

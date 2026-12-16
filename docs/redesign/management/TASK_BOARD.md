@@ -53,7 +53,7 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| IN-01 | Agentenberichte und Diff-Scopes prüfen | Master-Agent | IN_PROGRESS | QA-01–04; kontrollierter Redesign-Diff wird gegen Ownership geprüft |
+| IN-01 | Agentenberichte und Diff-Scopes prüfen | Master-Agent | IN_PROGRESS | QA-01–04; Ownership-Audit des 94-Dateien-Diffs ohne unzugeordneten Produktionsbereich, Fixture-Server als Agent-08-Scope dokumentiert; Style-Überlappung bleibt geregelt |
 | IN-02 | Merge in Wellenreihenfolge, Konflikte isolieren | Master-Agent | PLANNED | IN-01 |
 | IN-03 | Full test suite, Smoke, E2E, manual visual review | Master-Agent + 08 | PLANNED | IN-02 |
 | IN-04 | Final acceptance and handover | Master-Agent | PLANNED | IN-03 ohne P0-Blocker |

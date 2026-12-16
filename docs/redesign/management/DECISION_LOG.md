@@ -239,3 +239,10 @@
 - Nachweis: 154 Runtime-WebP-Dateien mit gültigem `RIFF`-/`WEBP`-Header, 14/14 SHA-256-hashgleiche Staging-Kopien und 14/14 vorhandene verbindliche Redesign-Dokumente.
 - Grenze: Der Audit bestätigt Container-/Pfadintegrität, aber nicht den vollständigen Mockup-/Overlay-Abgleich, die semantischen SVG-Symbolsätze, echte Touch-/Dialogzustände oder den Live-Keycloak-Render. Q5 bleibt daher `REVIEW`; B-02 und B-05 bleiben bestehen.
 
+## D-037 – Fixture-Server als QA-Dateizuständigkeit
+
+- Datum: 2026-12-16
+- Befund: Der Ownership-Audit fand `scripts/serve-client.mjs` als einzige Redesign-Diff-Datei außerhalb des zuvor explizit katalogisierten Agentenbereichs.
+- Entscheidung: Die Datei wird als QA-Fixture-/Testserver dem Agent-08-Scope und der testbezogenen Konfiguration zugeordnet. Sie darf nur statische Fixture-Auslieferung, MIME-Typen und Testpfad-Sicherheit betreffen; Produktionsrouting, API- und Auth-Verträge bleiben ausgeschlossen.
+- Nachweis: Der Audit hat danach keine weiteren nicht zugeordneten Produktionsdateien gefunden; `app/style.css` bleibt die dokumentierte 01/02-Überlappung mit Agent 01 als finalem Owner.
+
