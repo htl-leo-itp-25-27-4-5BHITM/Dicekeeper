@@ -90,6 +90,8 @@ Die vollständige Matrix enthält für alle 13 geprüften Routen die Breiten 320
 - Player-Ansicht, Table-Projektion, Notes, Turn/HP/Dice- und SSE-Recovery
 - Keycloak Login-/Recovery-/Email-Theme einschließlich lokaler Smoke-Prüfung
 
+Accessibility-Nachweis: [`contrast-audit-2026-12-16.md`](./contrast-audit-2026-12-16.md)
+
 ## Offene visuelle Entscheidungen
 
 1. Soll die funktionale Player-/Table-Oberfläche vollständig auf die bildhafte Buch-/Illustrationskomposition der Mockups konvergieren, oder bleibt die aktuelle live-optimierte Panel-IA verbindlich?

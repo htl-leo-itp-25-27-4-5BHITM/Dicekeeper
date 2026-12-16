@@ -45,9 +45,9 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
 | QA-01 | JS- und E2E-Regression | Agent 08 | REVIEW | PG-01–05 REVIEW; 101/101 JS, 25/25 Browser, 50/50 Maven-Backend, lokale Auth-Reise und echte lokale Multiplayer-/SSE-Reise grün; Produktionsdaten offen |
-| QA-02 | Keyboard, Focus, Labels, Live Regions, Zoom | Agent 08 | REVIEW | 13/13 Routen bestehen DOM- und nativen Chromium-AX-Audit; Screenreader-/axe-/Keycloak- und reale Zustandsprüfung offen |
+| QA-02 | Keyboard, Focus, Labels, Live Regions, Zoom | Agent 08 | REVIEW | 13/13 Routen bestehen DOM- und nativen Chromium-AX-Audit; Keyboard/Fokus/Reduced Motion und Kern-Tokenkontrast geprüft; Screenreader-/axe-/Keycloak- und reale Zustandsprüfung offen |
 | QA-03 | 320/480/768/1024/1440/1920 Responsive Matrix | Agent 08 | REVIEW | 78 Screenshot-/Layout-Nachweise grün; CampaignDetail-, Character-/Profile-/Visibility- und Cockpit-Compact-Befunde behoben; Touch-/Dialog- und reale Datenzustände offen |
-| QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | REVIEW | QA-02+03; 7/7 direkte Mockupvergleiche, 154 Runtime-WebP-Header, 14/14 E-/F-Hashes und 78 Screenshot-Nachweise vorhanden; vollständiger Overlay-/Kontrastabgleich sowie SVG-Gate offen |
+| QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | REVIEW | QA-02+03; 7/7 direkte Mockupvergleiche, 154 Runtime-WebP-Header, 14/14 E-/F-Hashes, 78 Screenshot-Nachweise und Token-Kontrastnachweis vorhanden; vollständiger Overlay-/Kontrastabgleich sowie SVG-Gate offen |
 
 ## Welle 5 – Integration
 

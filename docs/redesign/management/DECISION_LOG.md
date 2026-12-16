@@ -298,3 +298,9 @@
 - Nachweis: `.github/workflows/deploy.yml` baut/pusht Images und wendet Kubernetes-Manifeste nur für `main`/`develop` an; es benötigt GHCR-, Kubernetes- und Repository-Secrets. Der Integrationsbranch ist nicht deploymentwirksam.
 - Entscheidung: Kein Push/Merge nach `main` oder `develop` und kein manueller Kubernetes-Aufruf ohne explizit verfügbare Branch-/Clusterberechtigung. Der finale Stand bleibt auf `codex/redesign/integration`.
 
+## D-046 – Kern-Tokenkontrast nachweisen, Bildflächen offen halten
+
+- Datum: 2026-12-16
+- Entscheidung: Die sieben vorgesehenen Design-Token-Paare werden mit reproduzierbaren WCAG-Luminanzwerten dokumentiert. Sechs Paare erfüllen AA für normalen Text; Antique Brass mit 3,91:1 bleibt auf Kanten und Ornamente beschränkt.
+- Begründung: Der Nachweis stärkt Q3 ohne Bild-/Overlayflächen oder einen nicht ausgeführten Screenreader-/axe-Lauf zu überbewerten.
+- Konsequenz: `contrast-audit-2026-12-16.md` ist Bestandteil der Abnahme. Q3 bleibt `REVIEW`, bis die verbleibenden manuellen/externalen Nachweise vorliegen.

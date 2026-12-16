@@ -4461,6 +4461,18 @@ body.table-view-active {
   }
 }
 
+/* Reduced-motion contract: visual transitions must not delay interaction. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Close the remaining legacy accent overrides on migrated wizard/profile
    actions and keep the cockpit controls usable at compact widths. */
 .character-create-page .nav-buttons .dk-button--primary,
