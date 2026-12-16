@@ -43,6 +43,8 @@ Die lokale Auth-Reise deckt App-Login, Keycloak-Login, `/api/auth/me`, `/campaig
 - Die Mockups wurden als Kompositionsreferenz gegen die 13-Routen-Matrix geprüft. Ein vollständiger pixelgenauer Overlay-Abgleich aller Zustände ist weiterhin offen und hält Q5 auf `REVIEW`.
 - Die technische Asset-Prüfung bestätigt 154 gültige Runtime-WebP-Dateien und 14/14 hashgleiche E-/F-Staging-Kopien. Paket-A-Originalquellen und semantische SVG-Symbolsätze fehlen weiterhin.
 
+Der ergänzende lokale Mehrfachbrowser-Nachweis ist unter [`local-multiplayer-journey-2026-12-16.md`](./local-multiplayer-journey-2026-12-16.md) dokumentiert. Die direkte Sieben-Mockup-Übersicht liegt unter [`visual-handover-2026-12-16.md`](./visual-handover-2026-12-16.md).
+
 ## Agenten- und Gate-Status
 
 | Bereich | Status | Begründung |
@@ -56,7 +58,7 @@ Die lokale Auth-Reise deckt App-Login, Keycloak-Login, `/api/auth/me`, `/campaig
 | Agent 07 | REVIEW | lokaler Theme-Stack grün; externe Auslieferung weicht ab |
 | Agent 08 | REVIEW | umfangreiche lokale QA grün; Screenreader/axe/Realzustände offen |
 
-Q0 und Q1 sind `APPROVED`. Q2–Q5 bleiben `REVIEW`; Q6 bleibt `PLANNED`. Kein Agent 03–08 wird aufgrund dieses lokalen Nachweises auf `APPROVED` oder `INTEGRATED` gesetzt.
+Q0 und Q1 sind `APPROVED`. Q2–Q6 sind nach dem lokalen Nachweis `REVIEW`; kein Agent 03–08 wird aufgrund dieses lokalen Nachweises auf `APPROVED` oder `INTEGRATED` gesetzt.
 
 ## Offene Voraussetzungen für die finale Abnahme
 

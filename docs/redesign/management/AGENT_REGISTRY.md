@@ -13,9 +13,9 @@ Koordinationsaudit 2026-12-16: Die Asset-Runtime ist technisch geprüft (154 gü
 | 03 | Startseite und Dashboard | **REVIEW** | Landing-/Dashboard-/Profil-Implementierung und Matrix geprüft; Handover offen | Landing, Kampagnenübersicht, Profil, Agent-Skills-Anbindung |
 | 04 | Abenteuerverwaltung, Bücher und Charaktere | **REVIEW** | Implementierung vorhanden; Journey-/Visual-QA offen | Guide, Campaign Create/Detail, Character-Flows und Review |
 | 05 | DM-Cockpit, GM-Ansicht und Docking | **REVIEW** | Implementierung vorhanden; Visual-/Live-QA offen | Cockpit, GM, Docking-/Panel-UI ohne Lifecycle-Verlust |
-| 06 | Player-Ansicht und gemeinsame Spielansicht | **REVIEW** | Implementierung vorhanden; authentifizierte Journey-QA offen | Player und Table, konsistente Live-/read-only Projektionen |
+| 06 | Player-Ansicht und gemeinsame Spielansicht | **REVIEW** | Implementierung und echte lokale Zwei-Benutzer-/SSE-Reise geprüft; Mockup-/Produktionsdaten-QA offen | Player und Table, konsistente Live-/read-only Projektionen |
 | 07 | Keycloak-Theme | **REVIEW** | Validator grün; echter Keycloak-Renderlauf offen | Login-/Recovery-/Email-Theme ohne Auth-Flussänderung |
-| 08 | QA, Accessibility und Responsive | **REVIEW** | Agent-03-Befundbericht und Welle-3-Prüfung laufen | Testmatrix, Regression, Responsive-/A11y-Prüfung, Gate-Bericht |
+| 08 | QA, Accessibility und Responsive | **REVIEW** | Regression, 78er Visual-Matrix, 7/7 Mockupvergleiche und echte lokale Multiplayer-/SSE-Reise grün; Screenreader/axe/Live-Abgleich offen | Testmatrix, Regression, Responsive-/A11y-Prüfung, Gate-Bericht |
 
 ## Agent 01 – Design System und gemeinsame Komponenten
 

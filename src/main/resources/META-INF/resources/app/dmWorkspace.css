@@ -320,6 +320,15 @@
 
 .dm-workspace .map-tb-btn.map-tb-delete { background: var(--dk-status-danger); color: var(--dk-text-on-dark); }
 
+/* Legacy GM markup keeps the purple-btn class for its event contract. The
+   visual owner is the shared token layer, so default and accessible themes
+   both receive their approved primary action color. */
+.dm-workspace .purple-btn {
+  background: var(--dk-action-primary) !important;
+  color: var(--dk-color-dark-ink) !important;
+  border-color: var(--dk-color-antique-brass) !important;
+}
+
 .dm-workspace .map-box,
 .dm-workspace .map-panel-box { min-height: 12rem; border: 1px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); overflow: hidden; background: var(--dk-color-oak-wood); }
 .dm-workspace .map-container { display: flex; flex-direction: column; }

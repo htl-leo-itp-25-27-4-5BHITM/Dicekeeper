@@ -279,3 +279,22 @@
 - Nachweis: 101/101 JavaScript-, 25/25 Browser-, 50/50 Maven-Tests, lokale Auth-Reise, Theme-Verträge, 78 Screenshots ohne Pageerrors/Überlauf und Asset-Audit.
 - Restabhängigkeiten: autorisierte Live-Keycloak-Veröffentlichung, echte Player-/GM-/Table-SSE-Journey, vollständiger Mockup-/Overlay-/A11y-Abgleich, Paket-A-Quellen/SVG-Sätze und B-12-Dependency-Update.
 
+## D-043 – Lokale echte Multiplayer-Reise als Q2-Nachweis
+
+- Datum: 2026-12-16
+- Entscheidung: Die lokale Zwei-Benutzer-/SSE-Reise wird als echter Q2-Nachweis aufgenommen, ohne dadurch Agent 06 oder Q6 freizugeben.
+- Nachweis: Zwei isolierte Keycloak-Browserkontexte bestanden Kampagnenanlage, Beitritt, Charakterfreigabe, Start, Turn, HP, Würfel, Table-Ansicht und absichtlich ausgelöste Wiederverbindung; 2 `connected`, 1 `turn`, 1 `hp`, 1 `dice`, SSE-Quelle 1→2; Testdaten bereinigt.
+- Grenze: Das ersetzt keine Produktionsdaten-/Cluster-/Live-Keycloak-Abnahme und enthielt keine dauerhaft gespeicherte Multiplayer-Kampagne.
+
+## D-044 – Dependency-Update bleibt isolierter Owner-Schritt
+
+- Datum: 2026-12-16
+- Nachweis: Produktionsaudit `npm audit --omit=dev` ist sauber. Vollständiger Audit meldet Vitest/`@vitest/mocker` moderat und `ws` transitive hoch; npm bietet Vitest 4.1.12 außerhalb der bisherigen Range als Fix an.
+- Entscheidung: Kein `npm audit fix --force` im Integrationsworktree, weil `package-lock.json` unabhängige Änderungen enthält. Das Update wird nur in einem isolierten Dependency-Branch mit wiederholter Testmatrix durchgeführt.
+
+## D-045 – Deployment nur über autorisierte Triggerbranches
+
+- Datum: 2026-12-16
+- Nachweis: `.github/workflows/deploy.yml` baut/pusht Images und wendet Kubernetes-Manifeste nur für `main`/`develop` an; es benötigt GHCR-, Kubernetes- und Repository-Secrets. Der Integrationsbranch ist nicht deploymentwirksam.
+- Entscheidung: Kein Push/Merge nach `main` oder `develop` und kein manueller Kubernetes-Aufruf ohne explizit verfügbare Branch-/Clusterberechtigung. Der finale Stand bleibt auf `codex/redesign/integration`.
+

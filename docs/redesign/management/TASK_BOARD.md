@@ -37,23 +37,23 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | PG-01 | Landing, Campaign-Dashboard, Profil | Agent 03 | REVIEW | Landing-/Dashboard-/Profil-Matrix grün; Handover-/Diff-Review offen |
 | PG-02 | Guide, Abenteuerverwaltung, Charakter/Review | Agent 04 | REVIEW | Implementierung und Unit-Nachweis vorhanden; Journey-/Visual-QA offen |
 | PG-03 | DM-Cockpit, GM und Docking | Agent 05 | REVIEW | Implementierung und DM-Regression vorhanden; Visual-/Live-QA offen |
-| PG-04 | Player und Table | Agent 06 | REVIEW | Implementierung und Contract-Nachweis vorhanden; authentifizierte QA offen |
+| PG-04 | Player und Table | Agent 06 | REVIEW | Implementierung, Contract-Nachweis und echte lokale Zwei-Benutzer-/SSE-Reise grün; Mockup-/Produktionsdaten-QA offen |
 | PG-05 | Keycloak Login-/Email-Theme | Agent 07 | REVIEW | Lokaler Validator grün; Live-Login HTTP 200/Formular vorhanden, aber ausgeliefertes CSS ohne `login-daylight.webp`; autorisierte Veröffentlichung und vollständiger Renderlauf offen |
 
 ## Welle 4 – QA
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| QA-01 | JS- und E2E-Regression | Agent 08 | REVIEW | PG-01–05 REVIEW; 101/101 JS, 25/25 Browser, 50/50 Maven-Backend und lokale Auth-Reise grün; echte Live-/SSE-Flows offen |
+| QA-01 | JS- und E2E-Regression | Agent 08 | REVIEW | PG-01–05 REVIEW; 101/101 JS, 25/25 Browser, 50/50 Maven-Backend, lokale Auth-Reise und echte lokale Multiplayer-/SSE-Reise grün; Produktionsdaten offen |
 | QA-02 | Keyboard, Focus, Labels, Live Regions, Zoom | Agent 08 | REVIEW | 13/13 Routen bestehen DOM- und nativen Chromium-AX-Audit; Screenreader-/axe-/Keycloak- und reale Zustandsprüfung offen |
 | QA-03 | 320/480/768/1024/1440/1920 Responsive Matrix | Agent 08 | REVIEW | 78 Screenshot-/Layout-Nachweise grün; CampaignDetail-, Character-/Profile-/Visibility- und Cockpit-Compact-Befunde behoben; Touch-/Dialog- und reale Datenzustände offen |
-| QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | REVIEW | QA-02+03; 154 Runtime-WebP-Header, 14/14 E-/F-Hashes und 78 Screenshot-Nachweise vorhanden, vollständiger Mockup-/Overlay-/Kontrast-Abgleich sowie SVG-Gate offen |
+| QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | REVIEW | QA-02+03; 7/7 direkte Mockupvergleiche, 154 Runtime-WebP-Header, 14/14 E-/F-Hashes und 78 Screenshot-Nachweise vorhanden; vollständiger Overlay-/Kontrastabgleich sowie SVG-Gate offen |
 
 ## Welle 5 – Integration
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| IN-01 | Agentenberichte und Diff-Scopes prüfen | Master-Agent | IN_PROGRESS | QA-01–04; Ownership-Audit des 94-Dateien-Diffs ohne unzugeordneten Produktionsbereich, Fixture-Server als Agent-08-Scope dokumentiert; Style-Überlappung bleibt geregelt |
+| IN-01 | Agentenberichte und Diff-Scopes prüfen | Master-Agent | REVIEW | QA-01–04; Ownership-Audit, direkte Mockupvergleiche, lokale Multiplayer-/SSE-Abnahme und Deployment-Audit dokumentiert; offene Q3/Q5-/Live-Abhängigkeiten verhindern finale Integration |
 | IN-02 | Merge in Wellenreihenfolge, Konflikte isolieren | Master-Agent | PLANNED | IN-01 |
 | IN-03 | Full test suite, Smoke, E2E, manual visual review | Master-Agent + 08 | PLANNED | IN-02 |
 | IN-04 | Final acceptance and handover | Master-Agent | PLANNED | IN-03 ohne P0-Blocker |

@@ -43,6 +43,10 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 - Lokale Abnahmeumgebung: Docker Desktop wurde gestartet; ein isolierter Keycloak-26.8.1-Container mit dem aktuellen Theme und Quarkus Dev auf Port 8080 laufen. Realm-/Client-/Testbenutzerkonfiguration blieb lokal und wurde nicht in Git gespeichert.
 - Lokale Authentifizierungsreise: App-Login, Keycloak-Login, `/api/auth/me`, `/campaigns`, `/profile`, `/guide` und Logout bestanden mit 0 Browser-/HTTP-Fehlern. Screenshots und Einzelbericht liegen unter `reports/screenshots/2026-12-16-local-auth/` und `reports/local-auth-journey-2026-12-16.md`.
 - Finaler lokaler Visual-Nachweis: Die echte Quarkus-Webroot-Matrix erzeugte 78 Screenshots bei sechs Zielbreiten, 0 Pageerrors und 0 Überläufe. Kritische Emoji-Glyphen wurden durch plattformstabile Text-/CSS-Fallbacks ersetzt; der zugehörige Browservertrag ist in 25/25 E2E enthalten. Nachweis: `reports/master-final-acceptance-2026-12-16.md` und `reports/screenshots/2026-12-16-final-local-stack-v2/manifest.json`.
+- Visuelle Endabnahme: Alle sieben Mockup-Hauptansichten wurden als direkte Mockup-/Implementierungs-Paare geprüft. Die Übersicht trennt Datenzustandsdifferenzen von echten Buch-/Ornament-/Artwork-Gaps; ein verbliebener violetter GM-Legacybutton wurde auf den Shared-Token zurückgeführt. Nachweis: `reports/visual-handover-2026-12-16.md`.
+- Lokale Multiplayer-/SSE-Abnahme: Zwei getrennte Browserkontexte mit zwei lokalen Keycloak-Konten bestanden Kampagnenanlage, Beitritt, Charakterfreigabe, Start, Turn-/HP-/Würfel-Synchronisierung, Table-Ansicht und absichtlich ausgelöste Wiederverbindung. Testdaten wurden bereinigt; Nachweis: `reports/local-multiplayer-journey-2026-12-16.md`.
+- Dependency-Nachtrag: `npm audit --omit=dev` bleibt sauber; vollständiger Audit meldet 2 moderate Vitest-/`@vitest/mocker`- und 1 transitive `ws`-High-Advisory. Wegen unabhängiger Lockfile-Änderung kein `npm audit fix --force`; B-12 bleibt beim Dependency-Owner.
+- Deployment-Audit: `.github/workflows/deploy.yml` deployt ausschließlich Pushes auf `main`/`develop` und benötigt GitHub-Secrets, GHCR sowie Kubernetes-Rechte. Der Integrationsbranch wurde nicht in diese Triggerbranches gemergt; kein Produktionsdeployment wurde ausgelöst. `kubectl` bleibt lokal RBAC-blockiert.
 
 ## Aktueller Status nach Agent
 
@@ -66,5 +70,5 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/101 JavaScript-Tests, 25/25 Browser-Tests und 50/50 Maven-Tests. Die Visual-/Responsive-Evidenz umfasst 78/78 fehlerfreie, überlauffreie Screenshots; die lokale Auth-Reise ist vollständig grün. Kein Agent 03–08 ist `APPROVED`; die finale Gesamtintegration bleibt offen.
+Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Der aktuelle automatisierte Stand beträgt 18 Testdateien/101 JavaScript-Tests, 25/25 Browser-Tests und 50/50 Maven-Tests. Die Visual-/Responsive-Evidenz umfasst 78/78 fehlerfreie, überlauffreie Screenshots; lokale Auth- und Multiplayer-/SSE-Reisen sind grün. Kein Agent 03–08 ist `APPROVED`; Q5/Q6 bleiben wegen dokumentierter visueller und externer Abhängigkeiten offen.
 
