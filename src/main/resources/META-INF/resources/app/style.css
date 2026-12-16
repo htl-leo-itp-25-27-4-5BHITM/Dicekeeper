@@ -1,3 +1,7 @@
+/* Approved fantasy typography. The local fallback stack remains available
+   when a deployment intentionally blocks external font delivery. */
+@import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700&family=Almendra:wght@400;700&family=Cinzel+Decorative:wght@400;700&display=swap');
+
 /* =====================================================
    DICEKEEPER SPA – UNIFIED STYLESHEET
    Imports original CSS from existing pages for consistency
@@ -4509,6 +4513,13 @@ body.landing-page .lp-nav-brand {
   font-size: clamp(1.05rem, 2vw, 1.5rem);
   letter-spacing: 0.02em;
   text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+  text-decoration: none;
+}
+
+body.landing-page .lp-nav-brand:focus-visible {
+  outline: var(--dk-focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--dk-radius-control);
 }
 
 body.landing-page .lp-nav-crest {
@@ -4572,8 +4583,8 @@ body.landing-page .lp-hero {
 
 body.landing-page .lp-hero-bg {
   background-image:
-    linear-gradient(180deg, rgba(66, 39, 25, 0.16), rgba(66, 39, 25, 0.64)),
-    linear-gradient(90deg, rgba(66, 39, 25, 0.32), transparent 30%, transparent 70%, rgba(66, 39, 25, 0.3)),
+    linear-gradient(180deg, rgba(66, 39, 25, 0.1), rgba(66, 39, 25, 0.54)),
+    linear-gradient(90deg, rgba(66, 39, 25, 0.24), transparent 30%, transparent 70%, rgba(66, 39, 25, 0.22)),
     url('/assets/dicekeeper/backgrounds/landing.webp');
   background-position: center;
   background-size: cover;
@@ -4618,16 +4629,18 @@ body.landing-page .lp-hero-brand-copy {
 
 body.landing-page .lp-hero-brand-name {
   font-family: var(--dk-font-display);
-  font-size: clamp(2.1rem, 5vw, 4rem);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
   line-height: 0.95;
   letter-spacing: 0.01em;
 }
 
 body.landing-page .lp-hero-brand-subtitle {
-  margin-top: 10px;
+  position: relative;
+  top: -8px;
+  margin-top: 4px;
   color: var(--dk-color-royal-parchment);
   font-family: var(--dk-font-heading);
-  font-size: clamp(0.9rem, 1.7vw, 1.25rem);
+  font-size: clamp(0.8rem, 1.3vw, 1.05rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -4744,10 +4757,29 @@ body.landing-page .lp-hero-corner {
   background-repeat: no-repeat;
   filter: drop-shadow(0 4px 5px rgba(42, 19, 10, 0.5));
 }
-body.landing-page .lp-hero-corner--tl { top: 0; left: 0; background-image: url('/assets/dicekeeper/ornaments/corner-gold-left.webp'); }
-body.landing-page .lp-hero-corner--tr { top: 0; right: 0; transform: scaleX(-1); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left.webp'); }
-body.landing-page .lp-hero-corner--bl { bottom: 0; left: 0; background-image: url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'); }
-body.landing-page .lp-hero-corner--br { right: 0; bottom: 0; transform: scaleX(-1); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'); }
+body.landing-page .lp-hero-corner--tl { top: clamp(6px, 1vw, 16px); left: clamp(6px, 1vw, 16px); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left.webp'); }
+body.landing-page .lp-hero-corner--tr { top: clamp(6px, 1vw, 16px); right: clamp(6px, 1vw, 16px); transform: scaleX(-1); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left.webp'); }
+body.landing-page .lp-hero-corner--bl { bottom: clamp(8px, 1vw, 18px); left: clamp(6px, 1vw, 16px); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'); }
+body.landing-page .lp-hero-corner--br { right: clamp(6px, 1vw, 16px); bottom: clamp(8px, 1vw, 18px); transform: scaleX(-1); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'); }
+
+body.landing-page .lp-hero-scroll {
+  bottom: 14px;
+  color: var(--dk-color-royal-gold);
+  font-family: var(--dk-font-heading);
+  font-size: 1.5rem;
+  text-shadow: 0 2px 4px rgba(42, 19, 10, 0.9);
+}
+
+body.landing-page .lp-hero-scroll span {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--dk-color-royal-gold);
+  border-radius: 50%;
+  background: rgba(66, 39, 25, 0.48);
+  line-height: 1;
+}
 
 body.landing-page .lp-features-section,
 body.landing-page .lp-steps-section,

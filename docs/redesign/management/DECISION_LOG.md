@@ -311,3 +311,10 @@
 - Entscheidung: Die Startseite erhält die vorhandenen Holz-, Pergament-, Wappen-, Rahmen-, Ornament- und Maskottchen-Assets in einer spürbar ornamentaleren Komposition. Bestehende IDs, Navigation und Handler bleiben unverändert.
 - Nachweis: `phase-7-1-landing-acceptance-2026-12-16.md`, Desktop-/Hero-/Tablet-/Smartphone-Screenshots sowie 101/101 JavaScript- und 25/25 Browser-Tests.
 - Konsequenz: Die technische Abnahme bleibt `REVIEW`, bis die persönliche Sichtprüfung der Auftraggeberin erfolgt.
+
+## D-048 – Landing-Typografie tatsächlich laden und prüfen
+
+- Datum: 2026-12-16
+- Entscheidung: Die freigegebenen Familien werden explizit über die Google-Fonts-CSS-Quelle geladen; lokale Fallbacks bleiben für blockierte externe Fontauslieferung bestehen.
+- Nachweis: `document.fonts` enthält geladene FontFace-Einträge für `Cinzel Decorative`, `Almendra` und `Alegreya`; `npm run verify:landing-visual` besteht bei 1440, 768 und 390 px.
+- Konsequenz: Die typografische Umsetzung ist technisch nachgewiesen; die persönliche visuelle Endfreigabe bleibt unabhängig davon `REVIEW`.

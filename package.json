@@ -9,6 +9,7 @@
     "test:browser": "node node_modules/@playwright/test/cli.js test",
     "test:browser:smoke": "node node_modules/@playwright/test/cli.js test tests/e2e/smoke.spec.js",
     "capture:redesign-visual": "node scripts/capture-redesign-visual-evidence.mjs",
+    "verify:landing-visual": "node scripts/verify-landing-visual.mjs",
     "verify:local-auth": "node scripts/verify-local-auth-journey.mjs",
     "verify:local-multiplayer": "node scripts/verify-local-multiplayer-journey.mjs",
     "test:password-recovery-theme-validator": "node --test scripts/validate-password-recovery-theme.test.mjs",

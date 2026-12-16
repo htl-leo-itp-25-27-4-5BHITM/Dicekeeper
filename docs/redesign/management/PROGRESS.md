@@ -48,6 +48,7 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 - Dependency-Nachtrag: `npm audit --omit=dev` bleibt sauber; vollständiger Audit meldet 2 moderate Vitest-/`@vitest/mocker`- und 1 transitive `ws`-High-Advisory. Wegen unabhängiger Lockfile-Änderung kein `npm audit fix --force`; B-12 bleibt beim Dependency-Owner.
 - Accessibility-Nachtrag: Die Kern-Tokenprüfung bestätigt 6/7 vorgesehene Farbpaarungen mit WCAG-AA-Kontrast; Antique Brass bleibt mit 3,91:1 auf Kanten/Ornamente begrenzt. Bild-/Overlay-Kontrast, Screenreader und axe bleiben als Q3-Restnachweis offen.
 - Phase 7.1 Landing: Startseite gemäß Mockup 01 visuell nachgeschärft; Holz-/Wappen-Navigation, Titelrahmen, Drachenmaskottchen, Goldornamente, burgunderrote/Pergament-CTAs und mobile Nav-Cascade geprüft. 101/101 JavaScript- und 25/25 Browser-Tests grün; persönliche visuelle Freigabe bleibt `REVIEW`.
+- Phase 7.1 zweiter Review: Titelbanner, Schrift-Innenabstände, Maskottchenposition, Ornament-Insets, Hintergrundhelligkeit und Scroll-Indikator nachgeschärft. `verify:landing-visual` bestätigt echte `Cinzel Decorative`-, `Almendra`- und `Alegreya`-FontFaces bei Desktop/Tablet/Smartphone.
 - Deployment-Audit: `.github/workflows/deploy.yml` deployt ausschließlich Pushes auf `main`/`develop` und benötigt GitHub-Secrets, GHCR sowie Kubernetes-Rechte. Der Integrationsbranch wurde nicht in diese Triggerbranches gemergt; kein Produktionsdeployment wurde ausgelöst. `kubectl` bleibt lokal RBAC-blockiert.
 
 ## Aktueller Status nach Agent
