@@ -10,7 +10,7 @@ Diese Übersicht stellt jede Mockup-Hauptansicht einer tatsächlichen 1440-px-Au
 
 | Freigegebenes Mockup | Implementierung |
 |---|---|
-| ![Mockup Landing](../../mockup/01-landing-page.png) | ![Implementierte Landing-Seite](./screenshots/2026-12-16-final-local-stack-v2/landing-1440.png) |
+| ![Mockup Landing](../../mockup/01-landing-page.png) | ![Implementierte Landing-Seite](./screenshots/phase-7-1-landing-2026-12-16/landing-desktop.png) |
 
 **Übereinstimmung:** Fantasy-Landschaft, Dragon-Crest, Holz-/Pergament-Farbwelt, große Serifentypografie, primäre/sekundäre CTA und Einstiegsnavigation sind vorhanden.
 **Abweichung:** Das Mockup ist eine stark ornamentierte, nahezu vollflächige Illustrationskomposition mit Buch-/Bannerrahmen. Die Implementierung nutzt eine funktionale Landing-Komposition mit Hero, Feature-/Schrittabschnitten, KI-Skills-Bereich und Footer; die zentrale Ornamentdichte und einzelne Iconillustrationen sind geringer.

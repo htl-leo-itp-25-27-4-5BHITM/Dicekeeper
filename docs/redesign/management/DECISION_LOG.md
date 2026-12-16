@@ -304,3 +304,10 @@
 - Entscheidung: Die sieben vorgesehenen Design-Token-Paare werden mit reproduzierbaren WCAG-Luminanzwerten dokumentiert. Sechs Paare erfüllen AA für normalen Text; Antique Brass mit 3,91:1 bleibt auf Kanten und Ornamente beschränkt.
 - Begründung: Der Nachweis stärkt Q3 ohne Bild-/Overlayflächen oder einen nicht ausgeführten Screenreader-/axe-Lauf zu überbewerten.
 - Konsequenz: `contrast-audit-2026-12-16.md` ist Bestandteil der Abnahme. Q3 bleibt `REVIEW`, bis die verbleibenden manuellen/externalen Nachweise vorliegen.
+
+## D-047 – Landing Phase 7.1 auf freigegebene Fantasy-Komposition nachschärfen
+
+- Datum: 2026-12-16
+- Entscheidung: Die Startseite erhält die vorhandenen Holz-, Pergament-, Wappen-, Rahmen-, Ornament- und Maskottchen-Assets in einer spürbar ornamentaleren Komposition. Bestehende IDs, Navigation und Handler bleiben unverändert.
+- Nachweis: `phase-7-1-landing-acceptance-2026-12-16.md`, Desktop-/Hero-/Tablet-/Smartphone-Screenshots sowie 101/101 JavaScript- und 25/25 Browser-Tests.
+- Konsequenz: Die technische Abnahme bleibt `REVIEW`, bis die persönliche Sichtprüfung der Auftraggeberin erfolgt.

@@ -4461,6 +4461,355 @@ body.table-view-active {
   }
 }
 
+/* =====================================================
+   PHASE 7.1 – LANDING PAGE VISUAL CLOSURE
+   The landing page intentionally uses the approved medieval palette and
+   supplied ornament assets while preserving its existing route handlers.
+   ===================================================== */
+body.landing-page:not(.theme-accessible) {
+  --lp-dark-rgb: 66, 39, 25;
+  --lp-footer-bg: #2b1810;
+  --primary-rgb: 217, 170, 73;
+  --accent-rgb: 166, 124, 56;
+  --gradient-start-rgb: 132, 31, 25;
+  --gradient-start: var(--dk-color-dragon-red);
+  --gradient-end: var(--dk-color-royal-gold);
+  --brand-color-1: var(--dk-color-royal-gold);
+  --brand-color-2: var(--dk-color-light-parchment);
+  --brand-color-3: var(--dk-color-royal-gold);
+  --hero-title-mid: var(--dk-color-royal-parchment);
+}
+
+body.landing-page .lp {
+  color: var(--dk-text-on-dark);
+  background-color: var(--dk-color-dark-leather);
+  background-image: linear-gradient(rgba(66, 39, 25, 0.18), rgba(66, 39, 25, 0.52)), var(--dk-asset-parchment);
+}
+
+body.landing-page .lp-nav {
+  min-height: 76px;
+  background-color: var(--dk-color-dark-leather);
+  background-image: linear-gradient(rgba(66, 39, 25, 0.24), rgba(66, 39, 25, 0.24)), var(--dk-asset-dark-wood);
+  background-size: cover, 420px auto;
+  border-bottom: 3px solid var(--dk-color-antique-brass);
+  box-shadow: 0 4px 18px rgba(34, 18, 10, 0.58);
+}
+
+body.landing-page .lp-nav-inner {
+  height: 76px;
+  max-width: 1320px;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+
+body.landing-page .lp-nav-brand {
+  min-height: var(--dk-touch-target);
+  gap: 10px;
+  color: var(--dk-color-light-parchment);
+  font-family: var(--dk-font-display);
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+body.landing-page .lp-nav-crest {
+  width: 48px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+
+body.landing-page .lp-nav-guide,
+body.landing-page .lp-a11y-toggle,
+body.landing-page .lp-nav-login {
+  min-height: var(--dk-touch-target);
+  border: 1px solid var(--dk-color-antique-brass);
+  border-radius: var(--dk-radius-control);
+  font-family: var(--dk-font-heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: inset 0 1px rgba(255, 243, 217, 0.12), 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+
+body.landing-page .lp-nav-guide {
+  background: rgba(66, 39, 25, 0.58);
+  color: var(--dk-color-light-parchment);
+}
+
+body.landing-page .lp-nav-guide:hover,
+body.landing-page .lp-a11y-toggle:hover {
+  background: var(--dk-color-oak-wood);
+  border-color: var(--dk-color-royal-gold);
+  color: var(--dk-color-light-parchment);
+}
+
+body.landing-page .lp-a11y-toggle {
+  background: rgba(66, 39, 25, 0.42);
+  color: var(--dk-color-light-parchment);
+}
+
+body.landing-page .lp-a11y-toggle.active {
+  background: var(--dk-color-royal-gold);
+  color: var(--dk-color-dark-ink);
+}
+
+body.landing-page .lp-nav-login {
+  border: 2px double var(--dk-color-royal-gold);
+  background: var(--dk-color-dragon-red);
+  color: var(--dk-color-light-parchment);
+}
+
+body.landing-page .lp-nav-login:hover {
+  background: var(--dk-color-leather-red, #6d1815);
+  border-color: var(--dk-color-light-parchment);
+  color: var(--dk-color-light-parchment);
+}
+
+body.landing-page .lp-hero {
+  min-height: calc(100vh - 76px);
+  padding: clamp(86px, 10vh, 132px) 24px 72px;
+  isolation: isolate;
+}
+
+body.landing-page .lp-hero-bg {
+  background-image:
+    linear-gradient(180deg, rgba(66, 39, 25, 0.16), rgba(66, 39, 25, 0.64)),
+    linear-gradient(90deg, rgba(66, 39, 25, 0.32), transparent 30%, transparent 70%, rgba(66, 39, 25, 0.3)),
+    url('/assets/dicekeeper/backgrounds/landing.webp');
+  background-position: center;
+  background-size: cover;
+}
+
+body.landing-page .lp-hero-content {
+  width: min(100%, 820px);
+  max-width: 820px;
+}
+
+body.landing-page .lp-hero-brand-lockup {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 720px);
+  height: clamp(124px, 15vw, 176px);
+  margin: 0 auto clamp(12px, 2vw, 22px);
+}
+
+body.landing-page .lp-hero-title-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  filter: drop-shadow(0 8px 10px rgba(42, 19, 10, 0.42));
+}
+
+body.landing-page .lp-hero-brand-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16% 4px;
+  color: var(--dk-color-light-parchment);
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.72);
+  transform: translateY(-6px);
+}
+
+body.landing-page .lp-hero-brand-name {
+  font-family: var(--dk-font-display);
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+}
+
+body.landing-page .lp-hero-brand-subtitle {
+  margin-top: 10px;
+  color: var(--dk-color-royal-parchment);
+  font-family: var(--dk-font-heading);
+  font-size: clamp(0.9rem, 1.7vw, 1.25rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body.landing-page .lp-hero-mascot {
+  position: absolute;
+  z-index: 3;
+  top: -54px;
+  left: 50%;
+  width: clamp(112px, 14vw, 188px);
+  height: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 8px 8px rgba(44, 18, 10, 0.48));
+  animation: dk-mascot-breath var(--dk-motion-dragon-breath) ease-in-out infinite;
+}
+
+@media (min-width: 769px) {
+  body.landing-page .lp-hero-mascot {
+    top: -10px;
+    left: calc(50% + 250px);
+    width: 154px;
+    transform: none;
+  }
+}
+
+body.landing-page .lp-hero h1 {
+  margin: 0 auto 16px;
+  color: var(--dk-color-light-parchment);
+  font-family: var(--dk-font-heading);
+  font-size: clamp(2.15rem, 5.2vw, 4.35rem);
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  text-shadow: 0 3px 4px rgba(56, 35, 25, 0.9), 0 0 24px rgba(255, 243, 217, 0.18);
+  -webkit-text-fill-color: currentColor;
+}
+
+body.landing-page .lp-hero-line {
+  width: min(100%, 360px);
+  height: 34px;
+  margin: 4px auto 10px;
+  background: none;
+  box-shadow: none;
+  animation: none;
+}
+
+body.landing-page .lp-hero-line img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+body.landing-page .lp-hero-content > p:not(.dk-eyebrow) {
+  max-width: 660px;
+  margin: 0 auto 28px;
+  padding: 10px 18px;
+  border-inline: 1px solid rgba(217, 170, 73, 0.36);
+  color: var(--dk-color-light-parchment);
+  font-family: var(--dk-font-body);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  line-height: 1.55;
+  text-shadow: 0 2px 3px rgba(56, 35, 25, 0.88);
+}
+
+body.landing-page .lp-hero-actions { gap: 14px; }
+body.landing-page .lp-btn-primary,
+body.landing-page .lp-btn-secondary {
+  min-height: var(--dk-control-height);
+  border-radius: 10px;
+  font-family: var(--dk-font-heading);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  font-weight: 700;
+}
+
+body.landing-page .lp-btn-primary {
+  border: 3px double var(--dk-color-royal-gold);
+  background-image: linear-gradient(rgba(132, 31, 25, 0.88), rgba(98, 22, 18, 0.92)), url('/assets/dicekeeper/textures/leather-red.webp');
+  background-size: cover;
+  color: var(--dk-color-light-parchment);
+  box-shadow: 0 4px 0 rgba(56, 35, 25, 0.72), 0 8px 20px rgba(56, 35, 25, 0.44);
+}
+
+body.landing-page .lp-btn-primary::after {
+  content: '✦';
+  color: var(--dk-color-royal-gold);
+  font-size: 0.85em;
+}
+
+body.landing-page .lp-btn-primary:hover {
+  border-color: var(--dk-color-light-parchment);
+  background-image: linear-gradient(rgba(156, 43, 35, 0.92), rgba(115, 28, 23, 0.95)), url('/assets/dicekeeper/textures/leather-red.webp');
+}
+
+body.landing-page .lp-btn-secondary {
+  border: 2px solid var(--dk-color-antique-brass);
+  background-image: linear-gradient(rgba(245, 225, 183, 0.86), rgba(221, 187, 130, 0.9)), var(--dk-asset-parchment);
+  color: var(--dk-color-dark-ink);
+  box-shadow: 0 3px 0 rgba(56, 35, 25, 0.42), 0 6px 16px rgba(56, 35, 25, 0.28);
+}
+
+body.landing-page .lp-btn-secondary:hover {
+  border-color: var(--dk-color-dark-leather);
+  background-image: linear-gradient(rgba(255, 243, 217, 0.94), rgba(245, 225, 183, 0.96)), var(--dk-asset-parchment);
+  color: var(--dk-color-dark-ink);
+}
+
+body.landing-page .lp-hero-corner {
+  position: absolute;
+  z-index: 1;
+  width: clamp(90px, 14vw, 220px);
+  height: clamp(90px, 14vw, 220px);
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 4px 5px rgba(42, 19, 10, 0.5));
+}
+body.landing-page .lp-hero-corner--tl { top: 0; left: 0; background-image: url('/assets/dicekeeper/ornaments/corner-gold-left.webp'); }
+body.landing-page .lp-hero-corner--tr { top: 0; right: 0; transform: scaleX(-1); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left.webp'); }
+body.landing-page .lp-hero-corner--bl { bottom: 0; left: 0; background-image: url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'); }
+body.landing-page .lp-hero-corner--br { right: 0; bottom: 0; transform: scaleX(-1); background-image: url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'); }
+
+body.landing-page .lp-features-section,
+body.landing-page .lp-steps-section,
+body.landing-page .lp-agent-section {
+  background-image: linear-gradient(rgba(66, 39, 25, 0.86), rgba(66, 39, 25, 0.9)), var(--dk-asset-dark-wood);
+  background-size: cover, 560px auto;
+  border-top: 2px solid var(--dk-color-antique-brass);
+  border-bottom: 2px solid var(--dk-color-antique-brass);
+}
+
+body.landing-page .lp-heading,
+body.landing-page .lp-cta-inner h2 {
+  color: var(--dk-color-light-parchment);
+  font-family: var(--dk-font-display);
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.64);
+}
+
+body.landing-page .lp-subheading,
+body.landing-page .lp-cta-inner p { color: var(--dk-color-royal-parchment); }
+
+body.landing-page .lp-feature-card {
+  border: 2px solid var(--dk-color-antique-brass);
+  border-radius: 6px;
+  background-image: linear-gradient(rgba(245, 225, 183, 0.82), rgba(221, 187, 130, 0.9)), var(--dk-asset-parchment);
+  color: var(--dk-color-dark-ink);
+  box-shadow: 0 5px 0 rgba(42, 19, 10, 0.44), inset 0 0 0 2px rgba(255, 243, 217, 0.44);
+}
+
+body.landing-page .lp-feature-card h3,
+body.landing-page .lp-feature-card p { color: var(--dk-color-dark-ink); }
+body.landing-page .lp-feature-card h3 { font-family: var(--dk-font-heading); font-size: 1.2rem; }
+body.landing-page .lp-feature-icon { color: var(--dk-color-dragon-red); }
+
+@media (max-width: 768px) {
+  body.landing-page .lp-nav-inner { height: 68px; }
+  body.landing-page .lp-nav { min-height: 68px; }
+  body.landing-page .lp-nav-crest { width: 38px; height: 46px; }
+  body.landing-page .lp-nav-brand-name { font-size: 1.1rem; }
+  body.landing-page .lp-hero { min-height: calc(100vh - 68px); padding-top: 100px; }
+  body.landing-page .lp-hero-brand-lockup { height: 132px; }
+  body.landing-page .lp-hero-mascot { top: -48px; }
+  body.landing-page .lp-hero-corner { width: 110px; height: 110px; }
+}
+
+@media (max-width: 480px) {
+  body.landing-page .lp-nav-agent { display: none; }
+  body.landing-page .lp-nav-brand-name { font-size: 0.95rem; }
+  body.landing-page .lp-nav-right { gap: 6px; }
+  body.landing-page .lp-nav-guide { padding-inline: 9px; font-size: 0.78rem; }
+  body.landing-page .lp-nav-login { padding-inline: 10px; font-size: 0.78rem; }
+  body.landing-page .lp-hero { padding-inline: 14px; }
+  body.landing-page .lp-hero-brand-lockup { height: 112px; }
+  body.landing-page .lp-hero-brand-copy { padding-inline: 13%; }
+  body.landing-page .lp-hero-brand-name { font-size: 2rem; }
+  body.landing-page .lp-hero-brand-subtitle { margin-top: 6px; font-size: 0.68rem; }
+  body.landing-page .lp-hero-mascot { top: -48px; width: 100px; }
+  body.landing-page .lp-hero h1 { font-size: 2rem; }
+  body.landing-page .lp-hero-content > p:not(.dk-eyebrow) { padding-inline: 8px; font-size: 1rem; }
+  body.landing-page .lp-btn-primary,
+  body.landing-page .lp-btn-secondary { width: 100%; }
+}
+
 /* Reduced-motion contract: visual transitions must not delay interaction. */
 @media (prefers-reduced-motion: reduce) {
   *,

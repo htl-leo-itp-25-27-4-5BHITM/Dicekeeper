@@ -20,11 +20,8 @@ export default async function LandingView() {
       <nav class="lp-nav" aria-label="Öffentliche Navigation">
         <div class="lp-nav-inner">
           <a class="lp-nav-brand" href="#/" aria-label="Dicekeeper Startseite">
-            <svg viewBox="0 0 100 100" class="lp-nav-dice">
-              <polygon points="50,2 95,27 95,73 50,98 5,73 5,27" fill="none" stroke="rgba(var(--primary-rgb),0.6)" stroke-width="2.5"/>
-              <text x="50" y="58" text-anchor="middle" fill="rgba(var(--primary-rgb),0.9)" font-size="26" font-weight="700" font-family="system-ui">20</text>
-            </svg>
-            <span>Dicekeeper</span>
+            <img class="lp-nav-crest" src="/assets/dicekeeper/heraldry/dragon-crest-red.webp" alt="" aria-hidden="true" width="42" height="42" decoding="async">
+            <span class="lp-nav-brand-name">Dicekeeper</span>
           </a>
           <div class="lp-nav-right">
             <button type="button" class="lp-a11y-toggle" id="lpThemeToggle" title="Barrierefreie Farben" aria-label="Barrierefreie Farben umschalten" aria-pressed="false">
@@ -42,10 +39,23 @@ export default async function LandingView() {
       <!-- Hero – full viewport -->
       <section class="lp-hero" aria-labelledby="lpHeroHeading">
         <div class="lp-hero-bg" aria-hidden="true"></div>
+        <div class="lp-hero-corner lp-hero-corner--tl" aria-hidden="true"></div>
+        <div class="lp-hero-corner lp-hero-corner--tr" aria-hidden="true"></div>
+        <div class="lp-hero-corner lp-hero-corner--bl" aria-hidden="true"></div>
+        <div class="lp-hero-corner lp-hero-corner--br" aria-hidden="true"></div>
         <div class="lp-hero-content">
-          <p class="dk-eyebrow">The Living Chronicle</p>
+          <div class="lp-hero-brand-lockup">
+            <img class="lp-hero-title-frame" src="/assets/dicekeeper/frames/title-frame-red.webp" alt="" aria-hidden="true" decoding="async">
+            <img class="lp-hero-mascot" src="/assets/dicekeeper/mascot/dragon-default.webp" alt="Dicekeeper-Drache" width="188" height="188" decoding="async">
+            <div class="lp-hero-brand-copy">
+              <span class="lp-hero-brand-name">Dicekeeper</span>
+              <span class="lp-hero-brand-subtitle">The Living Chronicle</span>
+            </div>
+          </div>
           <h1 id="lpHeroHeading">Deine Welt für<br>Pen-&amp;-Paper-Abenteuer</h1>
-          <div class="lp-hero-line animated-line" aria-hidden="true"></div>
+          <div class="lp-hero-line animated-line" aria-hidden="true">
+            <img src="/assets/dicekeeper/ornaments/divider-ornate.webp" alt="" aria-hidden="true" decoding="async">
+          </div>
           <p>Pen&nbsp;&&nbsp;Paper Abenteuer online erleben. Kampagnen leiten, Helden erschaffen, gemeinsam w\u00fcrfeln\u00a0\u2013 alles an einem Ort.</p>
           <div class="lp-hero-actions">
             <button type="button" class="lp-btn-primary" id="lpHeroCta">Dein Abenteuer beginnen</button>
