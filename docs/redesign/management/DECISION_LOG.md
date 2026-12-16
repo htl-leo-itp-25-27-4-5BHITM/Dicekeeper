@@ -252,3 +252,9 @@
 - Nachweis: Read-only Login-Check gegen `auth.dicekeeper.net` liefert HTTP 200, Login-Formular, Benutzername-/Passwortfelder und 0 Browserfehler. Das ausgelieferte CSS antwortet mit HTTP 200, referenziert aber nicht `login-daylight.webp`; der Verifikator schlägt ausschließlich an dieser Abweichung fehl.
 - Entscheidung: Keine Deployment-, Realm- oder Theme-Änderung durch den Master-Agent. Agent 07 und Q5 bleiben `REVIEW`, bis der autorisierte Betreiber das geprüfte Artefakt veröffentlicht und Login-, Recovery- und Email-Flows erneut rendert.
 
+## D-039 – Lokale Infrastruktur bleibt für echte Abnahme unzugänglich
+
+- Datum: 2026-12-16
+- Nachweis: Docker CLI ist vorhanden, aber der Docker-Desktop-Linux-Daemon antwortet nicht. Der aktive Kubernetes-Kontext `leocloud` ist erreichbar, verweigert jedoch die clusterweite Podliste wegen fehlender RBAC-Berechtigung.
+- Entscheidung: Keine Infrastruktur-, Deployment- oder Clusteränderung. Q2–Q5 bleiben `REVIEW`; die nächste externe Voraussetzung ist entweder ein laufender lokaler Docker-/Keycloak-/Backend-/SSE-Stack oder ein vom Betreiber bereitgestellter, autorisierter Testzugang mit ausreichender Sichtbarkeit.
+

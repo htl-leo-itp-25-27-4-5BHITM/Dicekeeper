@@ -39,6 +39,7 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 - Master-Asset-Audit: 154 Runtime-WebP-Dateien besitzen gültige Container-Header; 14/14 E-/F-Staging-Kopien sind SHA-256-hashgleich; alle 14 verbindlichen Redesign-Dokumente sind vorhanden. Paket-A-Archiv und semantische SVG-Symbolsätze bleiben offen.
 - Ownership-Audit: Der 94-Dateien-Redesign-Diff ist gegen die Dateihoheit geprüft; `scripts/serve-client.mjs` wurde als QA-Fixture-Infrastruktur Agent 08 zugeordnet, `app/style.css` bleibt die dokumentierte Agent-01/02-Überlappung mit Agent 01 als finalem Owner.
 - Live-Keycloak-Nachtrag: Der read-only Login-Check liefert HTTP 200, Formularfelder und 0 Browserfehler, aber das ausgelieferte CSS referenziert weiterhin nicht `login-daylight.webp`; Agent 07/Q5 bleiben deshalb `REVIEW`.
+- Umgebungsprüfung: Docker ist installiert, aber der Linux-Daemon nicht erreichbar; der Kubernetes-Kontext `leocloud` verweigert die clusterweite Podliste per RBAC. Damit bleibt die lokale echte Keycloak-/SSE-Abnahme extern blockiert; es wurde keine Deployment- oder Clusteränderung versucht.
 
 ## Aktueller Status nach Agent
 
