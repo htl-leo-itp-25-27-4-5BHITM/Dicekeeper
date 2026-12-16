@@ -2,9 +2,9 @@
 
 ## Zweck und Geltungsbereich
 
-Dieses Manifest beschreibt die zentrale Asset-Struktur für das mittelalterliche Dicekeeper-Redesign. Es enthält sowohl geplante, noch separat zu erstellende Design-Assets als auch bereits gelieferte und geprüfte Dateien aus Asset-Paket A bis G. Die Assets sind vorbereitet, aber noch nicht in bestehende Seiten integriert.
+Dieses Manifest beschreibt die zentrale Asset-Struktur für das mittelalterliche Dicekeeper-Redesign. Es enthält sowohl geplante, noch separat zu erstellende Design-Assets als auch bereits gelieferte und geprüfte Dateien aus Asset-Paket A bis G. Die Runtime-Bibliothek ist vorbereitet; ausgewählte Hintergründe, Rahmen, Texturen, Heraldik, Ornamente und Maskottchen werden bereits von den Redesign-Flächen verwendet. Die vollständige Mockup-/View-Zuordnung bleibt Bestandteil der laufenden Integrations- und Abnahmephase.
 
-Die Integration in bestehende Views, CSS-Regeln, Routing-, Medien- und Funktionspfade ist ausdrücklich nicht Bestandteil dieser Phase.
+Die Asset-Bibliothek verändert keine Routing-, Medien-, API- oder Spiellogik. Jede weitere View-Integration muss über die freigegebenen CSS-/HTML-Fallbacks erfolgen und die Zuständigkeiten sowie Quality Gates einhalten.
 
 ## Speicherortentscheidung
 

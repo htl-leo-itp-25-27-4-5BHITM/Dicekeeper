@@ -2,6 +2,8 @@
 
 Stand: 2026-12-15, Implementierungskoordination.
 
+Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-WebP-Dateien, 14/14 hashgleiche E-/F-Staging-Kopien und 14/14 vorhandene verbindliche Redesign-Dokumente. Der Nachweis steht unter `reports/master-asset-validation-2026-12-16.md`.
+
 ## Abgeschlossen
 
 - Alle 14 angeforderten Redesign-Markdown-Dokumente gefunden und in die Planung einbezogen.
@@ -34,6 +36,7 @@ Stand: 2026-12-15, Implementierungskoordination.
 - Backend-Regression: Der Repository-Maven-Wrapper lief mit Java 21 erfolgreich; 50/50 Quarkus-/JUnit-Tests bestanden im H2-Testprofil. Der Nachweis erweitert Q2, ersetzt aber keine produktionsnahe Auth-/SSE-Journey.
 - Lokaler HTTP-Smoke: Quarkus-Testprofil lieferte `/q/health` und `/` mit HTTP 200 sowie das Landing-Asset mit HTTP 200; der Prozess wurde nach dem read-only Nachweis beendet.
 - Master-Accessibility-Routen-Audit: 13/13 repräsentative Routen bestehen den DOM-/Semantik-Audit und den nativen Chromium-AX-Tree-Audit für sichtbare Landmarks, Controls, Formularlabels, Bildalternativen und Dialognamen ohne Pageerrors; Screenreader-/axe-/Keycloak-Gates bleiben offen.
+- Master-Asset-Audit: 154 Runtime-WebP-Dateien besitzen gültige Container-Header; 14/14 E-/F-Staging-Kopien sind SHA-256-hashgleich; alle 14 verbindlichen Redesign-Dokumente sind vorhanden. Paket-A-Archiv und semantische SVG-Symbolsätze bleiben offen.
 
 ## Aktueller Status nach Agent
 

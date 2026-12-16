@@ -2,7 +2,7 @@
 
 ## Prüfzweck und Stand
 
-Technische Bestandsprüfung der Asset-Pakete A–G, Stand 14. Dezember 2026. Geprüft wurden Repository-Dateien, die archivierten Quellen unter `docs/redesign/source-assets/`, die statischen Laufzeitdateien unter `src/main/resources/META-INF/resources/assets/dicekeeper/` und das zusätzliche Staging-Verzeichnis `assets/dicekeeper/`.
+Technische Bestandsprüfung der Asset-Pakete A–G, Stand 16. Dezember 2026. Geprüft wurden Repository-Dateien, die archivierten Quellen unter `docs/redesign/source-assets/`, die statischen Laufzeitdateien unter `src/main/resources/META-INF/resources/assets/dicekeeper/` und das zusätzliche Staging-Verzeichnis `assets/dicekeeper/`.
 
 Die Prüfung umfasst:
 
@@ -13,6 +13,8 @@ Die Prüfung umfasst:
 - vorgesehene Verwendbarkeit in Mockups und bestehender Frontend-Architektur.
 
 Die Prüfung verändert keine Bild- oder Anwendungsdateien. `.gitkeep`-Dateien wurden nicht als Assets gezählt.
+
+Der ergänzende Runtime-Audit vom 16. Dezember 2026 meldet 154 WebP-Dateien im autorisierten Runtime-Pfad. Alle Dateien besitzen einen gültigen `RIFF`-/`WEBP`-Header; es wurden keine Header-Fehler gefunden. Die 14 vorhandenen E-/F-Staging-Dateien sind byte- bzw. SHA-256-hashgleich zu ihren Runtime-Gegenstücken. Die 14 verbindlichen Redesign-Dokumente sind vorhanden.
 
 ## Laufzeitpfad und Architektur
 
@@ -100,5 +102,5 @@ Die Mockups bestimmen Komposition und Priorität. Sie sind keine Runtime-Dateien
 
 ## Ergebnis
 
-Die technischen Laufzeitdateien in B, C, D, F und G sowie alle 13 E-Hintergründe sind vollständig dekodierbar und grundsätzlich verwendbar. A ist wegen der fehlenden Originalarchivierung nur eingeschränkt nachvollziehbar. Offen bleiben nur die fehlenden semantischen SVG-Symbolsätze und die fehlende Paket-A-Source-Archivierung. Die Asset-Kopie wurde hashgleich und ohne Überschreibung vorhandener Dateien durchgeführt; Views und Spiellogik wurden nicht verändert.
+Die technischen Laufzeitdateien in B, C, D, F und G sowie alle 13 E-Hintergründe sind vollständig dekodierbar und grundsätzlich verwendbar. Der ergänzende Header-/Hash-Audit bestätigt den gesamten aktuellen Runtime-Bestand. A ist wegen der fehlenden Originalarchivierung nur eingeschränkt nachvollziehbar. Offen bleiben die fehlenden semantischen SVG-Symbolsätze, die fehlende Paket-A-Source-Archivierung und der vollständige Mockup-/Overlay-Abgleich in der laufenden View-Abnahme. Die Asset-Kopie wurde hashgleich und ohne Überschreibung vorhandener Dateien durchgeführt; Views und Spiellogik wurden nicht verändert.
 

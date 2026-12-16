@@ -1,6 +1,6 @@
 # Dicekeeper – Task Board
 
-Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortgeschrieben werden.
+Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortgeschrieben werden.
 
 ## Welle 0 – Planung und Baseline
 
@@ -47,7 +47,7 @@ Stand: 2026-12-15. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | QA-01 | JS- und E2E-Regression | Agent 08 | IN_PROGRESS | PG-01–05 REVIEW; 101/101 JS, 24/24 Browser und 50/50 Maven-Backend aktuell grün |
 | QA-02 | Keyboard, Focus, Labels, Live Regions, Zoom | Agent 08 | REVIEW | 13/13 Routen bestehen DOM- und nativen Chromium-AX-Audit; Screenreader-/axe-/Keycloak- und reale Zustandsprüfung offen |
 | QA-03 | 320/480/768/1024/1440/1920 Responsive Matrix | Agent 08 | REVIEW | 78 Screenshot-/Layout-Nachweise grün; CampaignDetail-, Character-/Profile-/Visibility- und Cockpit-Compact-Befunde behoben; Touch-/Dialog- und reale Datenzustände offen |
-| QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | IN_PROGRESS | QA-02+03; repräsentativer Visual-Nachweis erstellt, vollständiger Mockup-/Asset-Abgleich offen |
+| QA-04 | Mockup-/Asset-/Kontrastprüfung | Agent 08 | IN_PROGRESS | QA-02+03; 154 Runtime-WebP-Header, 14/14 E-/F-Hashes und 78 Screenshot-Nachweise vorhanden, vollständiger Mockup-/Overlay-/Kontrast-Abgleich offen |
 
 ## Welle 5 – Integration
 

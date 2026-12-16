@@ -2,6 +2,8 @@
 
 Statuswerte: `PLANNED`, `READY`, `IN_PROGRESS`, `BLOCKED`, `REVIEW`, `APPROVED`, `INTEGRATED`.
 
+Koordinationsaudit 2026-12-16: Die Asset-Runtime ist technisch geprüft (154 gültige WebP-Dateien, 14/14 E-/F-Hashes); die dokumentierten Einschränkungen B-02/B-05 und die REVIEW-Status der Welle-3-/QA-Agenten bleiben unverändert.
+
 ## Agentenübersicht
 
 | Agent | Zuständigkeit | Status | Abhängigkeiten | Ergebnis |

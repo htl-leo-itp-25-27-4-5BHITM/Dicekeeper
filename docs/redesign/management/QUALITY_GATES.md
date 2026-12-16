@@ -41,7 +41,7 @@
 
 ## Abnahmestatus
 
-Stand: 2026-12-15.
+Stand: 2026-12-16.
 
 | Gate | Status | Nachweis / Restarbeit |
 |---|---|---|
@@ -50,6 +50,6 @@ Stand: 2026-12-15.
 | Q2 Functional | REVIEW | 18 Testdateien/101 JavaScript-Tests, 50/50 Maven-Backend-Tests, 24/24 Browser-E2E, 1/1 lokaler Quarkus-HTTP-Smoke und 1/1 Frontend-Smoke grün; echte Server-/SSE-Journeys und vollständige Seitenabnahme folgen |
 | Q3 Accessibility | REVIEW | 13/13 repräsentative Routen bestehen DOM- und nativen Chromium-AX-Landmark-/Control-/Label-/Alt-/Dialog-Audit ohne Pageerrors; echter Screenreader-/axe-/Keycloak-Lauf und reale Zustände bleiben offen |
 | Q4 Responsive | REVIEW | 78 reproduzierbare Screenshots für 13 Routen bei sechs Breiten, 78/78 ohne `scrollWidth`-Überlauf; Dashboard-/Guide-/CampaignDetail-/Character-/Profile-/Cockpit-Befunde und Compact-Controls behoben; Touch-/Dialog- und echte Datenzustände fehlen |
-| Q5 Visual/Assets | REVIEW | Welle-3-Flächen token-konvergiert, Legacy-Aktionsfarben/Visibility und Compact-Layouts nachgeschärft, Runtime-Assets geprüft und 78er Screenshotprüfung dokumentiert; vollständiger Mockup-/Overlay-Abgleich, semantische Assetprüfung und Live-Keycloak-Render offen |
+| Q5 Visual/Assets | REVIEW | Welle-3-Flächen token-konvergiert, Legacy-Aktionsfarben/Visibility und Compact-Layouts nachgeschärft; 154 Runtime-WebP-Header, 14/14 E-/F-Hashes und 14/14 Redesign-Dokumente geprüft; vollständiger Mockup-/Overlay-Abgleich, semantische SVG-Sätze und Live-Keycloak-Render offen |
 | Q6 Integration | PLANNED | erst nach Agenten- und QA-Gates |
 

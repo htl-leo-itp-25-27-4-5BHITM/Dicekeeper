@@ -232,3 +232,10 @@
 - Nachweis: `/q/health` HTTP 200/UP, `/` HTTP 200 mit Dicekeeper-Shell/Titel und Landing-Asset HTTP 200. Der interne Source-Pfad wurde als nicht öffentlicher Webroot mit erwarteter 404-Antwort dokumentiert.
 - Grenze: Der Smoke prüft keine Keycloak-Authentifizierung und keinen realen SSE-Client; diese Teile bleiben B-11.
 
+## D-036 – Technischer Asset-Audit nach Wiederaufnahme
+
+- Datum: 2026-12-16
+- Entscheidung: Der Master-Integrationsstand erhält einen reproduzierbaren, read-only Asset-Nachweis für den autorisierten Runtime-Pfad und die E-/F-Staging-Kopien.
+- Nachweis: 154 Runtime-WebP-Dateien mit gültigem `RIFF`-/`WEBP`-Header, 14/14 SHA-256-hashgleiche Staging-Kopien und 14/14 vorhandene verbindliche Redesign-Dokumente.
+- Grenze: Der Audit bestätigt Container-/Pfadintegrität, aber nicht den vollständigen Mockup-/Overlay-Abgleich, die semantischen SVG-Symbolsätze, echte Touch-/Dialogzustände oder den Live-Keycloak-Render. Q5 bleibt daher `REVIEW`; B-02 und B-05 bleiben bestehen.
+
