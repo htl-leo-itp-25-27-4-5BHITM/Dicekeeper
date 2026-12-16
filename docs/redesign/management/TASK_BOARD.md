@@ -38,7 +38,7 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | PG-02 | Guide, Abenteuerverwaltung, Charakter/Review | Agent 04 | REVIEW | Implementierung und Unit-Nachweis vorhanden; Journey-/Visual-QA offen |
 | PG-03 | DM-Cockpit, GM und Docking | Agent 05 | REVIEW | Implementierung und DM-Regression vorhanden; Visual-/Live-QA offen |
 | PG-04 | Player und Table | Agent 06 | REVIEW | Implementierung und Contract-Nachweis vorhanden; authentifizierte QA offen |
-| PG-05 | Keycloak Login-/Email-Theme | Agent 07 | REVIEW | Validator grün; echter Keycloak-Renderlauf offen |
+| PG-05 | Keycloak Login-/Email-Theme | Agent 07 | REVIEW | Lokaler Validator grün; Live-Login HTTP 200/Formular vorhanden, aber ausgeliefertes CSS ohne `login-daylight.webp`; autorisierte Veröffentlichung und vollständiger Renderlauf offen |
 
 ## Welle 4 – QA
 

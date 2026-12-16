@@ -246,3 +246,9 @@
 - Entscheidung: Die Datei wird als QA-Fixture-/Testserver dem Agent-08-Scope und der testbezogenen Konfiguration zugeordnet. Sie darf nur statische Fixture-Auslieferung, MIME-Typen und Testpfad-Sicherheit betreffen; Produktionsrouting, API- und Auth-Verträge bleiben ausgeschlossen.
 - Nachweis: Der Audit hat danach keine weiteren nicht zugeordneten Produktionsdateien gefunden; `app/style.css` bleibt die dokumentierte 01/02-Überlappung mit Agent 01 als finalem Owner.
 
+## D-038 – Live-Keycloak liefert noch nicht den geprüften Theme-Stand
+
+- Datum: 2026-12-16
+- Nachweis: Read-only Login-Check gegen `auth.dicekeeper.net` liefert HTTP 200, Login-Formular, Benutzername-/Passwortfelder und 0 Browserfehler. Das ausgelieferte CSS antwortet mit HTTP 200, referenziert aber nicht `login-daylight.webp`; der Verifikator schlägt ausschließlich an dieser Abweichung fehl.
+- Entscheidung: Keine Deployment-, Realm- oder Theme-Änderung durch den Master-Agent. Agent 07 und Q5 bleiben `REVIEW`, bis der autorisierte Betreiber das geprüfte Artefakt veröffentlicht und Login-, Recovery- und Email-Flows erneut rendert.
+

@@ -26,7 +26,7 @@
 
 ## Review-Hinweis
 
-Asset-Nachtrag 2026-12-16: Der read-only Runtime-Audit bestätigt 154 gültige WebP-Dateien, 14/14 hashgleiche E-/F-Staging-Kopien und die Vollständigkeit der 14 verbindlichen Redesign-Dokumente. Dadurch entstehen keine neuen technischen Asset-Blocker; B-02 und B-05 bleiben unverändert offen.
+Asset-Nachtrag 2026-12-16: Der read-only Runtime-Audit bestätigt 154 gültige WebP-Dateien, 14/14 hashgleiche E-/F-Staging-Kopien und die Vollständigkeit der 14 verbindlichen Redesign-Dokumente. Der erneute Live-Keycloak-Check ist erreichbar und fehlerfrei, liefert aber weiterhin CSS ohne `login-daylight.webp`; B-02 und B-05 bleiben unverändert offen und die Live-Theme-Abnahme bleibt Teil von B-11.
 
 Agent 01 steht nach der QA-Nachprüfung auf `APPROVED`. Der aktuelle technische Stand ist 101/101 JavaScript-Tests, 24/24 Browser-E2E sowie ein grüner lokaler Keycloak-Theme-Validator. Der Live-Render ist erreichbar, liefert aber noch ein älteres Theme-CSS aus; der lokale Docker-Smoke-Lauf ist wegen fehlendem Docker-Daemon nicht ausführbar. B-11 bleibt aktiv, bis die Welle-3-Scopes, die authentifizierte Serverintegration und die visuellen Agent-03-Abweichungen vollständig geprüft sind; B-02 und B-05 bleiben als dokumentierte Asset-Einschränkungen bestehen.
 
