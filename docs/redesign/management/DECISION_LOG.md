@@ -326,3 +326,10 @@
 - Entscheidung: Die Landing-Navigation wird als `sticky`-Element im Dokumentfluss mit responsiver Höhe geführt. Der Hero erhält `100svh` abzüglich dieser Nav-Höhe; nur die Landing-Drachenanimation wird deaktiviert. Keine DOM-, API- oder Spiellogikänderung.
 - Nachweis: Fünf Viewports bestehen Hero-/Nav-Geometrie, Mittelachsen-, Ornament- und Statikprüfung; 101/101 JavaScript- und 25/25 Browser-Tests bestehen.
 - Konsequenz: Technischer Layoutstatus `REVIEW`; die persönliche visuelle Endfreigabe bleibt offen.
+
+## D-050 – Persönliche visuelle Freigabe für Phase 7.1
+
+- Datum: 2026-12-16
+- Entscheidung: Die Auftraggeberin gibt den Landing-Hero der Phase 7.1 persönlich frei. Titelbanner, Typografie, Positionierung, Abstände, Farbgebung, Hintergrundillustration, statischer Drache, Navigation, Buttons und Ornamente entsprechen den gestalterischen Vorstellungen.
+- Status: Phase 7.1 Landing-Teilabnahme `APPROVED`; B-13 und QA-05 sind damit abgeschlossen. Agent 03 bleibt insgesamt `REVIEW`, da Dashboard und Profil nicht durch diese Freigabe abgedeckt sind.
+- Konsequenz: Keine weiteren grundlegenden Hero-Designänderungen. Die allgemeine technische Qualitätssicherung und die spätere seitenübergreifende Responsive-Abnahme bleiben offen. Phase 7.2 Dashboard wartet auf die persönliche visuelle Überprüfung, bevor grundlegende Designänderungen begonnen werden.

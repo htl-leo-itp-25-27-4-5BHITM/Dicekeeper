@@ -51,9 +51,9 @@ Die erzeugten Bilder wurden visuell auf Bannerposition, Bildausschnitt, Mittelac
 
 ## Abnahmestatus
 
-Technische Layoutkorrektur: `REVIEW`.
+Technische Layoutkorrektur: `APPROVED`.
 
-Die persönliche visuelle Endfreigabe der Startseite bleibt ausdrücklich `REVIEW` und wurde nicht vorweggenommen.
+Persönliche visuelle Freigabe für Phase 7.1: `APPROVED` durch die Auftraggeberin am 2026-12-16. Die allgemeine seitenübergreifende technische Qualitätssicherung und die spätere Responsive-Abnahme bleiben unabhängig davon offen.
 
 ## Nachtrag – gezielte Titelbannerkorrektur
 
@@ -66,4 +66,4 @@ Die anschließende Bannerprüfung hatte noch eine Überlappung zwischen dem ober
 
 Der vergrößerte Browser-Nachweis bestätigt einen klar sichtbaren Sicherheitsabstand: [Titelbanner-Close-up, 2×](./screenshots/phase-7-1-final-layout-2026-12-16/landing-title-banner-closeup.png). Kein Buchstabe berührt oder überdeckt die goldene Verzierung.
 
-Die aktualisierten Desktop-, Tablet- und Smartphone-Aufnahmen liegen weiterhin im oben verlinkten Screenshot-Satz. Die Prüfungen wurden nach dieser Korrektur vollständig wiederholt und bleiben grün. Die persönliche visuelle Freigabe bleibt `REVIEW`.
+Die aktualisierten Desktop-, Tablet- und Smartphone-Aufnahmen liegen weiterhin im oben verlinkten Screenshot-Satz. Die Prüfungen wurden nach dieser Korrektur vollständig wiederholt und bleiben grün. Die persönliche visuelle Freigabe für Phase 7.1 ist damit `APPROVED`; Dashboard und die übrigen Seiten bleiben von dieser Freigabe unberührt.
