@@ -333,3 +333,10 @@
 - Entscheidung: Die Auftraggeberin gibt den Landing-Hero der Phase 7.1 persönlich frei. Titelbanner, Typografie, Positionierung, Abstände, Farbgebung, Hintergrundillustration, statischer Drache, Navigation, Buttons und Ornamente entsprechen den gestalterischen Vorstellungen.
 - Status: Phase 7.1 Landing-Teilabnahme `APPROVED`; B-13 und QA-05 sind damit abgeschlossen. Agent 03 bleibt insgesamt `REVIEW`, da Dashboard und Profil nicht durch diese Freigabe abgedeckt sind.
 - Konsequenz: Keine weiteren grundlegenden Hero-Designänderungen. Die allgemeine technische Qualitätssicherung und die spätere seitenübergreifende Responsive-Abnahme bleiben offen. Phase 7.2 Dashboard wartet auf die persönliche visuelle Überprüfung, bevor grundlegende Designänderungen begonnen werden.
+
+## D-051 – Lokaler Entwicklungsstack reproduzierbar gestartet
+
+- Datum: 2026-12-17
+- Entscheidung: Für die lokale Entwicklung wird die erfolgreiche Abnahmekonfiguration vom 2026-12-16 wiederverwendet: isolierter Keycloak-26.8.1-Container auf Port 8180, PostgreSQL-Container, Quarkus Dev mit H2 auf Port 8080 sowie integrierte Frontend-/SSE-Auslieferung.
+- Nachweis: `scripts/start-local-stack.ps1` startet bzw. prüft die Container und Quarkus; Health, Root, OIDC Discovery, Login, `/api/auth/me`, `/campaigns`, `/profile`, `/guide` und Logout bestanden ohne Browser-/HTTP-Fehler.
+- Konsequenz: Kein separater Keycloak-Proxy und kein separater SSE-Prozess erforderlich. Keine Design-, API- oder Spiellogikänderung.
