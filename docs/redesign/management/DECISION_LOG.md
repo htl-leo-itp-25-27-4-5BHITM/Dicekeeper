@@ -374,3 +374,11 @@
 - Entscheidung: Phase 7.2 wird innerhalb des bestehenden Kampagnen-/Router-/API-Scopes visuell an Mockup 02 angenähert. Navigation, Begrüßungsbereich, Chronik, Kampagnenkarten, Empty States, Schnellzugriff und Neuigkeiten nutzen vorhandene Design-System-Tokens und Assets; Landing und Login bleiben unverändert.
 - Nachweis: 102/102 JavaScript-Tests, 4/4 Redesign-E2E-Tests und 10/10 isolierte Dashboard-Visualzustände ohne Pageerrors oder horizontalen Überlauf.
 - Status: Phase 7.2 und Agent 03 bleiben `REVIEW`, bis die Auftraggeberin die persönliche Dashboard-Sichtprüfung erteilt. Es wird keine `APPROVED`- oder `INTEGRATED`-Setzung vorweggenommen.
+
+## D-057 – Dashboard-Navigation und Banner mit optischen Sicherheitszonen
+
+- Datum: 2026-12-17
+- Entscheidung: Die Dashboard-Navigation verwendet ausschließlich vorhandene, tatsächlich erreichbare Paket-G-Icons: D20 für Kampagnen, Buch für Abenteuerbuch und Person für Profil. Einheitliche 24-px-Boxen, vertikale Zentrierung und kontrastierende Schatten sichern die Erkennbarkeit.
+- Entscheidung: Das Begrüßungsbanner trennt freie Holzfläche, rote Titelbannerfläche und den Bereich unterhalb der unteren Verzierung. Die Hauptüberschrift wird unabhängig vom Drachen innerhalb der roten Fläche zentriert; die Beschreibung bleibt vollständig unterhalb der Goldverzierung.
+- Nachweis: Vergrößerte Browser-Screenshots für Navigation und Banner sowie Desktop-, Tablet- und Smartphone-Aufnahmen; 102/102 JavaScript- und 4/4 Redesign-E2E-Tests grün.
+- Status: Phase 7.2 bleibt `REVIEW`; persönliche visuelle Freigabe steht aus.

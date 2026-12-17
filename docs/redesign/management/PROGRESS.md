@@ -66,9 +66,11 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 ## Nachtrag 2026-12-17 – Phase 7.2 Dashboard
 
 - Dashboard `/#/campaigns` gemäß Mockup 02 und freigegebener Fantasy-Materialgrammatik überarbeitet; Landing, interne Loginseite, APIs, Router, Rollen/Berechtigungen und Spiellogik blieben unverändert.
+- Phase-7.2-Feinschliff: Nicht vorhandenes `book-stack.webp` aus der Navigation entfernt und durch vorhandene Paket-G-Icons ersetzt; D20, Buch und Personensymbol werden einheitlich mit 24 × 24 Pixeln gerendert.
+- Phase-7.2-Feinschliff: Begrüßungsbanner in getrennte optische Zonen für obere Beschriftung, rote Titelbannerfläche und untere Beschreibung geteilt; Text berührt keine Goldornamente, der Drache bleibt statisch und außerhalb der Mittelachsenberechnung.
 - Application-Navigation verwendet nun Holztextur, Drachenwappen, Goldrahmen, burgunderroten aktiven Tab, mittelalterliche Asset-Icons und gold-/lederfarbenen Avatar. Der barrierefreie Farbmodus bleibt erhalten.
 - Begrüßungsbereich wurde kompakter, mit vorhandenem Titelrahmen, Divider und statischem Drachen gestaltet. Chronik, Kampagnenkarten, Empty States, Schnellzugriff und Neuigkeiten verwenden vorhandene Pergament-, Ornament-, Maskottchen- und Icon-Assets.
-- `npm run test:js`: 102/102 bestanden; Dashboard-/Landing-E2E: 4/4 bestanden; dedizierter Visual-Lauf: 10/10 Screenshots ohne Pageerrors oder horizontalen Überlauf.
+- `npm run test:js`: 102/102 bestanden; Dashboard-/Landing-E2E: 4/4 bestanden; dedizierter Visual-Lauf: 12/12 Screenshots ohne Pageerrors oder horizontalen Überlauf.
 - Nachweis: `reports/phase-7-2-dashboard-visual-review-2026-12-17.md` und `reports/screenshots/phase-7-2-dashboard-2026-12-17/`.
 - Persönliche visuelle Freigabe Phase 7.2 bleibt `REVIEW`; grundlegende weitere Dashboard-Änderungen werden erst nach der persönlichen Prüfung vorgenommen.
 

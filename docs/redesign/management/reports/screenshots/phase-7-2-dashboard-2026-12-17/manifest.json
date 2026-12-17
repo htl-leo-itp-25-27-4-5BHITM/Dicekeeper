@@ -17,8 +17,38 @@
         "viewportWidth": 1440,
         "scrollWidth": 1440,
         "overflowFree": true,
-        "welcomeHeight": 329.203125,
-        "gridTop": 451.203125
+        "welcomeHeight": 288,
+        "gridTop": 410
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "dashboard-navigation-closeup",
+      "scenario": "mine",
+      "width": 1440,
+      "height": 900,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-navigation-closeup.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowFree": true,
+        "welcomeHeight": 288,
+        "gridTop": 410
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "dashboard-welcome-banner-closeup",
+      "scenario": "mine",
+      "width": 1440,
+      "height": 900,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-welcome-banner-closeup.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowFree": true,
+        "welcomeHeight": 288,
+        "gridTop": 410
       },
       "pageErrors": []
     },
@@ -32,8 +62,8 @@
         "viewportWidth": 1440,
         "scrollWidth": 1440,
         "overflowFree": true,
-        "welcomeHeight": 329.203125,
-        "gridTop": 451.203125
+        "welcomeHeight": 288,
+        "gridTop": 410
       },
       "pageErrors": []
     },
@@ -47,8 +77,8 @@
         "viewportWidth": 1440,
         "scrollWidth": 1440,
         "overflowFree": true,
-        "welcomeHeight": 329.203125,
-        "gridTop": 451.203125
+        "welcomeHeight": 288,
+        "gridTop": 410
       },
       "pageErrors": []
     },
@@ -62,8 +92,8 @@
         "viewportWidth": 1440,
         "scrollWidth": 1440,
         "overflowFree": true,
-        "welcomeHeight": 329.203125,
-        "gridTop": 451.203125
+        "welcomeHeight": 288,
+        "gridTop": 410
       },
       "pageErrors": []
     },
@@ -77,8 +107,8 @@
         "viewportWidth": 1440,
         "scrollWidth": 1440,
         "overflowFree": true,
-        "welcomeHeight": 329.203125,
-        "gridTop": 451.203125
+        "welcomeHeight": 288,
+        "gridTop": 410
       },
       "pageErrors": []
     },
@@ -92,8 +122,8 @@
         "viewportWidth": 768,
         "scrollWidth": 768,
         "overflowFree": true,
-        "welcomeHeight": 260,
-        "gridTop": 379.03125
+        "welcomeHeight": 272,
+        "gridTop": 391.03125
       },
       "pageErrors": []
     },
@@ -107,8 +137,8 @@
         "viewportWidth": 390,
         "scrollWidth": 390,
         "overflowFree": true,
-        "welcomeHeight": 227.375,
-        "gridTop": 339.375
+        "welcomeHeight": 272,
+        "gridTop": 384
       },
       "pageErrors": []
     },
@@ -122,8 +152,8 @@
         "viewportWidth": 1440,
         "scrollWidth": 1440,
         "overflowFree": true,
-        "welcomeHeight": 329.203125,
-        "gridTop": 451.203125
+        "welcomeHeight": 288,
+        "gridTop": 410
       },
       "pageErrors": []
     },
@@ -137,8 +167,8 @@
         "viewportWidth": 1440,
         "scrollWidth": 1440,
         "overflowFree": true,
-        "welcomeHeight": 329.203125,
-        "gridTop": 451.203125
+        "welcomeHeight": 288,
+        "gridTop": 410
       },
       "pageErrors": []
     },
@@ -152,8 +182,8 @@
         "viewportWidth": 1440,
         "scrollWidth": 1440,
         "overflowFree": true,
-        "welcomeHeight": 329.203125,
-        "gridTop": 451.203125
+        "welcomeHeight": 288,
+        "gridTop": 410
       },
       "pageErrors": []
     }

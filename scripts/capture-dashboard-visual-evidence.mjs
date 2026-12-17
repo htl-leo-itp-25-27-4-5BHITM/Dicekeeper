@@ -90,6 +90,14 @@ async function capture() {
 
   await capturePage({ name: 'dashboard-full-desktop', scenario: 'mine', width: 1440 });
   await capturePage({
+    name: 'dashboard-navigation-closeup', scenario: 'mine', width: 1440, captureFull: false,
+    action: async page => page.screenshot({ path: `${outputDir}/dashboard-navigation-closeup.png`, clip: { x: 0, y: 0, width: 1440, height: 96 } })
+  });
+  await capturePage({
+    name: 'dashboard-welcome-banner-closeup', scenario: 'mine', width: 1440, captureFull: false,
+    action: async page => page.screenshot({ path: `${outputDir}/dashboard-welcome-banner-closeup.png`, clip: { x: 80, y: 76, width: 1280, height: 380 } })
+  });
+  await capturePage({
     name: 'dashboard-upper-desktop', scenario: 'mine', width: 1440,
     captureFull: false,
     action: async page => page.screenshot({ path: `${outputDir}/dashboard-upper-desktop.png`, clip: { x: 0, y: 0, width: 1440, height: 560 } })

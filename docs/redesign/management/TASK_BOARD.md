@@ -34,7 +34,7 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
-| PG-01 | Landing, Campaign-Dashboard, Profil | Agent 03 | REVIEW | Landing-Teilabnahme persönlich freigegeben; Dashboard-Visual-Review technisch umgesetzt und 102/102 JS, 4/4 E2E sowie 10/10 Visualzustände grün; persönliche Dashboard-/Profilabnahme offen |
+| PG-01 | Landing, Campaign-Dashboard, Profil | Agent 03 | REVIEW | Landing-Teilabnahme persönlich freigegeben; Dashboard-Visual-Review inklusive Icon-/Banner-Feinschliff technisch umgesetzt und 102/102 JS, 4/4 E2E sowie 12/12 Visualzustände grün; persönliche Dashboard-/Profilabnahme offen |
 | PG-02 | Guide, Abenteuerverwaltung, Charakter/Review | Agent 04 | REVIEW | Implementierung und Unit-Nachweis vorhanden; Journey-/Visual-QA offen |
 | PG-03 | DM-Cockpit, GM und Docking | Agent 05 | REVIEW | Implementierung und DM-Regression vorhanden; Visual-/Live-QA offen |
 | PG-04 | Player und Table | Agent 06 | REVIEW | Implementierung, Contract-Nachweis und echte lokale Zwei-Benutzer-/SSE-Reise grün; Mockup-/Produktionsdaten-QA offen |

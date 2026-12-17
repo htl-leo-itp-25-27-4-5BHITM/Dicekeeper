@@ -12,9 +12,11 @@ Die persönliche visuelle Endfreigabe bleibt offen. Es wurde keine `APPROVED`-Se
 ## Umgesetzte Korrekturen
 
 - Application-Navigation auf dunkle Holztextur, Drachenwappen, Cinzel-/Almendra-/Alegreya-Typografie, Goldrahmen und burgunderroten aktiven Tab vereinheitlicht.
+- Navigationsicons nach Asset-Prüfung korrigiert: D20 für Kampagnen, vorhandenes Buch für Abenteuerbuch und vorhandenes Personensymbol für Profil; alle drei werden mit 24 × 24 CSS-Pixeln, identischem Abstand und Kontrastschatten gerendert.
 - Alte mintgrüne Avatar-, Header- und Notification-Flächen im normalen Fantasy-Theme durch gold-/lederfarbene Zustände ersetzt; barrierefreier Farbmodus bleibt über die vorhandenen Theme-Tokens erhalten.
 - Überflüssige dekorative Logo-Raute ausgeblendet, ohne den Logo-Link oder seine Navigation zu entfernen.
-- Begrüßungsbereich um etwa 35–45 % gegenüber dem vorherigen großzügigen Layout verdichtet und mit vorhandenem Titelrahmen, Goldornament, statischem Drachen und Divider ergänzt.
+- Begrüßungsbereich um etwa 35–45 % gegenüber dem vorherigen großzügigen Layout verdichtet und mit vorhandenem Titelrahmen, Goldornament und statischem Drachen ergänzt.
+- Begrüßungsbanner auf eine optisch definierte Innenzone umgestellt: „DAS ABENTEUERBUCH“ liegt außerhalb der oberen Verzierung, die Hauptüberschrift bleibt innerhalb der roten Bannerfläche und die Beschreibung steht vollständig unterhalb der unteren Verzierung. Die Drachenposition beeinflusst die Mittelachse nicht.
 - „Deine Abenteuer“ als helle Pergament-Chronik mit Kapiteltextur, Kartenmarke, goldener Kante und burgunderroter Primäraktion gestaltet.
 - Kampagnenkarten verwenden ausschließlich die gelieferten API-Daten; Aktionen, Löschbestätigung, Rollenpfade und Tastaturöffnung bleiben erhalten.
 - Empty States für eigene und öffentliche Abenteuer mit vorhandenen Drachen-/Schriftrollen-Assets kompakt gestaltet.
@@ -53,8 +55,8 @@ Ergebnisse:
 
 - JavaScript: 18/18 Testdateien, 102/102 Tests bestanden.
 - Browser: 4/4 bestehende Redesign-E2E-Tests bestanden.
-- Dashboard-Visual-Lauf: 10/10 Zustände erzeugt, keine Pageerrors, kein horizontaler Überlauf.
-- Szenarien: leer, eigene lokale Testkampagne, öffentliche lokale Testkampagne, Desktop, Tablet, Smartphone, Primary-Button normal/hover und Schnellzugriff hover.
+- Dashboard-Visual-Lauf: 12/12 Zustände erzeugt, keine Pageerrors, kein horizontaler Überlauf.
+- Szenarien: leer, eigene lokale Testkampagne, öffentliche lokale Testkampagne, Desktop, Tablet, Smartphone, vergrößerte Navigation, vergrößertes Begrüßungsbanner, Primary-Button normal/hover und Schnellzugriff hover.
 - Die Testkampagnen wurden ausschließlich im isolierten Browser-Mock verwendet; keine Produktions- oder Backenddaten wurden verändert.
 
 ## Screenshots
@@ -62,6 +64,8 @@ Ergebnisse:
 Alle Nachweise liegen unter [`phase-7-2-dashboard-2026-12-17/screenshots`](screenshots/phase-7-2-dashboard-2026-12-17/):
 
 - `dashboard-full-desktop.png`
+- `dashboard-navigation-closeup.png`
+- `dashboard-welcome-banner-closeup.png`
 - `dashboard-upper-desktop.png`
 - `dashboard-empty-desktop.png`
 - `dashboard-with-campaign-desktop.png`
