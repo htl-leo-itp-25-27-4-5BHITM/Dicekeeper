@@ -20,7 +20,9 @@ export default async function CampaignsView() {
         <img class="campaigns-welcome-mascot" src="/assets/dicekeeper/mascot/dragon-default.webp" alt="" aria-hidden="true" width="132" height="132" decoding="async">
         <div class="campaigns-welcome-content">
           <p class="dk-eyebrow">Das Abenteuerbuch</p>
-          <h1 id="campaignsWelcomeTitle">Willkommen zurück,<br>Abenteurerin!</h1>
+          <div class="campaigns-welcome-title-safe">
+            <h1 id="campaignsWelcomeTitle">Willkommen zurück,<br>Abenteurerin!</h1>
+          </div>
           <div class="campaigns-welcome-divider" aria-hidden="true"></div>
           <p>Bereit für das nächste Kapitel deiner Geschichten?</p>
         </div>

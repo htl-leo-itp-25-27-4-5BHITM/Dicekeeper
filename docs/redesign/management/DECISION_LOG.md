@@ -382,3 +382,10 @@
 - Entscheidung: Das Begrüßungsbanner trennt freie Holzfläche, rote Titelbannerfläche und den Bereich unterhalb der unteren Verzierung. Die Hauptüberschrift wird unabhängig vom Drachen innerhalb der roten Fläche zentriert; die Beschreibung bleibt vollständig unterhalb der Goldverzierung.
 - Nachweis: Vergrößerte Browser-Screenshots für Navigation und Banner sowie Desktop-, Tablet- und Smartphone-Aufnahmen; 102/102 JavaScript- und 4/4 Redesign-E2E-Tests grün.
 - Status: Phase 7.2 bleibt `REVIEW`; persönliche visuelle Freigabe steht aus.
+
+## D-058 – Finale Safe Area für die Dashboard-Begrüßungsüberschrift
+
+- Datum: 2026-12-17
+- Entscheidung: Die Dashboard-Hauptüberschrift wird nicht mehr nur über den gesamten Bannercontainer positioniert, sondern in einer separaten Safe Area innerhalb der sichtbaren roten Bannerfläche gerendert. Almendra wird nochmals verkleinert und enger gesetzt; oberer Eyebrow, Beschreibung und Drache bleiben außerhalb dieser Text-Safe-Area.
+- Nachweis: Vergrößerter Browser-Screenshot des Begrüßungsbanners sowie Desktop-, Tablet- und Smartphone-Nachweise zeigen keinen Kontakt zwischen Buchstaben und Goldornamenten. 102/102 JavaScript- und 4/4 Redesign-E2E-Tests bleiben grün.
+- Status: Phase 7.2 bleibt `REVIEW`; persönliche visuelle Freigabe steht aus.
