@@ -347,3 +347,10 @@
 - Entscheidung: Login und Registrierung werden vor dem Dashboard weitergeführt, weil der Auth-Einstieg funktional und visuell blockiert war. Die persönliche Landing-Freigabe bleibt unberührt; Phase 7.2 bleibt bis zur persönlichen Dashboard-Sichtprüfung gesperrt.
 - Nachweis: `scripts/verify-local-login-registration.mjs` besteht lokal für interne Login-Route, Keycloak-Login, deutsche Registrierung, falsche Zugangsdaten, gültigen Login, `/api/auth/me`, Dashboard und Logout. Responsive Screenshots für Desktop, Tablet und Smartphone sowie der Registrierungszustand wurden erzeugt.
 - Grenze: Das lokale Realm wurde isoliert konfiguriert. Produktionsrealm, Produktions-Registrierungspolitik, Live-Keycloak und persönliche visuelle Login-/Registrierungsfreigabe sind nicht bestätigt; Agent 07/08 bleiben `REVIEW`.
+
+## D-053 – Lokale Keycloak-Schriftdateien und verbundener CSS-Rahmen
+
+- Datum: 2026-12-17
+- Entscheidung: Für die zweite visuelle Phase-7.8-Prüfung werden Cinzel Decorative, Almendra und Alegreya als lokale TTF-Dateien im Keycloak-Theme gebündelt. Externe Fontimports bleiben ausgeschlossen.
+- Entscheidung: Der bisher aus Einzelbildern zusammengesetzte Dialograhmen wird durch einen durchgehenden CSS-Doppelrahmen mit transparenten Eckornamenten ersetzt. Die bestehenden Ornament-Assets bleiben dekorativ nutzbar, ohne Inhalte zu überdecken.
+- Nachweis: Browser-`document.fonts`, Theme-Validator, 1920/1440/1366/Tablet/Smartphone-Screenshots und stabile Button-Geometrie bei Normal/Hover/Fokus sind grün. Interne Loginseite und Landing wurden nicht verändert.

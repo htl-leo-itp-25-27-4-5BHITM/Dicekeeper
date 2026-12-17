@@ -48,10 +48,12 @@ const result = {
   registrationForm: false,
   registrationCreated: false,
   invalidCredentialsState: false,
+  expiredSessionMessage: false,
   validLogin: false,
   logout: false,
   fontChecks: {},
   responsive: [],
+  buttonGeometry: [],
   screenshots: [],
   errors,
   httpFailures,
@@ -134,12 +136,52 @@ async function openKeycloakLogin(page) {
     heading: '.dk-auth-showcase-title',
     copy: '.dk-auth-showcase-body',
   });
+  await inspectButtonGeometry(page, '#kc-login', 'login');
   await screenshot(page, 'keycloak-login-desktop.png');
   result.screenshots.push('keycloak-login-desktop.png');
+  await page.locator('.dk-auth-card').screenshot({ path: `${screenshotDir}/keycloak-form-frame-closeup.png` });
+  result.screenshots.push('keycloak-form-frame-closeup.png');
+}
+
+async function inspectButtonGeometry(page, selector, name) {
+  const button = page.locator(selector).first();
+  if (!await button.count()) return;
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(resolve => setTimeout(resolve, 250));
+  });
+  const measure = () => page.evaluate((target) => {
+    const element = document.querySelector(target);
+    if (!element) return null;
+    const rect = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    return {
+      x: rect.x,
+      y: rect.y + window.scrollY,
+      width: rect.width,
+      height: rect.height,
+      transform: style.transform,
+      transitionDuration: style.transitionDuration,
+    };
+  }, selector);
+  const normal = await measure();
+  await button.hover();
+  const hover = await measure();
+  await button.focus();
+  const focus = await measure();
+  const stable = [hover, focus].every(state => state
+    && Math.abs(state.x - normal.x) < 0.5
+    && Math.abs(state.y - normal.y) < 0.5
+    && Math.abs(state.width - normal.width) < 0.5
+    && Math.abs(state.height - normal.height) < 0.5
+    && state.transform === 'none');
+  result.buttonGeometry.push({ name, stable, normal, hover, focus });
 }
 
 async function captureResponsiveShots() {
   for (const [name, viewport] of [
+    ['wide-desktop', { width: 1920, height: 1080 }],
+    ['laptop', { width: 1366, height: 768 }],
     ['tablet', { width: 834, height: 1112 }],
     ['smartphone', { width: 390, height: 844 }],
   ]) {
@@ -200,11 +242,18 @@ try {
   result.logout = new URL(page.url()).hostname === new URL(appUrl).hostname;
 
   await openInternalLogin(page);
+  await page.goto(`${appUrl}/#/login?kc_expired=1`, { waitUntil: 'domcontentloaded' });
+  await page.locator('#loginStatus').waitFor({ state: 'visible', timeout: 10000 });
+  result.expiredSessionMessage = /Anmeldung ist abgelaufen/i.test(await visibleText(page.locator('#loginStatus')));
+  await screenshot(page, 'internal-login-expired-session.png');
+  result.screenshots.push('internal-login-expired-session.png');
+  await openInternalLogin(page);
   await page.locator('#loginBtn').click();
   await page.locator('#kc-form-login').waitFor({ state: 'visible', timeout: 30000 });
   await page.locator('#dk-register-link').click();
   await page.locator('#kc-register-form').waitFor({ state: 'visible', timeout: 30000 });
   result.registrationForm = true;
+  await inspectButtonGeometry(page, '#kc-register-form button[type="submit"]', 'registration');
   await screenshot(page, 'keycloak-registration-desktop.png');
   result.screenshots.push('keycloak-registration-desktop.png');
 
@@ -229,8 +278,9 @@ try {
 
 console.log(JSON.stringify({ ...result, createdUsername }, null, 2));
 if (!result.internalLogin || !result.keycloakLogin || !result.registrationLink
-  || !result.invalidCredentialsState || !result.validLogin || !result.logout
+  || !result.invalidCredentialsState || !result.expiredSessionMessage || !result.validLogin || !result.logout
   || !result.registrationForm || !result.registrationCreated
-  || result.responsive.some(item => item.overflow) || errors.length || httpFailures.length) {
+  || result.responsive.some(item => item.overflow)
+  || result.buttonGeometry.some(item => !item.stable) || errors.length || httpFailures.length) {
   process.exitCode = 1;
 }

@@ -27,6 +27,8 @@ approved Dicekeeper landing page:
 - `login/error.ftl`
 - `login/delete-account-confirm.ftl`
 - `login/resources/css/dicekeeper-login.css`
+- `login/resources/fonts/` (bundled Cinzel Decorative, Almendra and Alegreya TTF files)
+- `login/resources/img/dark-wood.webp`
 - `login/messages/messages.properties`
 - `login/messages/messages_en.properties`
 - `login/messages/messages_de.properties`
@@ -41,9 +43,11 @@ approved Dicekeeper landing page:
 - `email/messages/messages_en.properties`
 - `email/messages/messages_de.properties`
 
-The login dialog uses the approved dialog-frame corner and edge pieces from the
-Dicekeeper asset manifest. This keeps the frame responsive without stretching the
-decorative full-frame source across arbitrary card sizes.
+The login dialog uses a connected CSS frame with approved transparent corner ornaments.
+The CSS border carries the frame continuously; the corner assets remain decorative and
+are never stretched across arbitrary card sizes. The fonts are bundled locally so the
+theme has no external font dependency. See `login/resources/fonts/README.md` for source
+and license information.
 
 ## Install
 

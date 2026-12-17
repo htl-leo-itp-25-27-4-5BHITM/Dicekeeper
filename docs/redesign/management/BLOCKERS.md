@@ -31,7 +31,7 @@
 |---|---|---|---|---|
 | B-14 | REVIEW | Login-/Registrierungsansichten technisch aktualisiert, persönliche visuelle Freigabe und autorisierte Live-Keycloak-Auslieferung fehlen | 07, 08 | Lokaler Browser-/Theme-Nachweis ist grün; persönliche Prüfung und Live-Deployment bleiben ausdrücklich offen |
 | B-15 | REVIEW | Öffentliche Registrierung im lokalen Realm ist aktiviert, die Produktionsrealm-Policy konnte nicht verifiziert werden | Master, 07 | Keine Produktionsänderung vorgenommen. Betreiber muss die gewünschte Produktionspolicy bestätigen und das geprüfte Theme autorisiert veröffentlichen |
-| B-16 | REVIEW | Keine lokalen Fontdateien für Cinzel Decorative, Almendra und Alegreya im Repository; Keycloak-Theme darf laut Validator keine externen Ressourcen laden | 07, 08 | Aktuell werden die freigegebenen Familien im Theme deklariert und lokal verfügbare Fallbacks verwendet. Für exakte Keycloak-Typografie müssen lizenzierte lokale Fontdateien als eigenes Asset-Gate bereitgestellt und erneut geprüft werden |
+| B-16 | APPROVED | Lokale Keycloak-Fontdateien für Cinzel Decorative, Almendra und Alegreya fehlten | 07, 08 | Sechs lokal gebündelte TTF-Dateien plus Quellen-/Lizenzhinweis ergänzt; Browser lädt und rendert alle drei Familien, Theme-Validator bleibt grün |
 
 Der bisherige B-11-Blocker wird durch den lokalen Nachweis teilweise reduziert: lokaler Quarkus-/Keycloak-Render, Registration-Flow, Login-/Logout-Flow und Dashboard-Weiterleitung sind grün. B-11 bleibt wegen Live-Keycloak, Screenreader/axe, vollständiger seitenübergreifender QA und echten produktionsnahen Datenzuständen aktiv.
 

@@ -1,3 +1,51 @@
+@font-face {
+  font-family: "Alegreya";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/alegreya-400.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Alegreya";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/alegreya-700.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Almendra";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/almendra-400.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Almendra";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/almendra-700.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Cinzel Decorative";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/cinzel-decorative-400.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Cinzel Decorative";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/cinzel-decorative-700.ttf") format("truetype");
+}
+
 :root {
   --dk-color-light-parchment: #fff3d9;
   --dk-color-royal-parchment: #f5e1b7;
@@ -871,6 +919,15 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dk-auth-button,
+  .dk-auth-button:hover,
+  .dk-auth-button:active {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
@@ -1050,4 +1107,209 @@ body.dk-auth-page {
   .dk-auth-mascot-slot { min-height: 92px; }
   .dk-auth-mascot { width: 104px; }
   .dk-auth-card { --dk-frame-corner: 58px; padding: 34px 22px; }
+}
+
+/* Phase 7.8 – second visual review: compact, connected and still responsive. */
+body.dk-auth-page {
+  background-image:
+    linear-gradient(90deg, rgba(38, 21, 12, 0.48), rgba(38, 21, 12, 0.08) 50%, rgba(38, 21, 12, 0.48)),
+    linear-gradient(180deg, rgba(38, 21, 12, 0.04), rgba(38, 21, 12, 0.48)),
+    url('../img/login-daylight.webp');
+}
+
+.dk-auth-nav {
+  border-bottom: 2px solid var(--dk-color-royal-gold);
+  background-image:
+    linear-gradient(rgba(38, 21, 12, 0.28), rgba(38, 21, 12, 0.42)),
+    url('../img/dark-wood.webp');
+  background-position: center;
+  background-size: cover;
+}
+
+.dk-auth-nav-brand,
+.dk-auth-brand-name {
+  font-family: var(--dk-font-display);
+}
+
+.dk-auth-showcase-inner {
+  min-height: 0;
+  padding: clamp(24px, 2.8vw, 34px);
+  background-image:
+    linear-gradient(145deg, rgba(66, 39, 25, 0.78), rgba(47, 24, 14, 0.88)),
+    url('../img/dark-wood.webp');
+  background-position: center;
+  background-size: cover;
+}
+
+.dk-auth-brand {
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+
+.dk-auth-showcase-title {
+  max-width: 21ch;
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  line-height: 1.08;
+}
+
+.dk-auth-showcase-body {
+  max-width: 46ch;
+  margin-top: 12px;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.dk-auth-feature-list {
+  gap: 8px;
+  padding-top: 18px;
+}
+
+.dk-auth-feature {
+  padding: 10px;
+}
+
+.dk-auth-feature h2 {
+  margin-bottom: 5px;
+  font-size: 0.92rem;
+}
+
+.dk-auth-feature p {
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.dk-auth-mascot-slot {
+  min-height: 94px;
+  margin-top: 4px;
+}
+
+.dk-auth-card {
+  --dk-frame-corner: 48px;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(26px, 3vw, 34px) clamp(28px, 3.2vw, 44px);
+  border: 2px solid var(--dk-color-antique-brass);
+  border-radius: 10px;
+  background-color: var(--dk-surface-page);
+  box-shadow: 0 18px 42px rgba(36, 20, 12, 0.36), inset 0 0 0 3px rgba(217, 170, 73, 0.32);
+}
+
+.dk-auth-card::before {
+  inset: 8px;
+  border: 1px solid rgba(166, 124, 56, 0.84);
+  border-radius: 6px;
+  background:
+    url('../img/dialog-frame-corner-top-left.webp') top left / var(--dk-frame-corner) var(--dk-frame-corner) no-repeat,
+    url('../img/dialog-frame-corner-top-right.webp') top right / var(--dk-frame-corner) var(--dk-frame-corner) no-repeat,
+    url('../img/dialog-frame-corner-bottom-left.webp') bottom left / var(--dk-frame-corner) var(--dk-frame-corner) no-repeat,
+    url('../img/dialog-frame-corner-bottom-right.webp') bottom right / var(--dk-frame-corner) var(--dk-frame-corner) no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(217, 170, 73, 0.28);
+}
+
+.dk-auth-card-header {
+  margin-bottom: 14px;
+}
+
+.dk-auth-crest {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 8px;
+}
+
+.dk-auth-page-title {
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  line-height: 1.1;
+}
+
+.dk-auth-page-copy {
+  max-width: 38ch;
+  margin-top: 8px;
+  line-height: 1.35;
+}
+
+.dk-auth-card-body,
+.dk-auth-info,
+.dk-auth-social-section,
+.dk-auth-form,
+.dk-auth-copy {
+  gap: 11px;
+}
+
+.dk-auth-field {
+  gap: 5px;
+}
+
+.dk-auth-input,
+.dk-auth-input-wrap input,
+.dk-auth-field select,
+.dk-auth-field textarea {
+  min-height: 42px;
+  padding: 8px 11px;
+}
+
+.dk-auth-button {
+  min-height: 42px;
+  padding: 8px 14px;
+  transition: background-color 170ms ease, border-color 170ms ease, color 170ms ease, box-shadow 170ms ease;
+  transform: none !important;
+}
+
+.dk-auth-button:hover,
+.dk-auth-button:active {
+  transform: none !important;
+}
+
+.dk-auth-button-primary:hover,
+.dk-auth-button-primary:focus-visible {
+  box-shadow: 0 0 0 1px rgba(217, 170, 73, 0.72), 0 5px 14px rgba(132, 31, 25, 0.24);
+}
+
+.dk-auth-button-secondary:hover,
+.dk-auth-button-secondary:focus-visible {
+  box-shadow: 0 0 0 1px rgba(217, 170, 73, 0.72);
+}
+
+.dk-auth-divider {
+  min-height: 18px;
+  margin: 8px auto;
+  background-size: min(100%, 220px) auto;
+}
+
+.dk-auth-register-link {
+  min-height: 40px;
+}
+
+@media (max-width: 980px) {
+  .dk-auth-showcase-title {
+    font-size: clamp(1.7rem, 5vw, 2.35rem);
+  }
+
+  .dk-auth-card {
+    --dk-frame-corner: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dk-auth-card {
+    --dk-frame-corner: 40px;
+    padding: 28px 24px;
+  }
+
+  .dk-auth-card::before {
+    inset: 7px;
+  }
+
+  .dk-auth-showcase-title {
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+  }
+
+  .dk-auth-feature-list {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .dk-auth-card {
+    --dk-frame-corner: 34px;
+    padding: 26px 20px;
+  }
 }

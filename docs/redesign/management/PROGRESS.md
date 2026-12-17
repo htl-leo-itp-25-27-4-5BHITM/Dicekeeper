@@ -60,7 +60,7 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 - Die interne Login-Route `/#/login` verwendet nun eine zweigeteilte Holz-/Pergament-Komposition mit offiziellem Drachenwappen, Cinzel Decorative, Almendra und Alegreya. Bestehende Login-ID, Keycloak-Weiterleitung und Auth-Services bleiben erhalten.
 - Das Keycloak-Theme verwendet im lokalen Container den aktualisierten CSS-/FTL-Stand, einen statischen Drachen in einem reservierten Slot, ein vollständiges Wappen und den exakten deutschen Link `Noch kein Konto? Jetzt registrieren`.
 - Tatsächlich ausgeführter Browsernachweis: Login-Seite, Keycloak-Login, absichtlich falsche Zugangsdaten, gültiger Login, `/api/auth/me`, Dashboard `/campaigns`, Logout, Registrierungsformular und Testregistrierung mit anschließender Bereinigung; 0 Pageerrors und 0 HTTP-Fehler ab Status 500.
-- `document.fonts` bestätigt nach dem Laden die drei tatsächlich verwendeten Familien `Cinzel Decorative`, `Almendra` und `Alegreya` auf der internen Login-Ansicht. Das Keycloak-Theme hält dieselben Familien im Tokenvertrag, lädt aber aus dem bestehenden Sicherheitsvertrag keine externen Ressourcen; dort wurde der lokale System-Fallback im Browser nachgewiesen.
+- `document.fonts` bestätigt nach dem Laden die drei tatsächlich verwendeten Familien `Cinzel Decorative`, `Almendra` und `Alegreya` auf interner Login- und lokaler Keycloak-Ansicht. Die sechs TTF-Dateien liegen im Theme; externe Schriftquellen sind nicht erforderlich. B-16 ist damit technisch gelöst.
 - Nachweise liegen unter `reports/phase-7-8-login-registration-2026-12-17.md` und `reports/screenshots/phase-7-8-login-2026-12-17/`.
 
 ## Aktueller Phase-7.8-Status

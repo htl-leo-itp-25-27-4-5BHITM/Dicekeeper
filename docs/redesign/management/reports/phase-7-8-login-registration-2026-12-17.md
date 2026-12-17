@@ -7,6 +7,8 @@ Status: `REVIEW`
 
 Die Authentifizierung wurde vorgezogen, damit die lokale Anmeldung und Registrierung vor der Dashboard-Überarbeitung belastbar funktionieren. Die Landing-Freigabe Phase 7.1, vorhandene Navigation, Auth-Architektur, API-Verträge und Spiellogik wurden nicht verändert.
 
+Die zweite persönliche Sichtprüfung gibt die interne Loginseite frei. Die Keycloak-Anmeldeseite bleibt auf `REVIEW`; ihre zweite Überarbeitung ist in diesem Nachtrag dokumentiert.
+
 ## Implementierte Korrekturen
 
 - Interne Route `/#/login`: Fantasy-Komposition aus Holz, Pergament, Wappen, Gold, Burgunder und freigegebenen Schriftfamilien.
@@ -14,6 +16,8 @@ Die Authentifizierung wurde vorgezogen, damit die lokale Anmeldung und Registrie
 - Keycloak-Theme: offizielles Drachenwappen statt D20-Platzhalter, statischer Drache mit reserviertem Layoutslot, hellere Tageshintergrundillustration und kompaktere responsive Auth-Karte.
 - Dialograhmen: Ecken und Kanten werden nicht mehr als wiederholte Kacheln gerendert; Text und Maskottchen bleiben innerhalb eigener Flächen.
 - Registrierungslink ist bei aktivierter Realm-Registrierung exakt `Noch kein Konto? Jetzt registrieren`.
+- Keycloak-Navigation nutzt nun die gleiche lokale Holztextur, die goldene Trennlinie, das Wappen und die lokale Typografie wie die interne Auth-Fläche.
+- Button-Animationen sind auf 170-ms-Farb-/Schattenübergänge begrenzt; Transform, Skalierung, Springen, Rotation und Pulsieren sind deaktiviert. Reduced Motion setzt Übergänge vollständig aus.
 - Keine Produktionsrealm- oder Backendänderung.
 
 ## Direkter Mockup-Abgleich
@@ -23,7 +27,7 @@ Verbindliche Referenz: [Mockup 07 – Login](../../mockup/07-login.png).
 | Kriterium | Mockup | Lokaler Nachweis | Ergebnis |
 |---|---|---|---|
 | Fantasy-Atmosphäre | Tor-/Burgszene, warme Gold-/Pergamentflächen | lokale Login- und Keycloak-Screenshots | PASS, Komposition als responsive Split-Ansicht umgesetzt |
-| Typografie | dekorative Titel, gut lesbarer Fließtext | Interne Login-Ansicht: `document.fonts` nach Laden bestätigt Cinzel Decorative, Almendra, Alegreya. Keycloak: dieselben Familien im CSS-Vertrag, lokale Fallbacks wegen des verbindlichen No-External-Resources-Validators | REVIEW |
+| Typografie | dekorative Titel, gut lesbarer Fließtext | Interne Login- und lokale Keycloak-Ansicht: `document.fonts` nach Laden bestätigt Cinzel Decorative, Almendra, Alegreya aus sechs gebündelten TTF-Dateien | PASS |
 | Wappen/Maskottchen | Drachenmotiv | offizielles Wappen und statischer Drache | PASS |
 | Auth-Funktion | Login, Fehler, Registrierung | lokaler Playwright-Lauf | PASS |
 | Ornamentrahmen | goldener, nicht überlappender Rahmen | Keycloak Desktop/Tablet/Smartphone | PASS, verbleibende Asset-Transparenzen sind dekorativ |
@@ -48,8 +52,11 @@ Ergebnis des Browserlaufs:
 - absichtlich falsches Passwort mit sichtbarer Fehlermeldung: PASS
 - gültiger Login, `/api/auth/me` und Dashboard `/campaigns`: PASS
 - Logout: PASS
-- interne Schriftprüfung nach `document.fonts.ready`: PASS; Keycloak-Schriftfamilien und Fallback-Verhalten: PASS, exakte lokale Fontdateien fehlen noch
+- interne und Keycloak-Schriftprüfung nach `document.fonts.ready`: PASS; alle drei freigegebenen Familien werden lokal geladen
 - Tablet- und Smartphone-Ansichten ohne horizontalen Überlauf: 4/4 PASS
+- Zielbreiten 1920, 1440, 1366, Tablet und Smartphone: PASS
+- Login- und Registrierungsbutton Normal/Hover/Fokus: 2/2 geometrisch stabil, `transform: none`, 170-ms-Transition
+- Interne abgelaufene Anmeldung (`kc_expired=1`) zeigt weiterhin die sichtbare Fehlermeldung: PASS
 - Pageerrors: 0
 - HTTP-Fehler ab Status 500: 0
 
@@ -59,9 +66,9 @@ Produktions-Keycloak und Produktionsregistrierung wurden nicht angerührt.
 
 Alle Nachweise liegen unter [`reports/screenshots/phase-7-8-login-2026-12-17/`](screenshots/phase-7-8-login-2026-12-17/):
 
-- `internal-login-desktop.png`, `internal-login-tablet.png`, `internal-login-smartphone.png`
-- `keycloak-login-desktop.png`, `keycloak-login-tablet.png`, `keycloak-login-smartphone.png`
-- `keycloak-login-invalid-credentials.png`
+- `internal-login-wide-desktop.png`, `internal-login-desktop.png`, `internal-login-laptop.png`, `internal-login-tablet.png`, `internal-login-smartphone.png`
+- `keycloak-login-wide-desktop.png`, `keycloak-login-desktop.png`, `keycloak-login-laptop.png`, `keycloak-login-tablet.png`, `keycloak-login-smartphone.png`
+- `keycloak-form-frame-closeup.png`, `keycloak-login-invalid-credentials.png`, `internal-login-expired-session.png`
 - `keycloak-registration-desktop.png`
 - `dashboard-after-login-desktop.png`
 
@@ -70,5 +77,5 @@ Alle Nachweise liegen unter [`reports/screenshots/phase-7-8-login-2026-12-17/`](
 - Persönliche visuelle Freigabe für Login/Registrierung: `REVIEW`.
 - Agent 07 und Agent 08: `REVIEW`; kein voreiliges `APPROVED`.
 - Produktionsrealm-Registrierungspolitik und autorisierte Live-Theme-Veröffentlichung: offen.
-- Exakte lokale Fontdateien für den Keycloak-Theme-Render: offen (`B-16`).
+- Exakte lokale Fontdateien für den Keycloak-Theme-Render: umgesetzt; sechs gebündelte TTF-Dateien werden im Browser geladen und geprüft (`B-16 APPROVED`).
 - Phase 7.2 Dashboard: weiterhin gesperrt, bis die persönliche visuelle Prüfung beauftragt und durchgeführt wurde.
