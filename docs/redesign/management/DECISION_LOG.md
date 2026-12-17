@@ -403,3 +403,10 @@
 - Entscheidung: Die Auftraggeberin gibt die zuletzt überarbeitete Dashboard-Gestaltung persönlich frei. Die Freigabe umfasst Navigation, Icons, Begrüßungsbanner, Safe-Area-Typografie, Holz-/Pergamentflächen, Farbpalette, Ornamente, statisches Drachenmaskottchen, Chronik, Schnellzugriff, Neuigkeiten und die geprüfte responsive Darstellung.
 - Nachweis: 102/102 JavaScript-Tests, 4/4 Redesign-E2E-Tests, 12/12 isolierte Visualzustände und vergrößerte Browsernachweise für Navigation und Begrüßungsbanner sind grün; die persönliche visuelle Prüfung wurde am 2026-12-17 erteilt.
 - Status: Phase 7.2 und B-17 `APPROVED`. Agent 03 bleibt insgesamt `REVIEW`, da die Profilabnahme offen ist. Phase 7.3 Abenteuerverwaltung wird vorgemerkt; grundlegende Designänderungen starten erst nach der persönlichen visuellen Prüfung.
+
+## D-061 – Phase 7.3 Kampagnenerstellung bleibt bis zur Sichtprüfung auf `REVIEW`
+
+- Datum: 2026-12-17
+- Entscheidung: Die Kampagnenerstellung wird innerhalb des bestehenden Create/Edit-, API- und Upload-Scope visuell an Mockup 03 angenähert. Die persönlich freigegebenen Landing-, Dashboard- und Login-Flächen bleiben unverändert. Weitere grundlegende Abenteuerverwaltungsänderungen starten erst nach persönlicher visueller Prüfung.
+- Nachweis: Bibliotheks-/Pergament-/Rahmen-/Icon-Assets, 102/102 JavaScript-Tests, 2/2 gezielte Browser-Tests, 14/14 bestehende Redesign-Routen und 9 isolierte Visualzustände über sechs Responsive-Breiten sind grün.
+- Status: Phase 7.3 und Agent 04 bleiben `REVIEW`; persönliche visuelle Freigabe sowie vollständige Journey-/Visual-QA stehen aus.

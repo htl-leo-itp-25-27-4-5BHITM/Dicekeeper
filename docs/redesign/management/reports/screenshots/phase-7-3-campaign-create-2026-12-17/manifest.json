@@ -1,0 +1,25 @@
+{
+  "route": "/campaign/new",
+  "baseURL": "http://127.0.0.1:4173",
+  "generatedAt": "2026-12-17T14:15:57.718Z",
+  "screenshots": [
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-17/campaign-create-desktop.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-17/campaign-create-upper.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-17/campaign-create-map-upload-empty.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-17/campaign-create-visibility-public.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-17/campaign-create-visibility-private.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-17/campaign-create-validation-error.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-17/campaign-create-filled-map.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-17/campaign-create-tablet.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-17/campaign-create-smartphone.png"
+  ],
+  "states": [
+    "empty",
+    "public",
+    "private",
+    "validation-error",
+    "filled-map",
+    "tablet",
+    "smartphone"
+  ]
+}

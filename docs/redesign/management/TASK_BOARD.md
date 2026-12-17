@@ -35,7 +35,7 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | ID | Aufgabe | Owner | Status | Abhängigkeit |
 |---|---|---|---|---|
 | PG-01 | Landing, Campaign-Dashboard, Profil | Agent 03 | REVIEW | Landing-Teilabnahme und Phase-7.2-Dashboard persönlich freigegeben; Dashboard-Nachweise 102/102 JS, 4/4 E2E und 12/12 Visualzustände grün; Profilabnahme bleibt offen |
-| PG-02 | Guide, Abenteuerverwaltung, Charakter/Review | Agent 04 | REVIEW | Phase 7.3 als nächster Abschnitt vorgemerkt; Implementierung und Unit-Nachweis vorhanden, persönliche Visual-Prüfung sowie Journey-/Visual-QA offen; keine grundlegenden Designänderungen vor Auftraggeberprüfung |
+| PG-02 | Guide, Abenteuerverwaltung, Charakter/Review | Agent 04 | REVIEW | Phase 7.3 Kampagnenerstellung technisch überarbeitet; 102/102 JS, gezielter Browserlauf 2/2, bestehende Redesign-Routen 14/14 und sechs Responsive-Breiten grün; persönliche Visual-Prüfung sowie Journey-/Visual-QA offen; keine grundlegenden Designänderungen an weiteren Ansichten vor Auftraggeberprüfung |
 | PG-03 | DM-Cockpit, GM und Docking | Agent 05 | REVIEW | Implementierung und DM-Regression vorhanden; Visual-/Live-QA offen |
 | PG-04 | Player und Table | Agent 06 | REVIEW | Implementierung, Contract-Nachweis und echte lokale Zwei-Benutzer-/SSE-Reise grün; Mockup-/Produktionsdaten-QA offen |
 | PG-05 | Keycloak Login-/Email-Theme | Agent 07 | REVIEW | Lokaler Validator grün; Live-Login HTTP 200/Formular vorhanden, aber ausgeliefertes CSS ohne `login-daylight.webp`; autorisierte Veröffentlichung und vollständiger Renderlauf offen |

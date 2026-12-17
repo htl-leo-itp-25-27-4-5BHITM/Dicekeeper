@@ -76,6 +76,15 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 - Nachweis: `reports/phase-7-2-dashboard-visual-review-2026-12-17.md` und `reports/screenshots/phase-7-2-dashboard-2026-12-17/`.
 - Persönliche visuelle Freigabe Phase 7.2 bleibt `REVIEW`; grundlegende weitere Dashboard-Änderungen werden erst nach der persönlichen Prüfung vorgenommen.
 
+## Nachtrag 2026-12-17 – Phase 7.3 Kampagnenerstellung
+
+- Die Kampagnenerstellung `/#/campaign/new` wurde innerhalb des Agent-04-Scope visuell an Mockup 03 und die persönlich freigegebenen Fantasy-Flächen angenähert; Landing, Dashboard, Login, APIs und Spiellogik blieben unverändert.
+- Die vorhandene Bibliotheksillustration `library-cozy.webp`, Pergament, goldene Nine-Slice-Rahmen, Buch-/Karten-/Schildassets, Divider und freigegebene Button-/Feldtokens werden verwendet.
+- Validierungen, Pflichtfeldfokus, maximale Spieleranzahl, private Story, Draft-Speicherung, Karten-Crop/Upload bis fünf Karten, Preview und Public-/Private-Schalter wurden funktional beibehalten.
+- `npm run test:js`: 102/102 bestanden; gezielter Phase-7.3-Browserlauf: 2/2; bestehende Redesign-Routen einschließlich Create/Edit: 14/14; sechs Zielbreiten ohne Überlauf.
+- Nachweis: `reports/phase-7-3-campaign-create-visual-review-2026-12-17.md` und `reports/screenshots/phase-7-3-campaign-create-2026-12-17/`.
+- Phase 7.3 und Agent 04 bleiben `REVIEW`, bis die Auftraggeberin die persönliche visuelle Prüfung erteilt. Keine grundlegenden Änderungen an weiteren Abenteuerverwaltungsansichten werden automatisch begonnen.
+
 ### Finaler Registrierungsbutton-Nachtrag
 
 - Nur `.dk-auth-register-link` im Keycloak-Theme wurde nachgeschärft; interne Loginseite, Landing, Formularrahmen und übrige Auth-Flächen blieben unverändert.
