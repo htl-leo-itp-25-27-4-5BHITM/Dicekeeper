@@ -367,3 +367,10 @@
 - Entscheidung: Die Auftraggeberin gibt die interne Loginseite und die lokal geprüfte Keycloak-Anmeldeseite gestalterisch frei. Dies umfasst Rahmen, Ornamente, Typografie, Farbgebung, Drachenwappen, Maskottchen, Anmeldebutton, Registrierungsbutton sowie die geprüften Button-Zustände und Hover-Effekte.
 - Status: AUTH-01 `APPROVED`. Agent 07, AUTH-02, AUTH-03 und Agent 08 bleiben `REVIEW`, weil Live-Keycloak-Auslieferung, nicht persönlich geprüfte Registrierungs-/Recovery-/Verify-/Email-Ansichten sowie Screenreader-/axe-Gates offen sind.
 - Konsequenz: Die anmeldungsbedingte Sperre für Phase 7.2 ist aufgehoben. Das Dashboard bleibt bis zur persönlichen visuellen Prüfung auf `READY`; grundlegende Dashboard-Designänderungen beginnen nicht automatisch.
+
+## D-056 – Dashboard als kompakte Chronik auf `REVIEW`
+
+- Datum: 2026-12-17
+- Entscheidung: Phase 7.2 wird innerhalb des bestehenden Kampagnen-/Router-/API-Scopes visuell an Mockup 02 angenähert. Navigation, Begrüßungsbereich, Chronik, Kampagnenkarten, Empty States, Schnellzugriff und Neuigkeiten nutzen vorhandene Design-System-Tokens und Assets; Landing und Login bleiben unverändert.
+- Nachweis: 102/102 JavaScript-Tests, 4/4 Redesign-E2E-Tests und 10/10 isolierte Dashboard-Visualzustände ohne Pageerrors oder horizontalen Überlauf.
+- Status: Phase 7.2 und Agent 03 bleiben `REVIEW`, bis die Auftraggeberin die persönliche Dashboard-Sichtprüfung erteilt. Es wird keine `APPROVED`- oder `INTEGRATED`-Setzung vorweggenommen.

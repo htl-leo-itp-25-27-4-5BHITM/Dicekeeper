@@ -16,36 +16,41 @@ export default async function CampaignsView() {
   app.innerHTML = renderHeader() + `
     <main class="campaigns-page" aria-labelledby="campaignsHeading">
       <section class="campaigns-welcome dk-panel dk-panel--wood" aria-labelledby="campaignsWelcomeTitle">
-        <p class="dk-eyebrow">Das Abenteuerbuch</p>
-        <h1 id="campaignsWelcomeTitle">Willkommen zurück,<br>Abenteurerin!</h1>
-        <p>Bereit für das nächste Kapitel deiner Geschichten?</p>
+        <img class="campaigns-welcome-banner" src="/assets/dicekeeper/frames/title-frame-red.webp" alt="" aria-hidden="true" decoding="async">
+        <img class="campaigns-welcome-mascot" src="/assets/dicekeeper/mascot/dragon-default.webp" alt="" aria-hidden="true" width="132" height="132" decoding="async">
+        <div class="campaigns-welcome-content">
+          <p class="dk-eyebrow">Das Abenteuerbuch</p>
+          <h1 id="campaignsWelcomeTitle">Willkommen zurück,<br>Abenteurerin!</h1>
+          <div class="campaigns-welcome-divider" aria-hidden="true"></div>
+          <p>Bereit für das nächste Kapitel deiner Geschichten?</p>
+        </div>
       </section>
       <div class="campaigns-dashboard-grid">
         <div class="container dk-panel dk-panel--parchment">
           <div class="campaigns-heading-row">
             <div>
-              <p class="dk-eyebrow">Deine Chronik</p>
-              <h2 class="dk-panel__title" id="campaignsHeading">Deine Abenteuer</h2>
+              <p class="dk-eyebrow"><span class="campaigns-heading-mark" aria-hidden="true">✦</span> Deine Chronik</p>
+              <h2 class="dk-panel__title" id="campaignsHeading"><span class="campaigns-heading-icon" aria-hidden="true">▤</span>Deine Abenteuer</h2>
             </div>
             <div class="top-bar dk-panel__actions">
-              <button type="button" id="newBtn" class="add-btn dk-button dk-button--primary" title="Neue Kampagne erstellen" aria-label="Neue Kampagne erstellen">+ Neues Abenteuer</button>
-              <button type="button" id="backLogin" class="logout-btn dk-button dk-button--ghost">Abmelden</button>
+              <button type="button" id="newBtn" class="add-btn dk-button dk-button--primary" title="Neue Kampagne erstellen" aria-label="Neue Kampagne erstellen"><span aria-hidden="true">✦</span> Neues Abenteuer</button>
+              <button type="button" id="backLogin" class="logout-btn dk-button dk-button--ghost"><span aria-hidden="true">↪</span> Abmelden</button>
             </div>
           </div>
           <div id="status" class="campaigns-status" role="status" aria-live="polite"></div>
           <div id="myCampaignsList"></div>
-          <div class="divider"><span>Öffentliche Abenteuer</span></div>
+          <div class="divider campaigns-section-divider"><span>Öffentliche Abenteuer</span></div>
           <div id="publicGamesList"></div>
         </div>
         <aside class="campaigns-quick dk-panel dk-panel--parchment" aria-labelledby="campaignsQuickTitle">
           <h2 class="dk-panel__title" id="campaignsQuickTitle">Schnellzugriff</h2>
           <nav class="campaigns-quick-links" aria-label="Schnellzugriff">
-            <a class="dk-button dk-button--tertiary" href="#/guide">Abenteuerbuch öffnen</a>
-            <a class="dk-button dk-button--tertiary" href="#/profile">Profil verwalten</a>
-            <a class="dk-button dk-button--tertiary" href="#/">Zur Startseite</a>
+            <a class="dk-button dk-button--tertiary" href="#/guide"><img src="/assets/dicekeeper/icons/book.webp" alt="" aria-hidden="true">Abenteuerbuch öffnen</a>
+            <a class="dk-button dk-button--tertiary" href="#/profile"><img src="/assets/dicekeeper/icons/user.webp" alt="" aria-hidden="true">Profil verwalten</a>
+            <a class="dk-button dk-button--tertiary" href="#/"><img src="/assets/dicekeeper/icons/home.webp" alt="" aria-hidden="true">Zur Startseite</a>
           </nav>
           <div class="campaigns-news dk-panel dk-panel--chapter">
-            <h3>Neuigkeiten aus Dicekeeper</h3>
+            <h3><span class="campaigns-news-icon" aria-hidden="true">✒</span>Neuigkeiten aus Dicekeeper</h3>
             <ul>
               <li>Neue Kapitel deiner Chronik warten auf dich.</li>
               <li>Gemeinsam planen, würfeln und Geschichten teilen.</li>
@@ -76,6 +81,13 @@ export default async function CampaignsView() {
 
     const infoDiv = document.createElement('div');
     infoDiv.className = 'campaign-info';
+    const cardIcon = document.createElement('span');
+    cardIcon.className = 'campaign-card-icon';
+    cardIcon.setAttribute('aria-hidden', 'true');
+    cardIcon.innerHTML = '<img src="/assets/dicekeeper/icons/book.webp" alt="" width="36" height="36" decoding="async">';
+    infoDiv.appendChild(cardIcon);
+    const copyDiv = document.createElement('div');
+    copyDiv.className = 'campaign-copy';
     const titleDiv = document.createElement('div');
     titleDiv.className = 'campaign-title';
     titleDiv.textContent = campaign.name || 'Unnamed Campaign';
@@ -85,8 +97,9 @@ export default async function CampaignsView() {
       ? `Max: ${campaign.maxPlayerCount} Spieler`
       : 'Unbegrenzt';
     metaDiv.textContent = campaign.description ? `${campaign.description.substring(0, 50)}${campaign.description.length > 50 ? '...' : ''} • ${maxPlayers}` : maxPlayers;
-    infoDiv.appendChild(titleDiv);
-    infoDiv.appendChild(metaDiv);
+    copyDiv.appendChild(titleDiv);
+    copyDiv.appendChild(metaDiv);
+    infoDiv.appendChild(copyDiv);
     card.appendChild(infoDiv);
 
     const actionsDiv = document.createElement('div');
@@ -105,7 +118,7 @@ export default async function CampaignsView() {
       deleteBtn.type = 'button';
       deleteBtn.title = 'Kampagne löschen';
       deleteBtn.setAttribute('aria-label', `Kampagne ${campaign.name || campaign.id} löschen`);
-      deleteBtn.textContent = 'Löschen';
+      deleteBtn.innerHTML = '<span aria-hidden="true">×</span> Löschen';
       deleteBtn.addEventListener('click', async (event) => {
         event.stopPropagation();
         if (!confirm(`Kampagne "${campaign.name || 'Unbenannt'}" wirklich löschen?`)) return;
@@ -192,7 +205,7 @@ export default async function CampaignsView() {
 
       myCampaignsListEl.innerHTML = '';
       if (allMyCampaigns.length === 0) {
-        myCampaignsListEl.innerHTML = '<div class="empty dk-empty-state"><div class="dk-empty-state__copy"><h2>Noch keine Kampagnen</h2><p>Beginne eine neue Chronik oder tritt einer öffentlichen Kampagne bei.</p></div></div>';
+        myCampaignsListEl.innerHTML = '<div class="empty dk-empty-state campaigns-empty-state"><img class="campaigns-empty-art" src="/assets/dicekeeper/mascot/dragon-reading.webp" alt="" aria-hidden="true" width="112" height="112" decoding="async"><div class="dk-empty-state__copy"><h2>Noch keine Kampagnen</h2><p>Beginne eine neue Chronik oder tritt einer öffentlichen Kampagne bei.</p></div></div>';
       } else {
         for (const c of allMyCampaigns) {
           const cpd = joinedCampaignMap.get(c.id) || null;
@@ -203,7 +216,7 @@ export default async function CampaignsView() {
       const filteredPublic = publicCampaigns.filter(c => !myCampaignIds.has(c.id));
       publicGamesListEl.innerHTML = '';
       if (filteredPublic.length === 0) {
-        publicGamesListEl.innerHTML = '<div class="empty dk-empty-state"><div class="dk-empty-state__copy"><h2>Keine öffentlichen Kampagnen</h2><p>Öffentliche Abenteuer erscheinen hier, sobald sie verfügbar sind.</p></div></div>';
+        publicGamesListEl.innerHTML = '<div class="empty dk-empty-state campaigns-empty-state campaigns-empty-state--public"><img class="campaigns-empty-art" src="/assets/dicekeeper/decorations/sealed-scroll.webp" alt="" aria-hidden="true" width="96" height="96" decoding="async"><div class="dk-empty-state__copy"><h2>Keine öffentlichen Kampagnen</h2><p>Öffentliche Abenteuer erscheinen hier, sobald sie verfügbar sind.</p></div></div>';
       } else {
         for (const c of filteredPublic) {
           publicGamesListEl.appendChild(createCampaignCard(c));

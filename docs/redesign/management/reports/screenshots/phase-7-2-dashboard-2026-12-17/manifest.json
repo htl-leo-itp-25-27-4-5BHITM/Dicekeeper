@@ -1,0 +1,161 @@
+{
+  "baseURL": "http://127.0.0.1:4173",
+  "shell": "/src/main/resources/META-INF/resources/index.html",
+  "scenarios": [
+    "empty",
+    "mine",
+    "public"
+  ],
+  "screenshots": [
+    {
+      "name": "dashboard-full-desktop",
+      "scenario": "mine",
+      "width": 1440,
+      "height": 900,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-full-desktop.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowFree": true,
+        "welcomeHeight": 329.203125,
+        "gridTop": 451.203125
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "dashboard-upper-desktop",
+      "scenario": "mine",
+      "width": 1440,
+      "height": 900,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-upper-desktop.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowFree": true,
+        "welcomeHeight": 329.203125,
+        "gridTop": 451.203125
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "dashboard-empty-desktop",
+      "scenario": "empty",
+      "width": 1440,
+      "height": 900,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-empty-desktop.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowFree": true,
+        "welcomeHeight": 329.203125,
+        "gridTop": 451.203125
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "dashboard-with-campaign-desktop",
+      "scenario": "mine",
+      "width": 1440,
+      "height": 900,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-with-campaign-desktop.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowFree": true,
+        "welcomeHeight": 329.203125,
+        "gridTop": 451.203125
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "dashboard-public-desktop",
+      "scenario": "public",
+      "width": 1440,
+      "height": 900,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-public-desktop.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowFree": true,
+        "welcomeHeight": 329.203125,
+        "gridTop": 451.203125
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "dashboard-tablet",
+      "scenario": "mine",
+      "width": 768,
+      "height": 1024,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-tablet.png",
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowFree": true,
+        "welcomeHeight": 260,
+        "gridTop": 379.03125
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "dashboard-smartphone",
+      "scenario": "mine",
+      "width": 390,
+      "height": 844,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-smartphone.png",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowFree": true,
+        "welcomeHeight": 227.375,
+        "gridTop": 339.375
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "dashboard-primary-button-normal",
+      "scenario": "mine",
+      "width": 1440,
+      "height": 900,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-primary-button-normal.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowFree": true,
+        "welcomeHeight": 329.203125,
+        "gridTop": 451.203125
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "dashboard-primary-button-hover",
+      "scenario": "mine",
+      "width": 1440,
+      "height": 900,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-primary-button-hover.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowFree": true,
+        "welcomeHeight": 329.203125,
+        "gridTop": 451.203125
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "dashboard-quick-button-hover",
+      "scenario": "mine",
+      "width": 1440,
+      "height": 900,
+      "path": "docs/redesign/management/reports/screenshots/phase-7-2-dashboard-2026-12-17/dashboard-quick-button-hover.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowFree": true,
+        "welcomeHeight": 329.203125,
+        "gridTop": 451.203125
+      },
+      "pageErrors": []
+    }
+  ]
+}

@@ -10,7 +10,7 @@ Koordinationsaudit 2026-12-16: Die Asset-Runtime ist technisch geprüft (154 gü
 |---|---|---|---|---|
 | 01 | Design System und gemeinsame Komponenten | **APPROVED** | Shared-UI-Review und responsive Contract-Prüfung abgeschlossen; A-Archiv nur eingeschränkt nachvollziehbar | Tokens, gemeinsame UI-Muster, visuelle Shared Components, Contract-Tests |
 | 02 | App Shell, Navigation und Layout | **APPROVED** | Implementierung, Fokus-Rückgabe, Shell-Matrix und Regression geprüft | Header, Router-/Shell-Lifecycle, responsive Grundlayout |
-| 03 | Startseite und Dashboard | **REVIEW** | Phase-7.1-Landing-Hero persönlich freigegeben; anmeldungsbedingte Sperre für Phase 7.2 aufgehoben, persönliche Dashboard-/Profilabnahme bleibt offen | Landing, Kampagnenübersicht, Profil, Agent-Skills-Anbindung |
+| 03 | Startseite und Dashboard | **REVIEW** | Landing-Teilabnahme persönlich freigegeben; Dashboard-Visual-Review technisch geprüft, persönliche Dashboard-/Profilabnahme bleibt offen | Landing, Kampagnenübersicht, Profil, Agent-Skills-Anbindung |
 | 04 | Abenteuerverwaltung, Bücher und Charaktere | **REVIEW** | Implementierung vorhanden; Journey-/Visual-QA offen | Guide, Campaign Create/Detail, Character-Flows und Review |
 | 05 | DM-Cockpit, GM-Ansicht und Docking | **REVIEW** | Implementierung vorhanden; Visual-/Live-QA offen | Cockpit, GM, Docking-/Panel-UI ohne Lifecycle-Verlust |
 | 06 | Player-Ansicht und gemeinsame Spielansicht | **REVIEW** | Implementierung und echte lokale Zwei-Benutzer-/SSE-Reise geprüft; Mockup-/Produktionsdaten-QA offen | Player und Table, konsistente Live-/read-only Projektionen |

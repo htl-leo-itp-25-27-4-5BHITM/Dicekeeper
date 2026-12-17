@@ -1,6 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import LandingView from '../../src/main/resources/META-INF/resources/app/views/LandingView.js';
+import CampaignsView from '../../src/main/resources/META-INF/resources/app/views/CampaignsView.js';
 
 describe('landing and dashboard presentation contracts', () => {
   beforeEach(() => {
@@ -26,5 +27,22 @@ describe('landing and dashboard presentation contracts', () => {
     expect(document.querySelector('#lpAgentPrompt').hasAttribute('readonly')).toBe(true);
 
     cleanup?.();
+  });
+
+  it('renders the dashboard chronicle composition with accessible empty-state assets', async () => {
+    sessionStorage.setItem('player', JSON.stringify({ id: 1, username: 'DM', name: 'Dungeon Master' }));
+    window.location.hash = '#/campaigns';
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => [] })));
+
+    const cleanup = await CampaignsView();
+    expect(document.querySelector('.campaigns-welcome-banner').getAttribute('src')).toContain('title-frame-red.webp');
+    expect(document.querySelector('.campaigns-welcome-mascot').getAttribute('src')).toContain('dragon-default.webp');
+    expect(document.querySelectorAll('.campaigns-quick-links img')).toHaveLength(3);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(document.querySelector('.campaigns-empty-art').getAttribute('src')).toContain('dragon-reading.webp');
+    expect(document.querySelector('.campaigns-section-divider span').textContent).toBe('Öffentliche Abenteuer');
+
+    cleanup?.();
+    vi.unstubAllGlobals();
   });
 });

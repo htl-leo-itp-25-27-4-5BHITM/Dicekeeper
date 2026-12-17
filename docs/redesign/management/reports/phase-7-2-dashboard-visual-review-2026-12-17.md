@@ -1,0 +1,82 @@
+# Dicekeeper – Phase 7.2 Dashboard Visual Review
+
+Stand: 2026-12-17
+Status: `REVIEW`
+
+## Umfang
+
+Das Dashboard unter `/#/campaigns` wurde gegen Mockup 02, die freigegebene Landing-Seite, die freigegebene interne Loginseite und die verbindlichen Design-Tokens überarbeitet. Die vorhandene Navigation, Kampagnen-API, Rollen-/Berechtigungslogik, Kampagnenaktionen und Routerpfade blieben erhalten.
+
+Die persönliche visuelle Endfreigabe bleibt offen. Es wurde keine `APPROVED`-Setzung für Phase 7.2 oder Agent 03 vorgenommen.
+
+## Umgesetzte Korrekturen
+
+- Application-Navigation auf dunkle Holztextur, Drachenwappen, Cinzel-/Almendra-/Alegreya-Typografie, Goldrahmen und burgunderroten aktiven Tab vereinheitlicht.
+- Alte mintgrüne Avatar-, Header- und Notification-Flächen im normalen Fantasy-Theme durch gold-/lederfarbene Zustände ersetzt; barrierefreier Farbmodus bleibt über die vorhandenen Theme-Tokens erhalten.
+- Überflüssige dekorative Logo-Raute ausgeblendet, ohne den Logo-Link oder seine Navigation zu entfernen.
+- Begrüßungsbereich um etwa 35–45 % gegenüber dem vorherigen großzügigen Layout verdichtet und mit vorhandenem Titelrahmen, Goldornament, statischem Drachen und Divider ergänzt.
+- „Deine Abenteuer“ als helle Pergament-Chronik mit Kapiteltextur, Kartenmarke, goldener Kante und burgunderroter Primäraktion gestaltet.
+- Kampagnenkarten verwenden ausschließlich die gelieferten API-Daten; Aktionen, Löschbestätigung, Rollenpfade und Tastaturöffnung bleiben erhalten.
+- Empty States für eigene und öffentliche Abenteuer mit vorhandenen Drachen-/Schriftrollen-Assets kompakt gestaltet.
+- Schnellzugriff als Pergament-Seitenpanel mit vorhandenen Paket-G-Icons, konsistenten Buttons und sichtbaren Fokuszuständen gestaltet.
+- Neuigkeiten als ruhiges Pergament-/Schwarzes-Brett-Panel mit lesbarem Fließtext umgesetzt.
+- Hover-Effekte auf ruhige Farb-/Schattenänderungen begrenzt; keine Layoutverschiebung. Reduced Motion bleibt aktiv.
+
+## Mockup-Abgleich
+
+Referenz: [Mockup 02 – Dashboard](../../mockup/02-dashboard.png).
+
+| Bereich | Ergebnis |
+|---|---|
+| Holz-/Tavernenatmosphäre | Navigation und Begrüßungsbereich verwenden vorhandene Holztexturen; Hintergrundillustration bleibt erhalten. |
+| Logo und Navigation | Wappen, einheitliche Typografie, Goldrahmen, aktive burgunderrote Kampagnen-Navigation und passende Icons umgesetzt. Vorhandene Produktnavigation bleibt maßgeblich; keine neuen Funktionen aus dem Mockup erfunden. |
+| Begrüßungsbanner | Vorhandener Titelrahmen, kompaktere Höhe, goldener Divider und statischer Drache umgesetzt. |
+| Abenteuerchronik | Pergamentfläche, Ornamentkanten, Karten-Icon, lesbare Metadaten und burgunderrote Primäraktion umgesetzt. |
+| Schnellzugriff | Pergament-Seitenpanel, vorhandene Icons, konsistente Abstände und vorhandene Links umgesetzt. |
+| Neuigkeiten | Ruhige Kapitel-/Pergamentfläche mit lesbarem Text umgesetzt. |
+| Empty States | Vorhandene Drachen- und Schriftrollenassets, kompakte Mindesthöhe und kontrastreicher Abschnittstitel umgesetzt. |
+| Responsive Verhalten | 1440 px, 768 px und 390 px ohne horizontalen Überlauf; Navigation und Dashboard reflowen. |
+
+Die Implementierung übernimmt die visuelle Material- und Farbgrammatik des Mockups, ohne Kampagnen, Schnellzugriffe oder Fachfunktionen zu erfinden. Der persönliche Abgleich gegen die Referenz ist abgeschlossen, die Endentscheidung bleibt bei der Auftraggeberin (`REVIEW`).
+
+## Tatsächlich ausgeführte Tests
+
+```text
+node --check src/main/resources/META-INF/resources/app/views/CampaignsView.js
+npm run test:js
+node node_modules/@playwright/test/cli.js test tests/e2e/redesign-pages.spec.js
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:4173 node scripts/capture-dashboard-visual-evidence.mjs
+git diff --check
+```
+
+Ergebnisse:
+
+- JavaScript: 18/18 Testdateien, 102/102 Tests bestanden.
+- Browser: 4/4 bestehende Redesign-E2E-Tests bestanden.
+- Dashboard-Visual-Lauf: 10/10 Zustände erzeugt, keine Pageerrors, kein horizontaler Überlauf.
+- Szenarien: leer, eigene lokale Testkampagne, öffentliche lokale Testkampagne, Desktop, Tablet, Smartphone, Primary-Button normal/hover und Schnellzugriff hover.
+- Die Testkampagnen wurden ausschließlich im isolierten Browser-Mock verwendet; keine Produktions- oder Backenddaten wurden verändert.
+
+## Screenshots
+
+Alle Nachweise liegen unter [`phase-7-2-dashboard-2026-12-17/screenshots`](screenshots/phase-7-2-dashboard-2026-12-17/):
+
+- `dashboard-full-desktop.png`
+- `dashboard-upper-desktop.png`
+- `dashboard-empty-desktop.png`
+- `dashboard-with-campaign-desktop.png`
+- `dashboard-public-desktop.png`
+- `dashboard-tablet.png`
+- `dashboard-smartphone.png`
+- `dashboard-primary-button-normal.png`
+- `dashboard-primary-button-hover.png`
+- `dashboard-quick-button-hover.png`
+- `manifest.json`
+
+## Abnahmestatus
+
+- Technische Dashboard-Implementierung: `REVIEW`.
+- Agent 03: weiterhin `REVIEW`; Landing-Teilabnahme bleibt `APPROVED`, Dashboard und Profil sind nicht persönlich freigegeben.
+- Persönliche visuelle Phase-7.2-Freigabe: `REVIEW`.
+- Landing- und Login-Gestaltung: unverändert.
+- Live-Deployment und globale seitenübergreifende QA: weiterhin separate offene Gates.
