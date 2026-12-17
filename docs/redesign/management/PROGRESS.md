@@ -87,7 +87,7 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 |---|---|---|
 | Interne Login-Ansicht | APPROVED | technisch umgesetzt, responsive geprüft und am 2026-12-17 persönlich visuell freigegeben |
 | Keycloak Login/Registrierung | REVIEW | Anmeldeseite und Registrierungsbutton persönlich freigegeben; lokaler Realm/Theme geprüft, Produktionsrealm/-policy und weitere Registrierungsansichten nicht bestätigt |
-| Dashboard-Freigabe | REVIEW | Implementierung und technische Visual-/Responsive-Nachweise vorhanden; persönliche visuelle Freigabe bleibt offen |
+| Dashboard-Freigabe | APPROVED | Persönlich am 2026-12-17 freigegeben; 102/102 JS, 4/4 Redesign-E2E und 12/12 isolierte Visualzustände einschließlich vergrößerter Banner-/Navigationsnachweise grün |
 | Agent 07 | REVIEW | Implementierung, lokale Nachweise und persönliche Sichtprüfung der Anmeldeseite grün; Live-/vollständige Theme-Abnahme offen |
 | Agent 08 | REVIEW | Auth-Matrix erweitert; globale QA-Gates bleiben offen |
 
@@ -97,8 +97,8 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 |---|---|---|
 | 01 | APPROVED | Späte Map-/Crop-/Mascot-/Reduced-Motion-Funde behoben; Nachprüfung bestanden |
 | 02 | APPROVED | Shell-Implementierung, Contract-Tests und Abhängigkeit auf Agent 01 geprüft |
-| 03 | REVIEW | Landing-Hero persönlich freigegeben; Dashboard-Visual-Review implementiert und technisch geprüft, persönliche Dashboard-/Profilabnahme offen |
-| 04 | REVIEW | Implementierung und 3 Contract-/Guide-Tests grün |
+| 03 | REVIEW | Landing-Hero und Phase-7.2-Dashboard persönlich freigegeben; Profilabnahme und vollständiger Agent-03-Scope offen |
+| 04 | REVIEW | Implementierung und 3 Contract-/Guide-Tests grün; Phase 7.3 als nächster Abschnitt vorgemerkt, persönliche Visual-Prüfung offen |
 | 05 | REVIEW | DM-Unit-/E2E-Regression grün; zwei Integrationsfehler behoben |
 | 06 | REVIEW | Player/Table-Contracts grün; Fog-Exploration-Vertrag bewahrt |
 | 07 | REVIEW | Loginseite/Registrierungsbutton persönlich freigegeben; Theme-Validator, Contract-Test und lokaler Renderlauf grün, Live-/vollständige Flow-Abnahme offen |
@@ -113,5 +113,5 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 und Agent 02 stehen auf `APPROVED`; AUTH-01 ist `APPROVED`. Agent 03–08 bleiben insgesamt `REVIEW`, weil Dashboard/Profil, vollständiges Keycloak-Theme und globale QA noch nicht vollständig abgenommen sind. Phase 7.2 ist technisch umgesetzt und bleibt bis zur persönlichen visuellen Prüfung auf `REVIEW`; weitere grundlegende Dashboard-Änderungen starten nicht automatisch. Q5/Q6 bleiben wegen dokumentierter seitenübergreifender und externer Abhängigkeiten offen.
+Agent 01 und Agent 02 stehen auf `APPROVED`; AUTH-01 ist `APPROVED`. Agent 03–08 bleiben insgesamt `REVIEW`, weil Profil, vollständiges Keycloak-Theme und globale QA noch nicht vollständig abgenommen sind. Phase 7.2 Dashboard und B-17 sind nach der persönlichen visuellen Freigabe vom 2026-12-17 `APPROVED`; der Agent-03-Gesamtstatus bleibt wegen des offenen Profils `REVIEW`. Phase 7.3 Abenteuerverwaltung ist vorgemerkt, grundlegende Designänderungen starten erst nach der persönlichen visuellen Prüfung. Q5/Q6 bleiben wegen dokumentierter seitenübergreifender und externer Abhängigkeiten offen.
 

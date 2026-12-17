@@ -396,3 +396,10 @@
 - Entscheidung: Ab 1024 px wird „Willkommen zurück, Abenteurerin!“ als einzeiliger Almendra-Schriftzug innerhalb der roten Banner-Safe-Area gerendert. Der vorhandene kontrollierte Umbruch bleibt für Tablet und Smartphone erhalten.
 - Nachweis: Vergrößerter Browser-Crop des Desktop-Banners sowie Tablet-/Smartphone-Aufnahmen; kein Buchstabe berührt oder verdeckt Goldornamente.
 - Status: Phase 7.2 bleibt `REVIEW`; persönliche visuelle Freigabe steht aus.
+
+## D-060 – Persönliche visuelle Freigabe Phase 7.2 Dashboard
+
+- Datum: 2026-12-17
+- Entscheidung: Die Auftraggeberin gibt die zuletzt überarbeitete Dashboard-Gestaltung persönlich frei. Die Freigabe umfasst Navigation, Icons, Begrüßungsbanner, Safe-Area-Typografie, Holz-/Pergamentflächen, Farbpalette, Ornamente, statisches Drachenmaskottchen, Chronik, Schnellzugriff, Neuigkeiten und die geprüfte responsive Darstellung.
+- Nachweis: 102/102 JavaScript-Tests, 4/4 Redesign-E2E-Tests, 12/12 isolierte Visualzustände und vergrößerte Browsernachweise für Navigation und Begrüßungsbanner sind grün; die persönliche visuelle Prüfung wurde am 2026-12-17 erteilt.
+- Status: Phase 7.2 und B-17 `APPROVED`. Agent 03 bleibt insgesamt `REVIEW`, da die Profilabnahme offen ist. Phase 7.3 Abenteuerverwaltung wird vorgemerkt; grundlegende Designänderungen starten erst nach der persönlichen visuellen Prüfung.

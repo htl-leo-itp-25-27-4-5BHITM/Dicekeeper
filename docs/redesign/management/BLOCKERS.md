@@ -32,13 +32,25 @@
 | B-14 | REVIEW | Login-/Registrierungsansichten technisch aktualisiert; die persönlich geprüfte Anmeldeseite und der Registrierungsbutton sind freigegeben, vollständige technische Theme-Abnahme und autorisierte Live-Keycloak-Auslieferung fehlen | 07, 08 | Lokaler Browser-/Theme-Nachweis ist grün; Live-Deployment, weitere Registrierungs-/Recovery-/Email-Ansichten und globale Accessibility-Gates bleiben offen |
 | B-15 | REVIEW | Öffentliche Registrierung im lokalen Realm ist aktiviert, die Produktionsrealm-Policy konnte nicht verifiziert werden | Master, 07 | Keine Produktionsänderung vorgenommen. Betreiber muss die gewünschte Produktionspolicy bestätigen und das geprüfte Theme autorisiert veröffentlichen |
 | B-16 | APPROVED | Lokale Keycloak-Fontdateien für Cinzel Decorative, Almendra und Alegreya fehlten | 07, 08 | Sechs lokal gebündelte TTF-Dateien plus Quellen-/Lizenzhinweis ergänzt; Browser lädt und rendert alle drei Familien, Theme-Validator bleibt grün |
-| B-17 | REVIEW | Phase 7.2 Dashboard ist technisch überarbeitet, persönliche visuelle Endfreigabe steht aus | 03, 08 | Mockup-Abgleich, 102/102 JavaScript, 4/4 Redesign-E2E und 10/10 isolierte Visualzustände sind grün; Auftraggeberin muss die persönliche Dashboard-Sichtprüfung abschließen |
+| B-17 | APPROVED | Persönliche visuelle Endfreigabe der Phase 7.2 Dashboard | 03, 08 | Mockup-Abgleich, 102/102 JavaScript, 4/4 Redesign-E2E und 12/12 isolierte Visualzustände einschließlich vergrößertem Navigations-/Bannervergleich sind grün; persönlich am 2026-12-17 freigegeben |
 
 Der bisherige B-11-Blocker wird durch den lokalen Nachweis teilweise reduziert: lokaler Quarkus-/Keycloak-Render, Registration-Flow, Login-/Logout-Flow und Dashboard-Weiterleitung sind grün. B-11 bleibt wegen Live-Keycloak, Screenreader/axe, vollständiger seitenübergreifender QA und echten produktionsnahen Datenzuständen aktiv.
 
 ## Persönliche Freigabe Phase 7.8 – 2026-12-17
 
 Die Auftraggeberin hat die interne Loginseite sowie die lokal sichtgeprüfte Keycloak-Anmeldeseite einschließlich Registrierungsbutton persönlich freigegeben. Diese Freigabe löst die anmeldungsbedingte Sperre für Phase 7.2. Sie schließt weder das Live-Deployment noch die technische Abnahme nicht persönlich geprüfter Registrierungs-, Recovery-, Verify- und Email-Ansichten.
+
+## Persönliche Freigabe Phase 7.2 – 2026-12-17
+
+Die Auftraggeberin hat die zuletzt überarbeitete Dashboard-Gestaltung persönlich freigegeben. Die Freigabe umfasst Navigation und Icons, Begrüßungsbanner, Safe-Area-Typografie, Holz-/Pergamentflächen, Farbpalette, Ornamente, statisches Drachenmaskottchen, Chronik, Schnellzugriff, Neuigkeiten sowie die responsive Darstellung der geprüften Ansichten.
+
+B-17 ist damit `APPROVED`. Agent 03 bleibt insgesamt `REVIEW`, weil die Profilansicht noch nicht persönlich abgenommen ist. Phase 7.3 Abenteuerverwaltung ist als nächster Arbeitsabschnitt vorgemerkt; grundlegende Designänderungen beginnen erst nach der persönlichen visuellen Überprüfung der Abenteuerverwaltung.
+
+## Phase 7.3 – Folgeabhängigkeit
+
+| ID | Status | Thema | Betroffene Agenten | Auflösung/Gate |
+|---|---|---|---|---|
+| B-18 | REVIEW | Phase 7.3 Abenteuerverwaltung wartet auf persönliche visuelle Überprüfung | 04, 08 | Keine grundlegenden Designänderungen vor der Auftraggeberprüfung; zunächst Scope-, Journey- und Visual-Nachweis vorbereiten |
 
 ## Review-Hinweis
 

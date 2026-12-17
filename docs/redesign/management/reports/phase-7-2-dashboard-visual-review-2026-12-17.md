@@ -1,13 +1,13 @@
 # Dicekeeper – Phase 7.2 Dashboard Visual Review
 
 Stand: 2026-12-17
-Status: `REVIEW`
+Status: `APPROVED`
 
 ## Umfang
 
 Das Dashboard unter `/#/campaigns` wurde gegen Mockup 02, die freigegebene Landing-Seite, die freigegebene interne Loginseite und die verbindlichen Design-Tokens überarbeitet. Die vorhandene Navigation, Kampagnen-API, Rollen-/Berechtigungslogik, Kampagnenaktionen und Routerpfade blieben erhalten.
 
-Die persönliche visuelle Endfreigabe bleibt offen. Es wurde keine `APPROVED`-Setzung für Phase 7.2 oder Agent 03 vorgenommen.
+Die Auftraggeberin hat die Dashboard-Gestaltung am 2026-12-17 persönlich visuell freigegeben. Phase 7.2 ist damit `APPROVED`; Agent 03 bleibt wegen der noch offenen Profilabnahme insgesamt `REVIEW`.
 
 ## Umgesetzte Korrekturen
 
@@ -81,8 +81,9 @@ Alle Nachweise liegen unter [`phase-7-2-dashboard-2026-12-17/screenshots`](scree
 
 ## Abnahmestatus
 
-- Technische Dashboard-Implementierung: `REVIEW`.
-- Agent 03: weiterhin `REVIEW`; Landing-Teilabnahme bleibt `APPROVED`, Dashboard und Profil sind nicht persönlich freigegeben.
-- Persönliche visuelle Phase-7.2-Freigabe: `REVIEW`.
+- Technische Dashboard-Implementierung: `APPROVED`.
+- Agent 03: weiterhin `REVIEW`; Landing-Teilabnahme und Dashboard sind persönlich freigegeben, die Profilabnahme bleibt offen.
+- Persönliche visuelle Phase-7.2-Freigabe: `APPROVED` am 2026-12-17.
 - Landing- und Login-Gestaltung: unverändert.
+- Phase 7.3 Abenteuerverwaltung: als nächster Abschnitt vorgemerkt; grundlegende Designänderungen bleiben bis zur persönlichen visuellen Prüfung ausgesetzt.
 - Live-Deployment und globale seitenübergreifende QA: weiterhin separate offene Gates.
