@@ -72,10 +72,10 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 
 | Bereich | Status | Bemerkung |
 |---|---|---|
-| Interne Login-Ansicht | REVIEW | technisch umgesetzt und responsive geprüft; persönliche Sichtprüfung offen |
-| Keycloak Login/Registrierung | REVIEW | lokaler Realm und Theme geprüft; Produktionsrealm/-policy nicht verändert oder bestätigt |
-| Dashboard-Freigabe | BLOCKED | Phase 7.2 bleibt bis zur persönlichen visuellen Prüfung gesperrt |
-| Agent 07 | REVIEW | Implementierung und lokale Nachweise grün; keine `APPROVED`-Setzung vor visueller/live Abnahme |
+| Interne Login-Ansicht | APPROVED | technisch umgesetzt, responsive geprüft und am 2026-12-17 persönlich visuell freigegeben |
+| Keycloak Login/Registrierung | REVIEW | Anmeldeseite und Registrierungsbutton persönlich freigegeben; lokaler Realm/Theme geprüft, Produktionsrealm/-policy und weitere Registrierungsansichten nicht bestätigt |
+| Dashboard-Freigabe | READY | anmeldungsbedingte Sperre für Phase 7.2 aufgehoben; persönliche Dashboard-Sichtprüfung bleibt Voraussetzung für grundlegende Designänderungen |
+| Agent 07 | REVIEW | Implementierung, lokale Nachweise und persönliche Sichtprüfung der Anmeldeseite grün; Live-/vollständige Theme-Abnahme offen |
 | Agent 08 | REVIEW | Auth-Matrix erweitert; globale QA-Gates bleiben offen |
 
 ## Aktueller Status nach Agent
@@ -84,11 +84,11 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 |---|---|---|
 | 01 | APPROVED | Späte Map-/Crop-/Mascot-/Reduced-Motion-Funde behoben; Nachprüfung bestanden |
 | 02 | APPROVED | Shell-Implementierung, Contract-Tests und Abhängigkeit auf Agent 01 geprüft |
-| 03 | REVIEW | Landing-/Dashboard-/Profil-Scope implementiert; Handover-/Diff-Review offen |
+| 03 | REVIEW | Landing-Hero persönlich freigegeben; Phase 7.2 ist nach Auth-Freigabe entsperrt, Dashboard-/Profil-Handover und persönliche Sichtprüfung offen |
 | 04 | REVIEW | Implementierung und 3 Contract-/Guide-Tests grün |
 | 05 | REVIEW | DM-Unit-/E2E-Regression grün; zwei Integrationsfehler behoben |
 | 06 | REVIEW | Player/Table-Contracts grün; Fog-Exploration-Vertrag bewahrt |
-| 07 | REVIEW | Theme-Validator und 1 Contract-Test grün |
+| 07 | REVIEW | Loginseite/Registrierungsbutton persönlich freigegeben; Theme-Validator, Contract-Test und lokaler Renderlauf grün, Live-/vollständige Flow-Abnahme offen |
 | 08 | REVIEW | 25/25 Browser-E2E, 78er Visual-Matrix und lokale Auth-Reise grün; Screenreader/axe, echte Livezustände und vollständiger Mockup-Abgleich offen |
 
 ## Noch nicht abgeschlossen
@@ -100,5 +100,5 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 
 ## Nächster ausdrücklicher Auftrag
 
-Agent 01 und Agent 02 stehen auf `APPROVED`; Agent 03–07 stehen nach Implementierung auf `REVIEW`, Agent 08 auf `REVIEW`. Phase 7.1 ist als Landing-Teilabnahme `APPROVED`; Agent 03 bleibt insgesamt `REVIEW`, weil Dashboard und Profil noch nicht persönlich abgenommen sind. Der nächste Auftrag ist Phase 7.2 Dashboard; grundlegende Dashboard-Designänderungen starten erst nach persönlicher visueller Prüfung. Q5/Q6 bleiben wegen dokumentierter seitenübergreifender und externer Abhängigkeiten offen.
+Agent 01 und Agent 02 stehen auf `APPROVED`; AUTH-01 ist `APPROVED`. Agent 03–08 bleiben insgesamt `REVIEW`, weil Dashboard/Profil, vollständiges Keycloak-Theme und globale QA noch nicht vollständig abgenommen sind. Die anmeldungsbedingte Sperre für Phase 7.2 ist aufgehoben; grundlegende Dashboard-Designänderungen starten ausdrücklich erst nach persönlicher visueller Prüfung. Q5/Q6 bleiben wegen dokumentierter seitenübergreifender und externer Abhängigkeiten offen.
 

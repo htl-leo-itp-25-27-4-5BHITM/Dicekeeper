@@ -7,7 +7,7 @@ Status: `REVIEW`
 
 Die Authentifizierung wurde vorgezogen, damit die lokale Anmeldung und Registrierung vor der Dashboard-Überarbeitung belastbar funktionieren. Die Landing-Freigabe Phase 7.1, vorhandene Navigation, Auth-Architektur, API-Verträge und Spiellogik wurden nicht verändert.
 
-Die zweite persönliche Sichtprüfung gibt die interne Loginseite frei. Die Keycloak-Anmeldeseite bleibt auf `REVIEW`; ihre zweite Überarbeitung ist in diesem Nachtrag dokumentiert.
+Die zweite persönliche Sichtprüfung gibt die interne Loginseite frei. Die Keycloak-Anmeldeseite wurde anschließend ebenfalls persönlich visuell freigegeben; die technische Gesamtfreigabe des vollständigen Themes bleibt wegen der unten dokumentierten offenen Gates auf `REVIEW`.
 
 Finaler CTA-Nachtrag: Der Registrierungsbutton verwendet in Normal-, Hover-, Active- und Fokuszustand ausschließlich helle Pergamentflächen, dunkelbraune Schrift und einen goldenen Rahmen. Globale Keycloak-Styles sowie `::before`-/`::after`-Pseudoelemente werden für diesen Link ausdrücklich neutralisiert.
 
@@ -76,10 +76,20 @@ Alle Nachweise liegen unter [`reports/screenshots/phase-7-8-login-2026-12-17/`](
 - `keycloak-registration-desktop.png`
 - `dashboard-after-login-desktop.png`
 
+## Persönliche visuelle Freigabe – 2026-12-17
+
+Die Auftraggeberin hat die interne Loginseite und die lokal geprüfte Keycloak-Anmeldeseite persönlich visuell freigegeben. Freigegeben sind insbesondere Rahmen und Ornamente, Typografie und Farbgebung, Drachenwappen und Maskottchen, Anmeldebutton, Registrierungsbutton sowie die geprüften Button-Zustände und Hover-Effekte.
+
+Die Freigabe gilt für die persönlich betrachteten Ansichten. Sie ersetzt nicht die technische Gesamtfreigabe des vollständigen Keycloak-Themes: Live-Deployment, weitere Registrierungs-/Recovery-/Verify-/Email-Ansichten sowie die offenen Accessibility-Gates bleiben `REVIEW`.
+
+## Phase 7.2
+
+Die anmeldungsbedingte Sperre für Phase 7.2 ist aufgehoben. Die Dashboard-Implementierung bleibt bis zur persönlichen visuellen Prüfung auf `READY`; grundlegende Dashboard-Designänderungen werden bis dahin nicht begonnen.
+
 ## Offene Freigaben
 
-- Persönliche visuelle Freigabe für Login/Registrierung: `REVIEW`.
+- Persönliche visuelle Freigabe für die geprüfte Login-/Keycloak-Ansicht: `APPROVED`.
 - Agent 07 und Agent 08: `REVIEW`; kein voreiliges `APPROVED`.
 - Produktionsrealm-Registrierungspolitik und autorisierte Live-Theme-Veröffentlichung: offen.
 - Exakte lokale Fontdateien für den Keycloak-Theme-Render: umgesetzt; sechs gebündelte TTF-Dateien werden im Browser geladen und geprüft (`B-16 APPROVED`).
-- Phase 7.2 Dashboard: weiterhin gesperrt, bis die persönliche visuelle Prüfung beauftragt und durchgeführt wurde.
+- Phase 7.2 Dashboard: technisch entsperrt; persönliche visuelle Prüfung vor grundlegenden Designänderungen weiterhin erforderlich.

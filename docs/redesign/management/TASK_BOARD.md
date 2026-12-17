@@ -54,9 +54,9 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 
 | ID | Aufgabe | Owner | Status | Abhängigkeit / Nachweis |
 |---|---|---|---|---|
-| AUTH-01 | Interne Login-Ansicht auf freigegebenes Fantasy-System umstellen | Master-Agent + Agent 01 | REVIEW | Funktionale IDs/Keycloak-Weiterleitung erhalten; Desktop/Tablet/Smartphone-Screenshots und Schriftprüfung grün; persönliche visuelle Freigabe offen |
-| AUTH-02 | Keycloak Login-/Registrierungs-Theme aktualisieren | Agent 07 | REVIEW | Offizielles Wappen, Pergament, Holz, Gold/Burgunder, statisches Maskottchen, Rahmen ohne Kachelwiederholung; lokaler Render- und Theme-Contract grün; Live-Veröffentlichung offen |
-| AUTH-03 | Auth-Zustände und Registrierung lokal abnehmen | Agent 08 + Master-Agent | REVIEW | Login, falsches Passwort, Registrierung, Logout, Dashboard, responsive Auth-Screenshots und 0 Browser-/HTTP-Fehler nachgewiesen; Screenreader/axe und Produktionsrealm offen |
+| AUTH-01 | Interne Login-Ansicht auf freigegebenes Fantasy-System umstellen | Master-Agent + Agent 01 | APPROVED | Funktionale IDs/Keycloak-Weiterleitung erhalten; Desktop/Tablet/Smartphone-Screenshots und Schriftprüfung grün; persönliche visuelle Freigabe am 2026-12-17 erteilt |
+| AUTH-02 | Keycloak Login-/Registrierungs-Theme aktualisieren | Agent 07 | REVIEW | Loginseite und Registrierungsbutton persönlich freigegeben; offizielles Wappen, Pergament, Holz, Gold/Burgunder, statisches Maskottchen, Rahmen ohne Kachelwiederholung sowie lokaler Render-/Theme-Contract grün; Live-Veröffentlichung und vollständige Recovery-/Verify-/Email-Abnahme offen |
+| AUTH-03 | Auth-Zustände und Registrierung lokal abnehmen | Agent 08 + Master-Agent | REVIEW | Login, falsches Passwort, Registrierung, Logout, Dashboard, responsive Auth-Screenshots und 0 Browser-/HTTP-Fehler nachgewiesen; persönliche Sichtprüfung der Anmeldeseite erledigt, Screenreader/axe, weitere Registrierungsansichten und Produktionsrealm offen |
 
 ## Welle 5 – Integration
 

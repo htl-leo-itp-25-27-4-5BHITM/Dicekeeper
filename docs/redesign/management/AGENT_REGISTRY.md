@@ -10,11 +10,11 @@ Koordinationsaudit 2026-12-16: Die Asset-Runtime ist technisch geprüft (154 gü
 |---|---|---|---|---|
 | 01 | Design System und gemeinsame Komponenten | **APPROVED** | Shared-UI-Review und responsive Contract-Prüfung abgeschlossen; A-Archiv nur eingeschränkt nachvollziehbar | Tokens, gemeinsame UI-Muster, visuelle Shared Components, Contract-Tests |
 | 02 | App Shell, Navigation und Layout | **APPROVED** | Implementierung, Fokus-Rückgabe, Shell-Matrix und Regression geprüft | Header, Router-/Shell-Lifecycle, responsive Grundlayout |
-| 03 | Startseite und Dashboard | **REVIEW** | Phase-7.1-Landing-Hero persönlich freigegeben; Dashboard-/Profil-Handover und seitenübergreifende Abnahme bleiben offen | Landing, Kampagnenübersicht, Profil, Agent-Skills-Anbindung |
+| 03 | Startseite und Dashboard | **REVIEW** | Phase-7.1-Landing-Hero persönlich freigegeben; anmeldungsbedingte Sperre für Phase 7.2 aufgehoben, persönliche Dashboard-/Profilabnahme bleibt offen | Landing, Kampagnenübersicht, Profil, Agent-Skills-Anbindung |
 | 04 | Abenteuerverwaltung, Bücher und Charaktere | **REVIEW** | Implementierung vorhanden; Journey-/Visual-QA offen | Guide, Campaign Create/Detail, Character-Flows und Review |
 | 05 | DM-Cockpit, GM-Ansicht und Docking | **REVIEW** | Implementierung vorhanden; Visual-/Live-QA offen | Cockpit, GM, Docking-/Panel-UI ohne Lifecycle-Verlust |
 | 06 | Player-Ansicht und gemeinsame Spielansicht | **REVIEW** | Implementierung und echte lokale Zwei-Benutzer-/SSE-Reise geprüft; Mockup-/Produktionsdaten-QA offen | Player und Table, konsistente Live-/read-only Projektionen |
-| 07 | Keycloak-Theme | **REVIEW** | Validator grün; echter Keycloak-Renderlauf offen | Login-/Recovery-/Email-Theme ohne Auth-Flussänderung |
+| 07 | Keycloak-Theme | **REVIEW** | Loginseite und Registrierungsbutton persönlich freigegeben; lokaler Renderlauf grün, autorisierte Live-Auslieferung sowie vollständige Recovery-/Verify-/Email-Abnahme offen | Login-/Recovery-/Email-Theme ohne Auth-Flussänderung |
 | 08 | QA, Accessibility und Responsive | **REVIEW** | Regression, 78er Visual-Matrix, 7/7 Mockupvergleiche und echte lokale Multiplayer-/SSE-Reise grün; Screenreader/axe/Live-Abgleich offen | Testmatrix, Regression, Responsive-/A11y-Prüfung, Gate-Bericht |
 
 ## Agent 01 – Design System und gemeinsame Komponenten
@@ -109,7 +109,9 @@ Koordinationsaudit 2026-12-16: Die Asset-Runtime ist technisch geprüft (154 gü
 
 ## Phase-7.8-Nachtrag – Authentifizierung und Registrierung
 
-Stand 2026-12-17: Die vorgezogene Login-/Registrierungsüberarbeitung ist technisch implementiert und lokal geprüft. B-16 ist durch sechs lokal gebündelte TTF-Dateien gelöst. Agent 07 bleibt `REVIEW`: Theme-Validator, deutscher Registrierungslink, Registrierung, Fehlermeldung, Login/Logout und responsive Browsernachweise sind grün; persönliche visuelle Freigabe und autorisierte Live-Keycloak-Veröffentlichung stehen aus. Agent 08 bleibt `REVIEW`, da die Phase-7.8-Auth-Matrix erweitert wurde, ohne die offenen Screenreader-/axe- und produktionsnahen Q-Gates zu schließen.
+Stand 2026-12-17: Die vorgezogene Login-/Registrierungsüberarbeitung ist technisch implementiert und lokal geprüft. B-16 ist durch sechs lokal gebündelte TTF-Dateien gelöst. Agent 07 bleibt `REVIEW`: Theme-Validator, deutscher Registrierungslink, Registrierung, Fehlermeldung, Login/Logout, responsive Browsernachweise und die persönliche Sichtprüfung der Anmeldeseite sind grün; autorisierte Live-Keycloak-Veröffentlichung und vollständige Theme-Abnahme stehen aus. Agent 08 bleibt `REVIEW`, da die Phase-7.8-Auth-Matrix erweitert wurde, ohne die offenen Screenreader-/axe- und produktionsnahen Q-Gates zu schließen.
+
+Persönlicher Freigabestatus 2026-12-17: Die interne Loginseite sowie die lokal geprüfte Keycloak-Anmeldeseite einschließlich Rahmen, Ornamenten, Typografie, Wappen, Maskottchen, Anmeldebutton und Registrierungsbutton sind gestalterisch freigegeben. Diese persönliche Freigabe ersetzt nicht die technische Freigabe des vollständigen Keycloak-Themes: Live-Deployment, Recovery-/Verify-/Email-Ansichten und die offenen Agent-08-Gates bleiben `REVIEW`.
 
 Für die Auth-Abnahme ist `scripts/verify-local-login-registration.mjs` als testbezogenes Artefakt Agent 08 zugeordnet. Die gezielte Ausnahme für `src/main/resources/META-INF/resources/app/style.css` ist ein Master-Integrationspatch im bestehenden Agent-01-Ownerbereich; Token, Landing-Design und Auth-Architektur bleiben unverändert.
 

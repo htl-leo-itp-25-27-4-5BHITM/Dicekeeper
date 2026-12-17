@@ -29,11 +29,15 @@
 
 | ID | Status | Thema | Betroffene Agenten | Auflösung/Gate |
 |---|---|---|---|---|
-| B-14 | REVIEW | Login-/Registrierungsansichten technisch aktualisiert, persönliche visuelle Freigabe und autorisierte Live-Keycloak-Auslieferung fehlen | 07, 08 | Lokaler Browser-/Theme-Nachweis ist grün; persönliche Prüfung und Live-Deployment bleiben ausdrücklich offen |
+| B-14 | REVIEW | Login-/Registrierungsansichten technisch aktualisiert; die persönlich geprüfte Anmeldeseite und der Registrierungsbutton sind freigegeben, vollständige technische Theme-Abnahme und autorisierte Live-Keycloak-Auslieferung fehlen | 07, 08 | Lokaler Browser-/Theme-Nachweis ist grün; Live-Deployment, weitere Registrierungs-/Recovery-/Email-Ansichten und globale Accessibility-Gates bleiben offen |
 | B-15 | REVIEW | Öffentliche Registrierung im lokalen Realm ist aktiviert, die Produktionsrealm-Policy konnte nicht verifiziert werden | Master, 07 | Keine Produktionsänderung vorgenommen. Betreiber muss die gewünschte Produktionspolicy bestätigen und das geprüfte Theme autorisiert veröffentlichen |
 | B-16 | APPROVED | Lokale Keycloak-Fontdateien für Cinzel Decorative, Almendra und Alegreya fehlten | 07, 08 | Sechs lokal gebündelte TTF-Dateien plus Quellen-/Lizenzhinweis ergänzt; Browser lädt und rendert alle drei Familien, Theme-Validator bleibt grün |
 
 Der bisherige B-11-Blocker wird durch den lokalen Nachweis teilweise reduziert: lokaler Quarkus-/Keycloak-Render, Registration-Flow, Login-/Logout-Flow und Dashboard-Weiterleitung sind grün. B-11 bleibt wegen Live-Keycloak, Screenreader/axe, vollständiger seitenübergreifender QA und echten produktionsnahen Datenzuständen aktiv.
+
+## Persönliche Freigabe Phase 7.8 – 2026-12-17
+
+Die Auftraggeberin hat die interne Loginseite sowie die lokal sichtgeprüfte Keycloak-Anmeldeseite einschließlich Registrierungsbutton persönlich freigegeben. Diese Freigabe löst die anmeldungsbedingte Sperre für Phase 7.2. Sie schließt weder das Live-Deployment noch die technische Abnahme nicht persönlich geprüfter Registrierungs-, Recovery-, Verify- und Email-Ansichten.
 
 ## Review-Hinweis
 

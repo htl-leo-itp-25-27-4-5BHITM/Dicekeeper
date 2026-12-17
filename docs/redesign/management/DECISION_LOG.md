@@ -360,3 +360,10 @@
 - Datum: 2026-12-17
 - Entscheidung: Der Keycloak-Registrierungslink erhält einen eigenen, spezifischen Zustandsvertrag. Normal bleibt er auf hellem Pergament mit dunkelbrauner Schrift; Hover und Active werden nur leicht dunkler; Fokus nutzt einen goldenen Ring. Keine Bewegung, Skalierung oder Pseudoelement-Verzierung.
 - Nachweis: Browsermessung nach Abschluss der 170-ms-Transition bestätigt Normal/Hover/Active/Focus/Reduced Motion, stabile Maße, `transform: none`, versteckte Pseudoelemente und erfolgreiche Registrierung.
+
+## D-055 – Persönliche visuelle Freigabe Phase 7.8 und Entsperrung von Phase 7.2
+
+- Datum: 2026-12-17
+- Entscheidung: Die Auftraggeberin gibt die interne Loginseite und die lokal geprüfte Keycloak-Anmeldeseite gestalterisch frei. Dies umfasst Rahmen, Ornamente, Typografie, Farbgebung, Drachenwappen, Maskottchen, Anmeldebutton, Registrierungsbutton sowie die geprüften Button-Zustände und Hover-Effekte.
+- Status: AUTH-01 `APPROVED`. Agent 07, AUTH-02, AUTH-03 und Agent 08 bleiben `REVIEW`, weil Live-Keycloak-Auslieferung, nicht persönlich geprüfte Registrierungs-/Recovery-/Verify-/Email-Ansichten sowie Screenreader-/axe-Gates offen sind.
+- Konsequenz: Die anmeldungsbedingte Sperre für Phase 7.2 ist aufgehoben. Das Dashboard bleibt bis zur persönlichen visuellen Prüfung auf `READY`; grundlegende Dashboard-Designänderungen beginnen nicht automatisch.
