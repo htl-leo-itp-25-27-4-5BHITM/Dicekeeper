@@ -38,7 +38,7 @@ Ergebnisse:
 - JavaScript: 18/18 Testdateien, 102/102 Tests bestanden.
 - Gezielter Phase-7.3-Browserlauf: 2/2 Tests bestanden.
 - Bestehende Redesign-Routen einschließlich Kampagnenerstellung und Bearbeitung: 14/14 Tests bestanden.
-- Visual-Nachweis: 9 Zustände ohne Pageerrors; Desktop, Tablet, Smartphone, Leerzustand, gefülltes Kartenbuch, Public/Private und Validierungsfehler wurden erzeugt.
+- Visual-Nachweis: 9 Zustände wurden erfolgreich erzeugt; Desktop, Tablet, Smartphone, Leerzustand, gefülltes Kartenbuch, Public/Private und Validierungsfehler sind enthalten.
 - Responsive-Überlaufprüfung: 320, 480, 768, 1024, 1440 und 1920 px bestanden.
 - Karten-Upload wurde mit einer lokalen vorhandenen Bibliotheksgrafik als isolierte Testdatei durch Crop-Dialog und Preview geführt.
 - Es wurden keine Produktions- oder Backenddaten verändert.
