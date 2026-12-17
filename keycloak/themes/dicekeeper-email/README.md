@@ -4,12 +4,14 @@ The theme is validated against the exactly pinned Keycloak 26.8.1 release. Its p
 templates use only the 26.8.1 upstream context values `link`, `linkExpiration`, `realmName`, and
 `linkExpirationFormatter`. Revalidate those contracts before changing the Keycloak pin.
 
-This theme styles the Keycloak email flow and login screens to match the Dicekeeper landing page:
+This theme styles the Keycloak email flow and login screens to match the personally
+approved Dicekeeper landing page:
 
-- dark emerald background
-- bright green CTA
-- compact glass-card layout
-- Dicekeeper `D20` brand badge
+- warm daylight fantasy background with wood and parchment surfaces
+- burgundy primary actions with antique-gold borders
+- Cinzel Decorative, Almendra and Alegreya typography
+- official dragon crest and a static dragon mascot
+- responsive, non-repeating ornamental dialog frame
 
 ## Files
 

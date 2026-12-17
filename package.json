@@ -11,6 +11,7 @@
     "capture:redesign-visual": "node scripts/capture-redesign-visual-evidence.mjs",
     "verify:landing-visual": "node scripts/verify-landing-visual.mjs",
     "verify:local-auth": "node scripts/verify-local-auth-journey.mjs",
+    "verify:local-login-registration": "node scripts/verify-local-login-registration.mjs",
     "verify:local-multiplayer": "node scripts/verify-local-multiplayer-journey.mjs",
     "test:password-recovery-theme-validator": "node --test scripts/validate-password-recovery-theme.test.mjs",
     "test:password-recovery-realm-verifier": "node --test scripts/verify-password-recovery-realm.test.mjs",

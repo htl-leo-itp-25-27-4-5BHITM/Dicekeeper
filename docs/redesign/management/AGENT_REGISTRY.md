@@ -107,3 +107,9 @@ Koordinationsaudit 2026-12-16: Die Asset-Runtime ist technisch geprüft (154 gü
 
 **Abnahme:** Testmatrix für Funktion, A11y, Responsive, Visual und Performance; reproduzierbare Befunde; finaler Gate-Bericht mit `APPROVED` oder konkreten Blockern. Stand 2026-12-16: 101/101 JavaScript-, 25/25 Browser-, 50/50 Maven-Tests, 78 fehler-/überlauffreie Screenshots und lokale Auth-Reise grün; Screenreader/axe, echte Live-/SSE-Zustände und Live-Keycloak bleiben offen, daher `REVIEW`.
 
+## Phase-7.8-Nachtrag – Authentifizierung und Registrierung
+
+Stand 2026-12-17: Die vorgezogene Login-/Registrierungsüberarbeitung ist technisch implementiert und lokal geprüft. Agent 07 bleibt `REVIEW`: Theme-Validator, deutscher Registrierungslink, Registrierung, Fehlermeldung, Login/Logout und responsive Browsernachweise sind grün; persönliche visuelle Freigabe und autorisierte Live-Keycloak-Veröffentlichung stehen aus. Agent 08 bleibt `REVIEW`, da die Phase-7.8-Auth-Matrix erweitert wurde, ohne die offenen Screenreader-/axe- und produktionsnahen Q-Gates zu schließen.
+
+Für die Auth-Abnahme ist `scripts/verify-local-login-registration.mjs` als testbezogenes Artefakt Agent 08 zugeordnet. Die gezielte Ausnahme für `src/main/resources/META-INF/resources/app/style.css` ist ein Master-Integrationspatch im bestehenden Agent-01-Ownerbereich; Token, Landing-Design und Auth-Architektur bleiben unverändert.
+

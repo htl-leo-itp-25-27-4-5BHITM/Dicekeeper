@@ -1,0 +1,236 @@
+import { mkdirSync } from 'node:fs';
+import { chromium } from '@playwright/test';
+
+const appUrl = process.env.LOCAL_APP_URL || 'http://localhost:8080';
+const keycloakUrl = process.env.LOCAL_KEYCLOAK_URL || 'http://localhost:8180';
+const realm = process.env.LOCAL_KEYCLOAK_REALM || 'dicekeeper';
+const username = process.env.LOCAL_TEST_USERNAME;
+const password = process.env.LOCAL_TEST_PASSWORD;
+const adminUsername = process.env.LOCAL_KEYCLOAK_ADMIN_USERNAME;
+const adminPassword = process.env.LOCAL_KEYCLOAK_ADMIN_PASSWORD;
+const screenshotDir = process.env.LOCAL_AUTH_SCREENSHOT_DIR
+  || 'docs/redesign/management/reports/screenshots/phase-7-8-login-2026-12-17';
+
+if (!username || !password || !adminUsername || !adminPassword) {
+  throw new Error('LOCAL_TEST_USERNAME, LOCAL_TEST_PASSWORD, LOCAL_KEYCLOAK_ADMIN_USERNAME and LOCAL_KEYCLOAK_ADMIN_PASSWORD are required');
+}
+
+mkdirSync(screenshotDir, { recursive: true });
+const safeUrl = value => {
+  try {
+    const url = new URL(value);
+    return `${url.origin}${url.pathname}`;
+  } catch {
+    return '<invalid-url>';
+  }
+};
+const screenshot = async (page, name, fullPage = true) => {
+  await page.screenshot({ path: `${screenshotDir}/${name}`, fullPage });
+};
+const visibleText = async (locator) => (await locator.innerText()).replace(/\s+/g, ' ').trim();
+const fillIfPresent = async (page, selector, value) => {
+  const field = page.locator(selector).first();
+  if (await field.count()) await field.fill(value);
+};
+
+const browser = await chromium.launch({ headless: true });
+const errors = [];
+const httpFailures = [];
+const createdUsername = `phase78-${Date.now()}`;
+let createdUserId = null;
+let adminToken = null;
+const result = {
+  appUrl,
+  keycloakUrl,
+  internalLogin: false,
+  keycloakLogin: false,
+  registrationLink: false,
+  registrationForm: false,
+  registrationCreated: false,
+  invalidCredentialsState: false,
+  validLogin: false,
+  logout: false,
+  fontChecks: {},
+  responsive: [],
+  screenshots: [],
+  errors,
+  httpFailures,
+};
+
+const adminRequest = async (path, options = {}) => fetch(`${keycloakUrl}${path}`, {
+  ...options,
+  headers: { ...(options.headers || {}), ...(adminToken ? { Authorization: `Bearer ${adminToken}` } : {}) },
+});
+
+async function getAdminToken() {
+  const body = new URLSearchParams({
+    username: adminUsername,
+    password: adminPassword,
+    grant_type: 'password',
+    client_id: 'admin-cli',
+  });
+  const response = await fetch(`${keycloakUrl}/realms/master/protocol/openid-connect/token`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body,
+  });
+  if (!response.ok) throw new Error(`Keycloak admin token failed: ${response.status}`);
+  return (await response.json()).access_token;
+}
+
+async function cleanupRegistration() {
+  if (!adminToken) return;
+  const usersResponse = await adminRequest(`/admin/realms/${realm}/users?username=${encodeURIComponent(createdUsername)}&exact=true`);
+  if (!usersResponse.ok) return;
+  const users = await usersResponse.json();
+  createdUserId = users[0]?.id || null;
+  if (createdUserId) {
+    const deleteResponse = await adminRequest(`/admin/realms/${realm}/users/${createdUserId}`, { method: 'DELETE' });
+    if (!deleteResponse.ok && deleteResponse.status !== 404) {
+      throw new Error(`Cleanup of registered test user failed: ${deleteResponse.status}`);
+    }
+  }
+}
+
+async function inspectFonts(page, selectorMap) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(resolve => setTimeout(resolve, 400));
+  });
+  return page.evaluate((selectors) => Object.fromEntries(Object.entries(selectors).map(([name, selector]) => {
+    const element = document.querySelector(selector);
+    if (!element) return [name, { found: false }];
+    const style = getComputedStyle(element);
+    const family = style.fontFamily.split(',')[0].trim().replaceAll('"', '');
+    const loadedFamilies = new Set([...document.fonts]
+      .filter(font => font.status === 'loaded')
+      .map(font => font.family.replaceAll('"', '')));
+    return [name, { found: true, family: style.fontFamily, loaded: loadedFamilies.has(family) }];
+  })), selectorMap);
+}
+
+async function openInternalLogin(page) {
+  await page.goto(`${appUrl}/#/login`, { waitUntil: 'domcontentloaded' });
+  await page.locator('#loginBtn').waitFor({ state: 'visible', timeout: 15000 });
+  result.internalLogin = true;
+  result.fontChecks.internal = await inspectFonts(page, {
+    logo: '.login-app-name',
+    heading: '.login-showcase-title',
+    body: '.login-showcase-copy',
+  });
+  await screenshot(page, 'internal-login-desktop.png');
+  result.screenshots.push('internal-login-desktop.png');
+}
+
+async function openKeycloakLogin(page) {
+  await page.locator('#loginBtn').click();
+  await page.locator('#kc-form-login').waitFor({ state: 'visible', timeout: 30000 });
+  result.keycloakLogin = true;
+  const registerLink = page.locator('#dk-register-link');
+  result.registrationLink = await registerLink.count() === 1
+    && (await visibleText(registerLink)) === 'Noch kein Konto? Jetzt registrieren';
+  result.fontChecks.keycloak = await inspectFonts(page, {
+    brand: '.dk-auth-nav-brand',
+    heading: '.dk-auth-showcase-title',
+    copy: '.dk-auth-showcase-body',
+  });
+  await screenshot(page, 'keycloak-login-desktop.png');
+  result.screenshots.push('keycloak-login-desktop.png');
+}
+
+async function captureResponsiveShots() {
+  for (const [name, viewport] of [
+    ['tablet', { width: 834, height: 1112 }],
+    ['smartphone', { width: 390, height: 844 }],
+  ]) {
+    const context = await browser.newContext({ viewport });
+    const page = await context.newPage();
+    await page.goto(`${appUrl}/#/login`, { waitUntil: 'domcontentloaded' });
+    await page.locator('#loginBtn').click();
+    await page.locator('#kc-form-login').waitFor({ state: 'visible', timeout: 30000 });
+    result.responsive.push({
+      view: `keycloak-${name}`,
+      overflow: await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1),
+    });
+    await screenshot(page, `keycloak-login-${name}.png`);
+    result.screenshots.push(`keycloak-login-${name}.png`);
+    await page.goto(`${appUrl}/#/login`, { waitUntil: 'domcontentloaded' });
+    await page.locator('#loginBtn').waitFor({ state: 'visible', timeout: 15000 });
+    result.responsive.push({
+      view: `internal-${name}`,
+      overflow: await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1),
+    });
+    await screenshot(page, `internal-login-${name}.png`);
+    result.screenshots.push(`internal-login-${name}.png`);
+    await context.close();
+  }
+}
+
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await context.newPage();
+page.on('pageerror', error => errors.push(`pageerror: ${error.message}`));
+page.on('console', message => {
+  if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+});
+page.on('response', response => {
+  if (response.status() >= 500) httpFailures.push(`${response.status()} ${safeUrl(response.url())}`);
+});
+
+try {
+  await openInternalLogin(page);
+  await openKeycloakLogin(page);
+
+  await page.locator('#username').fill(username);
+  await page.locator('#password').fill('definitely-wrong-phase-7-8');
+  await page.locator('#kc-login').click();
+  await page.locator('[role="alert"], .dk-auth-error').first().waitFor({ state: 'visible', timeout: 10000 });
+  result.invalidCredentialsState = true;
+  await screenshot(page, 'keycloak-login-invalid-credentials.png');
+  result.screenshots.push('keycloak-login-invalid-credentials.png');
+
+  await page.locator('#username').fill(username);
+  await page.locator('#password').fill(password);
+  await page.locator('#kc-login').click();
+  await page.waitForURL(url => url.hostname === new URL(appUrl).hostname, { timeout: 30000 });
+  result.validLogin = (await page.request.get(`${appUrl}/api/auth/me`)).status() === 200;
+  await page.goto(`${appUrl}/#/campaigns`, { waitUntil: 'networkidle' });
+  await screenshot(page, 'dashboard-after-login-desktop.png');
+  result.screenshots.push('dashboard-after-login-desktop.png');
+  await page.goto(`${appUrl}/api/auth/logout`, { waitUntil: 'domcontentloaded' });
+  result.logout = new URL(page.url()).hostname === new URL(appUrl).hostname;
+
+  await openInternalLogin(page);
+  await page.locator('#loginBtn').click();
+  await page.locator('#kc-form-login').waitFor({ state: 'visible', timeout: 30000 });
+  await page.locator('#dk-register-link').click();
+  await page.locator('#kc-register-form').waitFor({ state: 'visible', timeout: 30000 });
+  result.registrationForm = true;
+  await screenshot(page, 'keycloak-registration-desktop.png');
+  result.screenshots.push('keycloak-registration-desktop.png');
+
+  await fillIfPresent(page, '#username', createdUsername);
+  await fillIfPresent(page, '#email', `${createdUsername}@example.invalid`);
+  await fillIfPresent(page, '#firstName', 'Phase');
+  await fillIfPresent(page, '#lastName', 'Seven');
+  await fillIfPresent(page, '#password', 'Phase78-Registration!2026');
+  await fillIfPresent(page, '#password-confirm', 'Phase78-Registration!2026');
+  await page.locator('#kc-register-form button[type="submit"]').click();
+  await page.waitForTimeout(1000);
+  result.registrationCreated = await page.locator('#kc-form-login').count() === 1
+    || /registriert|registered|Willkommen|success/i.test(await page.locator('body').innerText());
+
+  await captureResponsiveShots();
+} finally {
+  adminToken = await getAdminToken().catch(() => null);
+  await cleanupRegistration().catch(error => errors.push(`cleanup: ${error.message}`));
+  await context.close();
+  await browser.close();
+}
+
+console.log(JSON.stringify({ ...result, createdUsername }, null, 2));
+if (!result.internalLogin || !result.keycloakLogin || !result.registrationLink
+  || !result.invalidCredentialsState || !result.validLogin || !result.logout
+  || !result.registrationForm || !result.registrationCreated
+  || result.responsive.some(item => item.overflow) || errors.length || httpFailures.length) {
+  process.exitCode = 1;
+}

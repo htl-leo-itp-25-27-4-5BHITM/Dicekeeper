@@ -25,6 +25,16 @@
 - Die bestehenden B/C/D/E/F/G-Laufzeitassets sind technisch verwendbar; Paket E/F wurden zusätzlich aus Staging in Runtime gespiegelt.
 - OpenSpec-Changes blockieren das Redesign nicht, solange sie nicht als Implementierungsbeleg verwendet werden.
 
+## Phase-7.8-Nachtrag
+
+| ID | Status | Thema | Betroffene Agenten | Auflösung/Gate |
+|---|---|---|---|---|
+| B-14 | REVIEW | Login-/Registrierungsansichten technisch aktualisiert, persönliche visuelle Freigabe und autorisierte Live-Keycloak-Auslieferung fehlen | 07, 08 | Lokaler Browser-/Theme-Nachweis ist grün; persönliche Prüfung und Live-Deployment bleiben ausdrücklich offen |
+| B-15 | REVIEW | Öffentliche Registrierung im lokalen Realm ist aktiviert, die Produktionsrealm-Policy konnte nicht verifiziert werden | Master, 07 | Keine Produktionsänderung vorgenommen. Betreiber muss die gewünschte Produktionspolicy bestätigen und das geprüfte Theme autorisiert veröffentlichen |
+| B-16 | REVIEW | Keine lokalen Fontdateien für Cinzel Decorative, Almendra und Alegreya im Repository; Keycloak-Theme darf laut Validator keine externen Ressourcen laden | 07, 08 | Aktuell werden die freigegebenen Familien im Theme deklariert und lokal verfügbare Fallbacks verwendet. Für exakte Keycloak-Typografie müssen lizenzierte lokale Fontdateien als eigenes Asset-Gate bereitgestellt und erneut geprüft werden |
+
+Der bisherige B-11-Blocker wird durch den lokalen Nachweis teilweise reduziert: lokaler Quarkus-/Keycloak-Render, Registration-Flow, Login-/Logout-Flow und Dashboard-Weiterleitung sind grün. B-11 bleibt wegen Live-Keycloak, Screenreader/axe, vollständiger seitenübergreifender QA und echten produktionsnahen Datenzuständen aktiv.
+
 ## Review-Hinweis
 
 Asset-Nachtrag 2026-12-16: Der read-only Runtime-Audit bestätigt 154 gültige WebP-Dateien, 14/14 hashgleiche E-/F-Staging-Kopien und die Vollständigkeit der 14 verbindlichen Redesign-Dokumente. Der erneute Live-Keycloak-Check ist erreichbar und fehlerfrei, liefert aber weiterhin CSS ohne `login-daylight.webp`; B-02 und B-05 bleiben unverändert offen und die Live-Theme-Abnahme bleibt Teil von B-11.

@@ -52,7 +52,7 @@
 <header class="dk-auth-nav">
     <div class="dk-auth-nav-inner">
         <a class="dk-auth-nav-brand" href="${appReturnUrl}" aria-label="${msg('backToApplication')}">
-            <span class="dk-auth-nav-dice" aria-hidden="true">D20</span>
+            <img class="dk-auth-nav-crest" src="${url.resourcesPath}/img/dragon-crest-red.webp" alt="" aria-hidden="true">
             <span>Dicekeeper</span>
         </a>
         <div class="dk-auth-nav-actions">
@@ -75,7 +75,9 @@
         <div class="dk-auth-showcase-inner">
             <p class="dk-auth-eyebrow">${msg("dicekeeperLoginEyebrow")}</p>
             <div class="dk-auth-brand">
-                <div class="dk-auth-badge" aria-hidden="true">D20</div>
+                <div class="dk-auth-badge" aria-hidden="true">
+                    <img src="${url.resourcesPath}/img/dragon-crest-red.webp" alt="">
+                </div>
                 <div>
                     <div class="dk-auth-brand-name">Dicekeeper</div>
                     <div class="dk-auth-brand-tagline">${msg("dicekeeperLoginTagline")}</div>
@@ -97,7 +99,9 @@
                     <p>${msg("dicekeeperLoginFeatureTableBody")}</p>
                 </div>
             </div>
-            <img class="dk-auth-mascot" src="${url.resourcesPath}/img/dragon-default.webp" alt="" aria-hidden="true">
+            <div class="dk-auth-mascot-slot" aria-hidden="true">
+                <img class="dk-auth-mascot" src="${url.resourcesPath}/img/dragon-default.webp" alt="">
+            </div>
         </div>
     </aside>
 

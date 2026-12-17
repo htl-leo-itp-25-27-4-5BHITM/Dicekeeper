@@ -54,6 +54,25 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 - Lokaler Entwicklungsstack 2026-12-17 wiederhergestellt: Keycloak 26.8.1 auf Port 8180 und PostgreSQL laufen, Quarkus Dev/H2/Frontend/SSE auf Port 8080 über `scripts/start-local-stack.ps1` reproduzierbar gestartet. Authentifizierungsreise mit `redesign-test`, Dashboard, Profil, Guide und Logout bestanden; 0 Browser-/HTTP-Fehler. Nachweis: `reports/local-stack-2026-12-17.md`.
 - Deployment-Audit: `.github/workflows/deploy.yml` deployt ausschließlich Pushes auf `main`/`develop` und benötigt GitHub-Secrets, GHCR sowie Kubernetes-Rechte. Der Integrationsbranch wurde nicht in diese Triggerbranches gemergt; kein Produktionsdeployment wurde ausgelöst. `kubectl` bleibt lokal RBAC-blockiert.
 
+## Nachtrag 2026-12-17 – Phase 7.8 Login und Registrierung
+
+- Die Landing-Freigabe Phase 7.1 bleibt unverändert `APPROVED`; es wurden keine Landing-Dateien oder Landing-Funktionen geändert.
+- Die interne Login-Route `/#/login` verwendet nun eine zweigeteilte Holz-/Pergament-Komposition mit offiziellem Drachenwappen, Cinzel Decorative, Almendra und Alegreya. Bestehende Login-ID, Keycloak-Weiterleitung und Auth-Services bleiben erhalten.
+- Das Keycloak-Theme verwendet im lokalen Container den aktualisierten CSS-/FTL-Stand, einen statischen Drachen in einem reservierten Slot, ein vollständiges Wappen und den exakten deutschen Link `Noch kein Konto? Jetzt registrieren`.
+- Tatsächlich ausgeführter Browsernachweis: Login-Seite, Keycloak-Login, absichtlich falsche Zugangsdaten, gültiger Login, `/api/auth/me`, Dashboard `/campaigns`, Logout, Registrierungsformular und Testregistrierung mit anschließender Bereinigung; 0 Pageerrors und 0 HTTP-Fehler ab Status 500.
+- `document.fonts` bestätigt nach dem Laden die drei tatsächlich verwendeten Familien `Cinzel Decorative`, `Almendra` und `Alegreya` auf der internen Login-Ansicht. Das Keycloak-Theme hält dieselben Familien im Tokenvertrag, lädt aber aus dem bestehenden Sicherheitsvertrag keine externen Ressourcen; dort wurde der lokale System-Fallback im Browser nachgewiesen.
+- Nachweise liegen unter `reports/phase-7-8-login-registration-2026-12-17.md` und `reports/screenshots/phase-7-8-login-2026-12-17/`.
+
+## Aktueller Phase-7.8-Status
+
+| Bereich | Status | Bemerkung |
+|---|---|---|
+| Interne Login-Ansicht | REVIEW | technisch umgesetzt und responsive geprüft; persönliche Sichtprüfung offen |
+| Keycloak Login/Registrierung | REVIEW | lokaler Realm und Theme geprüft; Produktionsrealm/-policy nicht verändert oder bestätigt |
+| Dashboard-Freigabe | BLOCKED | Phase 7.2 bleibt bis zur persönlichen visuellen Prüfung gesperrt |
+| Agent 07 | REVIEW | Implementierung und lokale Nachweise grün; keine `APPROVED`-Setzung vor visueller/live Abnahme |
+| Agent 08 | REVIEW | Auth-Matrix erweitert; globale QA-Gates bleiben offen |
+
 ## Aktueller Status nach Agent
 
 | Agent | Status | Bemerkung |

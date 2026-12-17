@@ -53,3 +53,7 @@ codex/redesign/agent-08-quality
 
 Die aktuelle Arbeitskopie ist bereits verändert. Vor dem Anlegen isolierter Worktrees muss geklärt werden, welche Änderungen zur Baseline gehören. Kein `reset`, `checkout` oder anderes destruktives Zurücksetzen verwenden.
 
+## Phase-7.8-Übergaberegel
+
+Der Master-Agent darf für Phase 7.8 einen ausdrücklich dokumentierten, scoped Integrationspatch in `app/style.css` einbringen, weil die interne Login-Ansicht dort gegen den bestehenden Agent-01-Tokenvertrag verankert ist. Der Patch betrifft ausschließlich `.login-*`-Selektoren und überschreibt keine Landing-/Dashboard-Struktur. Agent 01 bleibt Dateiowner; weitere Änderungen an dieser Datei werden wieder über den normalen Ownership-/Review-Prozess geführt. `scripts/verify-local-login-registration.mjs` und der zugehörige `package.json`-Testeintrag gehören dem testbezogenen Agent-08-Scope.
+

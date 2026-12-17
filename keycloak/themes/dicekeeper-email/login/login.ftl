@@ -92,8 +92,7 @@
         </div>
     <#elseif section = "info">
         <#if realm.password && realm.registrationAllowed && !registrationDisabled??>
-            <span>${msg("noAccount")}</span>
-            <a id="dk-register-link" class="dk-auth-inline-link" href="${url.registrationUrl}">${msg("doRegister")}</a>
+            <a id="dk-register-link" class="dk-auth-button dk-auth-button-secondary dk-auth-register-link" href="${url.registrationUrl}">${msg("dicekeeperRegisterPrompt")}</a>
         </#if>
     </#if>
 </@layout.registrationLayout>

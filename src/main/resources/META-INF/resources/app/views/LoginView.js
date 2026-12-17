@@ -30,37 +30,57 @@ export default async function LoginView() {
 
   app.innerHTML = `
     <div class="login-page">
-      <div class="login-ambient"></div>
-      <div class="login-card">
-        <div class="login-brand">
-          <div class="login-dice">
-            <svg viewBox="0 0 100 100" class="login-dice-svg">
-              <polygon points="50,2 95,27 95,73 50,98 5,73 5,27" fill="none" stroke="rgba(var(--primary-rgb),0.5)" stroke-width="2"/>
-              <polygon points="50,2 95,27 50,50 5,27" fill="rgba(var(--primary-rgb),0.08)" stroke="rgba(var(--primary-rgb),0.3)" stroke-width="1"/>
-              <polygon points="95,27 95,73 50,50" fill="rgba(var(--primary-rgb),0.05)" stroke="rgba(var(--primary-rgb),0.2)" stroke-width="1"/>
-              <polygon points="5,27 50,50 5,73" fill="rgba(var(--primary-rgb),0.04)" stroke="rgba(var(--primary-rgb),0.15)" stroke-width="1"/>
-              <text x="50" y="56" text-anchor="middle" fill="rgba(var(--primary-rgb),0.9)" font-size="22" font-weight="700" font-family="system-ui">20</text>
-            </svg>
-          </div>
-          <h1 class="login-app-name">Dicekeeper</h1>
-          <p class="login-tagline">Dein digitaler Spieltisch für Pen &amp; Paper</p>
-        </div>
+      <div class="login-ambient" aria-hidden="true"></div>
+      <header class="login-nav">
+        <a class="login-nav-brand" href="#/" aria-label="Dicekeeper Startseite">
+          <img src="/assets/dicekeeper/heraldry/dragon-crest-red.webp" alt="" aria-hidden="true">
+          <span>Dicekeeper</span>
+        </a>
+        <span class="login-nav-subtitle">The Living Chronicle</span>
+      </header>
 
-        <div class="login-form-section">
-          <label class="login-label">Account</label>
-          <div class="login-input-wrap" style="padding:16px 18px;">
-            <span class="login-input-icon">🔐</span>
-            <div>
-              <div style="font-weight:600;color:white;">Anmeldung über Keycloak</div>
-              <div style="font-size:0.92rem;color:rgba(255,255,255,0.65);">Du wirst zu deinem zentralen Login weitergeleitet.</div>
+      <main class="login-shell">
+        <section class="login-showcase" aria-labelledby="loginShowcaseTitle">
+          <div class="login-showcase-frame">
+            <p class="login-eyebrow">Spielerzugang</p>
+            <div class="login-brand">
+              <img class="login-crest" src="/assets/dicekeeper/heraldry/dragon-crest-red.webp" alt="" aria-hidden="true">
+              <div>
+                <div class="login-app-name">Dicekeeper</div>
+                <div class="login-tagline">Roll with it.</div>
+              </div>
             </div>
+            <h1 id="loginShowcaseTitle" class="login-showcase-title">Dein gemeinsamer Spieltisch ist bereit.</h1>
+            <p class="login-showcase-copy">Kampagnen, Charaktere und der Ablauf eurer nächsten Sitzung bleiben an einem Ort verbunden.</p>
+            <div class="login-showcase-divider" aria-hidden="true"></div>
+            <p class="login-showcase-note">Melde dich über deinen zentralen Dicekeeper-Zugang an.</p>
+            <img class="login-mascot" src="/assets/dicekeeper/mascot/dragon-default.webp" alt="" aria-hidden="true">
           </div>
-          <button type="button" class="login-submit" id="loginBtn">
-            <span class="login-submit-text">Mit Keycloak anmelden</span>
-            <span class="login-submit-arrow">→</span>
-          </button>
-          <div id="loginStatus" class="login-status"></div>
-        </div>
+        </section>
+
+        <section class="login-card" aria-labelledby="loginPageTitle">
+          <div class="login-card-header">
+            <img class="login-card-crest" src="/assets/dicekeeper/heraldry/dragon-crest-red.webp" alt="" aria-hidden="true">
+            <h2 id="loginPageTitle">Willkommen zurück.</h2>
+            <p>Sichere Anmeldung für Kampagnen, Charaktere und euren gemeinsamen Spieltisch.</p>
+          </div>
+          <div class="login-form-section">
+            <div class="login-account-label">Account</div>
+            <div class="login-input-wrap">
+              <span class="login-input-icon" aria-hidden="true">✦</span>
+              <div class="login-input-copy">
+                <strong>Anmeldung über Keycloak</strong>
+                <span>Du wirst zum zentralen Login weitergeleitet.</span>
+              </div>
+            </div>
+            <button type="button" class="login-submit" id="loginBtn">
+              <span class="login-submit-text">Mit Keycloak anmelden</span>
+              <span class="login-submit-arrow" aria-hidden="true">→</span>
+            </button>
+            <div id="loginStatus" class="login-status" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
       </div>
       <div class="login-footer">© 2026 Dicekeeper — Roll with it.</div>
     </div>
