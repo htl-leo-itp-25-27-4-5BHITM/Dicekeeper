@@ -354,3 +354,9 @@
 - Entscheidung: Für die zweite visuelle Phase-7.8-Prüfung werden Cinzel Decorative, Almendra und Alegreya als lokale TTF-Dateien im Keycloak-Theme gebündelt. Externe Fontimports bleiben ausgeschlossen.
 - Entscheidung: Der bisher aus Einzelbildern zusammengesetzte Dialograhmen wird durch einen durchgehenden CSS-Doppelrahmen mit transparenten Eckornamenten ersetzt. Die bestehenden Ornament-Assets bleiben dekorativ nutzbar, ohne Inhalte zu überdecken.
 - Nachweis: Browser-`document.fonts`, Theme-Validator, 1920/1440/1366/Tablet/Smartphone-Screenshots und stabile Button-Geometrie bei Normal/Hover/Fokus sind grün. Interne Loginseite und Landing wurden nicht verändert.
+
+## D-054 – Registrierungsbutton bleibt hell und geometrisch stabil
+
+- Datum: 2026-12-17
+- Entscheidung: Der Keycloak-Registrierungslink erhält einen eigenen, spezifischen Zustandsvertrag. Normal bleibt er auf hellem Pergament mit dunkelbrauner Schrift; Hover und Active werden nur leicht dunkler; Fokus nutzt einen goldenen Ring. Keine Bewegung, Skalierung oder Pseudoelement-Verzierung.
+- Nachweis: Browsermessung nach Abschluss der 170-ms-Transition bestätigt Normal/Hover/Active/Focus/Reduced Motion, stabile Maße, `transform: none`, versteckte Pseudoelemente und erfolgreiche Registrierung.

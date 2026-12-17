@@ -9,6 +9,8 @@ Die Authentifizierung wurde vorgezogen, damit die lokale Anmeldung und Registrie
 
 Die zweite persönliche Sichtprüfung gibt die interne Loginseite frei. Die Keycloak-Anmeldeseite bleibt auf `REVIEW`; ihre zweite Überarbeitung ist in diesem Nachtrag dokumentiert.
 
+Finaler CTA-Nachtrag: Der Registrierungsbutton verwendet in Normal-, Hover-, Active- und Fokuszustand ausschließlich helle Pergamentflächen, dunkelbraune Schrift und einen goldenen Rahmen. Globale Keycloak-Styles sowie `::before`-/`::after`-Pseudoelemente werden für diesen Link ausdrücklich neutralisiert.
+
 ## Implementierte Korrekturen
 
 - Interne Route `/#/login`: Fantasy-Komposition aus Holz, Pergament, Wappen, Gold, Burgunder und freigegebenen Schriftfamilien.
@@ -57,6 +59,7 @@ Ergebnis des Browserlaufs:
 - Zielbreiten 1920, 1440, 1366, Tablet und Smartphone: PASS
 - Login- und Registrierungsbutton Normal/Hover/Fokus: 2/2 geometrisch stabil, `transform: none`, 170-ms-Transition
 - Interne abgelaufene Anmeldung (`kc_expired=1`) zeigt weiterhin die sichtbare Fehlermeldung: PASS
+- Registrierungsbutton Normal/Hover/Active/Focus/Reduced Motion: PASS; Normal `rgb(245,225,183)`, Hover `rgb(232,207,155)`, Active `rgb(221,187,130)`, Schrift `rgb(56,35,25)`, 170 ms, `transform: none`
 - Pageerrors: 0
 - HTTP-Fehler ab Status 500: 0
 
@@ -69,6 +72,7 @@ Alle Nachweise liegen unter [`reports/screenshots/phase-7-8-login-2026-12-17/`](
 - `internal-login-wide-desktop.png`, `internal-login-desktop.png`, `internal-login-laptop.png`, `internal-login-tablet.png`, `internal-login-smartphone.png`
 - `keycloak-login-wide-desktop.png`, `keycloak-login-desktop.png`, `keycloak-login-laptop.png`, `keycloak-login-tablet.png`, `keycloak-login-smartphone.png`
 - `keycloak-form-frame-closeup.png`, `keycloak-login-invalid-credentials.png`, `internal-login-expired-session.png`
+- `registration-button-normal.png`, `registration-button-hover.png`
 - `keycloak-registration-desktop.png`
 - `dashboard-after-login-desktop.png`
 

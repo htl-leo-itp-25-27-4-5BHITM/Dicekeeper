@@ -54,6 +54,7 @@ const result = {
   fontChecks: {},
   responsive: [],
   buttonGeometry: [],
+  registrationButton: null,
   screenshots: [],
   errors,
   httpFailures,
@@ -137,10 +138,96 @@ async function openKeycloakLogin(page) {
     copy: '.dk-auth-showcase-body',
   });
   await inspectButtonGeometry(page, '#kc-login', 'login');
+  result.registrationButton = await inspectRegistrationButton(page);
   await screenshot(page, 'keycloak-login-desktop.png');
   result.screenshots.push('keycloak-login-desktop.png');
   await page.locator('.dk-auth-card').screenshot({ path: `${screenshotDir}/keycloak-form-frame-closeup.png` });
   result.screenshots.push('keycloak-form-frame-closeup.png');
+}
+
+async function inspectRegistrationButton(page) {
+  const link = page.locator('#dk-register-link');
+  if (!await link.count()) return { found: false };
+  await link.screenshot({ path: `${screenshotDir}/registration-button-normal.png` });
+  const readState = () => page.evaluate(() => {
+    const element = document.querySelector('#dk-register-link');
+    const rect = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    const before = getComputedStyle(element, '::before');
+    const after = getComputedStyle(element, '::after');
+    const hoverRules = [];
+    const collectRules = rules => [...rules].forEach(rule => {
+      if (rule.selectorText?.includes('.dk-auth-register-link:hover')) {
+        hoverRules.push({ selector: rule.selectorText, background: rule.style.background, backgroundColor: rule.style.backgroundColor });
+      }
+      if (rule.cssRules) collectRules(rule.cssRules);
+    });
+    [...document.styleSheets].forEach(sheet => {
+      try { if (sheet.cssRules) collectRules(sheet.cssRules); } catch {}
+    });
+    return {
+      x: rect.x,
+      y: rect.y + window.scrollY,
+      width: rect.width,
+      height: rect.height,
+      color: style.color,
+      background: style.backgroundColor,
+      borderColor: style.borderTopColor,
+      transform: style.transform,
+      transitionDuration: style.transitionDuration,
+      outlineStyle: style.outlineStyle,
+      beforeContent: before.content,
+      afterContent: after.content,
+      matchesHover: element.matches(':hover'),
+      matchesActive: element.matches(':active'),
+      hoverRules,
+    };
+  });
+  const normal = await readState();
+  await link.hover();
+  await page.waitForTimeout(220);
+  const hover = await readState();
+  await page.screenshot({ path: `${screenshotDir}/registration-button-hover.png`, fullPage: false });
+  await link.focus();
+  await page.waitForTimeout(220);
+  const focus = await readState();
+  await page.mouse.move((hover.x + hover.width / 2), hover.y - await page.evaluate(() => window.scrollY) + hover.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(220);
+  const active = await readState();
+  await page.mouse.move(0, 0);
+  await page.mouse.up();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const reducedMotion = await readState();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const stable = [hover, focus, active].every(state => state
+    && Math.abs(state.x - normal.x) < 0.5
+    && Math.abs(state.y - normal.y) < 0.5
+    && Math.abs(state.width - normal.width) < 0.5
+    && Math.abs(state.height - normal.height) < 0.5
+    && state.transform === 'none'
+    && state.color === normal.color);
+  const transitionMs = Number.parseFloat(normal.transitionDuration) * 1000;
+  const reducedMotionTransitionDisabled = reducedMotion.transitionDuration
+    .split(',')
+    .every(value => Number.parseFloat(value) === 0);
+  return {
+    found: true,
+    stable,
+    readableColor: normal.color,
+    normalBackground: normal.background,
+    hoverBackground: hover.background,
+    activeBackground: active.background,
+    focusOutline: focus.outlineStyle,
+    transitionMs,
+    pseudoElementsHidden: normal.beforeContent === 'none' && normal.afterContent === 'none',
+    reducedMotionTransition: reducedMotion.transitionDuration,
+    reducedMotionTransitionDisabled,
+    reducedMotionTransform: reducedMotion.transform,
+    hoverMatchesHover: hover.matchesHover,
+    activeMatchesActive: active.matchesActive,
+    hoverRules: hover.hoverRules,
+  };
 }
 
 async function inspectButtonGeometry(page, selector, name) {
@@ -281,6 +368,13 @@ if (!result.internalLogin || !result.keycloakLogin || !result.registrationLink
   || !result.invalidCredentialsState || !result.expiredSessionMessage || !result.validLogin || !result.logout
   || !result.registrationForm || !result.registrationCreated
   || result.responsive.some(item => item.overflow)
-  || result.buttonGeometry.some(item => !item.stable) || errors.length || httpFailures.length) {
+  || result.buttonGeometry.some(item => !item.stable)
+  || !result.registrationButton?.found
+  || !result.registrationButton.stable
+  || !result.registrationButton.pseudoElementsHidden
+  || result.registrationButton.transitionMs > 170
+  || !result.registrationButton.reducedMotionTransitionDisabled
+  || result.registrationButton.reducedMotionTransform !== 'none'
+  || errors.length || httpFailures.length) {
   process.exitCode = 1;
 }

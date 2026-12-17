@@ -927,6 +927,76 @@ a {
   }
 }
 
+/* Phase 7.8 – registration CTA: parchment remains legible in every state. */
+.dk-auth-register-link {
+  border: 2px solid var(--dk-color-royal-gold) !important;
+  color: var(--dk-color-dark-ink) !important;
+  background: var(--dk-color-royal-parchment) !important;
+  background-color: var(--dk-color-royal-parchment) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 243, 217, 0.72);
+  transition: background-color 170ms ease, border-color 170ms ease, color 170ms ease, box-shadow 170ms ease !important;
+  transform: none !important;
+}
+
+.dk-auth-register-link:visited {
+  color: var(--dk-color-dark-ink) !important;
+}
+
+.dk-auth-register-link:hover {
+  border-color: var(--dk-color-royal-gold) !important;
+  color: var(--dk-color-dark-ink) !important;
+  background: #e8cf9b !important;
+  background-color: #e8cf9b !important;
+  background-image: none !important;
+  box-shadow: 0 0 0 1px rgba(217, 170, 73, 0.72), 0 3px 10px rgba(166, 124, 56, 0.2) !important;
+  transform: none !important;
+}
+
+.dk-auth-register-link:active {
+  border-color: var(--dk-color-antique-brass) !important;
+  color: var(--dk-color-dark-ink) !important;
+  background: #ddbb82 !important;
+  background-color: #ddbb82 !important;
+  background-image: none !important;
+  box-shadow: inset 0 1px 3px rgba(56, 35, 25, 0.16) !important;
+  transform: none !important;
+}
+
+.dk-auth-register-link:focus-visible {
+  border-color: var(--dk-color-royal-gold) !important;
+  color: var(--dk-color-dark-ink) !important;
+  background: var(--dk-color-royal-parchment) !important;
+  outline: 2px solid var(--dk-color-royal-gold) !important;
+  outline-offset: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 243, 217, 0.72) !important;
+  transform: none !important;
+}
+
+.dk-auth-register-link:focus-visible:active {
+  border-color: var(--dk-color-antique-brass) !important;
+  color: var(--dk-color-dark-ink) !important;
+  background: #ddbb82 !important;
+  background-color: #ddbb82 !important;
+  box-shadow: inset 0 1px 3px rgba(56, 35, 25, 0.16) !important;
+}
+
+.dk-auth-register-link::before,
+.dk-auth-register-link::after {
+  display: none !important;
+  content: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-auth-register-link,
+  .dk-auth-register-link:hover,
+  .dk-auth-register-link:active,
+  .dk-auth-register-link:focus-visible {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

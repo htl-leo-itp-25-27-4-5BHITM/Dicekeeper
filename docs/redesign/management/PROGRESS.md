@@ -63,6 +63,11 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 - `document.fonts` bestätigt nach dem Laden die drei tatsächlich verwendeten Familien `Cinzel Decorative`, `Almendra` und `Alegreya` auf interner Login- und lokaler Keycloak-Ansicht. Die sechs TTF-Dateien liegen im Theme; externe Schriftquellen sind nicht erforderlich. B-16 ist damit technisch gelöst.
 - Nachweise liegen unter `reports/phase-7-8-login-registration-2026-12-17.md` und `reports/screenshots/phase-7-8-login-2026-12-17/`.
 
+### Finaler Registrierungsbutton-Nachtrag
+
+- Nur `.dk-auth-register-link` im Keycloak-Theme wurde nachgeschärft; interne Loginseite, Landing, Formularrahmen und übrige Auth-Flächen blieben unverändert.
+- Normal/Hover/Active/Focus/Reduced-Motion wurden im Browser geprüft. Der Button bleibt hell, die dunkelbraune Beschriftung bleibt lesbar, Pseudoelemente sind deaktiviert und die Geometrie bleibt stabil.
+
 ## Aktueller Phase-7.8-Status
 
 | Bereich | Status | Bemerkung |
