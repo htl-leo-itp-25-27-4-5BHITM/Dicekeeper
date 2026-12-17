@@ -18,6 +18,7 @@ Die persönliche visuelle Endfreigabe bleibt offen. Es wurde keine `APPROVED`-Se
 - Begrüßungsbereich um etwa 35–45 % gegenüber dem vorherigen großzügigen Layout verdichtet und mit vorhandenem Titelrahmen, Goldornament und statischem Drachen ergänzt.
 - Begrüßungsbanner auf eine optisch definierte Innenzone umgestellt: „DAS ABENTEUERBUCH“ liegt außerhalb der oberen Verzierung, die Hauptüberschrift bleibt innerhalb der roten Bannerfläche und die Beschreibung steht vollständig unterhalb der unteren Verzierung. Die Drachenposition beeinflusst die Mittelachse nicht.
 - Finaler Banner-Feinschliff: Die Hauptüberschrift wird in einem separaten `campaigns-welcome-title-safe`-Bereich geführt. Die Almendra-Schrift ist nochmals reduziert (`clamp(1.45rem, 2.5vw, 2.2rem)` auf Desktop), die Zeilenhöhe beträgt `0.9`, und der Safe-Area-Block ist unabhängig vom Drachen zentriert und nach unten versetzt.
+- Finale Bannerkorrektur: Ab 1024 px wird „Willkommen zurück, Abenteurerin!“ als eine Zeile mit dynamischer Almendra-Größe und mindestens 12 px Abstand zu den Goldornamenten gerendert. Unter 1024 px bleibt der kontrollierte zweizeilige Umbruch aktiv.
 - „Deine Abenteuer“ als helle Pergament-Chronik mit Kapiteltextur, Kartenmarke, goldener Kante und burgunderroter Primäraktion gestaltet.
 - Kampagnenkarten verwenden ausschließlich die gelieferten API-Daten; Aktionen, Löschbestätigung, Rollenpfade und Tastaturöffnung bleiben erhalten.
 - Empty States für eigene und öffentliche Abenteuer mit vorhandenen Drachen-/Schriftrollen-Assets kompakt gestaltet.

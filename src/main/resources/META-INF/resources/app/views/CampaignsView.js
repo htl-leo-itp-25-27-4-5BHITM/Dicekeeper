@@ -21,7 +21,7 @@ export default async function CampaignsView() {
         <div class="campaigns-welcome-content">
           <p class="dk-eyebrow">Das Abenteuerbuch</p>
           <div class="campaigns-welcome-title-safe">
-            <h1 id="campaignsWelcomeTitle">Willkommen zurück,<br>Abenteurerin!</h1>
+            <h1 id="campaignsWelcomeTitle">Willkommen zurück, <br>Abenteurerin!</h1>
           </div>
           <div class="campaigns-welcome-divider" aria-hidden="true"></div>
           <p>Bereit für das nächste Kapitel deiner Geschichten?</p>

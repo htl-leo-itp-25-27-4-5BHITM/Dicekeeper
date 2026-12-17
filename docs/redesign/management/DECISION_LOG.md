@@ -389,3 +389,10 @@
 - Entscheidung: Die Dashboard-Hauptüberschrift wird nicht mehr nur über den gesamten Bannercontainer positioniert, sondern in einer separaten Safe Area innerhalb der sichtbaren roten Bannerfläche gerendert. Almendra wird nochmals verkleinert und enger gesetzt; oberer Eyebrow, Beschreibung und Drache bleiben außerhalb dieser Text-Safe-Area.
 - Nachweis: Vergrößerter Browser-Screenshot des Begrüßungsbanners sowie Desktop-, Tablet- und Smartphone-Nachweise zeigen keinen Kontakt zwischen Buchstaben und Goldornamenten. 102/102 JavaScript- und 4/4 Redesign-E2E-Tests bleiben grün.
 - Status: Phase 7.2 bleibt `REVIEW`; persönliche visuelle Freigabe steht aus.
+
+## D-059 – Einzeilige Dashboard-Überschrift auf Desktop
+
+- Datum: 2026-12-17
+- Entscheidung: Ab 1024 px wird „Willkommen zurück, Abenteurerin!“ als einzeiliger Almendra-Schriftzug innerhalb der roten Banner-Safe-Area gerendert. Der vorhandene kontrollierte Umbruch bleibt für Tablet und Smartphone erhalten.
+- Nachweis: Vergrößerter Browser-Crop des Desktop-Banners sowie Tablet-/Smartphone-Aufnahmen; kein Buchstabe berührt oder verdeckt Goldornamente.
+- Status: Phase 7.2 bleibt `REVIEW`; persönliche visuelle Freigabe steht aus.
