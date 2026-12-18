@@ -96,6 +96,14 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 - Die CSS-Doppelrahmen-/Safe-Area-Lösung ist verbindliche Referenz für vergleichbare Formulare. Phase 7.3 und Agent 04 bleiben wegen weiterer Abenteuerverwaltungs-/Journey-Abnahmen `REVIEW`.
 - Phase 7.3.2 Kampagnen-Detailansicht ist als nächster Abschnitt vorgemerkt; grundlegende Designänderungen beginnen erst nach persönlicher visueller Prüfung.
 
+## Phase 7.3.2 – Kampagnen-Detailansicht (2026-12-18)
+
+Die Detail- und Bearbeitungsansicht wurde technisch umgesetzt und bleibt bis zur persönlichen visuellen Prüfung auf `REVIEW`. Sie nutzt den freigegebenen Phase-7.3.1-CSS-Doppelrahmen mit unabhängigen Dekor-Eckornamenten und geschützten Inhalts-Safe-Areas. Editieren, Sichtbarkeit, Kartenverwaltung, Spielerstatus/-prüfung/-entfernung sowie die vorhandenen Aktionen bleiben funktional erhalten.
+
+Nachweise: 102/102 JavaScript-Tests, 3/3 gezielte Detail-E2E, 17/17 kombinierte Redesign-E2E, Responsive Overflow-Matrix über sechs Breiten und 17 gerenderte Desktop-/Tablet-/Smartphone-/100-%-/200-%-Visualzustände. Report: `reports/phase-7-3-2-campaign-detail-visual-review-2026-12-18.md`.
+
+Die persönlich freigegebenen Landing-, Dashboard-, Login- und Phase-7.3.1-Ansichten bleiben unverändert. Agent 04, B-20 und Phase 7.3.2 bleiben `REVIEW`.
+
 ### Finaler Registrierungsbutton-Nachtrag
 
 - Nur `.dk-auth-register-link` im Keycloak-Theme wurde nachgeschärft; interne Loginseite, Landing, Formularrahmen und übrige Auth-Flächen blieben unverändert.

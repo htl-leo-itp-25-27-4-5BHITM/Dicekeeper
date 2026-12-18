@@ -441,3 +441,11 @@
 - Abgrenzung: Landing, Dashboard, Login und alle bereits freigegebenen Seiten bleiben unverändert. Agent 04 und Phase 7.3 insgesamt bleiben `REVIEW`, weil weitere Abenteuerverwaltungs-/Journey-Abnahmen offen sind.
 - Nachweis: Persönliche visuelle Prüfung am 2026-12-18; technische Nachweise 102/102 JavaScript, 14/14 Browser und 19 gerenderte Visualzustände bleiben gültig.
 - Status: Phase 7.3.1 und B-19 `APPROVED`; Phase 7.3.2 ist als nächster Abschnitt vorgemerkt und wartet vor grundlegenden Designänderungen auf persönliche visuelle Prüfung.
+
+## D-066 – Phase 7.3.2 übernimmt den freigegebenen Formularrahmen scoped für die Detailansicht
+
+- Datum: 2026-12-18
+- Entscheidung: Die Kampagnen-Detailansicht und das Bearbeitungsformular verwenden den verbindlichen Phase-7.3.1-Rahmenvertrag: geschlossener CSS-Doppelrahmen, unabhängig eingerückte Dekor-Eckornamente und dynamische Safe-Areas. Rollen-, Formular-, Karten- und Aktionsbereiche wurden visuell vereinheitlicht, ohne API-, Navigations- oder Funktionsverträge zu ändern.
+- Abgrenzung: Die Kampagnenerstellung, Landing, Dashboard, Login und alle bereits persönlich freigegebenen Ansichten bleiben unverändert. Die Detailansicht wird nicht als persönlich freigegeben behandelt.
+- Nachweis: 102/102 JavaScript, 3/3 gezielte Detail-E2E, 17/17 kombinierte Redesign-E2E, sechs responsive Breiten und 17 gerenderte Visualzustände einschließlich 100-%-/200-%-Rahmenecken.
+- Status: Phase 7.3.2, B-20 und Agent 04 bleiben `REVIEW`; persönliche visuelle Prüfung sowie Live-/produktive Datenzustände stehen aus.

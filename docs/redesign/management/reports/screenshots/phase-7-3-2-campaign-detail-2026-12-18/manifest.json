@@ -1,0 +1,48 @@
+{
+  "route": "/campaign/7",
+  "role": "DM",
+  "baseURL": "http://127.0.0.1:4173",
+  "generatedAt": "2026-12-18T16:26:06.740Z",
+  "screenshots": [
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-desktop.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-frame-corner-100-top-left.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-frame-corner-100-top-right.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-frame-corner-100-bottom-left.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-frame-corner-100-bottom-right.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-header.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-form.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-map-manager.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-players.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-actions.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-frame-zoom-200.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-frame-corner-200-top-left.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-frame-corner-200-top-right.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-frame-corner-200-bottom-left.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-frame-corner-200-bottom-right.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-tablet.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-2-campaign-detail-2026-12-18/campaign-detail-smartphone.png"
+  ],
+  "zoomEvidence": {
+    "100": {
+      "method": "default-rendered-browser-scale"
+    },
+    "200": {
+      "method": "document-root-css-zoom",
+      "value": 2,
+      "note": "Headless Chromium does not expose UI zoom keyboard shortcuts; screenshots are actual browser renders at 2x CSS zoom."
+    }
+  },
+  "states": [
+    "dm-desktop",
+    "dm-header",
+    "dm-form",
+    "dm-map-manager",
+    "dm-players",
+    "dm-actions",
+    "frame-corners-100",
+    "frame-corners-200",
+    "zoom-200",
+    "tablet",
+    "smartphone"
+  ]
+}

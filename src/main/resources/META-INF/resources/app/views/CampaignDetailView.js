@@ -3,7 +3,7 @@
  */
 import { requirePlayer } from '../services/auth.js';
 import { navigate } from '../router.js';
-import { esc, getActiveCampaignMap, getCampaignMaps, initials, playerLoginName, renderMapPicture } from '../services/utils.js';
+import { esc, getActiveCampaignMap, getCampaignMaps, playerLoginName, renderMapPicture } from '../services/utils.js';
 import { renderHeader, initHeader, destroyHeader } from '../components/header.js';
 import { showMapCropModal } from '../components/mapCropModal.js';
 import { showToast } from '../components/toast.js';
@@ -19,7 +19,11 @@ export default async function CampaignDetailView({ id }) {
   document.body.classList.add('has-header');
   app.innerHTML = renderHeader() + `
     <main class="campaign-detail-page" aria-labelledby="cdPageTitle">
-      <div class="card dk-panel dk-panel--parchment" id="cdCard" style="max-width:960px;background:var(--dk-surface-page);background-image:var(--dk-asset-parchment);background-size:cover;color:var(--dk-text-primary);">
+      <div class="card campaign-detail-card dk-panel dk-panel--parchment dk-panel--framed" id="cdCard">
+        <span class="dk-frame__corner dk-frame__corner--top-left" aria-hidden="true"></span>
+        <span class="dk-frame__corner dk-frame__corner--top-right" aria-hidden="true"></span>
+        <span class="dk-frame__corner dk-frame__corner--bottom-left" aria-hidden="true"></span>
+        <span class="dk-frame__corner dk-frame__corner--bottom-right" aria-hidden="true"></span>
         <h1 id="cdPageTitle" class="dk-panel__title" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Kampagnendetails</h1>
         <div id="cdStatus" class="dk-panel__status dk-status" role="status" aria-live="polite" hidden></div>
         <div id="cdContent" class="dk-loader dk-loader--page" role="status" aria-busy="true">Kampagne wird geladen ...</div>
@@ -111,6 +115,26 @@ export default async function CampaignDetailView({ id }) {
     return dm ? (playerNameMap[dm.playerId] || `Player ${dm.playerId}`) : 'Unbekannt';
   }
 
+  function renderCampaignHeader(roleLabel) {
+    return `
+      <header class="campaign-detail-header" aria-labelledby="cdCampaignHeading">
+        <div class="campaign-detail-header__top">
+          <button type="button" class="dk-button dk-button--ghost campaign-detail-back" id="cdBackTop">
+            <span aria-hidden="true">←</span><span>Abenteuer</span>
+          </button>
+          <span class="campaign-detail-role-badge"><img src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true">${esc(roleLabel)}</span>
+        </div>
+        <div class="campaign-detail-title-row">
+          <img class="campaign-detail-title-icon" src="/assets/dicekeeper/decorations/book-stack.webp" alt="" aria-hidden="true">
+          <div class="campaign-detail-title-copy">
+            <h2 id="cdCampaignHeading">${esc(campaign.name || 'Kampagne')}</h2>
+            <p>${esc(campaign.description || 'Dein nächstes Kapitel wartet auf dich.')}</p>
+          </div>
+        </div>
+        <div class="dk-divider dk-divider--ornate campaign-detail-divider" aria-hidden="true"></div>
+      </header>`;
+  }
+
   function renderPreviewMap(mapImagePath, imgId = '') {
     return renderMapPicture(mapImagePath, {
       variant: 'preview',
@@ -127,18 +151,18 @@ export default async function CampaignDetailView({ id }) {
     const isFull = maps.length >= MAX_CAMPAIGN_MAPS;
     const options = maps.map(m => `<option value="${m.index}" ${active && m.path === active.path ? 'selected' : ''}>${esc(m.name)}</option>`).join('');
     const mapList = maps.length === 0
-      ? '<div style="font-size:12px;opacity:0.65;margin-top:8px;">Noch keine Karte hochgeladen.</div>'
-      : `<div style="display:flex;gap:8px;align-items:center;margin:8px 0;">
-          <label class="dk-field" style="flex:1;"><span class="dk-field__label">Aktive Karte</span><select class="dk-field__control" id="cdMapSelect">${options}</select></label>
-          <button class="btn btn-danger dk-button dk-button--danger" id="cdDeleteMap" type="button">Löschen</button>
+      ? '<div class="campaign-detail-map-empty">Noch keine Karte hochgeladen.</div>'
+      : `<div class="campaign-detail-map-list">
+          <label class="dk-field campaign-detail-map-select"><span class="dk-field__label">Aktive Karte</span><select class="dk-field__control" id="cdMapSelect">${options}</select></label>
+          <button class="btn btn-danger dk-button dk-button--danger campaign-detail-map-delete" id="cdDeleteMap" type="button"><img src="/assets/dicekeeper/icons/delete.webp" alt="" aria-hidden="true">Löschen</button>
         </div>`;
     const preview = active
-      ? `<div class="map-section" style="margin-top:12px"><div id="cdMapMedia">${renderPreviewMap(active.path, 'cdMapImg')}</div></div>`
-      : '<div class="map-section" style="display:none;margin-top:12px"><div id="cdMapMedia"></div></div>';
+      ? `<div class="map-section campaign-detail-map-preview"><div id="cdMapMedia">${renderPreviewMap(active.path, 'cdMapImg')}</div></div>`
+      : '<div class="map-section campaign-detail-map-preview" style="display:none"><div id="cdMapMedia"></div></div>';
     return `
-      <div class="form-group dk-field" id="cdMapManager"><span class="dk-field__label" id="cdMapLabel">Karten (${maps.length}/${MAX_CAMPAIGN_MAPS})</span>
-        <div class="map-upload dk-panel dk-panel--plain ${isFull ? 'disabled' : ''}" id="cdMapUploadArea" role="button" tabindex="${isFull ? '-1' : '0'}" aria-disabled="${isFull}" aria-controls="cdMapFile" aria-labelledby="cdMapLabel cdMapUploadText" style="${isFull ? 'opacity:0.55;pointer-events:none;' : ''}">
-          <span class="map-upload-icon" aria-hidden="true">+</span><span class="map-upload-text" id="cdMapUploadText">${isFull ? 'Maximal 5 Karten erreicht' : 'Karten hochladen'}</span>
+      <div class="form-group dk-field campaign-detail-map-manager" id="cdMapManager"><span class="dk-field__label" id="cdMapLabel">Kartenbuch (${maps.length}/${MAX_CAMPAIGN_MAPS})</span>
+        <div class="map-upload campaign-detail-map-upload dk-panel dk-panel--plain ${isFull ? 'disabled' : ''}" id="cdMapUploadArea" role="button" tabindex="${isFull ? '-1' : '0'}" aria-disabled="${isFull}" aria-controls="cdMapFile" aria-labelledby="cdMapLabel cdMapUploadText">
+          <img class="campaign-create-map-icon" src="/assets/dicekeeper/icons/map.webp" alt="" aria-hidden="true"><span class="campaign-create-upload-copy"><span class="image-upload-text-main" id="cdMapUploadText">${isFull ? 'Maximal 5 Karten erreicht' : 'Karte hochladen'}</span><span class="image-upload-text-sub">${isFull ? 'Bitte zuerst eine Karte entfernen' : 'Klicke, um eine Karte auszuwählen'}</span></span><span class="campaign-create-upload-plus" aria-hidden="true">+</span>
           <input type="file" id="cdMapFile" accept=".jpg,.png,.svg" multiple ${isFull ? 'disabled' : ''} style="display:none;" />
         </div>
         ${mapList}
@@ -278,9 +302,9 @@ export default async function CampaignDetailView({ id }) {
       const name = playerNameMap[cp.playerId] || `Player ${cp.playerId}`;
       const roleClass = cp.role === 'DM' ? 'role-dm' : 'role-player';
       return `<div class="player-compact">
-        <span class="player-avatar">${initials(name)}</span>
+        <span class="player-avatar"><img src="/assets/dicekeeper/icons/user.webp" alt="" aria-hidden="true"></span>
         <span>${esc(name)}</span>
-        <span class="player-role ${roleClass}">${cp.role}</span>
+        <span class="player-role ${roleClass}"><img src="/assets/dicekeeper/icons/${cp.role === 'DM' ? 'shield' : 'user'}.webp" alt="" aria-hidden="true">${cp.role === 'DM' ? 'Dungeon Master' : 'Spieler'}</span>
       </div>`;
     }).join('');
   }
@@ -288,9 +312,10 @@ export default async function CampaignDetailView({ id }) {
   // --- Not Joined View ---
   function renderNotJoinedView() {
     content.innerHTML = `
+      ${renderCampaignHeader('Abenteurer')}
       <section class="preview dk-panel dk-panel--chapter" aria-labelledby="cdCampaignTitle">
         <h2 class="preview-title" id="cdCampaignTitle">${esc(campaign.name)}</h2>
-        ${campaign.isPublic ? '<span class="badge-public dk-badge dk-badge--success">Public</span>' : ''}
+        ${campaign.isPublic ? '<span class="badge-public dk-badge dk-badge--success"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true">Öffentlich</span>' : ''}
         <div class="preview-desc">${esc(campaign.description || 'Keine Beschreibung')}</div>
         <div class="preview-divider"></div>
         <div class="preview-info">
@@ -302,11 +327,12 @@ export default async function CampaignDetailView({ id }) {
         <div class="players-title">Beigetretene Spieler</div>
         <div class="players-horizontal">${renderPlayersCompact()}</div>
       </section>
-      <div class="footer dk-panel__actions">
+      <div class="footer campaign-detail-actions dk-panel__actions">
         <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="cdBack">Zurück</button>
         <button type="button" class="btn btn-success dk-button dk-button--success" id="cdJoin">Beitreten</button>
       </div>
     `;
+    document.getElementById('cdBackTop').onclick = () => navigate('/campaigns');
     document.getElementById('cdBack').onclick = () => navigate('/campaigns');
     document.getElementById('cdJoin').onclick = async () => {
       const btn = document.getElementById('cdJoin');
@@ -326,10 +352,11 @@ export default async function CampaignDetailView({ id }) {
   // --- Player View ---
   function renderPlayerView() {
     content.innerHTML = `
+      ${renderCampaignHeader('Spieler')}
       <section class="preview dk-panel dk-panel--chapter" aria-labelledby="cdCampaignTitle">
         <h2 class="preview-title" id="cdCampaignTitle">${esc(campaign.name)}</h2>
-        ${campaign.isPublic ? '<span class="badge-public dk-badge dk-badge--success">Public</span>' : ''}
-        <div class="your-role">Deine Rolle: <span class="player-role role-player">PLAYER</span></div>
+        ${campaign.isPublic ? '<span class="badge-public dk-badge dk-badge--success"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true">Öffentlich</span>' : ''}
+        <div class="your-role">Deine Rolle: <span class="player-role role-player"><img src="/assets/dicekeeper/icons/user.webp" alt="" aria-hidden="true">Spieler</span></div>
         <div class="preview-desc" style="margin-top:12px">${esc(campaign.description || 'Keine Beschreibung')}</div>
         <div class="preview-divider"></div>
         <div class="preview-info">
@@ -342,11 +369,12 @@ export default async function CampaignDetailView({ id }) {
         <div class="players-horizontal">${renderPlayersCompact()}</div>
         ${getActiveCampaignMap(campaign) ? `<div class="map-section" style="margin-top:16px"><div class="players-title" style="margin-bottom:10px">Kampagnenkarte</div>${renderPreviewMap(getActiveCampaignMap(campaign).path)}</div>` : ''}
       </section>
-      <div class="footer dk-panel__actions">
+      <div class="footer campaign-detail-actions dk-panel__actions">
         <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="cdBack">Abbrechen</button>
         <button type="button" class="btn btn-danger dk-button dk-button--danger" id="cdLeave">Verlassen</button>
       </div>
     `;
+    document.getElementById('cdBackTop').onclick = () => navigate('/campaigns');
     document.getElementById('cdBack').onclick = () => navigate('/campaigns');
     document.getElementById('cdLeave').onclick = async () => {
       const btn = document.getElementById('cdLeave');
@@ -366,29 +394,42 @@ export default async function CampaignDetailView({ id }) {
   // --- DM View ---
   function renderDMView() {
     content.innerHTML = `
-      <div class="your-role dk-badge dk-badge--role" style="margin-bottom:16px;">Deine Rolle: <span class="player-role role-dm">DM</span></div>
-      <div class="form-group dk-field"><label class="dk-field__label" for="cdTitle">Titel</label><input class="dk-field__control" type="text" id="cdTitle" value="${esc(campaign.name || '')}" /></div>
-      <div class="form-group dk-field"><label class="dk-field__label" for="cdDesc">Beschreibung</label><textarea class="dk-field__control" id="cdDesc">${esc(campaign.description || '')}</textarea></div>
-      <div class="form-group dk-field"><label class="dk-field__label" for="cdStory">Story (nur für dich)</label><textarea class="dk-field__control story" id="cdStory" maxlength="5000">${esc(campaign.story || '')}</textarea><div class="dk-field__help">🔒 Nur für den DM sichtbar</div></div>
-      <div class="form-group dk-field"><label class="dk-field__label" for="cdMaxPlayers">Max. Spieler</label><input class="dk-field__control" type="number" id="cdMaxPlayers" min="1" step="1" value="${campaign.maxPlayerCount ?? ''}" aria-describedby="cdMaxPlayersError" style="max-width:180px;" /><div id="cdMaxPlayersError" class="dk-field__error" role="alert" style="display:none;"></div></div>
-      <div class="switch-wrapper">
-        <span class="switch-label-text">Sichtbarkeit</span>
-        <div class="switch ${campaign.isPublic ? 'public' : 'private'}" id="cdSwitch" role="switch" tabindex="0" aria-checked="${Boolean(campaign.isPublic)}" aria-label="Kampagnensichtbarkeit">
-          <div class="switch-thumb"></div>
-          <div class="switch-option option-public">Public</div>
-          <div class="switch-option option-private">Private</div>
+      ${renderCampaignHeader('Dungeon Master')}
+      <section class="campaign-detail-form-shell" aria-labelledby="cdFormTitle">
+        <h2 class="campaign-detail-section-title" id="cdFormTitle">Kampagne bearbeiten</h2>
+        <div class="campaign-detail-form-grid">
+          <div class="form-group dk-field"><label class="dk-field__label" for="cdTitle">Titel</label><input class="dk-field__control" type="text" id="cdTitle" value="${esc(campaign.name || '')}" /></div>
+          <div class="form-group dk-field campaign-detail-max-field"><label class="dk-field__label" for="cdMaxPlayers">Maximale Spieleranzahl</label><input class="dk-field__control" type="number" id="cdMaxPlayers" min="1" step="1" value="${campaign.maxPlayerCount ?? ''}" aria-describedby="cdMaxPlayersError" /><div id="cdMaxPlayersError" class="dk-field__error" role="alert" style="display:none;"></div></div>
         </div>
-      </div>
-      ${renderMapManager()}
-      <div class="players-section"><div class="players-title">Beigetretene Spieler</div><div class="players" id="cdPlayersList"></div></div>
-      <div class="footer">
-        <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="cdCancel">Abbrechen</button>
-        <button type="button" class="btn btn-danger dk-button dk-button--danger" id="cdDelete">Löschen</button>
-        <button type="button" class="btn btn-primary dk-button dk-button--secondary" id="cdCockpit">🎮 Cockpit</button>
-        <button type="button" class="btn btn-primary dk-button dk-button--primary" id="cdUpdate">Aktualisieren</button>
-      </div>
+        <div class="form-group dk-field"><label class="dk-field__label" for="cdDesc">Beschreibung</label><textarea class="dk-field__control" id="cdDesc">${esc(campaign.description || '')}</textarea></div>
+        <div class="form-group story-group campaign-create-private-story campaign-detail-private-story dk-field"><label class="dk-field__label" for="cdStory"><img class="campaign-create-lock" src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true"> Story (nur für dich sichtbar)</label><textarea class="dk-field__control" id="cdStory" maxlength="5000">${esc(campaign.story || '')}</textarea><div class="dk-field__help campaign-create-private-note"><img class="campaign-create-lock" src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true"> Vertrauliche Notizen – nur für den Dungeon Master sichtbar.</div></div>
+        <div class="campaign-detail-visibility">
+          <div class="switch-label">Sichtbarkeit</div>
+          <div class="switch-wrapper">
+            <div class="switch campaign-create-switch ${campaign.isPublic ? 'public' : 'private'}" id="cdSwitch" role="switch" tabindex="0" aria-checked="${Boolean(campaign.isPublic)}" aria-label="Kampagnensichtbarkeit">
+          <div class="switch-thumb"></div>
+              <div class="switch-option option-public"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true">Öffentlich</div>
+              <div class="switch-option option-private"><img src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true">Privat</div>
+            </div>
+            <span class="campaign-detail-visibility-text" id="cdVisibilityText">Kampagne ist ${campaign.isPublic ? 'öffentlich' : 'privat'}</span>
+          </div>
+        </div>
+        ${renderMapManager()}
+        <section class="players-section campaign-detail-players" aria-labelledby="cdPlayersTitle"><h3 class="players-title" id="cdPlayersTitle">Beigetretene Spieler</h3><div class="players" id="cdPlayersList"></div></section>
+      </section>
+      <footer class="footer campaign-detail-actions">
+        <div class="campaign-detail-actions__group">
+          <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="cdCancel">Abbrechen</button>
+          <button type="button" class="btn btn-danger dk-button dk-button--danger" id="cdDelete"><img src="/assets/dicekeeper/icons/delete.webp" alt="" aria-hidden="true">Löschen</button>
+        </div>
+        <div class="campaign-detail-actions__group">
+          <button type="button" class="btn btn-primary dk-button dk-button--secondary" id="cdCockpit"><img src="/assets/dicekeeper/icons/dice-d20.webp" alt="" aria-hidden="true">Cockpit</button>
+          <button type="button" class="btn btn-primary dk-button dk-button--primary" id="cdUpdate"><img src="/assets/dicekeeper/icons/book.webp" alt="" aria-hidden="true">Aktualisieren</button>
+        </div>
+      </footer>
     `;
 
+    document.getElementById('cdBackTop').onclick = () => navigate('/campaigns');
     isPublic = campaign.isPublic || false;
     const switchEl = document.getElementById('cdSwitch');
     switchEl.onclick = () => {
@@ -396,6 +437,7 @@ export default async function CampaignDetailView({ id }) {
       switchEl.classList.toggle('public', isPublic);
       switchEl.classList.toggle('private', !isPublic);
       switchEl.setAttribute('aria-checked', String(isPublic));
+      document.getElementById('cdVisibilityText').textContent = `Kampagne ist ${isPublic ? 'öffentlich' : 'privat'}`;
       updateDmDirtyState();
     };
     switchEl.addEventListener('keydown', event => {
@@ -431,13 +473,13 @@ export default async function CampaignDetailView({ id }) {
 
       div.innerHTML = `
         <div class="player-left">
-          <span class="player-avatar">${initials(name)}</span>
+          <span class="player-avatar"><img src="/assets/dicekeeper/icons/user.webp" alt="" aria-hidden="true"></span>
           <span class="player-name">${esc(name)}</span>
           ${statusBadge}
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <span class="player-role ${roleClass}">${cp.role}</span>
-          ${cp.role !== 'DM' ? `<button type="button" class="kick-btn dk-button dk-button--danger" data-pid="${cp.playerId}">Entfernen</button>` : ''}
+        <div class="campaign-detail-player-actions">
+          <span class="player-role ${roleClass}"><img src="/assets/dicekeeper/icons/${cp.role === 'DM' ? 'shield' : 'user'}.webp" alt="" aria-hidden="true">${cp.role === 'DM' ? 'Dungeon Master' : 'Spieler'}</span>
+          ${cp.role !== 'DM' ? `<button type="button" class="kick-btn dk-button dk-button--danger" data-pid="${cp.playerId}"><img src="/assets/dicekeeper/icons/delete.webp" alt="" aria-hidden="true">Entfernen</button>` : ''}
         </div>
       `;
 
