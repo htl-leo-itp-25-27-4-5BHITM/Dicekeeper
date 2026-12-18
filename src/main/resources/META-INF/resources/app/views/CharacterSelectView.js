@@ -12,6 +12,7 @@ export default async function CharacterSelectView({ campaignId }) {
 
   const app = document.getElementById('app');
   document.body.classList.add('has-header');
+  document.body.classList.add('phase7-book-page');
 
   app.innerHTML = renderHeader() + `
     <main class="character-select-page" aria-labelledby="csPageTitle">
@@ -119,5 +120,5 @@ export default async function CharacterSelectView({ campaignId }) {
     showStatus('Fehler: ' + err.message, true);
   }
 
-  return () => { destroyHeader(); };
+  return () => { destroyHeader(); document.body.classList.remove('phase7-book-page'); };
 }

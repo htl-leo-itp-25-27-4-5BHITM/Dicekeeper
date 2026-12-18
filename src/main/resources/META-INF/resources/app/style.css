@@ -6142,3 +6142,386 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
   .character-review-page .dk-button,
   .campaign-management-confirm-dialog .dk-button { transition: none; }
 }
+
+/* =====================================================
+   PHASE 7 – REMAINING ROUTES
+   Shared medieval surfaces for Guide, Character, Profile,
+   GM, Player and Table. Scoped classes protect approved views.
+   ===================================================== */
+body.phase7-book-page,
+body.phase7-workspace-page {
+  color: var(--dk-color-dark-ink);
+  font-family: var(--dk-font-body, Alegreya, Georgia, serif);
+  background-color: var(--dk-color-dark-leather);
+  background-image: linear-gradient(rgba(38, 22, 14, 0.42), rgba(38, 22, 14, 0.56)), url('/assets/dicekeeper/backgrounds/library-cozy.webp');
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+body.phase7-workspace-page {
+  background-image: linear-gradient(rgba(38, 22, 14, 0.38), rgba(38, 22, 14, 0.48)), url('/assets/dicekeeper/backgrounds/tavern-daylight.webp');
+  --accent-green: var(--dk-color-forest-green);
+  --accent-green-rgb: 83, 99, 59;
+  --gradient-start: var(--dk-color-dragon-red);
+  --gradient-end: var(--dk-color-royal-gold);
+  --gradient-start-rgb: 132, 31, 25;
+  --primary-rgb: 217, 170, 73;
+  --accent-rgb: 217, 170, 73;
+}
+
+body.phase7-book-page .app-header,
+body.phase7-workspace-page .app-header {
+  background-color: var(--dk-color-dark-leather);
+  background-image: linear-gradient(rgba(66, 39, 25, 0.2), rgba(66, 39, 25, 0.2)), var(--dk-asset-wood);
+  background-size: cover;
+  border-bottom: 2px solid var(--dk-color-royal-gold);
+  box-shadow: 0 3px 14px rgba(38, 22, 14, 0.42);
+}
+
+body.phase7-book-page .app-header .app-nav-link,
+body.phase7-workspace-page .app-header .app-nav-link,
+body.phase7-book-page .app-header .user-name,
+body.phase7-workspace-page .app-header .user-name { color: var(--dk-color-light-parchment); }
+
+body.phase7-book-page .header-logo,
+body.phase7-workspace-page .header-logo {
+  color: var(--dk-color-light-parchment);
+  font-family: var(--dk-font-display, Georgia, serif);
+}
+
+body.phase7-book-page .app-nav-link.is-active,
+body.phase7-workspace-page .app-nav-link.is-active {
+  background: var(--dk-color-dragon-red);
+  border-color: var(--dk-color-royal-gold);
+  color: var(--dk-color-light-parchment);
+}
+
+body.phase7-book-page .app-nav-link:hover,
+body.phase7-workspace-page .app-nav-link:hover { color: var(--dk-color-light-parchment); background: rgba(217, 170, 73, 0.18); }
+
+body.phase7-book-page .app-nav-toggle,
+body.phase7-workspace-page .app-nav-toggle,
+body.phase7-book-page .header-a11y-btn,
+body.phase7-workspace-page .header-a11y-btn,
+body.phase7-book-page .notification-btn,
+body.phase7-workspace-page .notification-btn {
+  color: var(--dk-color-light-parchment);
+  border-color: var(--dk-color-antique-brass);
+}
+
+body.phase7-book-page .dk-button,
+body.phase7-workspace-page .dk-button { font-family: var(--dk-font-body, Alegreya, Georgia, serif); min-height: var(--dk-touch-target, 44px); }
+body.phase7-book-page .dk-button:hover,
+body.phase7-workspace-page .dk-button:hover { transform: none; }
+body.phase7-book-page .dk-button--primary,
+body.phase7-workspace-page .dk-button--primary { border: 3px double var(--dk-color-royal-gold); background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); }
+body.phase7-book-page .dk-button--secondary,
+body.phase7-workspace-page .dk-button--secondary { border: 1px solid var(--dk-color-antique-brass); background: var(--dk-surface-chapter); color: var(--dk-color-dark-ink); }
+body.phase7-book-page .dk-button--ghost,
+body.phase7-workspace-page .dk-button--ghost { border: 1px solid var(--dk-color-antique-brass); background: rgba(255, 243, 217, 0.16); color: inherit; }
+body.phase7-book-page .dk-button--tertiary,
+body.phase7-workspace-page .dk-button--tertiary { border: 1px solid var(--dk-color-antique-brass); background: var(--dk-surface-chapter); color: var(--dk-color-dark-ink); }
+
+/* Guide / Abenteuerbuch */
+.phase7-book-page .guide-page { min-height: calc(100vh - 60px); color: var(--dk-color-dark-ink); background: transparent; }
+.phase7-book-page .guide-topbar { border-bottom: 1px solid var(--dk-color-antique-brass); background: rgba(66, 39, 25, 0.94); }
+.phase7-book-page .guide-brand { color: var(--dk-color-light-parchment); font-family: var(--dk-font-display, Georgia, serif); }
+.phase7-book-page .guide-back-btn { color: var(--dk-color-light-parchment); }
+.phase7-book-page .guide-shell { width: min(var(--dk-content-max, 75rem), calc(100% - 2rem)); }
+.phase7-book-page .guide-hero,
+.phase7-book-page .guide-section,
+.phase7-book-page .guide-toc,
+.phase7-book-page .guide-hero-visual {
+  border: 3px double var(--dk-color-royal-gold);
+  border-radius: var(--dk-radius-panel, 10px);
+  background-color: var(--dk-surface-page);
+  background-image: var(--dk-asset-parchment);
+  background-size: cover;
+  color: var(--dk-color-dark-ink);
+  box-shadow: var(--dk-shadow-panel);
+}
+.phase7-book-page .guide-hero { padding: clamp(1.25rem, 3vw, 2rem); }
+.phase7-book-page .guide-hero h1,
+.phase7-book-page .guide-section h2 { color: var(--dk-color-dark-ink); font-family: var(--dk-font-heading); }
+.phase7-book-page .guide-eyebrow,
+.phase7-book-page .guide-section-kicker,
+.phase7-book-page .guide-meta-label { color: var(--dk-color-antique-brass); }
+.phase7-book-page .guide-hero-copy > p:not(.guide-eyebrow),
+.phase7-book-page .guide-section-summary,
+.phase7-book-page .guide-section-body,
+.phase7-book-page .guide-steps-list,
+.phase7-book-page .guide-feature-list { color: rgba(56, 35, 25, 0.86); }
+.phase7-book-page .guide-hero-visual { background-color: var(--dk-surface-chapter); background-image: var(--dk-asset-parchment-aged); }
+.phase7-book-page .guide-flow button { border-color: var(--dk-color-antique-brass); color: var(--dk-color-dark-ink); background: rgba(255, 243, 217, 0.65); }
+.phase7-book-page .guide-flow strong { color: var(--dk-color-dark-ink); }
+.phase7-book-page .guide-flow span { color: rgba(56, 35, 25, 0.75); }
+.phase7-book-page .guide-toc-title,
+.phase7-book-page .guide-section h2 { font-family: var(--dk-font-heading); }
+.phase7-book-page .guide-toc button { color: var(--dk-color-dark-ink); border-color: transparent; }
+.phase7-book-page .guide-toc button:hover { background: rgba(217, 170, 73, 0.2); color: var(--dk-color-dark-ink); }
+.phase7-book-page .guide-section-marker { background: var(--dk-color-dragon-red); border-color: var(--dk-color-royal-gold); color: var(--dk-color-light-parchment); }
+.phase7-book-page .guide-chip-row code { color: var(--dk-color-dark-ink); background: rgba(217, 170, 73, 0.24); border-color: var(--dk-color-antique-brass); }
+
+/* Character selection, creation and profile */
+.phase7-book-page .character-select-page,
+.phase7-book-page .character-create-page,
+.phase7-book-page .profile-page { min-height: calc(100vh - 70px); align-items: flex-start; padding-top: clamp(1.25rem, 4vw, 3rem); }
+.phase7-book-page .character-select-page .container,
+.phase7-book-page .character-create-page .container { width: min(100%, 52rem); max-width: none; }
+.phase7-book-page .character-select-page .card,
+.phase7-book-page .character-create-page .card,
+.phase7-book-page .profile-page .profile-card {
+  border: 3px double var(--dk-color-royal-gold);
+  border-radius: var(--dk-radius-panel, 10px);
+  background-color: var(--dk-surface-page);
+  background-image: var(--dk-asset-parchment);
+  background-size: cover;
+  color: var(--dk-color-dark-ink);
+  box-shadow: var(--dk-shadow-panel);
+  backdrop-filter: none;
+}
+.phase7-book-page .character-select-page .card-header,
+.phase7-book-page .character-create-page .card-header,
+.phase7-book-page .profile-card__header { border-bottom: 1px solid rgba(166, 124, 56, 0.6); }
+.phase7-book-page .card-title,
+.phase7-book-page .profile-card .card-title { font-family: var(--dk-font-heading); color: var(--dk-color-dark-ink); }
+.phase7-book-page .card-subtitle,
+.phase7-book-page .campaign-info-box .campaign-dm,
+.phase7-book-page .character-item-meta,
+.phase7-book-page .selection-card-desc,
+.phase7-book-page .points-remaining-label { color: rgba(56, 35, 25, 0.75); opacity: 1; }
+.phase7-book-page .campaign-info-box,
+.phase7-book-page .character-item,
+.phase7-book-page .selection-card,
+.phase7-book-page .ability-box,
+.phase7-book-page .points-remaining,
+.phase7-book-page .character-preview,
+.phase7-book-page .preview-stat { border: 1px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); background: rgba(221, 187, 130, 0.35); color: var(--dk-color-dark-ink); }
+.phase7-book-page .character-item:hover,
+.phase7-book-page .selection-card:hover { background: rgba(217, 170, 73, 0.2); box-shadow: none; }
+.phase7-book-page .character-item.selected,
+.phase7-book-page .selection-card.selected { border-color: var(--dk-color-royal-gold); background: rgba(217, 170, 73, 0.32); }
+.phase7-book-page .selection-card-icon { background: var(--dk-color-royal-gold); border: 1px solid var(--dk-color-antique-brass); }
+.phase7-book-page .selection-card-icon img { width: 2.4rem; height: 2.4rem; object-fit: contain; }
+.phase7-book-page .create-new-btn { border-color: var(--dk-color-antique-brass); color: var(--dk-color-dark-ink); background: rgba(255, 243, 217, 0.45); }
+.phase7-book-page .create-new-btn:hover { background: rgba(217, 170, 73, 0.22); border-color: var(--dk-color-royal-gold); }
+.phase7-book-page .steps .step { background: rgba(121, 80, 45, 0.3); border: 1px solid var(--dk-color-antique-brass); }
+.phase7-book-page .steps .step.active { background: var(--dk-color-royal-gold); }
+.phase7-book-page .steps .step.completed { background: var(--dk-color-forest-green); }
+.phase7-book-page .ability-label,
+.phase7-book-page .section-title,
+.phase7-book-page .profile-email { color: var(--dk-color-oak-wood); }
+.phase7-book-page .ability-value,
+.phase7-book-page .ability-modifier,
+.phase7-book-page .profile-danger-copy { color: var(--dk-color-dark-ink); }
+.phase7-book-page .ability-btn { color: var(--dk-color-dark-ink); border-color: var(--dk-color-antique-brass); background: rgba(255, 243, 217, 0.45); }
+.phase7-book-page .ability-btn:hover:not(:disabled) { background: var(--dk-color-royal-gold); border-color: var(--dk-color-oak-wood); }
+.phase7-book-page .dk-field__label,
+.phase7-book-page label { color: var(--dk-color-oak-wood); }
+.phase7-book-page .dk-field__control,
+.phase7-book-page input,
+.phase7-book-page textarea,
+.phase7-book-page select { border-color: var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); background: rgba(255, 243, 217, 0.78); color: var(--dk-color-dark-ink); }
+.phase7-book-page .back-link { color: var(--dk-color-oak-wood); }
+.phase7-book-page .back-link:hover { color: var(--dk-color-dragon-red); }
+.phase7-book-page .profile-page .profile-avatar { border: 3px double var(--dk-color-royal-gold); background: var(--dk-color-royal-gold); color: var(--dk-color-dark-ink); }
+.phase7-book-page .theme-toggle-row { border-color: var(--dk-color-antique-brass); background: rgba(221, 187, 130, 0.26); color: var(--dk-color-dark-ink); }
+.phase7-book-page .theme-toggle-row__hint { color: rgba(56, 35, 25, 0.72); }
+.phase7-book-page .profile-status { color: var(--dk-color-dark-ink); }
+
+/* GM / Dungeon Master workspace */
+.phase7-workspace-page .gm-page { min-height: calc(100vh - 70px); padding: var(--dk-space-4); background: rgba(66, 39, 25, 0.22); }
+.phase7-workspace-page .gm-main { color: var(--dk-color-dark-ink); }
+.phase7-workspace-page .gm-main .glass.dk-panel { border: 2px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-panel); background-color: var(--dk-surface-page); background-image: var(--dk-asset-parchment); background-size: cover; color: var(--dk-color-dark-ink); box-shadow: var(--dk-shadow-panel); }
+.phase7-workspace-page .gm-main .map-container { background-color: var(--dk-color-dark-leather) !important; background-image: var(--dk-asset-wood) !important; color: var(--dk-color-light-parchment) !important; }
+.phase7-workspace-page .gm-main .map-container .dk-panel__title { color: var(--dk-color-light-parchment); }
+.phase7-workspace-page .gm-main .dk-panel__title { color: var(--dk-color-dark-ink); font-family: var(--dk-font-heading); }
+.phase7-workspace-page .gm-main .dk-panel__title img,
+.phase7-workspace-page .gm-main .decisions-header img,
+.phase7-workspace-page .gm-main .roll-btn img { width: 1.35rem; height: 1.35rem; object-fit: contain; vertical-align: middle; }
+.phase7-workspace-page .gm-main .map-toolbar { border-bottom-color: var(--dk-color-antique-brass); }
+.phase7-workspace-page .gm-main .map-tb-btn,
+.phase7-workspace-page .gm-main .new-decision-btn,
+.phase7-workspace-page .gm-main .dice-chip,
+.phase7-workspace-page .gm-main .manual-set-btn { min-height: var(--dk-touch-target); border: 1px solid var(--dk-color-antique-brass); background: var(--dk-surface-chapter); color: var(--dk-color-dark-ink); }
+.phase7-workspace-page .gm-main .map-tb-btn:hover,
+.phase7-workspace-page .gm-main .dice-chip:hover,
+.phase7-workspace-page .gm-main .manual-set-btn:hover { background: var(--dk-color-royal-gold); }
+.phase7-workspace-page .gm-main .map-tb-popout,
+.phase7-workspace-page .gm-main .roll-btn,
+.phase7-workspace-page .gm-main .new-decision-btn { background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); border: 3px double var(--dk-color-royal-gold); }
+.phase7-workspace-page .gm-main .chat-messages,
+.phase7-workspace-page .gm-main .dice-display { background: rgba(66, 39, 25, 0.86); color: var(--dk-color-light-parchment); border-color: var(--dk-color-antique-brass); }
+.phase7-workspace-page .gm-main input,
+.phase7-workspace-page .gm-main textarea,
+.phase7-workspace-page .gm-main select { background: rgba(255, 243, 217, 0.82); color: var(--dk-color-dark-ink); border: 1px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); }
+.phase7-workspace-page .gm-main .live-status-slot { color: var(--dk-color-dark-ink); }
+.phase7-workspace-page .gm-main .player,
+.phase7-workspace-page .gm-main .decision-card,
+.phase7-workspace-page .gm-main .decisions-empty { border-color: var(--dk-color-antique-brass); background: rgba(221, 187, 130, 0.3); color: var(--dk-color-dark-ink); }
+.phase7-workspace-page .gm-main .player:hover { transform: none; background: rgba(217, 170, 73, 0.2); }
+
+/* Player as a personal adventure book */
+.phase7-workspace-page .dk-game-view--player { min-height: calc(100vh - 70px); background: transparent; color: var(--dk-color-dark-ink); }
+.phase7-workspace-page .pv2-shell { color: var(--dk-color-dark-ink); }
+.phase7-workspace-page .pv2-shell > *,
+.phase7-workspace-page .pv2-mob-panel > *,
+.phase7-workspace-page .pv2-mob-char-full > * { border-color: var(--dk-color-antique-brass); }
+.phase7-workspace-page .pv2-rail > *,
+.phase7-workspace-page .pv2-right-rail > *,
+.phase7-workspace-page .pv2-centre > *,
+.phase7-workspace-page .pv2-mob-dice-card,
+.phase7-workspace-page .pv2-mob-party-card,
+.phase7-workspace-page .pv2-mob-notes-card,
+.phase7-workspace-page .pv2-mob-char-full > * { background-color: var(--dk-surface-page); background-image: var(--dk-asset-parchment); background-size: cover; color: var(--dk-color-dark-ink); border: 2px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-panel); }
+.phase7-workspace-page .pv2-map-card { background-color: var(--dk-color-dark-leather) !important; background-image: var(--dk-asset-wood) !important; color: var(--dk-color-light-parchment); }
+.phase7-workspace-page .pv2-card-header,
+.phase7-workspace-page .pv2-map-header { border-bottom-color: var(--dk-color-antique-brass); }
+.phase7-workspace-page .pv2-card-header h3,
+.phase7-workspace-page .pv2-map-header h3,
+.phase7-workspace-page .pv2-party-name,
+.phase7-workspace-page .pv2-mob-hero-name { color: var(--dk-color-dark-ink); font-family: var(--dk-font-heading); }
+.phase7-workspace-page .pv2-map-card .pv2-map-header h3 { color: var(--dk-color-light-parchment); }
+.phase7-workspace-page .pv2-card-header img,
+.phase7-workspace-page .pv2-map-header img,
+.phase7-workspace-page .pv2-mob-tab-icon img,
+.phase7-workspace-page .pv2-mob-drawer-label img { width: 1.35rem; height: 1.35rem; object-fit: contain; }
+.phase7-workspace-page .pv2-mob-hero { background: var(--dk-color-dark-leather); color: var(--dk-color-light-parchment); border-bottom-color: var(--dk-color-antique-brass); }
+.phase7-workspace-page .pv2-mob-tab-bar { background: var(--dk-color-dark-leather); border-top-color: var(--dk-color-antique-brass); }
+.phase7-workspace-page .pv2-mob-tab { color: rgba(255, 243, 217, 0.68); }
+.phase7-workspace-page .pv2-mob-tab.active { color: var(--dk-color-royal-gold); }
+.phase7-workspace-page .pv2-mob-tab.active::before { background: var(--dk-color-royal-gold); }
+.phase7-workspace-page .pv2-notes-area,
+.phase7-workspace-page .pv2-mob-notes-card textarea { background: rgba(255, 243, 217, 0.72); color: var(--dk-color-dark-ink); border-color: var(--dk-color-antique-brass); }
+.phase7-workspace-page .pv2-party-detail,
+.phase7-workspace-page .pv2-notes-hint,
+.phase7-workspace-page .pv2-mob-hero-meta { color: rgba(56, 35, 25, 0.72); }
+.phase7-workspace-page .pv2-identity,
+.phase7-workspace-page .pv2-core-stats,
+.phase7-workspace-page .pv2-abilities,
+.phase7-workspace-page .pv2-skills,
+.phase7-workspace-page .pv2-party-card,
+.phase7-workspace-page .pv2-notes-card { color: var(--dk-color-dark-ink); }
+.phase7-workspace-page .pv2-char-name,
+.phase7-workspace-page .pv2-core-mini strong,
+.phase7-workspace-page .pv2-party-name { color: var(--dk-color-dark-ink); }
+.phase7-workspace-page .pv2-char-meta,
+.phase7-workspace-page .pv2-core-label,
+.phase7-workspace-page .pv2-core-mini small,
+.phase7-workspace-page .pv2-skill-name,
+.phase7-workspace-page .pv2-party-detail,
+.phase7-workspace-page .pv2-notes-hint { color: rgba(56, 35, 25, 0.72); }
+.phase7-workspace-page .pv2-identity,
+.phase7-workspace-page .pv2-core-stats,
+.phase7-workspace-page .pv2-section,
+.phase7-workspace-page .pv2-abilities-grid,
+.phase7-workspace-page .pv2-skill-row,
+.phase7-workspace-page .pv2-char-name,
+.phase7-workspace-page .pv2-char-meta,
+.phase7-workspace-page .pv2-level-badge,
+.phase7-workspace-page .pv2-core-val,
+.phase7-workspace-page .pv2-core-max,
+.phase7-workspace-page .pv2-core-label,
+.phase7-workspace-page .pv2-core-mini,
+.phase7-workspace-page .pv2-core-mini strong,
+.phase7-workspace-page .pv2-core-mini small,
+.phase7-workspace-page .pv2-section-title,
+.phase7-workspace-page .pv2-ability,
+.phase7-workspace-page .pv2-ability-abbr,
+.phase7-workspace-page .pv2-ability-score,
+.phase7-workspace-page .pv2-skill-name { color: var(--dk-color-dark-ink) !important; }
+.phase7-workspace-page .pv2-core-label,
+.phase7-workspace-page .pv2-core-mini small,
+.phase7-workspace-page .pv2-char-meta,
+.phase7-workspace-page .pv2-skill-name { color: rgba(56, 35, 25, 0.72) !important; }
+.phase7-workspace-page .pv2-turn-banner.my-turn {
+  background: linear-gradient(90deg, rgba(132, 31, 25, 0.96), rgba(217, 170, 73, 0.96));
+  color: var(--dk-color-light-parchment);
+}
+.phase7-workspace-page .pv2-turn-banner .pv2-turn-dot { background: currentColor; }
+.phase7-workspace-page .pv2-bottom-row > * { background-color: var(--dk-surface-page) !important; background-image: var(--dk-asset-parchment) !important; color: var(--dk-color-dark-ink); border-color: var(--dk-color-antique-brass); }
+.phase7-workspace-page .pv2-bottom-row .pv2-card-header h3 { color: var(--dk-color-dark-ink); }
+.phase7-workspace-page .pv2-bottom-row .pv2-dice-display { background: var(--dk-color-dark-leather); color: var(--dk-color-light-parchment); }
+.phase7-workspace-page .pv2-bottom-row .pv2-dice-type,
+.phase7-workspace-page .pv2-bottom-row .pv2-hist-empty,
+.phase7-workspace-page .pv2-bottom-row .pv2-hist-dice,
+.phase7-workspace-page .pv2-bottom-row .pv2-hist-time { color: rgba(255, 243, 217, 0.72); }
+.phase7-workspace-page .pv2-bottom-row .pv2-dice-manual input { background: rgba(255, 243, 217, 0.78); color: var(--dk-color-dark-ink); border-color: var(--dk-color-antique-brass); }
+.phase7-workspace-page .pv2-roll-btn { background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); border: 3px double var(--dk-color-royal-gold); }
+.phase7-workspace-page .pv2-roll-btn:hover,
+.phase7-workspace-page .pv2-icon-btn:hover { transform: none; }
+.phase7-workspace-page .pv2-icon-btn { border-color: var(--dk-color-antique-brass); color: var(--dk-color-dark-ink); background: var(--dk-surface-chapter); }
+.phase7-workspace-page .dm-dock-tabs { min-width: 0; }
+.phase7-workspace-page .dm-dock-tab { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Shared table projection */
+body.phase7-table-view { background: var(--dk-color-dark-leather); }
+.phase7-table-view .table-view { background: var(--dk-color-dark-leather); background-image: var(--dk-asset-wood); background-size: cover; color: var(--dk-color-light-parchment); font-family: var(--dk-font-body, Alegreya, Georgia, serif); }
+.phase7-table-view .table-sidebar { background: rgba(66, 39, 25, 0.96); border-right: 2px solid var(--dk-color-royal-gold); }
+.phase7-table-view .table-sidebar-header { border-bottom-color: var(--dk-color-antique-brass); }
+.phase7-table-view .table-sidebar-icon { width: 2.4rem; height: 2.4rem; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4)); }
+.phase7-table-view .table-section-icon { width: 1.25rem; height: 1.25rem; object-fit: contain; }
+.phase7-table-view .table-sidebar-title,
+.phase7-table-view .table-turn-header h3,
+.phase7-table-view .table-dice-header h3 { color: var(--dk-color-light-parchment); font-family: var(--dk-font-heading); }
+.phase7-table-view .table-player-card { border: 1px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); background: rgba(121, 80, 45, 0.72); }
+.phase7-table-view .table-player-card.active-turn { border-color: var(--dk-color-royal-gold); background: rgba(217, 170, 73, 0.22); box-shadow: inset 3px 0 0 var(--dk-color-royal-gold); }
+.phase7-table-view .table-player-card.active-turn::before { background: var(--dk-color-royal-gold); }
+.phase7-table-view .table-player-avatar img { width: 1.6rem; height: 1.6rem; object-fit: contain; }
+.phase7-table-view .table-player-name { color: var(--dk-color-light-parchment); font-family: var(--dk-font-heading); }
+.phase7-table-view .table-map-area { padding: var(--dk-space-4); background: rgba(38, 22, 14, 0.35); }
+.phase7-table-view .table-map-container { height: 100%; border: 3px double var(--dk-color-royal-gold); border-radius: var(--dk-radius-panel); background: var(--dk-color-dark-leather); background-image: var(--dk-asset-wood); }
+.phase7-table-view .table-dice-display { border-top-color: var(--dk-color-antique-brass); }
+.phase7-table-view .table-dice-roll { border-color: var(--dk-color-royal-gold); background: rgba(217, 170, 73, 0.2); }
+.phase7-table-view .table-dice-value { color: var(--dk-color-light-parchment); }
+
+@media (max-width: 900px) {
+  .phase7-workspace-page .gm-page { padding: var(--dk-space-2); }
+  .phase7-workspace-page .pv2-shell { padding: var(--dk-space-2); }
+  .phase7-table-view .table-view { grid-template-columns: minmax(13rem, 30vw) 1fr; }
+}
+@media (max-width: 600px) {
+  .phase7-book-page .character-select-page .card,
+  .phase7-book-page .character-create-page .card,
+  .phase7-book-page .profile-page .profile-card { padding: var(--dk-space-4); }
+  .phase7-book-page .actions,
+  .phase7-book-page .nav-buttons { flex-direction: column; }
+  .phase7-table-view .table-view { grid-template-columns: 1fr; grid-template-rows: minmax(15rem, 38vh) 1fr; }
+  .phase7-table-view .table-sidebar { border-right: 0; border-bottom: 2px solid var(--dk-color-royal-gold); overflow-y: auto; }
+  .phase7-table-view .table-player-list { flex-direction: row; overflow-x: auto; }
+  .phase7-table-view .table-player-card { min-width: 14rem; }
+  .phase7-table-view .table-map-area { padding: var(--dk-space-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.phase7-book-page *,
+  body.phase7-workspace-page *,
+  body.phase7-table-view * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  body.phase7-table-view .table-turn-pulse,
+  body.phase7-table-view .table-player-card.active-turn::before { animation: none; }
+}
+
+/* Final route-level polish found in rendered 320px evidence. */
+.phase7-book-page #ccStatus:not(.show),
+.phase7-book-page #csStatus[hidden],
+.phase7-book-page #cdStatus[hidden] { display: none !important; }
+.phase7-book-page .divider span { color: var(--dk-color-dark-ink); }
+.phase7-workspace-page .pv2-mob-hero-name { color: var(--dk-color-light-parchment); }
+.phase7-workspace-page .pv2-mob-hero-meta { color: rgba(255, 243, 217, 0.72); }
+.phase7-workspace-page .pv2-mob-hero-stats,
+.phase7-workspace-page .pv2-mob-mini-stats { color: var(--dk-color-light-parchment); }
+.phase7-workspace-page .map-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--dk-space-2); }
+.phase7-workspace-page .map-toolbar .map-tb-btn { max-width: 100%; }
+.phase7-workspace-page .map-toolbar label { min-width: min(100%, 12rem); flex: 1 1 12rem; }
+.phase7-workspace-page .map-toolbar label .map-tb-btn { width: 100%; }
+.phase7-workspace-page .map-toolbar img { width: 1rem; height: 1rem; object-fit: contain; vertical-align: middle; }
+.phase7-workspace-page .pv2-no-map,
+.phase7-workspace-page .pv2-mob-no-map { color: rgba(255, 243, 217, 0.86); }
+.phase7-workspace-page .pv2-no-map img,
+.phase7-workspace-page .pv2-mob-no-map-icon { width: 3.5rem; height: 3.5rem; object-fit: contain; opacity: 0.9; }
+.phase7-workspace-page .pv2-no-map p,
+.phase7-workspace-page .pv2-mob-no-map-title { color: var(--dk-color-light-parchment); }
+.phase7-workspace-page .pv2-mob-no-map-sub { color: rgba(255, 243, 217, 0.72); }
+.phase7-table-view .table-no-map { color: rgba(255, 243, 217, 0.86); }
+.phase7-table-view .table-no-map img { width: 3.5rem; height: 3.5rem; object-fit: contain; opacity: 0.9; }
+.phase7-table-view .table-no-map p { color: var(--dk-color-light-parchment); }

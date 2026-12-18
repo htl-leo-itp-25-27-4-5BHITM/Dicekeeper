@@ -53,3 +53,17 @@ Stand: 2026-12-16.
 | Q5 Visual/Assets | REVIEW | 7/7 direkte Mockup-/Implementierungsvergleiche dokumentiert; 154 Runtime-WebP-Header, 14/14 E-/F-Hashes, 14/14 Redesign-Dokumente und 78 lokale Screenshots geprüft. Live-Keycloak liefert weiterhin älteres CSS ohne `login-daylight.webp`; Buch-/Artwork-Gaps, vollständiger Overlay-Abgleich und semantische SVG-Sätze bleiben offen |
 | Q6 Integration | REVIEW | Code-/Dokumentationsstand auf Integrationsbranch gepusht; lokale Gesamtregression und Multiplayer-/SSE-Abnahme grün. Finale Freigabe wartet auf Q3/Q5, Live-Keycloak, Dependency-Owner und autorisierten Merge in einen Deployment-Triggerbranch |
 
+## Phase-7-Nachtrag 2026-12-18
+
+Die Sammelumsetzung hat die technischen Nachweise für Q2–Q6 erweitert, ohne persönliche oder produktive Abnahmen vorwegzunehmen:
+
+| Gate | Aktueller technischer Nachweis | Reststatus |
+|---|---|---|
+| Q2 Functional | 102/102 JavaScript, 19/19 relevante Browser-/Docking-/Accessibility-Prüfungen, Maven-Testlauf, lokale Auth-/Recovery-Validatoren und vorhandene lokale Multiplayer-/SSE-Nachweise grün | `REVIEW` – produktionsnahe Journeys bleiben offen |
+| Q3 Accessibility | DOM-/Chromium-AX-Nachweise, Labels, Fokus-/Reduced-Motion-Regeln und Kontrasttoken geprüft | `REVIEW` – echter Screenreader-/axe-Lauf und Live-Keycloak-Zustände offen |
+| Q4 Responsive | 78 gerenderte Zustände auf 320/480/768/1024/1440/1920 px, 0 Pageerrors, 0 horizontale Überläufe | `REVIEW` – persönliche Touch-/Dialogprüfung offen |
+| Q5 Visual/Assets | Sieben Mockupvergleiche, vorhandene Runtime-Assets und zentrale Nahzustände dokumentiert | `REVIEW` – persönliche Endprüfung, vollständiger Overlayabgleich und Live-Theme offen |
+| Q6 Integration | Geschützter Integrationsbranch, kontrollierte Dateiauswahl und zentraler Report/Galerie erstellt | `REVIEW` – Live-/Deployment-/Dependency-Gates und Phase 7.10 offen |
+
+Die Statuswerte der Agenten 03–08 bleiben deshalb `REVIEW`. `APPROVED` oder `INTEGRATED` wird für keinen noch nicht persönlich und technisch vollständig abgenommenen Bereich gesetzt.
+

@@ -18,6 +18,7 @@ export default async function CharacterCreateView() {
 
   const app = document.getElementById('app');
   document.body.classList.add('has-header');
+  document.body.classList.add('phase7-book-page');
 
   app.innerHTML = renderHeader() + `
     <main class="character-create-page" aria-labelledby="ccCharacterPageTitle">
@@ -215,7 +216,7 @@ export default async function CharacterCreateView() {
       card.className = 'selection-card' + (selectedClassId === cls.id ? ' selected' : '');
       card.setAttribute('aria-pressed', String(selectedClassId === cls.id));
       card.style.cssText = 'color:inherit;font:inherit;width:100%;';
-      card.innerHTML = `<div class="selection-card-icon" aria-hidden="true">⚔️</div><div class="selection-card-name">${esc(cls.name)}</div>
+      card.innerHTML = `<div class="selection-card-icon" aria-hidden="true"><img src="/assets/dicekeeper/icons/shield.webp" alt=""></div><div class="selection-card-name">${esc(cls.name)}</div>
         <div class="selection-card-desc">${esc((cls.description || '').substring(0, 50))}${cls.description && cls.description.length > 50 ? '...' : ''}</div>`;
       card.addEventListener('click', () => {
         selectedClassId = cls.id;
@@ -252,7 +253,7 @@ export default async function CharacterCreateView() {
       card.className = 'selection-card' + (selectedBackgroundId === bg.id ? ' selected' : '');
       card.setAttribute('aria-pressed', String(selectedBackgroundId === bg.id));
       card.style.cssText = 'color:inherit;font:inherit;width:100%;';
-      card.innerHTML = `<div class="selection-card-icon" aria-hidden="true">📜</div><div class="selection-card-name">${esc(bg.name)}</div>
+      card.innerHTML = `<div class="selection-card-icon" aria-hidden="true"><img src="/assets/dicekeeper/decorations/sealed-scroll.webp" alt=""></div><div class="selection-card-name">${esc(bg.name)}</div>
         <div class="selection-card-desc">${esc((bg.description || '').substring(0, 50))}${bg.description && bg.description.length > 50 ? '...' : ''}</div>`;
       card.addEventListener('click', () => {
         selectedBackgroundId = bg.id;
@@ -399,5 +400,5 @@ export default async function CharacterCreateView() {
   if (restoredStep >= 4) await loadAbilities();
   goToStep(restoredStep);
 
-  return () => { destroyHeader(); };
+  return () => { destroyHeader(); document.body.classList.remove('phase7-book-page'); };
 }

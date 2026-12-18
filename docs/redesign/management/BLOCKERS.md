@@ -54,6 +54,16 @@ B-17 ist damit `APPROVED`. Agent 03 bleibt insgesamt `REVIEW`, weil die Profilan
 | B-19 | APPROVED | Phase 7.3.1 äußerer Formularrahmen | 04, 08 | Frühere Rasterrahmenkonstruktion aus dem Markup entfernt; geschlossener CSS-Doppelrahmen mit eingerückten, rein dekorativen Dialog-Eckornamenten und dynamischem Inhalts-Safe-Area umgesetzt; 102/102 JavaScript, 14/14 Browser und 19 Visualzustände einschließlich vier Eck-Nahaufnahmen bei 100 % und 200 % grün; persönliche visuelle Freigabe am 2026-12-18 erteilt |
 | B-20 | REVIEW | Persönliche visuelle Sammelabnahme der Phase 7.3.2–7.3.5 steht aus | 04, 08 | Verdecktes `#cdStatus`-Element behoben, freigegebener Rahmen wiederverwendet, vorhandene Kampagnen-/Cockpit-/Review-Zustände gesammelt nachgewiesen; Management-E2E 2/2, kombinierte Redesign-E2E 19/19, JavaScript 102/102, Overflow-Matrix und 11 Visualzustände grün; persönliche Sichtprüfung sowie Live-/produktive Datenzustände bleiben offen |
 
+## Phase-7-Nachtrag 2026-12-18
+
+| ID | Status | Thema | Betroffene Agenten | Auflösung/Gate |
+|---|---|---|---|---|
+| B-21 | REVIEW | Zentrale persönliche Endabnahme für die neu bearbeiteten Phase-7.3.2–7.9-Ansichten steht aus | 03–08 | Technische Umsetzung, 78 Visualzustände, 19/19 relevante Browserprüfungen und lokale Regression sind nachgewiesen; Auftraggeberin prüft die Galerie und setzt keine technische Vorabfreigabe voraus |
+| B-22 | REVIEW | Live-Keycloak-, produktive SSE-/Multiplayer- und Deployment-Abnahme ist nicht lokal autorisiert | 05–08 | Lokale Nachweise bleiben gültig. Für eine Live-Abnahme sind autorisierte Testzugänge, veröffentlichter Theme-Stand und Zugriff auf den vorgesehenen Deployment-Trigger erforderlich; keine Schutzregeln wurden umgangen |
+| B-23 | REVIEW | Dependency-Update B-12 bleibt offen | Master / Dependency-Owner | Produktionsaudit ohne Dev-Abhängigkeiten ist sauber. Vollständiger Audit meldet weiterhin `@vitest/mocker`, `vite` und `ws`; Update bleibt wegen unabhängiger `package-lock.json`-Änderungen in einem isolierten Dependency-Branch |
+
+Die neuen Nachweise reduzieren B-11 technisch, schließen ihn aber nicht: Screenreader/axe, Live-Keycloak, produktionsnahe Datenzustände und autorisiertes Deployment bleiben externe bzw. persönliche Gates. Keine neue Funktion und keine Änderung an Auth-/Backend-/API-Verträgen wurde als Umgehung eingesetzt.
+
 ## Review-Hinweis
 
 Asset-Nachtrag 2026-12-16: Der read-only Runtime-Audit bestätigt 154 gültige WebP-Dateien, 14/14 hashgleiche E-/F-Staging-Kopien und die Vollständigkeit der 14 verbindlichen Redesign-Dokumente. Der erneute Live-Keycloak-Check ist erreichbar und fehlerfrei, liefert aber weiterhin CSS ohne `login-daylight.webp`; B-02 und B-05 bleiben unverändert offen und die Live-Theme-Abnahme bleibt Teil von B-11.

@@ -59,6 +59,7 @@ export default async function GuideView() {
   const app = document.getElementById('app');
   const player = getPlayer();
   document.body.classList.toggle('has-header', Boolean(player));
+  document.body.classList.add('phase7-book-page');
 
   const sections = getGuideSections();
   const stats = getGuideStats();
@@ -131,5 +132,6 @@ export default async function GuideView() {
 
   return () => {
     if (player) destroyHeader();
+    document.body.classList.remove('phase7-book-page');
   };
 }

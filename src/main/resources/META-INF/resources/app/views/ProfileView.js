@@ -24,6 +24,7 @@ export default async function ProfileView() {
 
   const app = document.getElementById('app');
   document.body.classList.add('has-header');
+  document.body.classList.add('phase7-book-page');
 
   const isAccessible = getTheme() === 'accessible';
 
@@ -170,5 +171,6 @@ export default async function ProfileView() {
   return () => {
     document.removeEventListener('theme:changed', onThemeChangedProfile);
     destroyHeader();
+    document.body.classList.remove('phase7-book-page');
   };
 }

@@ -113,6 +113,20 @@ Der überdeckte Rest unter dem oberen linken Ornament wurde als gerendertes `#cd
 - Nur `.dk-auth-register-link` im Keycloak-Theme wurde nachgeschärft; interne Loginseite, Landing, Formularrahmen und übrige Auth-Flächen blieben unverändert.
 - Normal/Hover/Active/Focus/Reduced-Motion wurden im Browser geprüft. Der Button bleibt hell, die dunkelbraune Beschriftung bleibt lesbar, Pseudoelemente sind deaktiviert und die Geometrie bleibt stabil.
 
+## Nachtrag 2026-12-18 – Phase 7 autonome Sammelumsetzung
+
+Die verbleibenden technisch lösbaren Bereiche der Phase 7 wurden gesammelt umgesetzt und für die zentrale persönliche Endabnahme vorbereitet. Die bereits persönlich freigegebenen Bereiche 7.1, 7.2, 7.3.1 und 7.8 wurden nicht grundlegend neu gestaltet; neue Workspace-/Buch-/Table-Regeln sind auf die jeweiligen Routenklassen begrenzt.
+
+- Phase 7.3.2–7.3.5: Detail-/Bearbeitung, vorhandene Spieler-/Rollen-/Kartenaktionen, Review-, Dialog- und Empty-State-Flächen geprüft; `#cdStatus` bleibt funktional und wird nur verborgen aus dem Layout genommen; der freigegebene CSS-Doppelrahmen wird wiederverwendet.
+- Phase 7.4: Guide, Charakterauswahl, Charaktererschaffung, Review und Profil/Einstellungen erhalten die Bibliotheks-/Abenteuerbuch-Oberflächen mit vorhandenen Assets und ohne neue Funktionen.
+- Phase 7.5: Cockpit und GM-Arbeitsbereich erhalten Kartentisch-/Tavernenflächen; Docking, Tabs, Splitter, Presets, Map, Chat, Decisions und Dice bleiben unverändert im Lifecycle.
+- Phase 7.6/7.7: Player- und Table-Flächen erhalten Buch-/Projektionsthemen, Asset-Icons und responsive Zustände; Map-, LiveStatus-, Würfel-, Party-, Notes- und Table-Funktionen bleiben erhalten.
+- Phase 7.8/7.9: lokale Auth-Validatoren erneut ausgeführt und sechsbreitige Visualmatrix mit 78 Zuständen erstellt. Vollständige Produktions-/Live-Abnahme wurde nicht behauptet.
+
+Nachweis: `reports/phase-7-autonomous-technical-report-2026-12-18.md`, `reports/phase-7-autonomous-review-gallery-2026-12-18.html` und `reports/screenshots/phase-7-autonomous-2026-12-18/manifest.json`.
+
+Statusregel: Alle neu bearbeiteten Bereiche bleiben `REVIEW`; Phase 7.10 bleibt ausschließlich der persönlichen Auftraggeber-Abnahme vorbehalten. Der nächste technische Arbeitsbereich ist nicht automatisch Phase 7.10, sondern die Abarbeitung der dort dokumentierten externen Q3-/Q5-/Deployment-/Dependency-Abhängigkeiten.
+
 ## Aktueller Phase-7.8-Status
 
 | Bereich | Status | Bemerkung |

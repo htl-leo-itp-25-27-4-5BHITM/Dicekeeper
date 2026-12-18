@@ -15,7 +15,7 @@ Koordinationsaudit 2026-12-16: Die Asset-Runtime ist technisch geprüft (154 gü
 | 05 | DM-Cockpit, GM-Ansicht und Docking | **REVIEW** | Implementierung vorhanden; Visual-/Live-QA offen | Cockpit, GM, Docking-/Panel-UI ohne Lifecycle-Verlust |
 | 06 | Player-Ansicht und gemeinsame Spielansicht | **REVIEW** | Implementierung und echte lokale Zwei-Benutzer-/SSE-Reise geprüft; Mockup-/Produktionsdaten-QA offen | Player und Table, konsistente Live-/read-only Projektionen |
 | 07 | Keycloak-Theme | **REVIEW** | Loginseite und Registrierungsbutton persönlich freigegeben; lokaler Renderlauf grün, autorisierte Live-Auslieferung sowie vollständige Recovery-/Verify-/Email-Abnahme offen | Login-/Recovery-/Email-Theme ohne Auth-Flussänderung |
-| 08 | QA, Accessibility und Responsive | **REVIEW** | Regression, 78er Visual-Matrix, 7/7 Mockupvergleiche und echte lokale Multiplayer-/SSE-Reise grün; Screenreader/axe/Live-Abgleich offen | Testmatrix, Regression, Responsive-/A11y-Prüfung, Gate-Bericht |
+| 08 | QA, Accessibility und Responsive | **REVIEW** | Phase-7-Matrix, 78 Visualzustände, 7/7 Mockupvergleiche, 19/19 relevante Browserprüfungen und lokale Multiplayer-/SSE-Nachweise grün; Screenreader/axe/Live-Abgleich offen | Testmatrix, Regression, Responsive-/A11y-Prüfung, Gate-Bericht |
 
 ## Agent 01 – Design System und gemeinsame Komponenten
 
@@ -114,4 +114,10 @@ Stand 2026-12-17: Die vorgezogene Login-/Registrierungsüberarbeitung ist techni
 Persönlicher Freigabestatus 2026-12-17: Die interne Loginseite sowie die lokal geprüfte Keycloak-Anmeldeseite einschließlich Rahmen, Ornamenten, Typografie, Wappen, Maskottchen, Anmeldebutton und Registrierungsbutton sind gestalterisch freigegeben. Diese persönliche Freigabe ersetzt nicht die technische Freigabe des vollständigen Keycloak-Themes: Live-Deployment, Recovery-/Verify-/Email-Ansichten und die offenen Agent-08-Gates bleiben `REVIEW`.
 
 Für die Auth-Abnahme ist `scripts/verify-local-login-registration.mjs` als testbezogenes Artefakt Agent 08 zugeordnet. Die gezielte Ausnahme für `src/main/resources/META-INF/resources/app/style.css` ist ein Master-Integrationspatch im bestehenden Agent-01-Ownerbereich; Token, Landing-Design und Auth-Architektur bleiben unverändert.
+
+## Phase-7-Nachtrag – autonome Sammelumsetzung 2026-12-18
+
+Die offene Phase 7 wurde technisch gesammelt bearbeitet. Agent 03 bleibt wegen der noch offenen persönlichen Profilprüfung auf `REVIEW`. Agent 04 bleibt wegen der persönlichen Sammelabnahme von Phase 7.3.2–7.3.5 auf `REVIEW`. Agent 05 und 06 bleiben wegen fehlender persönlicher Visualabnahme sowie nicht produktiv abgenommener Live-/SSE-Zustände auf `REVIEW`. Agent 07 bleibt wegen nicht autorisierter Live-Keycloak-Auslieferung und nicht vollständig persönlich geprüfter Sonderzustände auf `REVIEW`. Agent 08 bleibt wegen Screenreader-/axe-, Live-Keycloak- und produktionsnaher Nachweise auf `REVIEW`.
+
+Nachgewiesen sind: 102/102 JavaScript-Tests, 19/19 relevante Browser-/Accessibility-/Docking-Prüfungen, erfolgreicher Maven-Testlauf, 6/6 Recovery-Theme-Validatoren, 5/5 Realm-Verifier, Account-Deletion-Konfigurationsprüfung, 78 gerenderte Visualzustände ohne Pageerrors oder horizontalen Überlauf sowie die sieben Mockup-Vergleiche. Keine dieser Nachweise ersetzt die persönliche Phase-7.10-Endabnahme.
 

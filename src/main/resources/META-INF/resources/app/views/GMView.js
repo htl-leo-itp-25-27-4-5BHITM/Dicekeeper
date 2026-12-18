@@ -18,6 +18,7 @@ export default async function GMView({ id }) {
 
   const app = document.getElementById('app');
   document.body.classList.add('has-header');
+  document.body.classList.add('phase7-workspace-page');
 
   app.innerHTML = renderHeader() + `
     <div class="gm-page" data-view="gm">
@@ -30,7 +31,7 @@ export default async function GMView({ id }) {
             <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmMapZoomOut" title="Zoom out" aria-label="Karte verkleinern">−</button>
             <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmMapReset" title="Ansicht zurücksetzen" aria-label="Kartenansicht zurücksetzen">↺</button>
             <button type="button" class="map-tb-btn dk-button dk-button--tertiary" id="gmUndoMini" title="Rückgängig" aria-label="Letzte Kartenänderung rückgängig">↩</button>
-            <button type="button" class="map-tb-btn dk-button dk-button--secondary" id="gmTableView" title="Tischansicht öffnen">▣ Tischansicht</button>
+            <button type="button" class="map-tb-btn dk-button dk-button--secondary" id="gmTableView" title="Tischansicht öffnen"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"> Tischansicht</button>
             <button type="button" class="map-tb-btn map-tb-popout dk-button dk-button--primary" id="gmMapPopout" title="Karte maximieren" aria-label="Karte maximieren">⛶</button>
           </div>
           <h2 class="dk-panel__title" id="gmMapHeading">Hauptkarte</h2>
@@ -38,7 +39,7 @@ export default async function GMView({ id }) {
         </section>
         <div class="center-column" aria-label="Entscheidungen und Chat">
           <section class="glass dk-panel dk-panel--parchment equal-box decisions-panel" aria-labelledby="gmDecisionsHeading">
-            <div class="decisions-header"><h2 class="dk-panel__title" id="gmDecisionsHeading">⚖ Gruppenentscheidungen</h2><button type="button" class="new-decision-btn dk-button dk-button--primary" id="gmNewDecBtn" title="Neue Entscheidung" aria-label="Neue Gruppenentscheidung erstellen">+</button></div>
+            <div class="decisions-header"><h2 class="dk-panel__title" id="gmDecisionsHeading"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"> Gruppenentscheidungen</h2><button type="button" class="new-decision-btn dk-button dk-button--primary" id="gmNewDecBtn" title="Neue Entscheidung" aria-label="Neue Gruppenentscheidung erstellen">+</button></div>
             <div id="gmDecisionList"></div>
           </section>
           <section class="glass dk-panel dk-panel--parchment equal-box chat-box" aria-labelledby="gmChatHeading">
@@ -51,7 +52,7 @@ export default async function GMView({ id }) {
         <div class="right-column" aria-label="Spieler und Würfel">
           <section class="glass dk-panel dk-panel--parchment player-container" aria-labelledby="gmPlayersHeading"><h2 class="dk-panel__title" id="gmPlayersHeading">Spieler</h2><div id="gmPlayerList"></div></section>
           <section class="glass dk-panel dk-panel--parchment dice-section" aria-labelledby="gmDiceHeading">
-            <h2 class="dk-panel__title" id="gmDiceHeading">◆ Würfel</h2>
+            <h2 class="dk-panel__title" id="gmDiceHeading"><img src="/assets/dicekeeper/icons/dice-d20.webp" alt="" aria-hidden="true"> Würfel</h2>
             <div class="dice-display"><div class="dice-type-label" id="gmDiceLabel">D20</div><div class="dice-result-value" id="gmDiceResult">—</div><div class="dice-feedback-text" id="gmDiceFb"></div></div>
             <div class="dice-chip-row" id="gmDiceChips">
               <button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="4">d4</button><button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="6">d6</button>
@@ -59,7 +60,7 @@ export default async function GMView({ id }) {
               <button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="12">d12</button><button type="button" class="dice-chip selected dk-button dk-button--tertiary" data-sides="20">d20</button>
               <button type="button" class="dice-chip dk-button dk-button--tertiary" data-sides="100">d100</button>
             </div>
-            <button type="button" class="roll-btn dk-button dk-button--primary" id="gmRollBtn">◆ Würfeln</button>
+            <button type="button" class="roll-btn dk-button dk-button--primary" id="gmRollBtn"><img src="/assets/dicekeeper/icons/dice-d20.webp" alt="" aria-hidden="true"> Würfeln</button>
             <div class="or-divider"><span>oder</span></div>
             <div class="manual-row"><label class="dk-field" for="gmManualInput"><span class="dk-field__label">Ergebnis</span><input type="number" id="gmManualInput" min="1" step="1" placeholder="Manuell…"></label><button type="button" class="manual-set-btn dk-button dk-button--secondary" id="gmManualSet">Setzen</button></div>
           </section>
@@ -952,5 +953,6 @@ export default async function GMView({ id }) {
     if (mapCanvasMax) { mapCanvasMax.destroy(); mapCanvasMax = null; }
     delete window._gmVote;
     document.body.style.overflow = '';
+    document.body.classList.remove('phase7-workspace-page');
   };
 }

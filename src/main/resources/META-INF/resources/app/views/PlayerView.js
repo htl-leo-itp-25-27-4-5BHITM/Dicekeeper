@@ -34,6 +34,7 @@ export default async function PlayerView({ id }) {
 
   const app = document.getElementById('app');
   document.body.classList.add('has-header');
+  document.body.classList.add('phase7-workspace-page');
 
   app.innerHTML = renderHeader() + `
     <main class="dk-game-view dk-game-view--player" id="pvGameMain" aria-label="Laufende Spieleransicht">
@@ -61,7 +62,7 @@ export default async function PlayerView({ id }) {
             <div class="pv2-mob-drawer" id="pvMobDrawer">
               <button type="button" class="pv2-mob-drawer-handle dk-button dk-button--secondary" id="pvMobDrawerToggle" aria-expanded="false" aria-controls="pvMobDrawerBody">
                 <span class="pv2-mob-drawer-pill"></span>
-                <span class="pv2-mob-drawer-label">⚖ Abstimmungen <span class="pv2-mob-drawer-badge" id="pvMobDecisionBadge"></span></span>
+                <span class="pv2-mob-drawer-label"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"> Abstimmungen <span class="pv2-mob-drawer-badge" id="pvMobDecisionBadge"></span></span>
               </button>
               <div class="pv2-mob-drawer-body" id="pvMobDrawerBody" role="region" aria-label="Abstimmungen">
                 <div class="pv2-mob-drawer-content" id="pvMobDecisions"></div>
@@ -74,27 +75,27 @@ export default async function PlayerView({ id }) {
         </section>
         <section class="pv2-mob-panel" id="pvMobPanelDice" role="tabpanel" aria-labelledby="pvMobTabDice" hidden>
           <div class="pv2-dice-card pv2-mob-dice-card dk-panel dk-panel--leather">
-            <div class="pv2-card-header"><span>◆</span><h3>Würfel</h3></div>
+            <div class="pv2-card-header"><img src="/assets/dicekeeper/icons/dice-d20.webp" alt="" aria-hidden="true"><h3>Würfel</h3></div>
             <div class="pv2-dice-body" id="pvMobDiceBody"></div>
           </div>
         </section>
         <section class="pv2-mob-panel" id="pvMobPanelParty" role="tabpanel" aria-labelledby="pvMobTabParty" hidden>
           <div class="pv2-party-card pv2-mob-party-card dk-panel dk-panel--leather">
-            <div class="pv2-card-header"><span>♙</span><h3>Gruppe</h3></div>
+            <div class="pv2-card-header"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"><h3>Gruppe</h3></div>
             <div class="pv2-party-list" id="pvMobPartyList" role="list" aria-label="Kampagnenmitglieder"></div>
           </div>
           <div class="pv2-notes-card pv2-mob-notes-card dk-panel dk-panel--leather">
-            <div class="pv2-card-header"><span>✎</span><h3>Notizen</h3></div>
+            <div class="pv2-card-header"><img src="/assets/dicekeeper/icons/notes.webp" alt="" aria-hidden="true"><h3>Notizen</h3></div>
             <textarea class="pv2-notes-area dk-field__control" id="pvMobNotesArea" aria-label="Kampagnen-Notizen" placeholder="NPCs, Orte, Questziele…"></textarea>
             <div class="pv2-notes-hint" id="pvMobNotesHint">✓ Automatisch gespeichert</div>
           </div>
         </section>
       </div>
       <nav class="pv2-mob-tab-bar dk-tabs__list" id="pvMobTabBar" role="tablist" aria-label="Spielbereiche">
-        <button type="button" class="pv2-mob-tab dk-tab active is-selected" id="pvMobTabMap" role="tab" aria-selected="true" aria-controls="pvMobPanelMap" data-tab="pvMobPanelMap"><span class="pv2-mob-tab-icon" aria-hidden="true">▦</span><span class="pv2-mob-tab-label">Karte</span></button>
-        <button type="button" class="pv2-mob-tab dk-tab" id="pvMobTabChar" role="tab" aria-selected="false" aria-controls="pvMobPanelChar" data-tab="pvMobPanelChar"><span class="pv2-mob-tab-icon" aria-hidden="true">⚔</span><span class="pv2-mob-tab-label">Charakter</span></button>
-        <button type="button" class="pv2-mob-tab dk-tab" id="pvMobTabDice" role="tab" aria-selected="false" aria-controls="pvMobPanelDice" data-tab="pvMobPanelDice"><span class="pv2-mob-tab-icon" aria-hidden="true">◆</span><span class="pv2-mob-tab-label">Würfel</span></button>
-        <button type="button" class="pv2-mob-tab dk-tab" id="pvMobTabParty" role="tab" aria-selected="false" aria-controls="pvMobPanelParty" data-tab="pvMobPanelParty"><span class="pv2-mob-tab-icon" aria-hidden="true">♙</span><span class="pv2-mob-tab-label">Gruppe</span></button>
+        <button type="button" class="pv2-mob-tab dk-tab active is-selected" id="pvMobTabMap" role="tab" aria-selected="true" aria-controls="pvMobPanelMap" data-tab="pvMobPanelMap"><span class="pv2-mob-tab-icon" aria-hidden="true"><img src="/assets/dicekeeper/icons/map.webp" alt=""></span><span class="pv2-mob-tab-label">Karte</span></button>
+        <button type="button" class="pv2-mob-tab dk-tab" id="pvMobTabChar" role="tab" aria-selected="false" aria-controls="pvMobPanelChar" data-tab="pvMobPanelChar"><span class="pv2-mob-tab-icon" aria-hidden="true"><img src="/assets/dicekeeper/icons/user.webp" alt=""></span><span class="pv2-mob-tab-label">Charakter</span></button>
+        <button type="button" class="pv2-mob-tab dk-tab" id="pvMobTabDice" role="tab" aria-selected="false" aria-controls="pvMobPanelDice" data-tab="pvMobPanelDice"><span class="pv2-mob-tab-icon" aria-hidden="true"><img src="/assets/dicekeeper/icons/dice-d20.webp" alt=""></span><span class="pv2-mob-tab-label">Würfel</span></button>
+        <button type="button" class="pv2-mob-tab dk-tab" id="pvMobTabParty" role="tab" aria-selected="false" aria-controls="pvMobPanelParty" data-tab="pvMobPanelParty"><span class="pv2-mob-tab-icon" aria-hidden="true"><img src="/assets/dicekeeper/icons/group.webp" alt=""></span><span class="pv2-mob-tab-label">Gruppe</span></button>
       </nav>
     </div>
 
@@ -107,7 +108,7 @@ export default async function PlayerView({ id }) {
       <section class="pv2-centre" aria-label="Karte, Abstimmungen und Würfel">
         <section class="pv2-map-card dk-panel dk-panel--leather" id="pvMapCard" aria-labelledby="pvMapTitle">
           <div class="pv2-map-header">
-            <h3 id="pvMapTitle">▦ Karte</h3>
+          <h3 id="pvMapTitle"><img src="/assets/dicekeeper/icons/map.webp" alt="" aria-hidden="true"> Karte</h3>
             <div class="pv2-map-tools">
               <button type="button" class="pv2-icon-btn dk-button dk-button--ghost dk-button--compact" id="pvMapZoomIn" aria-label="Karte vergrößern" title="Zoom +">+</button>
               <button type="button" class="pv2-icon-btn dk-button dk-button--ghost dk-button--compact" id="pvMapZoomOut" aria-label="Karte verkleinern" title="Zoom −">−</button>
@@ -119,12 +120,12 @@ export default async function PlayerView({ id }) {
 
         <div class="pv2-bottom-row">
           <section class="pv2-decisions-card dk-panel dk-panel--leather" aria-labelledby="pvDecisionsTitle">
-            <div class="pv2-card-header"><span aria-hidden="true">⚖</span><h3 id="pvDecisionsTitle">Abstimmungen</h3></div>
+          <div class="pv2-card-header"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"><h3 id="pvDecisionsTitle">Abstimmungen</h3></div>
             <div class="pv2-decisions-body" id="pvDecisions" role="region" aria-label="Abstimmungen"></div>
           </section>
 
           <section class="pv2-dice-card dk-panel dk-panel--leather" aria-labelledby="pvDiceTitle">
-            <div class="pv2-card-header"><span aria-hidden="true">◆</span><h3 id="pvDiceTitle">Würfel</h3></div>
+          <div class="pv2-card-header"><img src="/assets/dicekeeper/icons/dice-d20.webp" alt="" aria-hidden="true"><h3 id="pvDiceTitle">Würfel</h3></div>
             <div class="pv2-dice-body" id="pvDiceBody"></div>
           </section>
         </div>
@@ -133,11 +134,11 @@ export default async function PlayerView({ id }) {
       <!-- Right rail: party + notes -->
       <aside class="pv2-right-rail">
         <section class="pv2-party-card dk-panel dk-panel--leather" aria-labelledby="pvPartyTitle">
-          <div class="pv2-card-header"><span aria-hidden="true">♙</span><h3 id="pvPartyTitle">Gruppe</h3></div>
+          <div class="pv2-card-header"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"><h3 id="pvPartyTitle">Gruppe</h3></div>
           <div class="pv2-party-list" id="pvPartyList" role="list" aria-label="Kampagnenmitglieder"></div>
         </section>
         <section class="pv2-notes-card dk-panel dk-panel--leather" aria-labelledby="pvNotesTitle">
-          <div class="pv2-card-header"><span aria-hidden="true">✎</span><h3 id="pvNotesTitle">Notizen</h3></div>
+          <div class="pv2-card-header"><img src="/assets/dicekeeper/icons/notes.webp" alt="" aria-hidden="true"><h3 id="pvNotesTitle">Notizen</h3></div>
           <textarea class="pv2-notes-area dk-field__control" id="pvNotesArea" aria-label="Kampagnen-Notizen" placeholder="NPCs, Orte, Questziele…"></textarea>
           <div class="pv2-notes-hint" id="pvNotesHint">✓ Automatisch gespeichert</div>
         </section>
@@ -561,7 +562,7 @@ export default async function PlayerView({ id }) {
     const box = document.getElementById('pvMapCanvasBox');
     const map = activeMap || getActiveCampaignMap(campaign);
     if (!map) {
-      box.innerHTML = '<div class="pv2-no-map"><span>▦</span><p>Keine Karte verfügbar</p></div>';
+      box.innerHTML = '<div class="pv2-no-map"><img src="/assets/dicekeeper/icons/map.webp" alt="" aria-hidden="true"><p>Keine Karte verfügbar</p></div>';
       return;
     }
     const allPlayers = campaignPlayers
@@ -953,7 +954,7 @@ export default async function PlayerView({ id }) {
     const map = activeMap || getActiveCampaignMap(campaign);
     if (!map) {
       box.innerHTML = `<div class="pv2-mob-no-map">
-        <div class="pv2-mob-no-map-icon">▦</div>
+        <img class="pv2-mob-no-map-icon" src="/assets/dicekeeper/icons/map.webp" alt="" aria-hidden="true">
         <div class="pv2-mob-no-map-title">Keine Karte</div>
         <div class="pv2-mob-no-map-sub">Der DM hat noch keine Karte hochgeladen</div>
       </div>`;
@@ -1133,5 +1134,6 @@ export default async function PlayerView({ id }) {
     if (eventSource) { eventSource.close(); eventSource = null; }
     if (playerMapCanvas) { playerMapCanvas.destroy(); playerMapCanvas = null; }
     if (mobileMapCanvas) { mobileMapCanvas.destroy(); mobileMapCanvas = null; }
+    document.body.classList.remove('phase7-workspace-page');
   };
 }

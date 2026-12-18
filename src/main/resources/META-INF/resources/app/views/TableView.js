@@ -19,12 +19,13 @@ export default async function TableView({ id }) {
   // No header for table view – full-screen immersive layout
   document.body.classList.remove('has-header');
   document.body.classList.add('table-view-active');
+  document.body.classList.add('phase7-table-view');
 
   app.innerHTML = `
     <main class="table-view dk-game-view dk-game-view--table" aria-label="Gemeinsame Spielansicht">
       <aside class="table-sidebar dk-panel dk-panel--leather" aria-labelledby="tvSidebarTitle">
         <div class="table-sidebar-header">
-          <span class="table-sidebar-icon" aria-hidden="true">⚔</span>
+          <img class="table-sidebar-icon" src="/assets/dicekeeper/heraldry/dragon-crest-red.webp" alt="" aria-hidden="true">
           <h2 class="table-sidebar-title" id="tvCampaignName">Kampagne</h2>
         </div>
         <div id="tvLiveStatus" class="live-status-slot live-status-slot--table" aria-label="Verbindungsstatus"></div>
@@ -37,7 +38,7 @@ export default async function TableView({ id }) {
         </div>
         <section class="table-dice-display" id="tvDiceDisplay" aria-labelledby="tvDiceTitle" aria-live="polite" style="display:none;">
           <div class="table-dice-header">
-            <span class="table-section-icon" aria-hidden="true">◆</span>
+          <img class="table-section-icon" src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true">
             <h3 id="tvDiceTitle">Letzter Wurf</h3>
           </div>
           <div class="table-dice-content" id="tvDiceContent"></div>
@@ -167,7 +168,7 @@ export default async function TableView({ id }) {
       return `
         <div role="listitem" class="table-player-card dk-panel dk-panel--leather ${isActive ? 'active-turn' : ''} ${inactive ? 'inactive' : ''}" aria-current="${isActive ? 'true' : 'false'}" aria-label="${esc(p.name)}: ${p.hp} von ${p.maxHp} Trefferpunkten${isActive ? ', am Zug' : ''}${inactive ? ', inaktiv' : ''}">
           <div class="table-player-order">${i + 1}</div>
-          <div class="table-player-avatar">${isActive ? '⚔' : '♙'}</div>
+          <div class="table-player-avatar"><img src="/assets/dicekeeper/icons/${isActive ? 'shield' : 'user'}.webp" alt="" aria-hidden="true"></div>
           <div class="table-player-info">
             <div class="table-player-name">${esc(p.name)}</div>
             <div class="table-player-hp">
@@ -197,7 +198,7 @@ export default async function TableView({ id }) {
   function initMap() {
     const box = document.getElementById('tvMapBox');
     if (!mapImageUrl) {
-      box.innerHTML = '<div class="table-no-map" role="status"><span aria-hidden="true">▦</span><p>Keine Karte verfügbar</p></div>';
+      box.innerHTML = '<div class="table-no-map" role="status"><img src="/assets/dicekeeper/icons/map.webp" alt="" aria-hidden="true"><p>Keine Karte verfügbar</p></div>';
       return;
     }
     mapCanvas = createMapCanvas(box, {
@@ -388,6 +389,7 @@ export default async function TableView({ id }) {
   // Cleanup
   return () => {
     document.body.classList.remove('table-view-active');
+    document.body.classList.remove('phase7-table-view');
     liveStatus.destroy();
     if (eventSource) { eventSource.close(); eventSource = null; }
     if (mapCanvas) { mapCanvas.destroy(); mapCanvas = null; }

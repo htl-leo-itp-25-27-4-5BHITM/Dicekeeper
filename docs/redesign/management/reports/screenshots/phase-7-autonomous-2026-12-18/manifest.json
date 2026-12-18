@@ -1,0 +1,1238 @@
+{
+  "baseURL": "http://127.0.0.1:4173",
+  "shell": "/src/main/resources/META-INF/resources/index.html",
+  "widths": [
+    320,
+    480,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "routes": [
+    {
+      "id": "landing",
+      "path": "/"
+    },
+    {
+      "id": "guide",
+      "path": "/guide"
+    },
+    {
+      "id": "dashboard",
+      "path": "/campaigns"
+    },
+    {
+      "id": "profile",
+      "path": "/profile"
+    },
+    {
+      "id": "campaign-create",
+      "path": "/campaign/new"
+    },
+    {
+      "id": "campaign-detail",
+      "path": "/campaign/7"
+    },
+    {
+      "id": "character-select",
+      "path": "/campaign/7/select-character"
+    },
+    {
+      "id": "character-review",
+      "path": "/campaign/7/review/3"
+    },
+    {
+      "id": "character-create",
+      "path": "/character/create"
+    },
+    {
+      "id": "cockpit",
+      "path": "/campaign/7/cockpit"
+    },
+    {
+      "id": "gm",
+      "path": "/campaign/7/gm"
+    },
+    {
+      "id": "player",
+      "path": "/campaign/7/play"
+    },
+    {
+      "id": "table",
+      "path": "/campaign/7/table"
+    }
+  ],
+  "screenshots": [
+    {
+      "route": "/",
+      "id": "landing",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/landing-320.png",
+      "sha256": "a5f35afc22217e7024e7cefbf1018c10823d7c79b8fd0568f56a9c59ad6f490a",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/guide",
+      "id": "guide",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/guide-320.png",
+      "sha256": "2517c7d36f6fd59a2b0558f77c9aa844e2f10f7b12285320fec406a37deb19cd",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaigns",
+      "id": "dashboard",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/dashboard-320.png",
+      "sha256": "c2b163fe8f54a11c2cd744a31869154e996eeb1154a6fe08a19c0da997c404af",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/profile",
+      "id": "profile",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/profile-320.png",
+      "sha256": "bc8aa4a9df767484170bb73cb59cea814236d3317a803b6e10af96b1db550aef",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/new",
+      "id": "campaign-create",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-create-320.png",
+      "sha256": "5764e2c1dddcd734df96662ad8566a49ba4cdbffa99b68ac3383823550b03457",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7",
+      "id": "campaign-detail",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-detail-320.png",
+      "sha256": "35a17a0ac920021ba2bb36c61abc1f1930e997d499d10c03f10b381ee8259014",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/select-character",
+      "id": "character-select",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-select-320.png",
+      "sha256": "d3aa5261fea8ba3e343a2e7c1b4595557ea029d92691c66facea24293469bd55",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/review/3",
+      "id": "character-review",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-review-320.png",
+      "sha256": "2ea222c5e8d11be0c56970444717d4746d1a1e6bb8be710a630fc112d1e88eeb",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/character/create",
+      "id": "character-create",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-create-320.png",
+      "sha256": "c5600c3bb38f3992a2a2ca2a9017342237fa55d51caa9d81ad7f45f300116f04",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/cockpit",
+      "id": "cockpit",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/cockpit-320.png",
+      "sha256": "ff04370c4e08a427edac0ff8e40f12c9ecd459ded11930eced5bce5d164c859b",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/gm",
+      "id": "gm",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/gm-320.png",
+      "sha256": "a163f27f9b5814fce5656b81202081dbaf385eef105ab7d96c26236a87a69b6f",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/play",
+      "id": "player",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/player-320.png",
+      "sha256": "0c7ebc79921d351f2db0085cbffbda54c2ba55c42f4b75a233cb96f70f5441bc",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/table",
+      "id": "table",
+      "width": 320,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/table-320.png",
+      "sha256": "13227612af9b9476d03e109555bbf8e7dbea877da3b62f502e33167e2d0d994c",
+      "layout": {
+        "viewportWidth": 320,
+        "htmlScrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "id": "landing",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/landing-480.png",
+      "sha256": "0b6c4180c13127920111ff7d62506b017f7b41d5a69e3c34637f816e3d4b2080",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/guide",
+      "id": "guide",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/guide-480.png",
+      "sha256": "8816f67fe50aeb5f51f06339c1afcc1cea921c4fa1e1363717d7f0195e021563",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaigns",
+      "id": "dashboard",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/dashboard-480.png",
+      "sha256": "602809784e247c26710c8a87274cedabe426e1c92fc48c72db57713f652e6bfe",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/profile",
+      "id": "profile",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/profile-480.png",
+      "sha256": "66d51d146a22032df645b34b53ecd9a09b66852081344d54992605b0412cacd9",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/new",
+      "id": "campaign-create",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-create-480.png",
+      "sha256": "5fb0d4f9efe7399b39e6a0cc1e51b8538030db169f85e7b40545b38ac1cc9059",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7",
+      "id": "campaign-detail",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-detail-480.png",
+      "sha256": "48818aa35c0e29015fe5e4d3b2b5cb5c60692532887d17c3f3014ca2b39c5baf",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/select-character",
+      "id": "character-select",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-select-480.png",
+      "sha256": "bf42b28450f773afcd55c5b3f4ff999088e6ac4a1365ad9107576262d555c119",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/review/3",
+      "id": "character-review",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-review-480.png",
+      "sha256": "4edb1b38ac7632c4e1c8470957d3e08dbb95cdb348f59bf0f37dbd0abfc9b5e0",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/character/create",
+      "id": "character-create",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-create-480.png",
+      "sha256": "c38bf3e8358589351bac5f4bddb97f7a3448ece77bd7bae661aa124c0056a027",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/cockpit",
+      "id": "cockpit",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/cockpit-480.png",
+      "sha256": "3af68072e0a0d89d68808d1dc840264998b4bc5a3106e5f5ae7078380befe1ea",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/gm",
+      "id": "gm",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/gm-480.png",
+      "sha256": "d495a4344f7f65c3fd6b993263bba02e4220d8e6bf049cc732be3891d517a89a",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/play",
+      "id": "player",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/player-480.png",
+      "sha256": "e8f13228790e78ebeddca49a2971c93810354f983615750b633abafebb5280ae",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/table",
+      "id": "table",
+      "width": 480,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/table-480.png",
+      "sha256": "fe8b7bf6c6f10e10a29dbc4268a0f5d461069bc3e62b5a11422b7335ac312976",
+      "layout": {
+        "viewportWidth": 480,
+        "htmlScrollWidth": 480,
+        "bodyScrollWidth": 480,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "id": "landing",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/landing-768.png",
+      "sha256": "dc4313da37170419c1d93a5615e70af30899141d8a4202dee6f7cbd5d58137a5",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/guide",
+      "id": "guide",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/guide-768.png",
+      "sha256": "2b761ccbc5ab88ca3baff4569589bed4cf8837e2f9b66f2e95c4d530f3abae32",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaigns",
+      "id": "dashboard",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/dashboard-768.png",
+      "sha256": "63b89e77d17481588152248a2289ea019d0a02caf4b6d4b3332916d97a2c14be",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/profile",
+      "id": "profile",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/profile-768.png",
+      "sha256": "1c06e449db7473ce9025cd3bab5c158bef1e454bbc5f6450d16fe18dccf21de7",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/new",
+      "id": "campaign-create",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-create-768.png",
+      "sha256": "f025f5ee9ac544b4ccabc1b5c0db054fedaad26a53ee493ec9db49b15705c5cd",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7",
+      "id": "campaign-detail",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-detail-768.png",
+      "sha256": "21878ea92e7e76eb5b52aff1c18c61942d4a99fbd4ac8d413b31873944e84efa",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/select-character",
+      "id": "character-select",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-select-768.png",
+      "sha256": "1f9c7c21ca36842eab51588627dbb7cbc1a8873bb317250bb218b2dc70d22144",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/review/3",
+      "id": "character-review",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-review-768.png",
+      "sha256": "6cab9f959def63478f3fffb88067e21c8259011fe92ce45a65d82924d349604c",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/character/create",
+      "id": "character-create",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-create-768.png",
+      "sha256": "458b19980dcc9195e0b7c902e4e2f7acea3d196164ada411f6b1d0baad927192",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/cockpit",
+      "id": "cockpit",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/cockpit-768.png",
+      "sha256": "172ac1cd91a5f172122770a0bae7d7f464e94c44c00a0878c60112262a6ea172",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/gm",
+      "id": "gm",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/gm-768.png",
+      "sha256": "418b0d62bcb0f813637253adde32ea5d1bd45f1bd11ace3f585944deb558f547",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/play",
+      "id": "player",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/player-768.png",
+      "sha256": "87f32b7273dcd281e0d5ee0300205cfb0685f19c3886f28637403b16dc6c2584",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/table",
+      "id": "table",
+      "width": 768,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/table-768.png",
+      "sha256": "9d7c92082a0c5795f68d5ae18a93a2c906069f61ba23e9cad710f83fad956b58",
+      "layout": {
+        "viewportWidth": 768,
+        "htmlScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "id": "landing",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/landing-1024.png",
+      "sha256": "ef268ba1c57331137e6b3f8d2eab582872a53fb1c013b16a7f3ed0dfdacf3dab",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/guide",
+      "id": "guide",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/guide-1024.png",
+      "sha256": "8c1f7a64f72428b2f8e4c2c24098a3d0cff597340ea5d1c28945b1afda1cf30f",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaigns",
+      "id": "dashboard",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/dashboard-1024.png",
+      "sha256": "6d49b6c4a2cf33764fb33cf75702c1703df102268203c43d3275e5e4db22b8a6",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/profile",
+      "id": "profile",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/profile-1024.png",
+      "sha256": "b843216445aedd4f9f0973859aab7b259a4ab419c4a855f9477c87c69b06db29",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/new",
+      "id": "campaign-create",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-create-1024.png",
+      "sha256": "03df2c72e19fbdafe0c62f90a39b7b9c594bac77c691bf45be98ca5bee0ad67e",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7",
+      "id": "campaign-detail",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-detail-1024.png",
+      "sha256": "c57f95963debb44142f6a0f1d7a2c3daa87724d60c6b079e5f85b72a6dd1c67d",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/select-character",
+      "id": "character-select",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-select-1024.png",
+      "sha256": "8260cd2d02e302731893c8dc3e9cc7ee09146880ecb36e0770921eed36d8f966",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/review/3",
+      "id": "character-review",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-review-1024.png",
+      "sha256": "34c14fdd78b093b847c63d4ed158a6ef16b52e06e8a907c3d3cf34df5034ed58",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/character/create",
+      "id": "character-create",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-create-1024.png",
+      "sha256": "b5895453f40306b6140eaa3eda3738f1eebab5e8cb6ccbb6aa55812e55824e56",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/cockpit",
+      "id": "cockpit",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/cockpit-1024.png",
+      "sha256": "7f50dd0c15885b8b74e062f21b0fd5d41099e0e064cdaf69e1e97deabc0ea168",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/gm",
+      "id": "gm",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/gm-1024.png",
+      "sha256": "edc9fb4f69093072c4e6be24b0f6bd4f036fd643c019a77ba0f6e6fcf0cba853",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/play",
+      "id": "player",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/player-1024.png",
+      "sha256": "1c107c8fed6d988c05cc4ca22ae0de3bea0114d790ba7632c1b4877953f5347a",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/table",
+      "id": "table",
+      "width": 1024,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/table-1024.png",
+      "sha256": "c4ab03fb5ae84642c9ca04e2d3e00aa1aa2520256b7c05ea599d41aa7b196a0c",
+      "layout": {
+        "viewportWidth": 1024,
+        "htmlScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "id": "landing",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/landing-1440.png",
+      "sha256": "2a2b6ea86347b349e09ab6f3a2bd1b07398cf853fbe3d17755695ad6bc1994c3",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/guide",
+      "id": "guide",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/guide-1440.png",
+      "sha256": "b83b9bf9139dbd200ab3a706585bb145ae65d78a70ffa3e8861441e19f2ce782",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaigns",
+      "id": "dashboard",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/dashboard-1440.png",
+      "sha256": "e9bc9db561f64da369dbb2c9e2dbfa6e4637d2f7e9404b1ff0fc6cfd6ff49f65",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/profile",
+      "id": "profile",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/profile-1440.png",
+      "sha256": "8e12b44e4fdafefd081a3aeaa5de1eba3d3de69db6051820f7ce7ba47d09bd29",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/new",
+      "id": "campaign-create",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-create-1440.png",
+      "sha256": "43b59a0313653646e471016ae00ad5cb505841079e4fa1a304561782c728a981",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7",
+      "id": "campaign-detail",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-detail-1440.png",
+      "sha256": "29f44c93591c535ee046b95fa36302ef634111ecf36a8a89e153b7bf1256a4da",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/select-character",
+      "id": "character-select",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-select-1440.png",
+      "sha256": "5f7ff74f7d7af9eff305634c2fd50deaec6ce3eb3dfb522c3e4c098459173c06",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/review/3",
+      "id": "character-review",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-review-1440.png",
+      "sha256": "be68d180cc6a1c7c708f1a2175260bed56d1387b728450d94b584716ab122153",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/character/create",
+      "id": "character-create",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-create-1440.png",
+      "sha256": "c1b2797141136f50d3e82b38af043200ffaca294581ccfb698246cb10c1446f7",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/cockpit",
+      "id": "cockpit",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/cockpit-1440.png",
+      "sha256": "847a52f17192f222fc4e8e2d75993faac1d2a745f25848432c86c4fa5ebe8cea",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/gm",
+      "id": "gm",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/gm-1440.png",
+      "sha256": "c5df50cea910c3e8cddebb90c4e93fd87685bf7e48d7ce3bd955c861f88ec79e",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/play",
+      "id": "player",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/player-1440.png",
+      "sha256": "1f4a751cedb4eaf9f07488238f3d5856a00911fc834dc4b1fe5c663fc8d4487a",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/table",
+      "id": "table",
+      "width": 1440,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/table-1440.png",
+      "sha256": "cce4a7818063324247f5f80dd6aaf8bfe0c46f866d47898727f14f2bd63250c6",
+      "layout": {
+        "viewportWidth": 1440,
+        "htmlScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "id": "landing",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/landing-1920.png",
+      "sha256": "958f44cc3615847402de1fd148c7fbd635d70e2ea8f503b258c1d1bb689e3c7f",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/guide",
+      "id": "guide",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/guide-1920.png",
+      "sha256": "fad99a87ea96ea014c19e14b7a2eb17f848562b6aef9edaaf7997aa0616a0318",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaigns",
+      "id": "dashboard",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/dashboard-1920.png",
+      "sha256": "740b5645c6213b2880f5f507a9b954e5e48c2fb858f7fa9e019faf05cc5fb2a7",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/profile",
+      "id": "profile",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/profile-1920.png",
+      "sha256": "4059b904390dfbcb0e4bee9e23570d695faa3ba558c380009dc72e7a1ed5e084",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/new",
+      "id": "campaign-create",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-create-1920.png",
+      "sha256": "159fd9643b2fa5f8b042cd632112bc5f5f48f534c8d29ef7378b12da3d78bc1a",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7",
+      "id": "campaign-detail",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/campaign-detail-1920.png",
+      "sha256": "3b9d8797c03d1b7aa3030f6a6ef7866f16dcad4d3702f82e638e8104ea1db823",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/select-character",
+      "id": "character-select",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-select-1920.png",
+      "sha256": "185c3d36138a086f0d4c3dcea5cab30df2f3c853fe9403a5fbf9e0534b0d2560",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/review/3",
+      "id": "character-review",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-review-1920.png",
+      "sha256": "9d541162e2e1008c400dcde6d87ab043fd9722bb2fe9d1dedf7820d758ffdcd5",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/character/create",
+      "id": "character-create",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/character-create-1920.png",
+      "sha256": "2b66e73f0d3b86ed169b5d799b7a32d74ae0a6300eda3ade4a44b8ee53efe39d",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/cockpit",
+      "id": "cockpit",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/cockpit-1920.png",
+      "sha256": "27bc8501bb5f54cd09a754094970a49582e38250d4e11cbe985ed74423f7487a",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/gm",
+      "id": "gm",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/gm-1920.png",
+      "sha256": "1af9b0131daec4b98c1b5faad156176ad5108ee4c61a9cdcf8663a06630519dd",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/play",
+      "id": "player",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/player-1920.png",
+      "sha256": "061a461ccfe8038c6942bcad43306365939d15358b6d59c75904d0167d8622be",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    },
+    {
+      "route": "/campaign/7/table",
+      "id": "table",
+      "width": 1920,
+      "height": 900,
+      "file": "docs/redesign/management/reports/screenshots/phase-7-autonomous-2026-12-18/table-1920.png",
+      "sha256": "67e50f21170f8a394dada93ce8f1f35e2df38b8acfe2f5e9682240db1d9b60f6",
+      "layout": {
+        "viewportWidth": 1920,
+        "htmlScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "overflowFree": true
+      },
+      "pageErrors": []
+    }
+  ]
+}
