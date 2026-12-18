@@ -51,6 +51,7 @@ B-17 ist damit `APPROVED`. Agent 03 bleibt insgesamt `REVIEW`, weil die Profilan
 | ID | Status | Thema | Betroffene Agenten | Auflösung/Gate |
 |---|---|---|---|---|
 | B-18 | REVIEW | Phase 7.3 Abenteuerverwaltung wartet auf persönliche visuelle Überprüfung | 04, 08 | Keine grundlegenden Designänderungen vor der Auftraggeberprüfung; zunächst Scope-, Journey- und Visual-Nachweis vorbereiten |
+| B-19 | REVIEW | Phase 7.3.1 äußerer Formularrahmen wartet auf persönliche visuelle Freigabe | 04, 08 | Keycloak-inspiriertes CSS-Nine-Slice-Muster technisch umgesetzt; 102/102 JavaScript, 14/14 Browser und 9 Visualzustände grün; persönliche Prüfung der vier Rahmenecken offen |
 
 ## Review-Hinweis
 

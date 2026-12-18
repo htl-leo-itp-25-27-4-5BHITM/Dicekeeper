@@ -4313,23 +4313,38 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
 }
 
 .campaign-create-page .campaign-create-card {
+  --dk-campaign-frame-corner: clamp(3rem, 5vw, 4.5rem);
   width: min(100%, 62rem);
   max-width: none;
   margin: 0 auto;
   padding: clamp(1.75rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.75rem) 1.5rem;
-  border: 2px solid var(--dk-color-antique-brass);
+  border: 0 !important;
   border-radius: var(--dk-radius-panel);
   background-color: var(--dk-surface-page) !important;
   background-image: var(--dk-asset-parchment) !important;
   background-size: cover;
   color: var(--dk-text-primary);
-  box-shadow: inset 0 0 0 1px rgba(217, 170, 73, 0.72), 0 1.25rem 3rem rgba(20, 10, 5, 0.48);
+  box-shadow: inset 0 0 0 1px rgba(217, 170, 73, 0.78), 0 1.25rem 3rem rgba(20, 10, 5, 0.48);
 }
-.campaign-create-card .dk-frame__corner { width: 3rem; height: 3rem; }
-.campaign-create-card .dk-frame__edge--top,
-.campaign-create-card .dk-frame__edge--bottom { right: 3rem; left: 3rem; }
-.campaign-create-card .dk-frame__edge--left,
-.campaign-create-card .dk-frame__edge--right { top: 3rem; bottom: 3rem; }
+.campaign-create-page .campaign-create-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  pointer-events: none;
+  background:
+    url('/assets/dicekeeper/frames/panel-frame-corner-top-left.webp') top left / var(--dk-campaign-frame-corner) var(--dk-campaign-frame-corner) no-repeat,
+    url('/assets/dicekeeper/frames/panel-frame-corner-top-right.webp') top right / var(--dk-campaign-frame-corner) var(--dk-campaign-frame-corner) no-repeat,
+    url('/assets/dicekeeper/frames/panel-frame-corner-bottom-left.webp') bottom left / var(--dk-campaign-frame-corner) var(--dk-campaign-frame-corner) no-repeat,
+    url('/assets/dicekeeper/frames/panel-frame-corner-bottom-right.webp') bottom right / var(--dk-campaign-frame-corner) var(--dk-campaign-frame-corner) no-repeat,
+    url('/assets/dicekeeper/frames/panel-frame-edge-horizontal.webp') top center / calc(100% - (var(--dk-campaign-frame-corner) * 2)) 30px no-repeat,
+    url('/assets/dicekeeper/frames/panel-frame-edge-horizontal.webp') bottom center / calc(100% - (var(--dk-campaign-frame-corner) * 2)) 30px no-repeat,
+    url('/assets/dicekeeper/frames/panel-frame-edge-vertical.webp') center left / 30px calc(100% - (var(--dk-campaign-frame-corner) * 2)) no-repeat,
+    url('/assets/dicekeeper/frames/panel-frame-edge-vertical.webp') center right / 30px calc(100% - (var(--dk-campaign-frame-corner) * 2)) no-repeat;
+}
+.campaign-create-page .campaign-create-card > .dk-frame__corner,
+.campaign-create-page .campaign-create-card > .dk-frame__edge { display: none; }
+.campaign-create-page .campaign-create-card > :not(.dk-frame__corner):not(.dk-frame__edge) { position: relative; z-index: 2; }
 .campaign-create-header { padding: 0 0 var(--dk-space-4); }
 .campaign-create-title-row { display: flex; align-items: center; justify-content: center; gap: var(--dk-space-3); text-align: center; }
 .campaign-create-title-icon { width: 3.25rem; height: 3.25rem; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(56, 35, 25, 0.3)); }
@@ -4408,12 +4423,7 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
 
 @media (max-width: 767px) {
   .campaign-create-page { padding: var(--dk-space-4) var(--dk-space-3) 2rem; }
-  .campaign-create-card { padding: 2rem var(--dk-panel-padding-compact) var(--dk-panel-padding-compact); }
-  .campaign-create-card .dk-frame__corner { width: 2.5rem; height: 2.5rem; }
-  .campaign-create-card .dk-frame__edge--top,
-  .campaign-create-card .dk-frame__edge--bottom { right: 2.5rem; left: 2.5rem; }
-  .campaign-create-card .dk-frame__edge--left,
-  .campaign-create-card .dk-frame__edge--right { top: 2.5rem; bottom: 2.5rem; }
+  .campaign-create-page .campaign-create-card { --dk-campaign-frame-corner: 2.5rem; padding: 2rem var(--dk-panel-padding-compact) var(--dk-panel-padding-compact); }
   .campaign-create-title-row { align-items: flex-start; text-align: left; }
   .campaign-create-title-icon { width: 2.5rem; height: 2.5rem; }
   .campaign-create-title-row .dk-panel__title { font-size: clamp(1.45rem, 7vw, 2rem); }

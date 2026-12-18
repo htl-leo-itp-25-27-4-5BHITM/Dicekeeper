@@ -410,3 +410,10 @@
 - Entscheidung: Die Kampagnenerstellung wird innerhalb des bestehenden Create/Edit-, API- und Upload-Scope visuell an Mockup 03 angenähert. Die persönlich freigegebenen Landing-, Dashboard- und Login-Flächen bleiben unverändert. Weitere grundlegende Abenteuerverwaltungsänderungen starten erst nach persönlicher visueller Prüfung.
 - Nachweis: Bibliotheks-/Pergament-/Rahmen-/Icon-Assets, 102/102 JavaScript-Tests, 2/2 gezielte Browser-Tests, 14/14 bestehende Redesign-Routen und 9 isolierte Visualzustände über sechs Responsive-Breiten sind grün.
 - Status: Phase 7.3 und Agent 04 bleiben `REVIEW`; persönliche visuelle Freigabe sowie vollständige Journey-/Visual-QA stehen aus.
+
+## D-062 – Phase 7.3.1 verwendet den Keycloak-inspirierten Nine-Slice-Formularrahmen
+
+- Datum: 2026-12-18
+- Entscheidung: Der äußere Rahmen der Kampagnenerstellung wird mit vier festen Eckornamenten und vier nicht wiederholten, exakt zwischen den Ecken eingepassten Kanten gerendert. Das Muster bleibt auf `.campaign-create-card` scoped, damit freigegebene Seiten unverändert bleiben.
+- Nachweis: Vergrößerte Desktop-, Tablet- und Smartphone-Screenshots zeigen durchgängige Rahmenlinien ohne sichtbare Übergangsnähte oder rechteckige Restflächen. 102/102 JavaScript- und 14/14 Browser-Tests bestehen; 9 Visualzustände wurden erzeugt.
+- Status: Phase 7.3.1, B-19 und Agent 04 bleiben `REVIEW`; persönliche visuelle Freigabe steht aus.
