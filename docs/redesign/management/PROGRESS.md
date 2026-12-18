@@ -79,7 +79,7 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 ## Nachtrag 2026-12-17 – Phase 7.3 Kampagnenerstellung
 
 - Die Kampagnenerstellung `/#/campaign/new` wurde innerhalb des Agent-04-Scope visuell an Mockup 03 und die persönlich freigegebenen Fantasy-Flächen angenähert; Landing, Dashboard, Login, APIs und Spiellogik blieben unverändert.
-- Die vorhandene Bibliotheksillustration `library-cozy.webp`, Pergament, goldene Nine-Slice-Rahmen, Buch-/Karten-/Schildassets, Divider und freigegebene Button-/Feldtokens werden verwendet.
+- Die vorhandene Bibliotheksillustration `library-cozy.webp`, Pergament, goldene Rahmen-/Ornamentassets, Buch-/Karten-/Schildassets, Divider und freigegebene Button-/Feldtokens werden verwendet.
 - Validierungen, Pflichtfeldfokus, maximale Spieleranzahl, private Story, Draft-Speicherung, Karten-Crop/Upload bis fünf Karten, Preview und Public-/Private-Schalter wurden funktional beibehalten.
 - `npm run test:js`: 102/102 bestanden; gezielter Phase-7.3-Browserlauf: 2/2; bestehende Redesign-Routen einschließlich Create/Edit: 14/14; sechs Zielbreiten ohne Überlauf.
 - Nachweis: `reports/phase-7-3-campaign-create-visual-review-2026-12-17.md` und `reports/screenshots/phase-7-3-campaign-create-2026-12-17/`.
@@ -87,10 +87,10 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 
 ## Nachtrag 2026-12-18 – Phase 7.3.1 Formularrahmen
 
-- Der äußere Kampagnenformularrahmen verwendet jetzt vier feste Panel-Eckornamente und exakt eingepasste, nicht wiederholte horizontale/vertikale Kanten nach dem freigegebenen Keycloak-Nine-Slice-Muster.
-- Sichtbare Übergangsnähte und rechteckige Kantenreste wurden aus der Kampagnenerstellung entfernt; eine innere Goldlinie ergänzt den durchgängigen Doppelrahmen.
+- Der äußere Kampagnenformularrahmen verwendet jetzt vier feste transparente Panel-Eckornamente über einem durchgehenden CSS-Doppelrahmen; die früheren separaten Kantenbilder werden in dieser Ansicht nicht mehr gerendert.
+- Sichtbare Übergangsnähte, freistehende Linienenden und rechteckige Kantenreste wurden aus der Kampagnenerstellung entfernt; der Rahmen passt sich dynamisch an die Formulargröße an.
 - Die Lösung bleibt auf `.campaign-create-card` scoped; Landing, Dashboard, Login und weitere freigegebene Seiten bleiben unverändert.
-- 102/102 JavaScript-Tests, 14/14 Browser-Tests und 13 neue Visualzustände über Desktop, Tablet und Smartphone einschließlich vier Eck-Nahaufnahmen sind grün.
+- 102/102 JavaScript-Tests, 14/14 Browser-Tests und 19 neue Visualzustände über Desktop, Tablet und Smartphone einschließlich vier Eck-Nahaufnahmen bei 100 % und 200 % sind grün.
 - Nachweis: `reports/phase-7-3-1-campaign-frame-review-2026-12-18.md` und `reports/screenshots/phase-7-3-campaign-create-2026-12-18/`.
 - Phase 7.3.1 bleibt `REVIEW`, bis die Auftraggeberin die persönliche Sichtprüfung erteilt.
 

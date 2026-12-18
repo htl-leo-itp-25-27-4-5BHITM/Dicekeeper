@@ -61,6 +61,35 @@ async function locatorScreenshot(locator, name) {
   return path;
 }
 
+async function captureFrameCornerEvidence(page, prefix) {
+  const evidence = [];
+  const cornerSize = 260;
+  for (const [name, side, horizontal] of [
+    ['top-left', 'top', 'left'],
+    ['top-right', 'top', 'right'],
+    ['bottom-left', 'bottom', 'left'],
+    ['bottom-right', 'bottom', 'right']
+  ]) {
+    await page.evaluate(({ side: scrollSide, horizontal: scrollHorizontal }) => {
+      const maxX = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      window.scrollTo(scrollHorizontal === 'left' ? 0 : maxX, scrollSide === 'top' ? 0 : maxY);
+    }, { side, horizontal });
+    await page.waitForTimeout(60);
+    const frameBox = await page.locator('.campaign-create-card').boundingBox();
+    const viewport = await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
+    const desiredX = horizontal === 'left' ? frameBox.x - 12 : frameBox.x + frameBox.width - cornerSize + 12;
+    const desiredY = side === 'top' ? frameBox.y - 12 : frameBox.y + frameBox.height - cornerSize + 12;
+    const x = Math.max(0, Math.min(viewport.width - cornerSize, desiredX));
+    const y = Math.max(0, Math.min(viewport.height - cornerSize, desiredY));
+    const path = join(outputDir, `campaign-create-frame-corner-${prefix}-${name}.png`);
+    await page.screenshot({ path, clip: { x, y, width: cornerSize, height: cornerSize } });
+    evidence.push(path);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  return evidence;
+}
+
 async function main() {
   mkdirSync(outputDir, { recursive: true });
   let server;
@@ -79,29 +108,21 @@ async function main() {
     const page = await browser.newPage();
     await preparePage(page, 1440, 1100);
     evidence.push(await screenshot(page, 'campaign-create-desktop'));
-    const cornerSize = 220;
-    for (const [name, side, horizontal] of [
-      ['top-left', 'top', 'left'],
-      ['top-right', 'top', 'right'],
-      ['bottom-left', 'bottom', 'left'],
-      ['bottom-right', 'bottom', 'right']
-    ]) {
-      await page.evaluate(scrollSide => window.scrollTo(0, scrollSide === 'top' ? 0 : document.body.scrollHeight), side);
-      await page.waitForTimeout(60);
-      const frameBox = await page.locator('.campaign-create-card').boundingBox();
-      const x = horizontal === 'left' ? frameBox.x : frameBox.x + frameBox.width - cornerSize;
-      const y = side === 'top' ? frameBox.y : frameBox.y + frameBox.height - cornerSize;
-      const path = join(outputDir, `campaign-create-frame-corner-${name}.png`);
-      await page.screenshot({ path, clip: { x, y, width: cornerSize, height: cornerSize } });
-      evidence.push(path);
-    }
-    await page.evaluate(() => window.scrollTo(0, 0));
+    evidence.push(...await captureFrameCornerEvidence(page, '100'));
+    evidence.push(await screenshot(page, 'campaign-create-frame-zoom-100'));
     evidence.push(await locatorScreenshot(page.locator('.campaign-create-header'), 'campaign-create-upper'));
     evidence.push(await locatorScreenshot(page.locator('.campaign-create-map-field'), 'campaign-create-map-upload-empty'));
     evidence.push(await locatorScreenshot(page.locator('.campaign-create-footer'), 'campaign-create-visibility-public'));
 
     await page.locator('#ccVisibilitySwitch').click();
     evidence.push(await locatorScreenshot(page.locator('.campaign-create-footer'), 'campaign-create-visibility-private'));
+
+    await page.evaluate(() => {
+      document.documentElement.style.zoom = '2';
+    });
+    await page.waitForTimeout(180);
+    evidence.push(await screenshot(page, 'campaign-create-frame-zoom-200'));
+    evidence.push(...await captureFrameCornerEvidence(page, '200'));
 
     await page.locator('#ccName').fill('');
     await page.locator('#ccCreateBtn').click();
@@ -135,7 +156,11 @@ async function main() {
       baseURL,
       generatedAt: new Date().toISOString(),
       screenshots: evidence.map(file => file.replaceAll('\\', '/')),
-      states: ['empty', 'public', 'private', 'validation-error', 'filled-map', 'tablet', 'smartphone']
+      zoomEvidence: {
+        '100': { method: 'default-rendered-browser-scale' },
+        '200': { method: 'document-root-css-zoom', value: 2, note: 'Headless Chromium does not expose UI zoom keyboard shortcuts; screenshots are actual browser renders at 2x CSS zoom.' }
+      },
+      states: ['empty', 'frame-corners-100', 'frame-corners-200', 'zoom-100', 'zoom-200', 'public', 'private', 'validation-error', 'filled-map', 'tablet', 'smartphone']
     }, null, 2));
     await browser.close();
     console.log(`Captured ${evidence.length} campaign-create states in ${outputDir}`);

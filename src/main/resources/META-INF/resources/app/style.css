@@ -4318,7 +4318,7 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
   max-width: none;
   margin: 0 auto;
   padding: clamp(1.75rem, 4vw, 2.5rem) max(1.25rem, calc(var(--dk-campaign-frame-corner) * 0.82)) max(4rem, calc(var(--dk-campaign-frame-corner) * 1.15));
-  border: 0 !important;
+  border: 3px double var(--dk-color-royal-gold) !important;
   border-radius: var(--dk-radius-panel);
   background-color: var(--dk-surface-page) !important;
   background-image: var(--dk-asset-parchment) !important;
@@ -4332,17 +4332,9 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
   z-index: 1;
   content: "";
   pointer-events: none;
-  background:
-    url('/assets/dicekeeper/frames/panel-frame-corner-top-left.webp') top left / var(--dk-campaign-frame-corner) var(--dk-campaign-frame-corner) no-repeat,
-    url('/assets/dicekeeper/frames/panel-frame-corner-top-right.webp') top right / var(--dk-campaign-frame-corner) var(--dk-campaign-frame-corner) no-repeat,
-    url('/assets/dicekeeper/frames/panel-frame-corner-bottom-left.webp') bottom left / var(--dk-campaign-frame-corner) var(--dk-campaign-frame-corner) no-repeat,
-    url('/assets/dicekeeper/frames/panel-frame-corner-bottom-right.webp') bottom right / var(--dk-campaign-frame-corner) var(--dk-campaign-frame-corner) no-repeat,
-    url('/assets/dicekeeper/frames/panel-frame-edge-horizontal.webp') top center / calc(100% - (var(--dk-campaign-frame-corner) * 2)) 30px no-repeat,
-    url('/assets/dicekeeper/frames/panel-frame-edge-horizontal.webp') bottom center / calc(100% - (var(--dk-campaign-frame-corner) * 2)) 30px no-repeat,
-    url('/assets/dicekeeper/frames/panel-frame-edge-vertical.webp') center left / 30px calc(100% - (var(--dk-campaign-frame-corner) * 2)) no-repeat,
-    url('/assets/dicekeeper/frames/panel-frame-edge-vertical.webp') center right / 30px calc(100% - (var(--dk-campaign-frame-corner) * 2)) no-repeat;
+  background: none;
 }
-.campaign-create-page .campaign-create-card > .dk-frame__corner,
+.campaign-create-page .campaign-create-card > .dk-frame__corner { display: block; width: var(--dk-campaign-frame-corner); height: var(--dk-campaign-frame-corner); z-index: 3; }
 .campaign-create-page .campaign-create-card > .dk-frame__edge { display: none; }
 .campaign-create-page .campaign-create-card > :not(.dk-frame__corner):not(.dk-frame__edge) { position: relative; z-index: 2; }
 .campaign-create-header { padding: 0 0 var(--dk-space-4); }

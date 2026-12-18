@@ -417,3 +417,11 @@
 - Entscheidung: Der äußere Rahmen der Kampagnenerstellung wird mit vier festen Eckornamenten und vier nicht wiederholten, exakt zwischen den Ecken eingepassten Kanten gerendert. Das Muster bleibt auf `.campaign-create-card` scoped, damit freigegebene Seiten unverändert bleiben.
 - Nachweis: Vergrößerte Desktop-, Tablet- und Smartphone-Screenshots zeigen durchgängige Rahmenlinien ohne sichtbare Übergangsnähte oder rechteckige Restflächen. Der dynamische untere Innenabstand hält Schalter und Buttons aus dem Ornamentbereich. 102/102 JavaScript- und 14/14 Browser-Tests bestehen; 13 Visualzustände einschließlich vier Eck-Nahaufnahmen wurden erzeugt.
 - Status: Phase 7.3.1, B-19 und Agent 04 bleiben `REVIEW`; persönliche visuelle Freigabe steht aus.
+
+## D-063 – Phase 7.3.1 ersetzt die segmentierten Kanten durch einen durchgehenden CSS-Doppelrahmen
+
+- Datum: 2026-12-18
+- Entscheidung: Die segmentierten Edge-Bilder aus D-062 werden für die Kampagnenerstellung nicht mehr gerendert. Ein durchgehender `3px double`-CSS-Rahmen läuft unter den vier unverzerrten, transparenten Eckornamenten; die dynamische Safe-Area schützt Formularinhalte vor den Ornamenten.
+- Begründung: Die neue Konstruktion beseitigt das im Detailnachweis sichtbare Risiko von Schnittkanten, Lücken und freistehenden Linienenden, ohne freigegebene Ansichten oder die bestehende Funktionalität zu verändern.
+- Nachweis: Tatsächlich gerenderte Browser-Screenshots aller vier Ecken bei 100 % und 200 % sowie vollständige Desktop-/Tablet-/Smartphone-Nachweise. 102/102 JavaScript- und 14/14 Browser-Tests bestehen; 19 Visualzustände wurden erzeugt.
+- Status: Phase 7.3.1, B-19 und Agent 04 bleiben `REVIEW`; persönliche visuelle Freigabe steht aus.
