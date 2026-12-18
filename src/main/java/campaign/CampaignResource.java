@@ -151,58 +151,13 @@ public class CampaignResource {
     @Consumes(MediaType.APPLICATION_JSON)
     @Transactional
     public Response update(@PathParam("id") Long id, Campaign updated) {
-        if (updated == null) {
-            return Response.status(Response.Status.BAD_REQUEST)
-                    .entity("Campaign update is required")
-                    .build();
-        }
-        Campaign existing = Campaign.findById(id);
-        if (existing == null) {
-            return Response.status(Response.Status.NOT_FOUND)
-                    .entity("Campaign with id " + id + " not found")
-                    .build();
-        }
-
         Long currentPlayerId = securityIdentityService.getCurrentPlayerId(securityIdentity);
-        if (existing.playerId == null || !existing.playerId.equals(currentPlayerId)) {
-            return Response.status(Response.Status.FORBIDDEN)
-                    .entity("Only the DM can update this campaign")
-                    .build();
+        try {
+            Campaign existing = campaignService.update(id, currentPlayerId, updated);
+            return Response.ok(new CampaignDTO(existing, true)).build();
+        } catch (CampaignActionException e) {
+            return Response.status(e.status()).entity(e.getMessage()).build();
         }
-        Response validationError = validateMaxPlayerCount(updated.maxPlayerCount);
-        if (validationError == null) {
-            validationError = validateStory(updated.story);
-        }
-        if (validationError != null) {
-            return validationError;
-        }
-
-        if (updated.name != null) {
-            existing.name = updated.name;
-        }
-        if (updated.description != null) {
-            existing.description = updated.description;
-        }
-        if (updated.isPublic != null) {
-            existing.isPublic = updated.isPublic;
-        }
-        if (updated.maxPlayerCount != null) {
-            existing.maxPlayerCount = updated.maxPlayerCount;
-        }
-        if (updated.story != null) {
-            existing.story = updated.story;
-        }
-        if (updated.started != null) {
-            existing.started = updated.started;
-        }
-
-        CampaignDTO dto = new CampaignDTO(existing, true);
-        broadcaster.broadcast(id, "campaign_updated", new CampaignDTO(existing, false));
-        if (Boolean.TRUE.equals(updated.started)) {
-            broadcaster.broadcast(id, "campaign_started", new CampaignDTO(existing, false));
-        }
-
-        return Response.ok(dto).build();
     }
 
     @DELETE
@@ -398,20 +353,6 @@ public class CampaignResource {
         String lower = filename.toLowerCase();
         return lower.endsWith(".jpg") || lower.endsWith(".jpeg") ||
                 lower.endsWith(".png") || lower.endsWith(".svg");
-    }
-
-    private Response validateMaxPlayerCount(Integer maxPlayerCount) {
-        String validationError = CampaignValidation.validateMaxPlayerCount(maxPlayerCount);
-        return validationError == null
-                ? null
-                : Response.status(Response.Status.BAD_REQUEST).entity(validationError).build();
-    }
-
-    private Response validateStory(String story) {
-        String validationError = CampaignValidation.validateStory(story);
-        return validationError == null
-                ? null
-                : Response.status(Response.Status.BAD_REQUEST).entity(validationError).build();
     }
 
     private List<String> getMapPaths(Campaign campaign) {

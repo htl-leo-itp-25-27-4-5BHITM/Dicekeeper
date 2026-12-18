@@ -29,24 +29,11 @@ class CampaignMcpToolsTest {
 
     @BeforeEach
     void cleanUp() {
-        QuarkusTransaction.requiringNew().run(() -> {
-            for (String user : new String[]{USER, OTHER_USER}) {
-                Player existing = Player.find("email", "kc_" + user + "@noemail.local").firstResult();
-                if (existing == null) {
-                    continue;
-                }
-                for (Campaign campaign : Campaign.<Campaign>list("playerId", existing.id)) {
-                    CampaignPlayer.delete("campaignId", campaign.id);
-                    campaign.delete();
-                }
-                CampaignPlayer.delete("playerId", existing.id);
-                existing.delete();
-            }
-        });
+        McpTestData.deleteUsers(USER, OTHER_USER);
     }
 
     @Test
-    @TestSecurity(user = USER)
+    @TestSecurity(user = USER, roles = McpScopes.CAMPAIGNS)
     void createCampaignMakesUserTheDm() {
         CampaignMcpTools.McpCampaign created = tools.createCampaign(
                 "  Der Fluch von Eisenfels ", "Ein Dorf in Not.", "Der Bürgermeister ist der Lich.", 5, null);
@@ -68,7 +55,7 @@ class CampaignMcpToolsTest {
     }
 
     @Test
-    @TestSecurity(user = USER)
+    @TestSecurity(user = USER, roles = McpScopes.CAMPAIGNS)
     void createCampaignRejectsInvalidInput() {
         assertThrows(ToolCallException.class, () -> tools.createCampaign(" ", null, null, null, null));
         assertThrows(ToolCallException.class, () -> tools.createCampaign("Name", null, null, 0, null));
@@ -79,7 +66,7 @@ class CampaignMcpToolsTest {
     }
 
     @Test
-    @TestSecurity(user = OTHER_USER)
+    @TestSecurity(user = OTHER_USER, roles = McpScopes.CAMPAIGNS)
     void otherUsersCampaignsAreHidden() {
         Long foreignId = QuarkusTransaction.requiringNew().call(() -> {
             Player owner = new Player();
@@ -102,7 +89,7 @@ class CampaignMcpToolsTest {
     }
 
     @Test
-    @TestSecurity(user = OTHER_USER)
+    @TestSecurity(user = OTHER_USER, roles = McpScopes.CAMPAIGNS)
     void playersDoNotSeeTheStory() {
         Long campaignId = QuarkusTransaction.requiringNew().call(() -> {
             Player owner = new Player();
@@ -127,5 +114,47 @@ class CampaignMcpToolsTest {
         CampaignMcpTools.McpCampaign seen = tools.getCampaign(campaignId);
         assertEquals("PLAYER", seen.role());
         assertNull(seen.story());
+    }
+
+    @Test
+    @TestSecurity(user = USER, roles = McpScopes.CAMPAIGNS)
+    void dmEditsCampaignAndExtendsStory() {
+        CampaignMcpTools.McpCampaign created = tools.createCampaign("Alt", "Teaser", "Kapitel 1", 4, null);
+
+        CampaignMcpTools.McpCampaign updated =
+                tools.updateCampaign(created.id(), "Neu", null, null, null, true);
+        assertEquals("Neu", updated.name());
+        assertEquals("Teaser", updated.description()); // untouched fields stay
+        assertEquals(Integer.valueOf(4), updated.maxPlayerCount());
+        assertTrue(updated.isPublic());
+
+        CampaignMcpTools.McpCampaign extended = tools.appendToStory(created.id(), "## NPC: Mara");
+        assertEquals("Kapitel 1\n\n## NPC: Mara", extended.story());
+
+        assertThrows(ToolCallException.class, () -> tools.updateCampaign(created.id(), null, null, null, 0, null));
+        assertThrows(ToolCallException.class,
+                () -> tools.appendToStory(created.id(), "x".repeat(Campaign.STORY_MAX_LENGTH)));
+        assertEquals("Kapitel 1\n\n## NPC: Mara", tools.getCampaign(created.id()).story());
+    }
+
+    @Test
+    @TestSecurity(user = OTHER_USER, roles = McpScopes.CAMPAIGNS)
+    void onlyTheDmEditsAndMembersSeeEachOther() {
+        Long campaignId = McpTestData.campaign(USER, "Fremd", true);
+        McpTestData.membership(campaignId, OTHER_USER, "PLAYER");
+
+        assertThrows(ToolCallException.class, () -> tools.updateCampaign(campaignId, "Gekapert", null, null, null, null));
+        assertThrows(ToolCallException.class, () -> tools.appendToStory(campaignId, "Hack"));
+
+        var members = tools.listCampaignMembers(campaignId).members();
+        assertEquals(2, members.size());
+        assertTrue(members.stream().anyMatch(m -> "DM".equals(m.role()) && USER.equals(m.playerName())));
+        assertTrue(members.stream().anyMatch(m -> "PLAYER".equals(m.role()) && "NONE".equals(m.characterStatus())));
+    }
+
+    @Test
+    @TestSecurity(user = OTHER_USER, roles = McpScopes.CHARACTERS)
+    void campaignToolsNeedTheCampaignsScope() {
+        assertThrows(io.quarkus.security.ForbiddenException.class, () -> tools.listMyCampaigns());
     }
 }

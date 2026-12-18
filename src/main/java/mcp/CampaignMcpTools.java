@@ -6,9 +6,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import io.quarkiverse.mcp.server.Tool;
 import io.quarkiverse.mcp.server.ToolArg;
 import io.quarkiverse.mcp.server.ToolCallException;
-import io.quarkus.security.Authenticated;
+import jakarta.annotation.security.RolesAllowed;
 import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 import org.jboss.logging.Logger;
 import security.SecurityIdentityService;
 
@@ -16,13 +17,12 @@ import java.util.List;
 
 /**
  * MCP tools that let an external AI client (Claude, ChatGPT, ...) manage campaigns
- * on behalf of the signed-in Dicekeeper user. Phase 1: create and read campaigns only.
+ * on behalf of the signed-in Dicekeeper user: create, read and edit campaigns.
  * <p>
  * Every call runs as the user who granted the client access in Keycloak; the client can
- * never act for anyone else. Access to /mcp additionally requires the {@link McpScopes#CAMPAIGNS}
- * scope (see application.properties).
+ * never act for anyone else. Every tool here needs the {@link McpScopes#CAMPAIGNS} scope.
  */
-@Authenticated
+@RolesAllowed(McpScopes.CAMPAIGNS)
 public class CampaignMcpTools {
 
     private static final Logger LOG = Logger.getLogger(CampaignMcpTools.class);
@@ -56,9 +56,7 @@ public class CampaignMcpTools {
             @ToolArg(description = "Maximum number of players (1 or more). Leave out for no limit.", required = false) Integer maxPlayerCount,
             @ToolArg(description = "Whether the campaign is listed publicly so other users can find and join it. Defaults to false.", required = false) Boolean isPublic) {
 
-        if (description != null && description.length() > 1000) {
-            throw new ToolCallException("Description must be at most 1000 characters");
-        }
+        checkDescription(description);
 
         Campaign input = new Campaign();
         input.name = name == null ? null : name.trim();
@@ -87,6 +85,7 @@ public class CampaignMcpTools {
             annotations = @Tool.Annotations(title = "Meine Kampagnen",
                     readOnlyHint = true, destructiveHint = false, idempotentHint = true, openWorldHint = false),
             structuredContent = true)
+    @Transactional
     public McpCampaignList listMyCampaigns() {
         Long playerId = securityIdentityService.getCurrentPlayerId(identity);
         List<McpCampaign> campaigns = campaignService.listForPlayer(playerId).stream()
@@ -102,6 +101,7 @@ public class CampaignMcpTools {
             annotations = @Tool.Annotations(title = "Kampagne anzeigen",
                     readOnlyHint = true, destructiveHint = false, idempotentHint = true, openWorldHint = false),
             structuredContent = true)
+    @Transactional
     public McpCampaign getCampaign(@ToolArg(description = "Campaign id, e.g. from list_my_campaigns.") long campaignId) {
         Long playerId = securityIdentityService.getCurrentPlayerId(identity);
         String role = campaignService.roleOf(campaignId, playerId);
@@ -111,6 +111,85 @@ public class CampaignMcpTools {
             throw new ToolCallException("Campaign " + campaignId + " not found");
         }
         return McpCampaign.of(campaign, role, "DM".equals(role), links);
+    }
+
+    @Tool(name = "update_campaign",
+            title = "Kampagne bearbeiten",
+            description = """
+                    Changes a campaign the signed-in user is the Dungeon Master of. Only the fields you pass
+                    change; leave the others out. Passing story REPLACES the whole private story; to add to it,
+                    use append_to_story instead. Confirm the changes with the user first.""",
+            annotations = @Tool.Annotations(title = "Kampagne bearbeiten",
+                    readOnlyHint = false, destructiveHint = true, idempotentHint = true, openWorldHint = false),
+            structuredContent = true)
+    public McpCampaign updateCampaign(
+            @ToolArg(description = "Campaign id, e.g. from list_my_campaigns.") long campaignId,
+            @ToolArg(description = "New campaign name.", required = false) String name,
+            @ToolArg(description = "New public description for players (max. 1000 characters).", required = false) String description,
+            @ToolArg(description = "New private DM story; replaces the current one (max. " + Campaign.STORY_MAX_LENGTH + " characters).", required = false) String story,
+            @ToolArg(description = "New maximum number of players (1 or more).", required = false) Integer maxPlayerCount,
+            @ToolArg(description = "Whether the campaign is listed publicly so other users can join it.", required = false) Boolean isPublic) {
+
+        checkDescription(description);
+        if (name != null && name.isBlank()) {
+            throw new ToolCallException("Campaign name must not be empty");
+        }
+        Campaign changes = new Campaign();
+        changes.isPublic = null; // the entity defaults to false; null means "keep"
+        changes.started = null;
+        changes.selectedMapIndex = null;
+        changes.name = name == null ? null : name.trim();
+        changes.description = description;
+        changes.story = story;
+        changes.maxPlayerCount = maxPlayerCount;
+        changes.isPublic = isPublic;
+
+        Long playerId = securityIdentityService.getCurrentPlayerId(identity);
+        Campaign updated = McpErrors.call(() -> campaignService.update(campaignId, playerId, changes));
+        LOG.infof("MCP update_campaign: player %d changed campaign %d via client '%s'",
+                playerId, campaignId, McpClientInfo.clientId(identity));
+        return McpCampaign.of(updated, "DM", true, links);
+    }
+
+    @Tool(name = "append_to_story",
+            title = "Story ergänzen",
+            description = """
+                    Adds a section to the private DM story of a campaign the signed-in user runs, e.g. a new NPC,
+                    location, secret or plot twist. The existing story is kept; the text is added at the end.
+                    The whole story may hold at most """ + Campaign.STORY_MAX_LENGTH + " characters.",
+            annotations = @Tool.Annotations(title = "Story ergänzen",
+                    readOnlyHint = false, destructiveHint = false, idempotentHint = false, openWorldHint = false),
+            structuredContent = true)
+    public McpCampaign appendToStory(
+            @ToolArg(description = "Campaign id, e.g. from list_my_campaigns.") long campaignId,
+            @ToolArg(description = "Text to add, for example \"## NPC: Mara die Schmiedin\\n...\".") String text) {
+
+        Long playerId = securityIdentityService.getCurrentPlayerId(identity);
+        Campaign updated = McpErrors.call(() -> campaignService.appendToStory(campaignId, playerId, text));
+        LOG.infof("MCP append_to_story: player %d extended campaign %d via client '%s'",
+                playerId, campaignId, McpClientInfo.clientId(identity));
+        return McpCampaign.of(updated, "DM", true, links);
+    }
+
+    @Tool(name = "list_campaign_members",
+            title = "Mitglieder anzeigen",
+            description = """
+                    Lists the members of a campaign the signed-in user belongs to: the DM and the players,
+                    each with their character and its review status (NONE, PENDING, APPROVED, REJECTED).
+                    DM notes on a rejected character are shown to the DM and to that player only.""",
+            annotations = @Tool.Annotations(title = "Mitglieder anzeigen",
+                    readOnlyHint = true, destructiveHint = false, idempotentHint = true, openWorldHint = false),
+            structuredContent = true)
+    public McpMemberList listCampaignMembers(
+            @ToolArg(description = "Campaign id, e.g. from list_my_campaigns.") long campaignId) {
+        Long playerId = securityIdentityService.getCurrentPlayerId(identity);
+        return new McpMemberList(McpErrors.call(() -> campaignService.members(campaignId, playerId)));
+    }
+
+    private static void checkDescription(String description) {
+        if (description != null && description.length() > CampaignService.DESCRIPTION_MAX_LENGTH) {
+            throw new ToolCallException("Description must be at most " + CampaignService.DESCRIPTION_MAX_LENGTH + " characters");
+        }
     }
 
     /**
@@ -128,5 +207,9 @@ public class CampaignMcpTools {
     }
 
     public record McpCampaignList(List<McpCampaign> campaigns) {
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record McpMemberList(List<CampaignService.Member> members) {
     }
 }

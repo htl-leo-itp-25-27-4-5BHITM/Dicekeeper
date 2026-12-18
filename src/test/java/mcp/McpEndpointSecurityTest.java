@@ -43,10 +43,14 @@ class McpEndpointSecurityTest {
     }
 
     private static String token(String audience, String scope) {
-        return Jwt.preferredUserName("mcp-http-user")
+        return token("mcp-http-user", audience, scope);
+    }
+
+    private static String token(String user, String audience, String scope) {
+        return Jwt.preferredUserName(user)
                 .issuer("https://server.example.com")
                 .audience(audience)
-                .claim("email", "mcp-http-user@example.com")
+                .claim("email", user + "@example.com")
                 .claim("azp", "claude-test-client")
                 .claim("scope", scope)
                 .jws().keyId("1")
@@ -132,5 +136,55 @@ class McpEndpointSecurityTest {
                 && result.contains("\"isError\":false"), result);
         // No story or other empty field may be sent as null: clients reject null against the output schema.
         assertTrue(!result.contains(":null"), result);
+    }
+
+    /** Opens an MCP session and returns its id. */
+    private static String openSession(String bearer) {
+        Response init = given().auth().oauth2(bearer)
+                .contentType("application/json").accept("application/json, text/event-stream")
+                .body(INITIALIZE)
+                .post("/mcp");
+        init.then().statusCode(200);
+        String session = init.header("Mcp-Session-Id");
+        given().auth().oauth2(bearer).header("Mcp-Session-Id", session)
+                .contentType("application/json").accept("application/json, text/event-stream")
+                .body("{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}")
+                .post("/mcp")
+                .then().statusCode(202);
+        return session;
+    }
+
+    private static String callTool(String bearer, String session, String name, String arguments) {
+        return given().auth().oauth2(bearer).header("Mcp-Session-Id", session)
+                .contentType("application/json").accept("application/json, text/event-stream")
+                .body("{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"" + name
+                        + "\",\"arguments\":" + arguments + "}}")
+                .post("/mcp")
+                .then().statusCode(200).extract().asString();
+    }
+
+    @Test
+    void playerCreatesCharacterOverMcp() {
+        McpTestData.rulesData();
+        Long campaignId = McpTestData.campaign("mcp-http-dm", "HTTP-Runde", true);
+        String bearer = token("mcp-http-player", RESOURCE, "openid email dicekeeper:characters");
+        String session = openSession(bearer);
+
+        String options = callTool(bearer, session, "get_character_options", "{}");
+        assertTrue(options.contains("\"isError\":false") && options.contains("Wizard") && !options.contains(":null"), options);
+
+        String joined = callTool(bearer, session, "join_campaign", "{\"campaignId\":" + campaignId + "}");
+        assertTrue(joined.contains("\"isError\":false") && joined.contains("NONE") && !joined.contains(":null"), joined);
+
+        String created = callTool(bearer, session, "create_character", """
+                {"campaignId":%d,"name":"Per KI","race":"Human","alignment":"True Neutral","classId":%d,
+                 "strength":15,"dexterity":14,"constitution":13,"intelligence":12,"wisdom":10,"charisma":8}"""
+                .formatted(campaignId, McpTestData.classId("Wizard")));
+        assertTrue(created.contains("\"isError\":false") && created.contains("PENDING")
+                && created.contains("Per KI") && !created.contains(":null"), created);
+
+        // This token may not edit campaigns: campaign tools answer with an error.
+        String refused = callTool(bearer, session, "list_my_campaigns", "{}");
+        assertTrue(refused.contains("\"error\"") || refused.contains("\"isError\":true"), refused);
     }
 }

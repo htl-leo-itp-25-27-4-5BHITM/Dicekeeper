@@ -1,31 +1,56 @@
 # MCP-Server: externe KI bedient Dicekeeper
 
 Mit dem MCP-Server kann eine externe KI (Claude, ChatGPT, ...) Dicekeeper **im Namen eines
-angemeldeten Users** bedienen. Phase 1: Kampagnen erstellen und lesen.
+angemeldeten Users** bedienen. DMs erstellen und bearbeiten Kampagnen und prüfen Charaktere,
+Spieler treten öffentlichen Kampagnen bei und bauen ihren Charakter.
 
 - Endpunkt: `https://dicekeeper.net/mcp` (dev: `https://dev.dicekeeper.net/mcp`, lokal: `http://localhost:8080/mcp`)
 - Transport: Streamable HTTP (`quarkus-mcp-server-http` 2.1.0)
-- Login: OAuth 2.1 über Keycloak (Realm `dicekeeper`), Bearer-Token mit Scope `dicekeeper:campaigns`
-- Code: `src/main/java/mcp/`, gemeinsame Logik in `campaign/CampaignService`
+- Login: OAuth 2.1 über Keycloak (Realm `dicekeeper`), Bearer-Token mit den Scopes `dicekeeper:campaigns`
+  und/oder `dicekeeper:characters`
+- Code: `src/main/java/mcp/`. Die Logik teilen sich REST-API und MCP: `campaign/CampaignService`,
+  `campaign/CharacterReviewService`, `character/CharacterCreationService`
 
-## Tools (Phase 1)
+## Tools
+
+### Scope `dicekeeper:campaigns` (Kampagnen)
 
 | Tool | Was es tut |
 | --- | --- |
 | `create_campaign` | Neue Kampagne anlegen (Name, Beschreibung, private Story, max. Spieler, öffentlich). Der User wird DM. Gibt ID und Link zurück. |
 | `list_my_campaigns` | Eigene Kampagnen mit Rolle (DM/PLAYER), ohne Story. |
 | `get_campaign` | Eine eigene Kampagne; Story nur für den DM. Fremde Kampagnen gelten als "nicht gefunden". |
+| `update_campaign` | Nur DM: Name, Beschreibung, Story (ersetzt sie), max. Spieler, öffentlich ändern. Nur übergebene Felder ändern sich. |
+| `append_to_story` | Nur DM: Abschnitt (NPC, Ort, Twist) ans Ende der privaten Story anhängen, max. 5000 Zeichen gesamt. |
+| `list_campaign_members` | Mitglieder mit Rolle, Charakter und Prüfstatus. DM-Notizen sieht nur der DM und der betroffene Spieler. |
 
-Löschen oder Ändern gibt es in Phase 1 bewusst nicht. Jede Erstellung wird mit OAuth-Client (`azp`) geloggt.
+### Scope `dicekeeper:characters` (Charaktere)
+
+| Tool | Wer | Was es tut |
+| --- | --- | --- |
+| `get_character_options` | alle | Klassen, Hintergründe, Völker, Gesinnungen, Point-Buy-Regeln (27 Punkte, Werte 8 bis 15). |
+| `list_joinable_campaigns` | Spieler | Öffentliche, noch nicht gestartete Kampagnen. |
+| `join_campaign` | Spieler | Öffentlicher Kampagne beitreten (Spielerlimit wird geprüft). |
+| `create_character` | Spieler | Charakter auf Stufe 1 erstellen und direkt beim DM einreichen (Status PENDING). |
+| `get_my_character` | Spieler | Eigener Charakter mit Status und DM-Notizen. |
+| `update_my_character` | Spieler | Charakter ändern, solange er nicht freigegeben ist. Ein abgelehnter Charakter wird automatisch neu eingereicht. |
+| `list_pending_characters` | DM | Eingereichte Charaktere mit Werten und Backstory. |
+| `approve_character` | DM | Charakter freigeben. |
+| `reject_character` | DM | Mit Notizen zurückweisen, der Spieler wird benachrichtigt. |
+
+Es gelten dieselben Regeln wie im Web-Wizard: ein Charakter pro Kampagne, nur Werte aus `get_character_options`.
+Benachrichtigungen und Live-Updates (SSE `roster_updated`, `campaign_updated`) laufen wie bei der Website.
+Löschen gibt es über MCP bewusst nicht. Jede schreibende Aktion wird mit OAuth-Client (`azp`) geloggt.
 
 ## Ablauf
 
 1. User trägt `https://dicekeeper.net/mcp` in Claude/ChatGPT als Connector ein.
 2. Die KI bekommt `401` mit `WWW-Authenticate: Bearer resource_metadata=".../.well-known/oauth-protected-resource/mcp"`.
-3. Das Metadata-Dokument nennt Keycloak (`authorization_servers`) und den Scope `dicekeeper:campaigns`.
+3. Das Metadata-Dokument nennt Keycloak (`authorization_servers`) und die Scopes `dicekeeper:campaigns`, `dicekeeper:characters`.
 4. Die KI registriert sich per Dynamic Client Registration bei Keycloak, der User meldet sich an und bestätigt die Consent-Seite.
-5. Keycloak stellt ein Access-Token mit `aud = https://dicekeeper.net/mcp` und Scope `dicekeeper:campaigns` aus.
-6. Quarkus (OIDC-Tenant `mcp`) prüft Signatur, Audience und Scope; die Tools laufen als dieser User.
+5. Keycloak stellt ein Access-Token mit `aud = https://dicekeeper.net/mcp` und den bestätigten Scopes aus.
+6. Quarkus (OIDC-Tenant `mcp`) prüft Signatur und Audience und verlangt mindestens einen der beiden Scopes;
+   jedes Tool prüft zusätzlich seinen eigenen Scope (`@RolesAllowed`). Die Tools laufen als dieser User.
 
 Der Browser-Login (Tenant `default`, web-app) bleibt unverändert.
 
@@ -43,6 +68,18 @@ Im Scope unter *Mappers → Configure a new mapper → Audience*:
 
 - Name: `mcp-audience-prod`, Included Custom Audience: `https://dicekeeper.net/mcp`, Add to access token: **an**
 - Zweiter Mapper `mcp-audience-dev` mit `https://dev.dicekeeper.net/mcp` (dev nutzt denselben Realm)
+
+### 1b. Client Scope `dicekeeper:characters`
+
+Genauso wie `dicekeeper:campaigns` anlegen:
+
+- Name: `dicekeeper:characters`, Type: **Optional**, Display on consent screen: **an**,
+  Consent screen text: `Charaktere in Dicekeeper erstellen und prüfen`, Include in token scope: **an**
+- Dieselben Audience-Mapper wie bei `dicekeeper:campaigns` (`https://dicekeeper.net/mcp`, ggf. `http://localhost:8080/mcp`)
+- In *Clients → Client registration → Allowed Client Scopes* ebenfalls hinzufügen
+
+Wer schon verbunden ist, muss den Connector in Claude/ChatGPT einmal trennen und neu verbinden,
+damit das neue Token auch `dicekeeper:characters` enthält.
 
 ### 2. Dynamic Client Registration erlauben
 
@@ -92,10 +129,14 @@ Danach auf dev: in Claude *Einstellungen → Connectors → Benutzerdefinierten 
 ## Automatische Tests
 
 - `mcp/CampaignMcpToolsTest`: Tools-Logik (DM-Rolle, Validierung, fremde Kampagnen verborgen, Story nur für DM).
+- `mcp/CharacterMcpToolsTest`: Beitreten, Charakter erstellen und einreichen, Point-Buy/Volk/Klasse geprüft,
+  ein Charakter pro Kampagne, DM-Prüfung mit Benachrichtigungen, Nachbessern und Neu-Einreichen, Scope-Pflicht.
 - `mcp/McpEndpointSecurityTest`: echter HTTP-Ablauf mit Mock-OIDC-Server: 401 + `resource_metadata`,
-  falsche Audience → 401, fehlender Scope → 403 `insufficient_scope`, Metadata-Dokument, `create_campaign` über JSON-RPC.
+  falsche Audience → 401, fehlender Scope → 403 `insufficient_scope`, Metadata-Dokument, `create_campaign`
+  und Charakter-Erstellung über JSON-RPC, keine `null`-Felder in Antworten.
+- `campaign/CampaignReviewRestTest`: die REST-Endpunkte verhalten sich nach dem Umbau gleich.
 
 ## Spätere Phasen (Ideen)
 
-Story/Beschreibung ändern, NPCs, Karten, Spieler einladen, Initiative im Live-Spiel. Jede Phase bekommt einen
+Live am Spieltisch (Initiative, HP, Würfel, Abstimmungen), Karten, Spieler einladen, Prompts und Regeldaten als MCP-Ressourcen. Jede Phase bekommt einen
 eigenen Scope (z.B. `dicekeeper:sessions`) und eigene Tools mit `@RolesAllowed("<scope>")`.

@@ -1,10 +1,8 @@
 package campaign;
 
-import character.Character;
 import io.quarkus.security.Authenticated;
 import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.inject.Inject;
-import notification.Notification;
 import player.Player;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
@@ -27,6 +25,12 @@ public class CampaignPlayerResource {
 
     @Inject
     SseBroadcaster broadcaster;
+
+    @Inject
+    CampaignService campaignService;
+
+    @Inject
+    CharacterReviewService characterReviewService;
 
     @GET
     @Path("{campaignId}")
@@ -54,17 +58,11 @@ public class CampaignPlayerResource {
     @Path("{campaignId}/pending-characters")
     public Response getPendingCharacters(@PathParam("campaignId") Long campaignId) {
         Long requesterId = securityIdentityService.getCurrentPlayerId(securityIdentity);
-        if (!isDm(campaignId, requesterId)) {
-            return Response.status(Response.Status.FORBIDDEN)
-                    .entity("Only the DM can view pending characters")
-                    .build();
+        try {
+            return Response.ok(characterReviewService.pending(campaignId, requesterId)).build();
+        } catch (CampaignActionException e) {
+            return Response.status(e.status()).entity(e.getMessage()).build();
         }
-
-        List<CampaignPlayer> pending = CampaignPlayer.find(
-                "campaignId = ?1 and characterStatus = 'PENDING'",
-                campaignId
-        ).list();
-        return Response.ok(pending).build();
     }
 
     @GET
@@ -112,54 +110,16 @@ public class CampaignPlayerResource {
     @Transactional
     public Response joinCampaign(@PathParam("campaignId") Long campaignId,
                                  String ignoredPlayerIdJson) {
-        Campaign campaign = Campaign.findById(campaignId);
-        if (campaign == null) {
-            return Response.status(Response.Status.NOT_FOUND)
-                    .entity("Campaign not found")
-                    .build();
-        }
-
-        if (!campaign.isPublic) {
-            return Response.status(Response.Status.FORBIDDEN)
-                    .entity("Campaign is not public")
-                    .build();
-        }
-
         Long playerId = securityIdentityService.getCurrentPlayerId(securityIdentity);
-        Player player = Player.findById(playerId);
-        if (player == null) {
-            return Response.status(Response.Status.NOT_FOUND)
-                    .entity("Player not found")
+        try {
+            CampaignPlayer cp = campaignService.join(campaignId, playerId);
+            // Return with needsCharacter flag to redirect user to character creation
+            return Response.status(Response.Status.CREATED)
+                    .entity(new JoinCampaignResponse(cp, true))
                     .build();
+        } catch (CampaignActionException e) {
+            return Response.status(e.status()).entity(e.getMessage()).build();
         }
-
-        CampaignPlayer existing = findMembership(campaignId, playerId);
-        if (existing != null) {
-            return Response.status(Response.Status.CONFLICT)
-                    .entity("Player already in campaign")
-                    .build();
-        }
-
-        if (campaign.maxPlayerCount != null) {
-            long currentPlayerCount = CampaignPlayer.find(
-                    "campaignId = ?1 and role = 'PLAYER'",
-                    campaignId
-            ).count();
-            if (currentPlayerCount >= campaign.maxPlayerCount) {
-                return Response.status(Response.Status.CONFLICT)
-                        .entity("Campaign is full")
-                        .build();
-            }
-        }
-
-        CampaignPlayer cp = new CampaignPlayer(campaignId, playerId, "PLAYER");
-        cp.persist();
-        broadcastRosterUpdate(campaignId, "joined", playerId);
-
-        // Return with needsCharacter flag to redirect user to character creation
-        return Response.status(Response.Status.CREATED)
-                .entity(new JoinCampaignResponse(cp, true))
-                .build();
     }
 
     /**
@@ -176,55 +136,13 @@ public class CampaignPlayerResource {
         if (authorizationError != null) {
             return authorizationError;
         }
-
-        if (submitDTO == null || submitDTO.characterId == null) {
-            return Response.status(Response.Status.BAD_REQUEST)
-                    .entity("characterId is required")
-                    .build();
+        try {
+            CampaignPlayer cp = characterReviewService.submit(campaignId, playerId,
+                    submitDTO == null ? null : submitDTO.characterId);
+            return Response.ok(cp).build();
+        } catch (CampaignActionException e) {
+            return Response.status(e.status()).entity(e.getMessage()).build();
         }
-
-        CampaignPlayer cp = findMembership(campaignId, playerId);
-        if (cp == null) {
-            return Response.status(Response.Status.NOT_FOUND)
-                    .entity("Player not in campaign")
-                    .build();
-        }
-
-        if ("DM".equals(cp.role)) {
-            return Response.status(Response.Status.BAD_REQUEST)
-                    .entity("DM does not need to submit a character")
-                    .build();
-        }
-
-        Character character = Character.findById(submitDTO.characterId);
-        if (character == null) {
-            return Response.status(Response.Status.NOT_FOUND)
-                    .entity("Character not found")
-                    .build();
-        }
-
-        // Update campaign player with character
-        cp.characterId = submitDTO.characterId;
-        cp.characterStatus = "PENDING";
-        cp.dmNotes = null; // Clear any previous rejection notes
-
-        // Notify the DM
-        Campaign campaign = Campaign.findById(campaignId);
-        Player player = Player.findById(playerId);
-
-        Notification dmNotification = new Notification(
-                campaign.playerId, // DM's player ID
-                "CHARACTER_SUBMITTED",
-                "Character Submitted for Approval",
-                resolvePlayerLoginName(player, playerId)
-                        + " has submitted character '" + character.name + "' for your campaign '" + campaign.name + "'",
-                campaignId,
-                cp.id // CampaignPlayer ID for easy lookup
-        );
-        dmNotification.persist();
-        broadcastRosterUpdate(campaignId, "character_submitted", playerId);
-
-        return Response.ok(cp).build();
     }
 
     /**
@@ -237,45 +155,11 @@ public class CampaignPlayerResource {
                                      @PathParam("campaignPlayerId") Long campaignPlayerId,
                                      @QueryParam("dmPlayerId") Long ignoredDmPlayerId) {
         Long dmPlayerId = securityIdentityService.getCurrentPlayerId(securityIdentity);
-        CampaignPlayer dmCp = findMembership(campaignId, dmPlayerId);
-        if (dmCp == null || !"DM".equals(dmCp.role)) {
-            return Response.status(Response.Status.FORBIDDEN)
-                    .entity("Only the DM can approve characters")
-                    .build();
+        try {
+            return Response.ok(characterReviewService.approve(campaignId, campaignPlayerId, dmPlayerId)).build();
+        } catch (CampaignActionException e) {
+            return Response.status(e.status()).entity(e.getMessage()).build();
         }
-
-        CampaignPlayer playerCp = CampaignPlayer.findById(campaignPlayerId);
-        if (playerCp == null || !playerCp.campaignId.equals(campaignId)) {
-            return Response.status(Response.Status.NOT_FOUND)
-                    .entity("Campaign player not found")
-                    .build();
-        }
-
-        if (!"PENDING".equals(playerCp.characterStatus)) {
-            return Response.status(Response.Status.BAD_REQUEST)
-                    .entity("Character is not pending approval")
-                    .build();
-        }
-
-        playerCp.characterStatus = "APPROVED";
-        playerCp.dmNotes = null;
-
-        // Notify the player
-        Campaign campaign = Campaign.findById(campaignId);
-        Character character = Character.findById(playerCp.characterId);
-
-        Notification playerNotification = new Notification(
-                playerCp.playerId,
-                "CHARACTER_APPROVED",
-                "Character Approved!",
-                "Your character '" + character.name + "' has been approved for campaign '" + campaign.name + "'!",
-                campaignId,
-                playerCp.characterId
-        );
-        playerNotification.persist();
-        broadcastRosterUpdate(campaignId, "character_approved", playerCp.playerId);
-
-        return Response.ok(playerCp).build();
     }
 
     /**
@@ -290,45 +174,13 @@ public class CampaignPlayerResource {
                                     @QueryParam("dmPlayerId") Long ignoredDmPlayerId,
                                     CharacterRejectDTO rejectDTO) {
         Long dmPlayerId = securityIdentityService.getCurrentPlayerId(securityIdentity);
-        CampaignPlayer dmCp = findMembership(campaignId, dmPlayerId);
-        if (dmCp == null || !"DM".equals(dmCp.role)) {
-            return Response.status(Response.Status.FORBIDDEN)
-                    .entity("Only the DM can reject characters")
-                    .build();
+        try {
+            CampaignPlayer cp = characterReviewService.reject(campaignId, campaignPlayerId, dmPlayerId,
+                    rejectDTO == null ? null : rejectDTO.notes);
+            return Response.ok(cp).build();
+        } catch (CampaignActionException e) {
+            return Response.status(e.status()).entity(e.getMessage()).build();
         }
-
-        CampaignPlayer playerCp = CampaignPlayer.findById(campaignPlayerId);
-        if (playerCp == null || !playerCp.campaignId.equals(campaignId)) {
-            return Response.status(Response.Status.NOT_FOUND)
-                    .entity("Campaign player not found")
-                    .build();
-        }
-
-        if (!"PENDING".equals(playerCp.characterStatus)) {
-            return Response.status(Response.Status.BAD_REQUEST)
-                    .entity("Character is not pending approval")
-                    .build();
-        }
-
-        playerCp.characterStatus = "REJECTED";
-        playerCp.dmNotes = rejectDTO.notes;
-
-        // Notify the player
-        Campaign campaign = Campaign.findById(campaignId);
-        Character character = Character.findById(playerCp.characterId);
-
-        Notification playerNotification = new Notification(
-                playerCp.playerId,
-                "CHARACTER_REJECTED",
-                "Character Needs Changes",
-                "Your character '" + character.name + "' for campaign '" + campaign.name + "' needs some changes. Click to view DM notes.",
-                campaignId,
-                playerCp.characterId
-        );
-        playerNotification.persist();
-        broadcastRosterUpdate(campaignId, "character_rejected", playerCp.playerId);
-
-        return Response.ok(playerCp).build();
     }
 
     /**
@@ -339,39 +191,15 @@ public class CampaignPlayerResource {
     @Transactional
     public Response resubmitCharacter(@PathParam("campaignId") Long campaignId,
                                       @PathParam("playerId") Long playerId) {
-        CampaignPlayer cp = CampaignPlayer.find("campaignId = ?1 and playerId = ?2", campaignId, playerId).firstResult();
-        if (cp == null) {
-            return Response.status(Response.Status.NOT_FOUND)
-                    .entity("Player not in campaign")
-                    .build();
+        Response authorizationError = securityIdentityService.requireCurrentPlayer(securityIdentity, playerId);
+        if (authorizationError != null) {
+            return authorizationError;
         }
-
-        if (!"REJECTED".equals(cp.characterStatus)) {
-            return Response.status(Response.Status.BAD_REQUEST)
-                    .entity("Character was not rejected")
-                    .build();
+        try {
+            return Response.ok(characterReviewService.resubmit(campaignId, playerId)).build();
+        } catch (CampaignActionException e) {
+            return Response.status(e.status()).entity(e.getMessage()).build();
         }
-
-        cp.characterStatus = "PENDING";
-
-        // Notify the DM
-        Campaign campaign = Campaign.findById(campaignId);
-        Player player = Player.findById(playerId);
-        Character character = Character.findById(cp.characterId);
-
-        Notification dmNotification = new Notification(
-                campaign.playerId,
-                "CHARACTER_SUBMITTED",
-                "Character Resubmitted",
-                resolvePlayerLoginName(player, playerId)
-                        + " has resubmitted character '" + character.name + "' for your campaign '" + campaign.name + "'",
-                campaignId,
-                cp.id
-        );
-        dmNotification.persist();
-        broadcastRosterUpdate(campaignId, "character_resubmitted", playerId);
-
-        return Response.ok(cp).build();
     }
 
     @DELETE
@@ -432,13 +260,6 @@ public class CampaignPlayerResource {
     private boolean isDm(Long campaignId, Long playerId) {
         CampaignPlayer cp = findMembership(campaignId, playerId);
         return cp != null && "DM".equals(cp.role);
-    }
-
-    private String resolvePlayerLoginName(Player player, Long playerId) {
-        if (player != null && player.username != null && !player.username.isBlank()) {
-            return player.username;
-        }
-        return "Player " + playerId;
     }
 
     // Response class for join campaign
