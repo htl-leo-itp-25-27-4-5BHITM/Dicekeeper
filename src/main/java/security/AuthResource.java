@@ -76,6 +76,19 @@ public class AuthResource {
         return Response.seeOther(safeRedirect(redirectPath)).build();
     }
 
+    /**
+     * Lightweight keepalive for the browser: an authenticated request lets the
+     * OIDC layer refresh expired tokens and renew the session cookie.
+     */
+    @GET
+    @Path("session")
+    @Authenticated
+    public Response session() {
+        return Response.noContent()
+                .header("Cache-Control", "no-store")
+                .build();
+    }
+
     @GET
     @Path("me")
     @Authenticated

@@ -3,6 +3,7 @@
  */
 import './services/theme.js';
 import { installAuthFetchInterceptor } from './services/auth.js';
+import { startSessionKeepalive } from './services/sessionKeepalive.js';
 import { addRoute, startRouter } from './router.js';
 import LandingView from './views/LandingView.js';
 import LoginView from './views/LoginView.js';
@@ -20,6 +21,7 @@ import TableView from './views/TableView.js';
 import GuideView from './views/GuideView.js';
 
 installAuthFetchInterceptor();
+startSessionKeepalive();
 
 // Landing
 addRoute('/', () => LandingView());

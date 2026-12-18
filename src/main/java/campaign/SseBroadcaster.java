@@ -26,6 +26,7 @@ import java.util.concurrent.atomic.AtomicLong;
 public class SseBroadcaster {
 
     private static final Logger LOG = Logger.getLogger(SseBroadcaster.class);
+    static final String HEARTBEAT_EVENT = "heartbeat";
 
     @Inject
     ObjectMapper objectMapper;
@@ -38,7 +39,9 @@ public class SseBroadcaster {
 
     // campaignId → set of active SSE sinks
     private final ConcurrentHashMap<Long, Set<SseConnection>> connections = new ConcurrentHashMap<>();
-    private final AtomicLong eventSequence = new AtomicLong();
+    // campaignId → last event id. Ids must be contiguous per campaign: the client
+    // treats a jump as a missed event and reloads its whole snapshot.
+    private final ConcurrentHashMap<Long, AtomicLong> eventSequences = new ConcurrentHashMap<>();
     private long heartbeatTimerId;
 
     public static class SseConnection {
@@ -101,19 +104,25 @@ public class SseBroadcaster {
             return;
         }
 
-        long eventId = eventSequence.incrementAndGet();
+        // Heartbeats carry no id so they do not consume sequence numbers.
+        boolean sequenced = !HEARTBEAT_EVENT.equals(eventName);
+        long eventId = sequenced
+                ? eventSequences.computeIfAbsent(campaignId, id -> new AtomicLong()).incrementAndGet()
+                : 0L;
         for (SseConnection conn : sinks) {
             if (conn.sink.isClosed()) {
                 removeConnection(campaignId, sinks, conn, null);
                 continue;
             }
             try {
-                OutboundSseEvent event = conn.sse.newEventBuilder()
-                        .id(Long.toString(eventId))
+                OutboundSseEvent.Builder builder = conn.sse.newEventBuilder()
                         .name(eventName)
                         .reconnectDelay(2_000)
-                        .data(String.class, json)
-                        .build();
+                        .data(String.class, json);
+                if (sequenced) {
+                    builder.id(Long.toString(eventId));
+                }
+                OutboundSseEvent event = builder.build();
                 conn.sink.send(event).whenComplete((ignored, failure) -> {
                     if (failure != null) {
                         removeConnection(campaignId, sinks, conn, failure);
@@ -137,7 +146,7 @@ public class SseBroadcaster {
 
     void sendHeartbeat() {
         for (Long campaignId : connections.keySet()) {
-            broadcast(campaignId, "heartbeat", java.util.Map.of("timestamp", System.currentTimeMillis()));
+            broadcast(campaignId, HEARTBEAT_EVENT, java.util.Map.of("timestamp", System.currentTimeMillis()));
         }
     }
 

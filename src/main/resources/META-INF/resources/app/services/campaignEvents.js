@@ -248,6 +248,9 @@ export function connectCampaignEvents(campaignId, handlers = {}, options = {}) {
       const reconnect = connectedOnce;
       connectedOnce = true;
       reconnectAttempt = 0;
+      // A fresh stream is followed by a full reconcile, so the previous id is
+      // no baseline any more (e.g. the server restarted its counter).
+      lastEventId = null;
       armLivenessTimer(sourceEpoch);
       options.onConnected?.({ reconnect, event });
       reconcile(reconnect ? 'reconnected' : 'connected', sourceEpoch);

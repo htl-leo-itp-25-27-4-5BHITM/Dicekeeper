@@ -178,6 +178,35 @@ describe('campaign event supervisor', () => {
     harness.dispose();
   });
 
+  it('starts a fresh id baseline after a reconnect', async () => {
+    const appliedEvents = [];
+    const harness = createHarness({
+      responses: [new Response('{}', { status: 200 })],
+      overrides: {
+        handlers: { hp: data => appliedEvents.push(data.value) },
+        loadSnapshot: vi.fn().mockResolvedValue({ ok: true }),
+        applySnapshot: vi.fn()
+      }
+    });
+    const first = harness.eventSources.sources[0];
+    first.emit('connected', { status: 'connected' });
+    await flush();
+    first.emit('hp', { value: 1 }, { lastEventId: '50' });
+    first.fail({ terminal: true });
+    await flush();
+    harness.clock.tick(100);
+
+    const second = harness.eventSources.sources[1];
+    second.emit('connected', { status: 'connected' });
+    await flush();
+    second.emit('hp', { value: 2 }, { lastEventId: '1' });
+    second.emit('hp', { value: 3 }, { lastEventId: '2' });
+    await flush();
+
+    expect(appliedEvents).toEqual([1, 2, 3]);
+    harness.dispose();
+  });
+
   it('coalesces events during reconciliation into one authoritative follow-up', async () => {
     const first = deferred();
     const second = deferred();
