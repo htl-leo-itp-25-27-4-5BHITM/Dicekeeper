@@ -33,15 +33,11 @@ export default async function CampaignCreateView({ id }) {
 
   app.innerHTML = renderHeader() + `
     <main class="campaign-create-page" aria-labelledby="ccPageTitle">
-      <div class="card campaign-create-card dk-panel dk-panel--parchment dk-panel--framed dk-frame">
+      <div class="card campaign-create-card dk-panel dk-panel--parchment dk-panel--framed">
         <span class="dk-frame__corner dk-frame__corner--top-left" aria-hidden="true"></span>
         <span class="dk-frame__corner dk-frame__corner--top-right" aria-hidden="true"></span>
         <span class="dk-frame__corner dk-frame__corner--bottom-left" aria-hidden="true"></span>
         <span class="dk-frame__corner dk-frame__corner--bottom-right" aria-hidden="true"></span>
-        <span class="dk-frame__edge dk-frame__edge--top" aria-hidden="true"></span>
-        <span class="dk-frame__edge dk-frame__edge--bottom" aria-hidden="true"></span>
-        <span class="dk-frame__edge dk-frame__edge--left" aria-hidden="true"></span>
-        <span class="dk-frame__edge dk-frame__edge--right" aria-hidden="true"></span>
         <header class="card-header dk-panel__header campaign-create-header">
           <div class="campaign-create-title-row">
             <img class="campaign-create-title-icon" src="/assets/dicekeeper/decorations/book-stack.webp" alt="" aria-hidden="true">

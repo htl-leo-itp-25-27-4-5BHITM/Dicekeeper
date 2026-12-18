@@ -9,17 +9,17 @@ Der äußere Rahmen der Kampagnenerstellung `/#/campaign/new` wurde gezielt korr
 
 ## Rahmenkorrektur
 
-- Die vier vorhandenen Panel-Eckornamente werden als feste, transparente CSS-Ecken gerendert und nicht verzerrt.
-- Die früheren separaten horizontalen und vertikalen Kantenbilder werden für diese Ansicht nicht mehr gerendert.
-- Ein durchgehender CSS-Doppelrahmen (`3px double`) läuft unter den Eckornamenten durch; damit gibt es keine freistehenden Bildkanten, Lücken oder Kantenenden an den Ecken.
-- Die transparente Ornamentfläche bleibt sichtbar, während der Rahmen dynamisch mit der Formulargröße wächst.
+- Die frühere `dk-frame`-Konstruktion mit vier Kanten- und Panel-Eckgrafiken wurde aus dem Campaign-Create-Markup entfernt.
+- Ein durchgehender CSS-Doppelrahmen (`3px double`) schließt alle vier Seiten selbstständig; keine Grafik bildet eine Rahmenlinie oder verbindet zwei Rahmenabschnitte.
+- Die vier separaten Dialog-Eckornamente werden lediglich als dekorative, eingerückte Grafiken innerhalb des Rahmens gerendert und berühren die CSS-Rahmenlinien nicht.
+- Die dynamische Inhalts-Safe-Area verhindert Überlappungen; der untere Innenabstand wurde gegenüber dem vorherigen Versuch reduziert.
 - Die Rahmenkomposition ist technisch an den freigegebenen Keycloak-Formularrahmen angelehnt, bleibt aber vollständig auf `.campaign-create-card` scoped.
 - Der geschützte Inhaltsbereich berücksichtigt die Ornamentgröße dynamisch horizontal und vertikal; insbesondere der untere Innenabstand verhindert Überdeckungen durch die unteren Ecken.
 - Inhaltsabstände, Textpositionen, Felder, Buttons und Animationen wurden nicht verändert.
 
 ## Wiederverwendbarkeit
 
-Die technische Lösung ist als wiederverwendbarer Vertrag für Formulare geeignet: kontinuierlicher CSS-Doppelrahmen plus vier feste, transparente Eckornamente und eine dynamische Inhalts-Safe-Area. Für diese Phase bleibt die Anwendung bewusst auf `.campaign-create-card` scoped, damit bereits freigegebene Seiten nicht unbeabsichtigt verändert werden. Eine spätere gemeinsame Frame-Komponente kann denselben Vertrag übernehmen.
+Die technische Lösung ist als wiederverwendbarer Vertrag für Formulare geeignet: kontinuierlicher CSS-Doppelrahmen plus vier unabhängig positionierte Dekorornamente und eine dynamische Inhalts-Safe-Area. Für diese Phase bleibt die Anwendung bewusst auf `.campaign-create-card` scoped, damit bereits freigegebene Seiten nicht unbeabsichtigt verändert werden. Eine spätere gemeinsame Frame-Komponente kann denselben Vertrag übernehmen.
 
 ## Tatsächlich ausgeführte Nachweise
 
@@ -38,7 +38,7 @@ Ergebnisse:
 - Browser: 14/14 Tests bestanden.
 - Visual Capture: 19 Zustände erfolgreich erzeugt, einschließlich vier Eckaufnahmen bei 100 % und vier Eckaufnahmen bei 200 %.
 - Viewports: Desktop 1440 px, Tablet 768 px und Smartphone 390 px sowie vollständige Rahmenansichten bei 100 % und 200 % gerenderter Browser-Zoomdarstellung.
-- Visuelle Prüfung: Alle acht Eckaufnahmen wurden tatsächlich gerendert und geprüft; die Rahmenlinien bleiben an allen vier Ecken durchgehend sichtbar.
+- Visuelle Prüfung: Alle acht Eckaufnahmen wurden tatsächlich gerendert und geprüft; die CSS-Rahmenlinien bleiben an allen vier Ecken geschlossen, während die Ornamente separat innerhalb des Rahmens liegen.
 - Keine API-, Backend- oder Produktionsdatenänderung.
 
 ## Screenshots

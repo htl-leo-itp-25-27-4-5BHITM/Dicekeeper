@@ -87,8 +87,8 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 
 ## Nachtrag 2026-12-18 – Phase 7.3.1 Formularrahmen
 
-- Der äußere Kampagnenformularrahmen verwendet jetzt vier feste transparente Panel-Eckornamente über einem durchgehenden CSS-Doppelrahmen; die früheren separaten Kantenbilder werden in dieser Ansicht nicht mehr gerendert.
-- Sichtbare Übergangsnähte, freistehende Linienenden und rechteckige Kantenreste wurden aus der Kampagnenerstellung entfernt; der Rahmen passt sich dynamisch an die Formulargröße an.
+- Der äußere Kampagnenformularrahmen wurde vollständig auf einen durchgehenden CSS-Doppelrahmen umgestellt; die frühere `dk-frame`-Kantenkonstruktion wurde aus dem Campaign-Create-Markup entfernt.
+- Vier eingerückte Dialog-Eckornamente dienen ausschließlich der Dekoration und verbinden keine Rahmenlinien. Die dynamische Inhalts-Safe-Area verhindert Überlappungen bei reduziertem unteren Leerraum.
 - Die Lösung bleibt auf `.campaign-create-card` scoped; Landing, Dashboard, Login und weitere freigegebene Seiten bleiben unverändert.
 - 102/102 JavaScript-Tests, 14/14 Browser-Tests und 19 neue Visualzustände über Desktop, Tablet und Smartphone einschließlich vier Eck-Nahaufnahmen bei 100 % und 200 % sind grün.
 - Nachweis: `reports/phase-7-3-1-campaign-frame-review-2026-12-18.md` und `reports/screenshots/phase-7-3-campaign-create-2026-12-18/`.

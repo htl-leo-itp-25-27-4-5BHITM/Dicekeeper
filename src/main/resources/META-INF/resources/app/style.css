@@ -4313,30 +4313,31 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
 }
 
 .campaign-create-page .campaign-create-card {
-  --dk-campaign-frame-corner: clamp(3rem, 5vw, 4.5rem);
+  --dk-campaign-frame-corner: clamp(2.5rem, 3.5vw, 3rem);
   width: min(100%, 62rem);
   max-width: none;
   margin: 0 auto;
-  padding: clamp(1.75rem, 4vw, 2.5rem) max(1.25rem, calc(var(--dk-campaign-frame-corner) * 0.82)) max(4rem, calc(var(--dk-campaign-frame-corner) * 1.15));
+  padding: clamp(1.75rem, 4vw, 2.5rem) max(1.5rem, calc(var(--dk-campaign-frame-corner) * 0.8)) max(3rem, calc(var(--dk-campaign-frame-corner) * 1.2));
   border: 3px double var(--dk-color-royal-gold) !important;
-  border-radius: var(--dk-radius-panel);
+  border-radius: 0.75rem;
   background-color: var(--dk-surface-page) !important;
   background-image: var(--dk-asset-parchment) !important;
   background-size: cover;
   color: var(--dk-text-primary);
-  box-shadow: inset 0 0 0 1px rgba(217, 170, 73, 0.78), 0 1.25rem 3rem rgba(20, 10, 5, 0.48);
+  box-shadow: 0 1.25rem 3rem rgba(20, 10, 5, 0.48);
 }
-.campaign-create-page .campaign-create-card::before {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  content: "";
-  pointer-events: none;
-  background: none;
+.campaign-create-page .campaign-create-card > .dk-frame__corner {
+  display: block;
+  width: var(--dk-campaign-frame-corner);
+  height: var(--dk-campaign-frame-corner);
+  z-index: 3;
+  background-size: contain;
 }
-.campaign-create-page .campaign-create-card > .dk-frame__corner { display: block; width: var(--dk-campaign-frame-corner); height: var(--dk-campaign-frame-corner); z-index: 3; }
-.campaign-create-page .campaign-create-card > .dk-frame__edge { display: none; }
-.campaign-create-page .campaign-create-card > :not(.dk-frame__corner):not(.dk-frame__edge) { position: relative; z-index: 2; }
+.campaign-create-page .campaign-create-card > .dk-frame__corner--top-left { top: 0.45rem; left: 0.45rem; background-image: url('/assets/dicekeeper/frames/dialog-frame-corner-top-left.webp'); }
+.campaign-create-page .campaign-create-card > .dk-frame__corner--top-right { top: 0.45rem; right: 0.45rem; background-image: url('/assets/dicekeeper/frames/dialog-frame-corner-top-right.webp'); }
+.campaign-create-page .campaign-create-card > .dk-frame__corner--bottom-left { bottom: 0.45rem; left: 0.45rem; background-image: url('/assets/dicekeeper/frames/dialog-frame-corner-bottom-left.webp'); }
+.campaign-create-page .campaign-create-card > .dk-frame__corner--bottom-right { right: 0.45rem; bottom: 0.45rem; background-image: url('/assets/dicekeeper/frames/dialog-frame-corner-bottom-right.webp'); }
+.campaign-create-page .campaign-create-card > :not(.dk-frame__corner) { position: relative; z-index: 2; }
 .campaign-create-header { padding: 0 0 var(--dk-space-4); }
 .campaign-create-title-row { display: flex; align-items: center; justify-content: center; gap: var(--dk-space-3); text-align: center; }
 .campaign-create-title-icon { width: 3.25rem; height: 3.25rem; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(56, 35, 25, 0.3)); }
@@ -4415,7 +4416,7 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
 
 @media (max-width: 767px) {
   .campaign-create-page { padding: var(--dk-space-4) var(--dk-space-3) 2rem; }
-  .campaign-create-page .campaign-create-card { --dk-campaign-frame-corner: 2.5rem; padding: 2rem max(var(--dk-panel-padding-compact), calc(var(--dk-campaign-frame-corner) * 0.82)) max(3.5rem, calc(var(--dk-campaign-frame-corner) * 1.15)); }
+  .campaign-create-page .campaign-create-card { --dk-campaign-frame-corner: 2.5rem; padding: 2.75rem max(1.75rem, calc(var(--dk-campaign-frame-corner) * 0.8)) max(3rem, calc(var(--dk-campaign-frame-corner) * 1.2)); }
   .campaign-create-title-row { align-items: flex-start; text-align: left; }
   .campaign-create-title-icon { width: 2.5rem; height: 2.5rem; }
   .campaign-create-title-row .dk-panel__title { font-size: clamp(1.45rem, 7vw, 2rem); }

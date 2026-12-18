@@ -1,7 +1,7 @@
 {
   "route": "/campaign/new",
   "baseURL": "http://127.0.0.1:4173",
-  "generatedAt": "2026-12-18T15:43:43.107Z",
+  "generatedAt": "2026-12-18T15:56:12.995Z",
   "screenshots": [
     "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-desktop.png",
     "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-frame-corner-100-top-left.png",

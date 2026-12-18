@@ -418,6 +418,14 @@
 - Nachweis: Vergrößerte Desktop-, Tablet- und Smartphone-Screenshots zeigen durchgängige Rahmenlinien ohne sichtbare Übergangsnähte oder rechteckige Restflächen. Der dynamische untere Innenabstand hält Schalter und Buttons aus dem Ornamentbereich. 102/102 JavaScript- und 14/14 Browser-Tests bestehen; 13 Visualzustände einschließlich vier Eck-Nahaufnahmen wurden erzeugt.
 - Status: Phase 7.3.1, B-19 und Agent 04 bleiben `REVIEW`; persönliche visuelle Freigabe steht aus.
 
+## D-064 – Phase 7.3.1 baut den Formularrahmen vollständig als CSS-Rahmen neu auf
+
+- Datum: 2026-12-18
+- Entscheidung: Die vorherige Rastergrafik-/Kantenkonstruktion wird verworfen. Im Campaign-Create-Markup bleiben keine `dk-frame__edge`-Elemente und kein `dk-frame`-Wrapper zurück. Der Rahmen besteht ausschließlich aus einem geschlossenen CSS-Doppelrahmen; vier eingerückte Dialog-Eckornamente werden unabhängig davon als Dekoration gerendert.
+- Begründung: Rahmenlinien dürfen nicht von transparenten Rastergrafiken, Schnittkanten oder freistehenden Linienenden abhängen. Die Dekorornamente berühren die Rahmenlinien nicht und können daher keine Verbindungen vortäuschen oder Inhalte überdecken.
+- Nachweis: Vollständige Desktop-, Tablet- und Smartphone-Screenshots sowie vier Eck-Nahaufnahmen bei 100 % und 200 %. Sichtprüfung bestätigt geschlossene CSS-Rahmenlinien und keine Überlappung mit Titel, Sichtbarkeitsschalter oder Buttons. 102/102 JavaScript- und 14/14 Browser-Tests bleiben bestehen.
+- Status: Phase 7.3.1, B-19 und Agent 04 bleiben `REVIEW`; persönliche visuelle Freigabe steht aus.
+
 ## D-063 – Phase 7.3.1 ersetzt die segmentierten Kanten durch einen durchgehenden CSS-Doppelrahmen
 
 - Datum: 2026-12-18
