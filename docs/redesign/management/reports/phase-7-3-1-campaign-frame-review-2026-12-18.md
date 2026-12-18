@@ -1,7 +1,7 @@
 # Dicekeeper – Phase 7.3.1 Formularrahmen Visual Review
 
 Stand: 2026-12-18
-Status: `REVIEW`
+Status: `APPROVED`
 
 ## Umfang
 
@@ -68,7 +68,8 @@ Nachweise liegen unter [`phase-7-3-campaign-create-2026-12-18`](screenshots/phas
 
 ## Abnahmestatus
 
-- Technischer Rahmen: `REVIEW`.
-- Phase 7.3.1 persönliche visuelle Freigabe: `REVIEW`.
+- Technischer Rahmen: `APPROVED`.
+- Phase 7.3.1 persönliche visuelle Freigabe: `APPROVED` am 2026-12-18.
 - Agent 04 und Phase 7.3 bleiben insgesamt `REVIEW`.
-- Persönliche Freigabe ist noch erforderlich; weitere grundlegende Abenteuerverwaltungsänderungen starten nicht automatisch.
+- Die CSS-Doppelrahmen-/Safe-Area-Lösung ist verbindliche Referenz für vergleichbare zukünftige Formulare.
+- Phase 7.3.2 Kampagnen-Detailansicht ist als nächster Abschnitt vorgemerkt; grundlegende Designänderungen starten erst nach persönlicher visueller Prüfung.

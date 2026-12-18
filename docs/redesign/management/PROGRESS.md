@@ -92,7 +92,9 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 - Die Lösung bleibt auf `.campaign-create-card` scoped; Landing, Dashboard, Login und weitere freigegebene Seiten bleiben unverändert.
 - 102/102 JavaScript-Tests, 14/14 Browser-Tests und 19 neue Visualzustände über Desktop, Tablet und Smartphone einschließlich vier Eck-Nahaufnahmen bei 100 % und 200 % sind grün.
 - Nachweis: `reports/phase-7-3-1-campaign-frame-review-2026-12-18.md` und `reports/screenshots/phase-7-3-campaign-create-2026-12-18/`.
-- Phase 7.3.1 bleibt `REVIEW`, bis die Auftraggeberin die persönliche Sichtprüfung erteilt.
+- Persönliche visuelle Freigabe Phase 7.3.1 wurde am 2026-12-18 erteilt; Phase 7.3.1 und B-19 sind `APPROVED`.
+- Die CSS-Doppelrahmen-/Safe-Area-Lösung ist verbindliche Referenz für vergleichbare Formulare. Phase 7.3 und Agent 04 bleiben wegen weiterer Abenteuerverwaltungs-/Journey-Abnahmen `REVIEW`.
+- Phase 7.3.2 Kampagnen-Detailansicht ist als nächster Abschnitt vorgemerkt; grundlegende Designänderungen beginnen erst nach persönlicher visueller Prüfung.
 
 ### Finaler Registrierungsbutton-Nachtrag
 

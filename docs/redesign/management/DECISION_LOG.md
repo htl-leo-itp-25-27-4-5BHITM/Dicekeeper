@@ -433,3 +433,11 @@
 - Begründung: Die neue Konstruktion beseitigt das im Detailnachweis sichtbare Risiko von Schnittkanten, Lücken und freistehenden Linienenden, ohne freigegebene Ansichten oder die bestehende Funktionalität zu verändern.
 - Nachweis: Tatsächlich gerenderte Browser-Screenshots aller vier Ecken bei 100 % und 200 % sowie vollständige Desktop-/Tablet-/Smartphone-Nachweise. 102/102 JavaScript- und 14/14 Browser-Tests bestehen; 19 Visualzustände wurden erzeugt.
 - Status: Phase 7.3.1, B-19 und Agent 04 bleiben `REVIEW`; persönliche visuelle Freigabe steht aus.
+
+## D-065 – Persönliche visuelle Freigabe Phase 7.3.1 und verbindliche Rahmenreferenz
+
+- Datum: 2026-12-18
+- Entscheidung: Die Auftraggeberin gibt die Kampagnenerstellung und insbesondere die neue CSS-Doppelrahmenkonstruktion persönlich frei. Für vergleichbare zukünftige Formulare gilt verbindlich: geschlossener CSS-Doppelrahmen, unabhängig eingerückte Dekorornamente, dynamische Inhalts-Safe-Area und keine Rastergrafiken als Rahmenverbindungen.
+- Abgrenzung: Landing, Dashboard, Login und alle bereits freigegebenen Seiten bleiben unverändert. Agent 04 und Phase 7.3 insgesamt bleiben `REVIEW`, weil weitere Abenteuerverwaltungs-/Journey-Abnahmen offen sind.
+- Nachweis: Persönliche visuelle Prüfung am 2026-12-18; technische Nachweise 102/102 JavaScript, 14/14 Browser und 19 gerenderte Visualzustände bleiben gültig.
+- Status: Phase 7.3.1 und B-19 `APPROVED`; Phase 7.3.2 ist als nächster Abschnitt vorgemerkt und wartet vor grundlegenden Designänderungen auf persönliche visuelle Prüfung.
