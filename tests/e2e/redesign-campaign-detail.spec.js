@@ -77,6 +77,19 @@ test('campaign detail preserves editing, visibility, map and action contracts', 
   await page.goto(`${shell}#/campaign/7`, { waitUntil: 'networkidle' });
   await expect(page.locator('#cdTitle')).toBeVisible();
   await expect(page.locator('#cdCard')).toHaveCSS('border-top-style', 'double');
+  await expect(page.locator('#cdCard')).toHaveCSS('border-top-width', '3px');
+  await expect(page.locator('#cdCard')).toHaveCSS('border-radius', '12px');
+  await expect(page.locator('#cdPageTitle')).toHaveCSS('position', 'absolute');
+  await expect(page.locator('#cdPageTitle')).toHaveCSS('width', '1px');
+  await expect(page.locator('#cdStatus')).toBeHidden();
+  expect(await page.evaluate(() => {
+    const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const corner = (selector) => document.querySelector(selector).getBoundingClientRect();
+    return {
+      backTopLeft: overlaps(corner('.dk-frame__corner--top-left'), corner('#cdBackTop')),
+      roleTopRight: overlaps(corner('.dk-frame__corner--top-right'), corner('.campaign-detail-role-badge'))
+    };
+  })).toEqual({ backTopLeft: false, roleTopRight: false });
   await expect(page.locator('#cdCockpit img')).toHaveAttribute('src', /icons\/dice-d20\.webp/);
   await expect(page.locator('#cdDelete img')).toHaveAttribute('src', /icons\/delete\.webp/);
   await expect(page.locator('.campaign-detail-map-upload img')).toHaveAttribute('src', /icons\/map\.webp/);

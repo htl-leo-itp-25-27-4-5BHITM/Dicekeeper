@@ -449,3 +449,11 @@
 - Abgrenzung: Die Kampagnenerstellung, Landing, Dashboard, Login und alle bereits persönlich freigegebenen Ansichten bleiben unverändert. Die Detailansicht wird nicht als persönlich freigegeben behandelt.
 - Nachweis: 102/102 JavaScript, 3/3 gezielte Detail-E2E, 17/17 kombinierte Redesign-E2E, sechs responsive Breiten und 17 gerenderte Visualzustände einschließlich 100-%-/200-%-Rahmenecken.
 - Status: Phase 7.3.2, B-20 und Agent 04 bleiben `REVIEW`; persönliche visuelle Prüfung sowie Live-/produktive Datenzustände stehen aus.
+
+## D-067 – Phase 7.3.2 übernimmt die Phase-7.3.1-Safe-Area für Kopfzeilenaktionen
+
+- Datum: 2026-12-18
+- Entscheidung: Der zunächst sichtbare kleine UI-Rest wurde als `#cdStatus` mit überschriebenem `[hidden]`-Verhalten identifiziert und nicht als Dekoration entfernt. Die Statusfläche wird bei verborgenem Zustand zuverlässig aus dem Layout genommen. `#cdBackTop` und das Rollenbadge bleiben funktional und werden unterhalb der oberen Eckornamente angeordnet.
+- Rahmenvertrag: Der Detailrahmen bleibt exakt auf die persönlich freigegebene Phase-7.3.1-CSS-Doppelrahmenlösung scoped; die Kampagnenerstellung wird nicht verändert.
+- Nachweis: 3/3 Detail-E2E mit Überlappungsassertion, aktualisierte 17 Visualzustände sowie Desktop-, Tablet-, Smartphone- und 100-%-/200-%-Eckprüfungen.
+- Status: Phase 7.3.2, B-20 und Agent 04 bleiben `REVIEW`.

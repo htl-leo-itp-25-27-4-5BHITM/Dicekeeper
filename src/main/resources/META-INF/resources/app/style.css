@@ -4337,13 +4337,26 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
 .campaign-detail-page #cdCard > .dk-frame__corner--top-right { top: 0.45rem; right: 0.45rem; background-image: url('/assets/dicekeeper/frames/dialog-frame-corner-top-right.webp'); }
 .campaign-detail-page #cdCard > .dk-frame__corner--bottom-left { bottom: 0.45rem; left: 0.45rem; background-image: url('/assets/dicekeeper/frames/dialog-frame-corner-bottom-left.webp'); }
 .campaign-detail-page #cdCard > .dk-frame__corner--bottom-right { right: 0.45rem; bottom: 0.45rem; background-image: url('/assets/dicekeeper/frames/dialog-frame-corner-bottom-right.webp'); }
-.campaign-detail-page #cdCard > :not(.dk-frame__corner) { position: relative; z-index: 2; }
+.campaign-detail-page #cdCard > :not(.dk-frame__corner):not(#cdPageTitle) { position: relative; z-index: 2; }
+.campaign-detail-page #cdCard > #cdPageTitle {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.campaign-detail-page #cdStatus[hidden] { display: none !important; }
 .campaign-detail-page #cdContent { display: block; width: 100%; min-width: 0; box-sizing: border-box; }
 .campaign-detail-page #cdContent > * { min-width: 0; box-sizing: border-box; }
 .campaign-detail-page #cdStatus { margin: 0 0 var(--dk-space-4); color: var(--dk-color-dark-ink); }
 
 .campaign-detail-header { padding: 0 0 var(--dk-space-4); }
-.campaign-detail-header__top { display: flex; align-items: center; justify-content: space-between; gap: var(--dk-space-3); margin-bottom: var(--dk-space-4); }
+.campaign-detail-header__top { display: flex; align-items: center; justify-content: space-between; gap: var(--dk-space-3); margin-bottom: var(--dk-space-4); padding-top: var(--dk-campaign-frame-corner); }
 .campaign-detail-back { display: inline-flex; align-items: center; gap: var(--dk-space-2); min-height: var(--dk-touch-target); color: var(--dk-color-dark-ink); }
 .campaign-detail-back:hover:not(:disabled) { background: rgba(217, 170, 73, 0.22); color: var(--dk-color-dark-ink); }
 .campaign-detail-role-badge { display: inline-flex; align-items: center; gap: var(--dk-space-2); min-height: 2.25rem; padding: 0.35rem 0.75rem; border: 1px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); background: rgba(217, 170, 73, 0.22); color: var(--dk-color-dark-ink); font-size: var(--dk-type-small); font-weight: 700; }

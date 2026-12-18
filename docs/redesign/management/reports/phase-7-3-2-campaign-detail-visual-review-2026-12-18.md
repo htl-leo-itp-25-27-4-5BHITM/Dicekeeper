@@ -55,6 +55,14 @@ Alle Nachweise liegen unter [phase-7-3-2-campaign-detail-2026-12-18](screenshots
 
 Die vier 100-%- und vier 200-%-Eckaufnahmen sind im Manifest und im Screenshot-Verzeichnis einzeln aufgeführt. Die letzte Smartphone-Aufnahme bestätigt, dass Rollenbadge und Spieleraktion innerhalb des Kartenrahmens angeordnet sind.
 
+## Nachtrag – gezielte Rahmenkorrektur 2026-12-18
+
+Die beanstandete kleine UI-Fläche unter dem linken oberen Ornament wurde im DOM als `#cdStatus` identifiziert. Das Element war semantisch verborgen, wurde aber durch die globale `.dk-status`-Darstellung trotz `[hidden]` als `inline-flex` gerendert. Es wird nun in diesem Scope zuverlässig mit `#cdStatus[hidden] { display: none !important; }` verborgen.
+
+Die funktionale `#cdBackTop`-Schaltfläche und das Rollenbadge wurden nicht entfernt. Beide liegen nun unterhalb der oberen Ornament-Safe-Area. Die Detailkarte verwendet weiterhin exakt die Phase-7.3.1-Rahmenwerte: `3px double`, dieselbe Goldfarbe, dieselben Dialog-Eckornamente, dieselben Proportionen und dieselbe Behandlung der Ecken. Die Kampagnenerstellung blieb unverändert.
+
+Die aktualisierten Desktop-, Tablet- und Smartphone-Aufnahmen sowie die vier Eck-Nahaufnahmen wurden im bestehenden Nachweisverzeichnis neu erzeugt. Die visuellen Aufnahmen zeigen keinen verdeckten Statusrest und keine Überlappung der interaktiven Kopfzeilenelemente mit den Ornamenten.
+
 ## Offene Gates
 
 - Die persönliche visuelle Prüfung der Phase 7.3.2 steht aus; deshalb bleibt der Status `REVIEW`.

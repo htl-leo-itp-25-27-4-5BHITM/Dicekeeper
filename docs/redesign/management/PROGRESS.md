@@ -104,6 +104,10 @@ Nachweise: 102/102 JavaScript-Tests, 3/3 gezielte Detail-E2E, 17/17 kombinierte 
 
 Die persönlich freigegebenen Landing-, Dashboard-, Login- und Phase-7.3.1-Ansichten bleiben unverändert. Agent 04, B-20 und Phase 7.3.2 bleiben `REVIEW`.
 
+### Korrektur-Nachtrag
+
+Der überdeckte Rest unter dem oberen linken Ornament wurde als gerendertes `#cdStatus`-Element identifiziert und scoped ausgeblendet, solange es `[hidden]` ist. Die funktionale Zurück-Schaltfläche und das Rollenbadge wurden unter die Ornament-Safe-Area verschoben. Der Detailrahmen entspricht nun nachweislich den Phase-7.3.1-CSS-Werten; die Create-Ansicht blieb unverändert. Neue Desktop-, Tablet-, Smartphone- und Eck-Nachweise wurden erzeugt. Der persönliche Freigabestatus bleibt `REVIEW`.
+
 ### Finaler Registrierungsbutton-Nachtrag
 
 - Nur `.dk-auth-register-link` im Keycloak-Theme wurde nachgeschärft; interne Loginseite, Landing, Formularrahmen und übrige Auth-Flächen blieben unverändert.

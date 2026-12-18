@@ -52,7 +52,7 @@ B-17 ist damit `APPROVED`. Agent 03 bleibt insgesamt `REVIEW`, weil die Profilan
 |---|---|---|---|---|
 | B-18 | REVIEW | Phase 7.3 Abenteuerverwaltung wartet auf persönliche visuelle Überprüfung | 04, 08 | Keine grundlegenden Designänderungen vor der Auftraggeberprüfung; zunächst Scope-, Journey- und Visual-Nachweis vorbereiten |
 | B-19 | APPROVED | Phase 7.3.1 äußerer Formularrahmen | 04, 08 | Frühere Rasterrahmenkonstruktion aus dem Markup entfernt; geschlossener CSS-Doppelrahmen mit eingerückten, rein dekorativen Dialog-Eckornamenten und dynamischem Inhalts-Safe-Area umgesetzt; 102/102 JavaScript, 14/14 Browser und 19 Visualzustände einschließlich vier Eck-Nahaufnahmen bei 100 % und 200 % grün; persönliche visuelle Freigabe am 2026-12-18 erteilt |
-| B-20 | REVIEW | Persönliche visuelle Prüfung der Phase 7.3.2 Kampagnen-Detailansicht steht aus | 04, 08 | Lokale Detail-E2E 3/3, kombinierte Redesign-E2E 17/17, JavaScript 102/102, Overflow-Matrix und 17 gerenderte Visualzustände grün; persönliche Sichtprüfung und Live-/produktive Datenzustände bleiben offen |
+| B-20 | REVIEW | Persönliche visuelle Prüfung der Phase 7.3.2 Kampagnen-Detailansicht steht aus | 04, 08 | Verdecktes `#cdStatus`-Element behoben, Kopfzeilen-Safe-Area ergänzt; lokale Detail-E2E 3/3, kombinierte Redesign-E2E 17/17, JavaScript 102/102, Overflow-Matrix und aktualisierte 17 Visualzustände grün; persönliche Sichtprüfung und Live-/produktive Datenzustände bleiben offen |
 
 ## Review-Hinweis
 
