@@ -6,6 +6,7 @@ import GuideView from '../../src/main/resources/META-INF/resources/app/views/Gui
 import { getGuideSections } from '../../src/main/resources/META-INF/resources/app/guide/guideContent.js';
 
 const viewRoot = resolve('src/main/resources/META-INF/resources/app/views');
+const componentRoot = resolve('src/main/resources/META-INF/resources/app/components');
 
 describe('adventure and character presentation contracts', () => {
   it('renders the adventure book with real guide routes and the approved reading mascot', async () => {
@@ -64,6 +65,7 @@ describe('adventure and character presentation contracts', () => {
     const guide = readFileSync(resolve(viewRoot, 'GuideView.js'), 'utf8');
     const create = readFileSync(resolve(viewRoot, 'CampaignCreateView.js'), 'utf8');
     const detail = readFileSync(resolve(viewRoot, 'CampaignDetailView.js'), 'utf8');
+    const confirmDialog = readFileSync(resolve(componentRoot, 'confirmDialog.js'), 'utf8');
     const createCharacter = readFileSync(resolve(viewRoot, 'CharacterCreateView.js'), 'utf8');
     const select = readFileSync(resolve(viewRoot, 'CharacterSelectView.js'), 'utf8');
     const review = readFileSync(resolve(viewRoot, 'CharacterReviewView.js'), 'utf8');
@@ -71,7 +73,7 @@ describe('adventure and character presentation contracts', () => {
     expect(guide).toContain("prefers-reduced-motion: reduce");
     expect(create).toContain("upload.setAttribute('aria-disabled', String(isFull))");
     expect(create).toContain("if (!res.ok) throw new Error(await res.text() || 'Kampagne konnte nicht geladen werden')");
-    expect(detail).toContain('aria-describedby="dkConfirmCopy"');
+    expect(confirmDialog).toContain('aria-describedby="dkConfirmCopy"');
     expect(detail).toContain("div.setAttribute('role', 'button')");
     expect(detail).toContain("if (!res.ok) throw new Error(await res.text() || 'Spieler konnte nicht entfernt werden')");
     expect(createCharacter).toContain("if (!abilityRes.ok) throw new Error(await abilityRes.text() || 'Fähigkeitswerte konnten nicht gespeichert werden')");

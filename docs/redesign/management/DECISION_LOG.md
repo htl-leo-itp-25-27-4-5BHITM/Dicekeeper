@@ -457,3 +457,12 @@
 - Rahmenvertrag: Der Detailrahmen bleibt exakt auf die persönlich freigegebene Phase-7.3.1-CSS-Doppelrahmenlösung scoped; die Kampagnenerstellung wird nicht verändert.
 - Nachweis: 3/3 Detail-E2E mit Überlappungsassertion, aktualisierte 17 Visualzustände sowie Desktop-, Tablet-, Smartphone- und 100-%-/200-%-Eckprüfungen.
 - Status: Phase 7.3.2, B-20 und Agent 04 bleiben `REVIEW`.
+
+## D-068 – Phase 7.3.2–7.3.5 werden gesammelt zur visuellen Abnahme übergeben
+
+- Datum: 2026-12-18
+- Entscheidung: Die noch offenen Bereiche der Phase 7.3 werden gesammelt bearbeitet. Die Detailansicht enthält bereits die Bearbeitungsfunktionen; es wird keine doppelte Editieransicht angelegt. Spieler-, Rollen-, Einladungs-/Anfrage-, Dialog- und Review-Anpassungen werden ausschließlich für tatsächlich vorhandene UI-Zustände umgesetzt.
+- Verbindliche Referenzen: Phase 7.3.1 bleibt unverändert `APPROVED`; ihr geschlossener CSS-Doppelrahmen und die Safe-Area gelten für die Detail- und Formularansichten. Gemeinsame Dialog-, Button- und Icon-Muster werden bevorzugt.
+- Nachweis: 102/102 JavaScript, 2/2 gezielte Management-E2E, 19/19 kombinierte Redesign-E2E, responsive Overflow-Matrix und 11 gerenderte Visualzustände.
+- Abgrenzung: Keine neue API, Spiellogik, Route oder nicht vorhandene Funktion wurde erfunden. Live-Keycloak/SSE/produktive Daten sind nicht als bestanden behauptet. Phase 7.4 wurde nicht begonnen.
+- Status: Phase 7.3.2–7.3.5, B-20 und Agent 04 bleiben `REVIEW`; Phase 7.3.6 ist ausschließlich persönliche Endabnahme.

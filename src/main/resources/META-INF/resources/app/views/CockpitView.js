@@ -15,6 +15,7 @@ export default async function CockpitView({ id }) {
 
   const app = document.getElementById('app');
   document.body.classList.add('has-header');
+  document.body.classList.add('campaign-management-page');
 
   app.innerHTML = renderHeader() + `
     <main class="cockpit-page" aria-label="Dungeon-Master-Cockpit">
@@ -51,10 +52,10 @@ export default async function CockpitView({ id }) {
         <div class="ck-hero-bg"></div>
         <div class="ck-hero-content">
           <div class="ck-hero-top">
-             <button type="button" class="ck-back-btn dk-button dk-button--ghost" id="ckBack">← Zurück</button>
+             <button type="button" class="ck-back-btn dk-button dk-button--ghost" id="ckBack"><img src="/assets/dicekeeper/icons/book.webp" alt="" aria-hidden="true"> Zurück</button>
             <div class="ck-hero-badges">
-              <span class="ck-badge ck-badge-role">◆ Spielleiter</span>
-              ${campaign.isPublic ? '<span class="ck-badge ck-badge-public">◎ Öffentlich</span>' : '<span class="ck-badge ck-badge-private">▣ Privat</span>'}
+              <span class="ck-badge ck-badge-role"><img src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true"> Spielleiter</span>
+              ${campaign.isPublic ? '<span class="ck-badge ck-badge-public"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"> Öffentlich</span>' : '<span class="ck-badge ck-badge-private"><img src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true"> Privat</span>'}
             </div>
           </div>
            <h1 class="ck-title" id="ckTitle">${esc(campaign.name)}</h1>
@@ -62,13 +63,13 @@ export default async function CockpitView({ id }) {
           <div class="ck-stats-row">
             <div class="ck-stat"><span class="ck-stat-value">${playerCount}</span><span class="ck-stat-label">Spieler</span></div>
             <div class="ck-stat"><span class="ck-stat-value">${campaign.maxPlayerCount ?? '∞'}</span><span class="ck-stat-label">Max</span></div>
-            <div class="ck-stat"><span class="ck-stat-value">${canStart ? '✓' : '⏳'}</span><span class="ck-stat-label">Status</span></div>
+            <div class="ck-stat"><span class="ck-stat-value">${canStart ? 'Bereit' : 'Offen'}</span><span class="ck-stat-label">Status</span></div>
           </div>
           <div class="ck-hero-actions">
-             <button type="button" class="ck-btn ck-btn-edit dk-button dk-button--ghost" id="ckEdit">✎ Bearbeiten</button>
-             <button type="button" class="ck-btn ck-btn-edit dk-button dk-button--ghost" id="ckTableView" title="Tischansicht in neuem Tab öffnen">▣ Tischansicht</button>
+             <button type="button" class="ck-btn ck-btn-edit dk-button dk-button--ghost" id="ckEdit"><img src="/assets/dicekeeper/icons/book.webp" alt="" aria-hidden="true"> Bearbeiten</button>
+             <button type="button" class="ck-btn ck-btn-edit dk-button dk-button--ghost" id="ckTableView" title="Tischansicht in neuem Tab öffnen"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"> Tischansicht</button>
              <button type="button" class="ck-btn ck-btn-start dk-button dk-button--primary" id="ckStartGame" ${!canStart ? 'disabled' : ''}>
-              <span class="ck-btn-icon">⚔</span> Kampagne starten
+              <img class="ck-btn-icon" src="/assets/dicekeeper/icons/dice-d20.webp" alt="" aria-hidden="true"> Kampagne starten
             </button>
           </div>
         </div>
@@ -77,7 +78,7 @@ export default async function CockpitView({ id }) {
       <div class="ck-grid">
         <section class="ck-card dk-panel dk-panel--parchment ck-story-card" aria-labelledby="ckStoryHeading">
           <div class="ck-card-header">
-            <span class="ck-card-icon" aria-hidden="true">▤</span>
+            <img class="ck-card-icon" src="/assets/dicekeeper/icons/book.webp" alt="" aria-hidden="true">
             <h2 id="ckStoryHeading">Story & Hintergrund</h2>
           </div>
           <div class="ck-story-content">${esc(campaign.story || 'Noch keine Story hinterlegt. Bearbeite die Kampagne, um eine Geschichte hinzuzufügen.')}</div>
@@ -85,17 +86,17 @@ export default async function CockpitView({ id }) {
 
         <section class="ck-card dk-panel dk-panel--parchment ck-players-card" aria-labelledby="ckPlayersHeading">
           <div class="ck-card-header">
-            <span class="ck-card-icon" aria-hidden="true">♙</span>
+            <img class="ck-card-icon" src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true">
             <h2 id="ckPlayersHeading">Spieler <span class="ck-player-count">${playerCount}</span></h2>
           </div>
-          ${!canStart && playerCount > 0 ? '<div class="ck-warning">⚠️ Alle Charaktere müssen genehmigt werden, bevor das Spiel gestartet werden kann.</div>' : ''}
+          ${!canStart && playerCount > 0 ? '<div class="ck-warning"><img src="/assets/dicekeeper/icons/info.webp" alt="" aria-hidden="true"> Alle Charaktere müssen genehmigt werden, bevor das Spiel gestartet werden kann.</div>' : ''}
           ${playerCount === 0 ? '<div class="ck-empty">Noch keine Spieler beigetreten. Teile den Kampagnenlink!</div>' : ''}
           <div class="ck-player-list" id="ckPlayers"></div>
         </section>
 
         <section class="ck-card dk-panel dk-panel--parchment ck-map-card" aria-labelledby="ckMapHeading">
           <div class="ck-card-header">
-            <span class="ck-card-icon" aria-hidden="true">▦</span>
+            <img class="ck-card-icon" src="/assets/dicekeeper/icons/map.webp" alt="" aria-hidden="true">
             <h2 id="ckMapHeading">Karte</h2>
             <div class="ck-map-tools">
               <label class="dk-field" for="ckMapSelect"><span class="dk-field__label">Aktive Karte</span><select id="ckMapSelect" class="dk-field__control">
@@ -117,18 +118,18 @@ export default async function CockpitView({ id }) {
 
       <div id="ckAddPointModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ckAddPointTitle">
         <div class="modal-content decision-modal">
-          <div class="decision-modal-header"><span aria-hidden="true">+</span><h3 id="ckAddPointTitle">Punkt hinzufügen</h3></div>
+          <div class="decision-modal-header"><img src="/assets/dicekeeper/icons/map.webp" alt="" aria-hidden="true"><h3 id="ckAddPointTitle">Punkt hinzufügen</h3></div>
           <label class="modal-label" for="ckPointType">Typ</label>
           <select id="ckPointType" style="width:100%;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);margin-bottom:12px;">
-            <option value="structure">⌂ Gebäude</option>
-            <option value="quest">! Quest</option>
-            <option value="checkpoint">⚑ Checkpoint</option>
+            <option value="structure">Gebäude</option>
+            <option value="quest">Quest</option>
+            <option value="checkpoint">Checkpoint</option>
           </select>
           <label class="modal-label" for="ckPointLabel">Name</label>
           <input type="text" id="ckPointLabel" placeholder="z.B. Taverne" maxlength="40" style="width:100%;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);margin-bottom:12px;">
           <div class="decision-modal-actions">
             <button type="button" class="modal-cancel-btn" id="ckPointCancel">Abbrechen</button>
-            <button type="button" class="modal-save-btn" id="ckPointSave">✓ Hinzufügen</button>
+            <button type="button" class="modal-save-btn" id="ckPointSave"><img src="/assets/dicekeeper/icons/gold.webp" alt="" aria-hidden="true"> Hinzufügen</button>
           </div>
         </div>
       </div>
@@ -144,9 +145,9 @@ export default async function CockpitView({ id }) {
       let statusHTML = '';
       if (!isDM) {
         const statusMap = {
-          'PENDING': { cls: 'ck-status-pending', text: '⏳ Ausstehend' },
-          'APPROVED': { cls: 'ck-status-approved', text: '✓ Genehmigt' },
-          'REJECTED': { cls: 'ck-status-rejected', text: '✕ Abgelehnt' },
+          'PENDING': { cls: 'ck-status-pending', text: 'Ausstehend' },
+          'APPROVED': { cls: 'ck-status-approved', text: 'Genehmigt' },
+          'REJECTED': { cls: 'ck-status-rejected', text: 'Abgelehnt' },
         };
         const s = statusMap[cp.characterStatus] || { cls: 'ck-status-none', text: 'Kein Charakter' };
         statusHTML = `<span class="ck-char-status ${s.cls}">${s.text}</span>`;
@@ -165,11 +166,11 @@ export default async function CockpitView({ id }) {
         <div class="ck-player-info">
           <div class="ck-player-name">${esc(name)}</div>
           <div class="ck-player-role-line">
-            <span class="ck-role-tag ${isDM ? 'dm' : 'player'}">${cp.role}</span>
+            <span class="ck-role-tag ${isDM ? 'dm' : 'player'}"><img src="/assets/dicekeeper/icons/${isDM ? 'shield' : 'user'}.webp" alt="" aria-hidden="true">${isDM ? 'Dungeon Master' : 'Spieler'}</span>
             ${statusHTML}
           </div>
         </div>
-        ${!isDM ? `<button type="button" class="ck-kick-btn" data-pid="${cp.playerId}" title="Spieler entfernen" aria-label="${esc(name)} entfernen">✕</button>` : ''}
+        ${!isDM ? `<button type="button" class="ck-kick-btn" data-pid="${cp.playerId}" title="Spieler entfernen" aria-label="${esc(name)} entfernen"><img src="/assets/dicekeeper/icons/delete.webp" alt="" aria-hidden="true"> Entfernen</button>` : ''}
       `;
 
       if (isClickable) {
@@ -232,7 +233,7 @@ export default async function CockpitView({ id }) {
         navigate('/campaign/' + campaignId + '/gm');
       } catch (e) {
         showToast('Fehler beim Starten', 'error');
-        btn.disabled = false; btn.innerHTML = '<span class="ck-btn-icon">⚔</span> Kampagne starten';
+        btn.disabled = false; btn.innerHTML = '<img class="ck-btn-icon" src="/assets/dicekeeper/icons/dice-d20.webp" alt="" aria-hidden="true"> Kampagne starten';
       }
     });
 
@@ -253,11 +254,17 @@ export default async function CockpitView({ id }) {
         list.innerHTML = '<div class="ck-empty" style="padding:8px;font-size:12px;">Keine Punkte auf der Karte</div>';
         return;
       }
-      const typeIcons = { 'player-group': '♙', player: '♙', structure: '⌂', quest: '!', checkpoint: '⚑' };
+      const typeIcons = {
+        'player-group': '/assets/dicekeeper/icons/group.webp',
+        player: '/assets/dicekeeper/icons/user.webp',
+        structure: '/assets/dicekeeper/icons/home.webp',
+        quest: '/assets/dicekeeper/icons/notes.webp',
+        checkpoint: '/assets/dicekeeper/icons/achievement.webp'
+      };
       list.innerHTML = ckMapMarkers.map(m => {
-        const icon = typeIcons[m.type] || m.icon || '+';
+        const icon = typeIcons[m.type] || '/assets/dicekeeper/icons/info.webp';
         return `<div class="ck-marker-item">
-          <span class="ck-marker-icon">${icon}</span>
+          <span class="ck-marker-icon"><img src="${icon}" alt="" aria-hidden="true"></span>
           <span class="ck-marker-label">${esc(m.label || m.type)}</span>
           <button type="button" class="ck-marker-del" data-mid="${m.id}" title="Entfernen" aria-label="${esc(m.label || m.type)} entfernen">✕</button>
         </div>`;
@@ -357,5 +364,5 @@ export default async function CockpitView({ id }) {
     document.getElementById('ckContent').innerHTML = '<div style="text-align:center;padding:60px;color:#f97373;">Fehler: ' + esc(err.message) + '</div>';
   }
 
-  return () => { destroyHeader(); if (ckMapCanvas) { ckMapCanvas.destroy(); ckMapCanvas = null; } };
+  return () => { destroyHeader(); document.body.classList.remove('campaign-management-page'); if (ckMapCanvas) { ckMapCanvas.destroy(); ckMapCanvas = null; } };
 }

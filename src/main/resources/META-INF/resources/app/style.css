@@ -5967,3 +5967,178 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
     justify-content: flex-start !important;
   }
 }
+
+/* =====================================================
+   PHASE 7.3 COLLECTIVE CAMPAIGN MANAGEMENT
+   Campaign list, cockpit, player administration and dialogs use the
+   approved parchment/wood/gold contract without changing route logic.
+   ===================================================== */
+.campaigns-page .campaign-actions .badge,
+.campaigns-page .campaign-delete-btn,
+.cockpit-page .ck-badge,
+.cockpit-page .ck-btn,
+.cockpit-page .ck-kick-btn,
+.cockpit-page .ck-map-btn,
+.character-review-page .dk-button,
+.campaign-management-confirm-dialog .dk-button {
+  transition: background-color var(--dk-motion-button) ease, border-color var(--dk-motion-button) ease, color var(--dk-motion-button) ease, box-shadow var(--dk-motion-button) ease;
+  transform: none;
+}
+.campaigns-page .campaign-actions .badge img,
+.campaigns-page .campaign-delete-btn img { width: 1.05rem; height: 1.05rem; object-fit: contain; }
+.campaign-management-page .app-header {
+  background-color: var(--dk-color-dark-leather) !important;
+  background-image: linear-gradient(rgba(66, 39, 25, 0.18), rgba(66, 39, 25, 0.3)), var(--dk-asset-dark-wood) !important;
+  border-bottom-color: var(--dk-color-antique-brass) !important;
+  color: var(--dk-color-light-parchment);
+}
+.campaign-management-page .header-logo,
+.campaign-management-page .app-nav-link,
+.campaign-management-page .header-a11y-btn,
+.campaign-management-page .notification-btn { color: var(--dk-color-light-parchment); }
+.campaign-management-page .user-avatar { background: var(--dk-color-royal-gold) !important; color: var(--dk-color-dark-ink) !important; }
+.campaign-management-page .app-nav-link.is-active { background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); }
+.campaigns-page .campaign-actions .badge { display: inline-flex; align-items: center; gap: var(--dk-space-1); padding: 0.3rem 0.55rem; }
+.campaigns-page .campaign-delete-btn { padding: 0.35rem 0.65rem; }
+.campaigns-page .campaign-delete-btn:hover:not(:disabled),
+.cockpit-page .ck-btn:hover:not(:disabled),
+.cockpit-page .ck-kick-btn:hover:not(:disabled),
+.cockpit-page .ck-map-btn:hover:not(:disabled),
+.character-review-page .dk-button:hover:not(:disabled),
+.campaign-management-confirm-dialog .dk-button:hover:not(:disabled) { transform: none; box-shadow: 0 0 0 1px rgba(217, 170, 73, 0.44); }
+
+.cockpit-page {
+  min-height: calc(100vh - var(--dk-header-height, 4.75rem));
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(0.75rem, 4vw, 3rem) 3rem;
+  color: var(--dk-color-dark-ink);
+  background-color: var(--dk-color-dark-leather) !important;
+  background-image: linear-gradient(rgba(38, 22, 14, 0.34), rgba(38, 22, 14, 0.5)), url('/assets/dicekeeper/backgrounds/library-cozy.webp') !important;
+  background-size: cover;
+  background-position: center;
+  font-family: var(--dk-font-body);
+}
+.cockpit-page .cockpit-layout { width: min(100%, 74rem); margin: 0 auto; }
+.cockpit-page .ck-hero {
+  position: relative;
+  overflow: hidden;
+  border: 3px double var(--dk-color-royal-gold) !important;
+  border-radius: 0.75rem;
+  background-color: var(--dk-color-oak-wood) !important;
+  background-image: linear-gradient(rgba(66, 39, 25, 0.3), rgba(66, 39, 25, 0.52)), var(--dk-asset-dark-wood) !important;
+  background-size: cover, 520px auto;
+  color: var(--dk-color-light-parchment);
+  box-shadow: var(--dk-shadow-panel), inset 0 0 0 2px rgba(217, 170, 73, 0.18);
+}
+.cockpit-page .ck-hero-content { padding: clamp(1.25rem, 3vw, 2rem); }
+.cockpit-page .ck-hero-top { gap: var(--dk-space-3); }
+.cockpit-page .ck-back-btn,
+.cockpit-page .ck-btn-edit { display: inline-flex; align-items: center; gap: var(--dk-space-2); border-color: var(--dk-color-antique-brass); background: rgba(255, 243, 217, 0.12); color: var(--dk-color-light-parchment); }
+.cockpit-page .ck-back-btn img,
+.cockpit-page .ck-btn img,
+.cockpit-page .ck-btn-icon { width: 1.15rem; height: 1.15rem; object-fit: contain; }
+.cockpit-page .ck-badge { display: inline-flex; align-items: center; gap: var(--dk-space-1); border: 1px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); color: var(--dk-color-light-parchment); }
+.cockpit-page .ck-badge img { width: 1rem; height: 1rem; object-fit: contain; }
+.cockpit-page .ck-badge-role,
+.cockpit-page .ck-badge-public,
+.cockpit-page .ck-badge-private { background: rgba(217, 170, 73, 0.18); border-color: var(--dk-color-antique-brass); color: var(--dk-color-light-parchment); }
+.cockpit-page .ck-title { color: var(--dk-color-light-parchment); font-family: var(--dk-font-display); letter-spacing: 0; }
+.cockpit-page .ck-desc { color: rgba(255, 243, 217, 0.88); }
+.cockpit-page .ck-stat { border-color: rgba(217, 170, 73, 0.55); background: rgba(56, 35, 25, 0.32); }
+.cockpit-page .ck-stat-value { color: var(--dk-color-light-parchment); font-family: var(--dk-font-heading); font-size: clamp(1.15rem, 2.3vw, 1.6rem); }
+.cockpit-page .ck-stat-label { color: rgba(255, 243, 217, 0.76); }
+.cockpit-page .ck-btn-start { border: 3px double var(--dk-color-royal-gold); background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); }
+.cockpit-page .ck-btn-start:hover:not(:disabled) { background: #9c2b23; box-shadow: 0 0 0 1px rgba(217, 170, 73, 0.58); }
+.cockpit-page .ck-grid { gap: var(--dk-space-5); margin-top: var(--dk-space-5); }
+.cockpit-page .ck-card { border: 2px solid var(--dk-color-antique-brass) !important; border-radius: 0.75rem; background-color: var(--dk-surface-page) !important; background-image: var(--dk-asset-parchment) !important; color: var(--dk-color-dark-ink); box-shadow: var(--dk-shadow-panel); }
+.cockpit-page .ck-card-header { border-bottom: 1px solid rgba(166, 124, 56, 0.62); padding-bottom: var(--dk-space-3); }
+.cockpit-page .ck-card-header h2 { color: var(--dk-color-dark-ink); font-family: var(--dk-font-heading); }
+.cockpit-page .ck-card-icon { width: 1.7rem; height: 1.7rem; object-fit: contain; }
+.cockpit-page .ck-story-content,
+.cockpit-page .ck-player-name,
+.cockpit-page .ck-player-role-line,
+.cockpit-page .ck-empty,
+.cockpit-page .ck-marker-label { color: var(--dk-color-dark-ink); }
+.cockpit-page .ck-warning { display: flex; align-items: center; gap: var(--dk-space-2); border: 1px solid var(--dk-color-antique-brass); border-left: 4px solid var(--dk-color-royal-gold); border-radius: var(--dk-radius-control); background: rgba(217, 170, 73, 0.18); color: var(--dk-color-dark-ink); }
+.cockpit-page .ck-warning img { width: 1.2rem; height: 1.2rem; object-fit: contain; flex: 0 0 auto; }
+.cockpit-page .ck-player-item { border: 1px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); background-image: var(--dk-asset-parchment-aged); color: var(--dk-color-dark-ink); }
+.cockpit-page .ck-player-item.clickable:hover { transform: none; border-color: var(--dk-color-royal-gold); background: rgba(217, 170, 73, 0.16); }
+.cockpit-page .ck-player-avatar { border: 1px solid var(--dk-color-antique-brass); background: var(--dk-color-royal-gold); color: var(--dk-color-dark-ink); }
+.cockpit-page .ck-player-avatar.dm { background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); }
+.cockpit-page .ck-role-tag { display: inline-flex; align-items: center; gap: var(--dk-space-1); border: 1px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); background: rgba(255, 243, 217, 0.7); color: var(--dk-color-dark-ink); }
+.cockpit-page .ck-role-tag img { width: 1rem; height: 1rem; object-fit: contain; }
+.cockpit-page .ck-status-pending { color: var(--dk-color-oak-wood); }
+.cockpit-page .ck-status-approved { color: var(--dk-color-forest-green); }
+.cockpit-page .ck-status-rejected { color: var(--dk-status-danger); }
+.cockpit-page .ck-kick-btn { display: inline-flex; align-items: center; gap: var(--dk-space-1); border: 1px solid var(--dk-color-dragon-red); border-radius: var(--dk-radius-control); background: transparent; color: var(--dk-color-dragon-red); font: inherit; font-weight: 700; }
+.cockpit-page .ck-kick-btn img { width: 1rem; height: 1rem; object-fit: contain; }
+.cockpit-page .ck-map-box { min-height: 20rem; border: 1px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); background: var(--dk-color-dark-leather); }
+.cockpit-page .ck-map-tools .dk-field__label { color: var(--dk-color-dark-ink); }
+.cockpit-page .ck-map-btn { border-color: var(--dk-color-antique-brass); background: var(--dk-surface-panel); color: var(--dk-color-dark-ink); }
+.cockpit-page .ck-map-add { border: 3px double var(--dk-color-royal-gold); background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); }
+.cockpit-page .ck-marker-item { border-color: var(--dk-color-antique-brass); background: rgba(255, 243, 217, 0.58); color: var(--dk-color-dark-ink); }
+.cockpit-page .ck-marker-icon img { width: 1.15rem; height: 1.15rem; object-fit: contain; }
+.cockpit-page .ck-marker-del { border-color: var(--dk-color-dragon-red); color: var(--dk-color-dragon-red); }
+
+.campaign-management-confirm-overlay { z-index: var(--dk-z-dialog, 1100); display: grid; place-items: center; padding: var(--dk-space-4); background: rgba(38, 22, 14, 0.72); }
+.campaign-management-confirm-dialog { width: min(100%, 34rem); border: 3px double var(--dk-color-royal-gold); border-radius: 0.75rem; background-color: var(--dk-surface-page); background-image: var(--dk-asset-parchment); background-size: cover; color: var(--dk-color-dark-ink); box-shadow: var(--dk-shadow-dialog); }
+.campaign-management-confirm-header { display: flex; align-items: center; gap: var(--dk-space-3); }
+.campaign-management-confirm-header img { width: 2rem; height: 2rem; object-fit: contain; }
+.campaign-management-confirm-dialog .dk-confirm-title { color: var(--dk-color-dark-ink); font-family: var(--dk-font-heading); }
+.campaign-management-confirm-dialog .dk-confirm-copy { color: rgba(56, 35, 25, 0.82); line-height: var(--dk-line-body); }
+.campaign-management-confirm-dialog .dk-confirm-actions { justify-content: flex-end; gap: var(--dk-space-3); }
+.campaign-management-confirm-dialog .dk-button--danger { border: 3px double var(--dk-color-royal-gold); background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); }
+.campaign-management-confirm-dialog .dk-button--primary { border: 3px double var(--dk-color-royal-gold); background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); }
+
+.character-review-page {
+  min-height: calc(100vh - var(--dk-header-height, 4.75rem));
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(0.75rem, 4vw, 3rem) 3rem;
+  background-color: var(--dk-color-dark-leather) !important;
+  background-image: linear-gradient(rgba(38, 22, 14, 0.34), rgba(38, 22, 14, 0.5)), url('/assets/dicekeeper/backgrounds/library-cozy.webp') !important;
+  background-size: cover;
+  color: var(--dk-color-dark-ink);
+}
+.character-review-page .container { width: min(100%, 60rem); padding: 0; }
+.character-review-page .container > .card { border: 3px double var(--dk-color-royal-gold) !important; border-radius: 0.75rem; padding: clamp(1.25rem, 3vw, 2.25rem); background-color: var(--dk-surface-page) !important; background-image: var(--dk-asset-parchment) !important; color: var(--dk-color-dark-ink); box-shadow: var(--dk-shadow-panel); }
+.character-review-page .back-link { color: var(--dk-color-dark-ink); }
+.character-review-page .card-header { margin: var(--dk-space-4) 0; border-bottom: 1px solid rgba(166, 124, 56, 0.62); padding-bottom: var(--dk-space-4); }
+.character-review-page .card-title,
+.character-review-page .section-title,
+.character-review-page .section h2 { color: var(--dk-color-dark-ink); font-family: var(--dk-font-heading); }
+.character-review-page .player-info,
+.character-review-page .dk-panel--chapter { border: 1px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); background-color: var(--dk-surface-chapter); background-image: var(--dk-asset-parchment-aged); color: var(--dk-color-dark-ink); }
+.character-review-page .player-info .player-avatar { background: var(--dk-color-royal-gold) !important; color: var(--dk-color-dark-ink) !important; }
+.character-review-page .character-review-meta { display: flex; flex-wrap: wrap; gap: var(--dk-space-3); color: rgba(56, 35, 25, 0.82); }
+.character-review-page .character-review-meta span { display: inline-flex; align-items: center; gap: var(--dk-space-1); }
+.character-review-page .character-review-meta img { width: 1rem; height: 1rem; object-fit: contain; }
+.character-review-page .character-review-empty { color: var(--dk-color-dark-ink); }
+.character-review-page .character-review-empty > img,
+.character-review-page .character-review-final-state > img { width: 4rem; height: 4rem; object-fit: contain; }
+.character-review-page .character-review-final-state { padding: var(--dk-space-6); margin-top: var(--dk-space-4); text-align: center; color: var(--dk-color-dark-ink); }
+.character-review-page .character-review-final-state h2 { color: var(--dk-color-dark-ink); font-family: var(--dk-font-heading); }
+.character-review-page #crStatus[hidden] { display: none !important; }
+.character-review-page .stats-grid .stat-box { border-color: var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); background: rgba(255, 243, 217, 0.7); color: var(--dk-color-dark-ink); }
+.character-review-page .actions .dk-button { border-radius: var(--dk-radius-control); }
+.character-review-page #crApprove { border: 3px double var(--dk-color-royal-gold); background: var(--dk-color-forest-green); color: var(--dk-color-light-parchment); }
+.character-review-page #crReject { border: 3px double var(--dk-color-royal-gold); background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); }
+
+@media (max-width: 767px) {
+  .cockpit-page .ck-hero-top { align-items: stretch; }
+  .cockpit-page .ck-hero-badges { justify-content: flex-start; }
+  .cockpit-page .ck-hero-actions { align-items: stretch; }
+  .cockpit-page .ck-hero-actions .ck-btn { width: 100%; justify-content: center; }
+  .cockpit-page .ck-player-item { align-items: flex-start; }
+  .cockpit-page .ck-kick-btn { min-height: var(--dk-touch-target); }
+  .campaign-management-confirm-dialog .dk-confirm-actions { flex-direction: column-reverse; }
+  .campaign-management-confirm-dialog .dk-button { width: 100%; }
+  .character-review-page .actions { display: flex; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaigns-page .campaign-actions .badge,
+  .campaigns-page .campaign-delete-btn,
+  .cockpit-page .ck-btn,
+  .cockpit-page .ck-kick-btn,
+  .cockpit-page .ck-map-btn,
+  .character-review-page .dk-button,
+  .campaign-management-confirm-dialog .dk-button { transition: none; }
+}

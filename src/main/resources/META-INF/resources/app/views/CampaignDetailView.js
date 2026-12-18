@@ -7,6 +7,7 @@ import { esc, getActiveCampaignMap, getCampaignMaps, playerLoginName, renderMapP
 import { renderHeader, initHeader, destroyHeader } from '../components/header.js';
 import { showMapCropModal } from '../components/mapCropModal.js';
 import { showToast } from '../components/toast.js';
+import { showConfirmDialog } from '../components/confirmDialog.js';
 import { bindMaxPlayerCountValidation, readMaxPlayerCount } from '../services/campaignValidation.js';
 
 const MAX_CAMPAIGN_MAPS = 5;
@@ -57,56 +58,12 @@ export default async function CampaignDetailView({ id }) {
   }
 
   function showDeleteMapDialog(mapName = 'diese Karte') {
-    return new Promise(resolve => {
-      const overlay = document.createElement('div');
-      overlay.className = 'dk-confirm-overlay';
-      overlay.innerHTML = `
-        <div class="dk-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="dkConfirmTitle" aria-describedby="dkConfirmCopy">
-          <div class="dk-confirm-title" id="dkConfirmTitle">Karte löschen?</div>
-          <div class="dk-confirm-copy" id="dkConfirmCopy">Soll ${esc(mapName)} wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.</div>
-          <div class="dk-confirm-actions">
-            <button class="btn btn-secondary dk-button dk-button--ghost" type="button" id="dkConfirmCancel">Abbrechen</button>
-            <button class="btn btn-danger dk-button dk-button--danger" type="button" id="dkConfirmDelete">Löschen</button>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(overlay);
-      const dialog = overlay.querySelector('.dk-confirm-dialog');
-      const previouslyFocused = document.activeElement;
-      const focusable = () => [...dialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
-
-      const close = (confirmed) => {
-        document.removeEventListener('keydown', onKeydown);
-        overlay.remove();
-        previouslyFocused?.focus?.();
-        resolve(confirmed);
-      };
-
-      overlay.querySelector('#dkConfirmCancel').addEventListener('click', () => close(false));
-      overlay.querySelector('#dkConfirmDelete').addEventListener('click', () => close(true));
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) close(false);
-      });
-      const onKeydown = (e) => {
-        if (e.key === 'Escape') {
-          close(false);
-          return;
-        }
-        if (e.key !== 'Tab') return;
-        const elements = focusable();
-        if (elements.length === 0) return;
-        const first = elements[0];
-        const last = elements[elements.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      };
-      document.addEventListener('keydown', onKeydown);
-      overlay.querySelector('#dkConfirmCancel').focus();
+    return showConfirmDialog({
+      title: 'Karte löschen?',
+      message: `Soll ${mapName} wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.`,
+      confirmLabel: 'Löschen',
+      icon: '/assets/dicekeeper/icons/delete.webp',
+      danger: true
     });
   }
 
@@ -561,7 +518,14 @@ export default async function CampaignDetailView({ id }) {
     };
 
     document.getElementById('cdDelete').onclick = async () => {
-      if (!confirm('Kampagne wirklich löschen?')) return;
+      const confirmed = await showConfirmDialog({
+        title: 'Kampagne löschen?',
+        message: 'Soll diese Kampagne wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.',
+        confirmLabel: 'Kampagne löschen',
+        icon: '/assets/dicekeeper/icons/delete.webp',
+        danger: true
+      });
+      if (!confirmed) return;
       const btn = document.getElementById('cdDelete');
       btn.disabled = true;
       try {

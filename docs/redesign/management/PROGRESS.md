@@ -136,6 +136,15 @@ Der überdeckte Rest unter dem oberen linken Ornament wurde als gerendertes `#cd
 | 07 | REVIEW | Loginseite/Registrierungsbutton persönlich freigegeben; Theme-Validator, Contract-Test und lokaler Renderlauf grün, Live-/vollständige Flow-Abnahme offen |
 | 08 | REVIEW | 25/25 Browser-E2E, 78er Visual-Matrix und lokale Auth-Reise grün; Screenreader/axe, echte Livezustände und vollständiger Mockup-Abgleich offen |
 
+## Nachtrag 2026-12-18 – Phase 7.3 gesammelte Umsetzung
+
+- Phase 7.3.1 bleibt unverändert `APPROVED` und wurde nicht erneut gestaltet.
+- Die tatsächlich vorhandenen Bereiche 7.3.2–7.3.5 wurden gesammelt technisch umgesetzt und bleiben bis zur persönlichen visuellen Sammelabnahme `REVIEW`.
+- Detail-/Bearbeitungsfunktionen wurden nicht dupliziert; Spieler-, Rollen-, Karten-, Review- und Dialogzustände wurden nur dort überarbeitet, wo sie im Repository vorhanden sind.
+- Nachweise: 102/102 JavaScript, 2/2 gezielte Management-E2E, 19/19 kombinierte Redesign-E2E, sechs responsive Breiten ohne Überlauf und 11 gerenderte Visualzustände.
+- Zentrale Übergabe: `reports/phase-7-3-collective-visual-review-2026-12-18.md` und `reports/screenshots/phase-7-3-collective-2026-12-18/manifest.json`.
+- Phase 7.3.6 bleibt persönliche Endabnahme; Phase 7.4 wurde nicht begonnen.
+
 ## Noch nicht abgeschlossen
 
 - Kontrollierter Integrationsbranch `codex/redesign/integration` ist aktiv; unabhängige Dirty-Dateien bleiben außerhalb der Redesign-Commits.

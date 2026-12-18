@@ -13,6 +13,7 @@ export default async function CharacterReviewView({ id, cpId }) {
 
   const app = document.getElementById('app');
   document.body.classList.add('has-header');
+  document.body.classList.add('campaign-management-page');
 
   app.innerHTML = renderHeader() + `
     <main class="character-review-page" aria-labelledby="crPageTitle">
@@ -77,8 +78,8 @@ export default async function CharacterReviewView({ id, cpId }) {
 
     const content = document.getElementById('crContent');
     if (!character) {
-      content.innerHTML = `<div class="dk-empty-state" role="status">
-        <div aria-hidden="true" style="font-size:48px;">📝</div><div class="dk-empty-state__copy"><h2>Kein Charakter eingereicht</h2><p>Für diesen Eintrag liegt aktuell kein Charakterbogen vor.</p></div>
+      content.innerHTML = `<div class="dk-empty-state character-review-empty" role="status">
+        <img src="/assets/dicekeeper/decorations/sealed-scroll.webp" alt="" aria-hidden="true"><div class="dk-empty-state__copy"><h2>Kein Charakter eingereicht</h2><p>Für diesen Eintrag liegt aktuell kein Charakterbogen vor.</p></div>
         <a class="btn btn-secondary dk-button dk-button--ghost" href="#/campaign/${id}">Zur Kampagne</a>
       </div>`;
       content.setAttribute('aria-busy', 'false');
@@ -119,12 +120,12 @@ export default async function CharacterReviewView({ id, cpId }) {
         <div class="section-title">Character Information</div>
         <div class="dk-panel dk-panel--chapter" style="padding:20px;">
           <h2 id="crCharacterTitle" style="font-size:22px;font-weight:700;margin:0 0 6px;">${esc(character.name || 'Unnamed')}</h2>
-          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;opacity:0.85;">
-            <span>📜 Level ${character.level || 1}</span>
-            ${character.race ? `<span>🧬 ${esc(character.race)}</span>` : ''}
-            <span>⚔️ ${esc(character.characterClass?.name || 'No Class')}</span>
-            ${character.background?.name ? `<span>📖 ${esc(character.background.name)}</span>` : ''}
-            ${character.alignment ? `<span>⚖️ ${esc(character.alignment)}</span>` : ''}
+          <div class="character-review-meta">
+            <span><img src="/assets/dicekeeper/icons/achievement.webp" alt="" aria-hidden="true"> Level ${character.level || 1}</span>
+            ${character.race ? `<span><img src="/assets/dicekeeper/icons/user.webp" alt="" aria-hidden="true"> ${esc(character.race)}</span>` : ''}
+            <span><img src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true"> ${esc(character.characterClass?.name || 'No Class')}</span>
+            ${character.background?.name ? `<span><img src="/assets/dicekeeper/icons/book.webp" alt="" aria-hidden="true"> ${esc(character.background.name)}</span>` : ''}
+            ${character.alignment ? `<span><img src="/assets/dicekeeper/icons/info.webp" alt="" aria-hidden="true"> ${esc(character.alignment)}</span>` : ''}
           </div>
         </div>
       </section>
@@ -141,8 +142,8 @@ export default async function CharacterReviewView({ id, cpId }) {
             <button type="button" class="btn btn-success dk-button dk-button--success" id="crApprove" style="flex:1;">Charakter freigeben</button>
           </div>
         </section>
-      ` : `<div style="text-align:center;padding:30px;margin-top:16px;">
-        <div aria-hidden="true" style="font-size:48px;">${cp.characterStatus === 'APPROVED' ? '✅' : '❌'}</div>
+      ` : `<div class="character-review-final-state">
+        <img src="/assets/dicekeeper/icons/${cp.characterStatus === 'APPROVED' ? 'achievement' : 'info'}.webp" alt="" aria-hidden="true">
         <h2>${cp.characterStatus === 'APPROVED' ? 'Charakter freigegeben' : 'Charakter abgelehnt'}</h2>
       </div>`}
     `;
@@ -191,5 +192,5 @@ export default async function CharacterReviewView({ id, cpId }) {
     showStatus('Fehler: ' + err.message, 'error');
   }
 
-  return () => { destroyHeader(); };
+  return () => { destroyHeader(); document.body.classList.remove('campaign-management-page'); };
 }

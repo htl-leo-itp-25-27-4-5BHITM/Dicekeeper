@@ -5,6 +5,7 @@ import { logout, requirePlayer } from '../services/auth.js';
 import { navigate } from '../router.js';
 import { renderHeader, initHeader, destroyHeader } from '../components/header.js';
 import { showToast } from '../components/toast.js';
+import { showConfirmDialog } from '../components/confirmDialog.js';
 
 export default async function CampaignsView() {
   const player = requirePlayer();
@@ -12,6 +13,7 @@ export default async function CampaignsView() {
 
   const app = document.getElementById('app');
   document.body.classList.add('has-header');
+  document.body.classList.add('campaign-management-page');
 
   app.innerHTML = renderHeader() + `
     <main class="campaigns-page" aria-labelledby="campaignsHeading">
@@ -110,7 +112,7 @@ export default async function CampaignsView() {
     if (campaign.isPublic) {
       const badge = document.createElement('span');
       badge.className = 'badge';
-      badge.textContent = 'Public';
+      badge.innerHTML = '<img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"> Öffentlich';
       actionsDiv.appendChild(badge);
     }
 
@@ -120,10 +122,17 @@ export default async function CampaignsView() {
       deleteBtn.type = 'button';
       deleteBtn.title = 'Kampagne löschen';
       deleteBtn.setAttribute('aria-label', `Kampagne ${campaign.name || campaign.id} löschen`);
-      deleteBtn.innerHTML = '<span aria-hidden="true">×</span> Löschen';
+      deleteBtn.innerHTML = '<img src="/assets/dicekeeper/icons/delete.webp" alt="" aria-hidden="true"> Löschen';
       deleteBtn.addEventListener('click', async (event) => {
         event.stopPropagation();
-        if (!confirm(`Kampagne "${campaign.name || 'Unbenannt'}" wirklich löschen?`)) return;
+        const confirmed = await showConfirmDialog({
+          title: 'Kampagne löschen?',
+          message: `Soll „${campaign.name || 'Unbenannt'}“ wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.`,
+          confirmLabel: 'Kampagne löschen',
+          icon: '/assets/dicekeeper/icons/delete.webp',
+          danger: true
+        });
+        if (!confirmed) return;
 
         deleteBtn.disabled = true;
         try {
@@ -236,5 +245,5 @@ export default async function CampaignsView() {
 
   load();
 
-  return () => { destroyHeader(); };
+  return () => { destroyHeader(); document.body.classList.remove('campaign-management-page'); };
 }

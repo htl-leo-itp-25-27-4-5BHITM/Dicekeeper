@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-18T18:10:06.602Z",
+  "routes": [
+    "/campaigns",
+    "/campaign/7/cockpit",
+    "/campaign/7/review/3"
+  ],
+  "screenshots": [
+    "docs/redesign/management/reports/screenshots/phase-7-3-collective-2026-12-18/campaigns-desktop-filled.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-collective-2026-12-18/campaigns-delete-hover.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-collective-2026-12-18/campaigns-delete-dialog.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-collective-2026-12-18/campaigns-empty.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-collective-2026-12-18/cockpit-desktop.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-collective-2026-12-18/cockpit-point-dialog.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-collective-2026-12-18/cockpit-tablet.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-collective-2026-12-18/cockpit-smartphone.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-collective-2026-12-18/character-review-desktop.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-collective-2026-12-18/character-review-smartphone.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-collective-2026-12-18/character-review-empty.png"
+  ],
+  "states": [
+    "filled",
+    "hover",
+    "delete-dialog",
+    "empty",
+    "desktop",
+    "tablet",
+    "smartphone"
+  ]
+}
