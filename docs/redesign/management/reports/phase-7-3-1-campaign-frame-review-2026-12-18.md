@@ -14,6 +14,7 @@ Der äußere Rahmen der Kampagnenerstellung `/#/campaign/new` wurde gezielt korr
 - Die bisher sichtbaren separaten Edge-/Corner-Elemente der Kampagnenerstellung werden für diese Ansicht ausgeblendet; dadurch entstehen keine doppelten Übergänge oder rechteckigen Hintergrundreste.
 - Eine kontinuierliche innere Goldlinie ergänzt die ornamentale Kante zu einem hochwertigen Doppelrahmen.
 - Die Rahmenkomposition ist technisch an den freigegebenen Keycloak-Formularrahmen angelehnt, bleibt aber vollständig auf `.campaign-create-card` scoped.
+- Der geschützte Inhaltsbereich berücksichtigt die Ornamentgröße dynamisch horizontal und vertikal; insbesondere der untere Innenabstand verhindert Überdeckungen durch die unteren Ecken.
 - Inhaltsabstände, Textpositionen, Felder, Buttons und Animationen wurden nicht verändert.
 
 ## Wiederverwendbarkeit
@@ -34,7 +35,7 @@ Ergebnisse:
 
 - JavaScript: 18/18 Testdateien, 102/102 Tests bestanden.
 - Browser: 14/14 Tests bestanden.
-- Visual Capture: 9 Zustände erfolgreich erzeugt.
+- Visual Capture: 13 Zustände erfolgreich erzeugt, einschließlich vier vergrößerter Eckaufnahmen.
 - Viewports: Desktop 1440 px, Tablet 768 px und Smartphone 390 px sowie die vergrößerten Rahmen-/Zustandsnachweise.
 - Keine API-, Backend- oder Produktionsdatenänderung.
 
@@ -43,6 +44,10 @@ Ergebnisse:
 Nachweise liegen unter [`phase-7-3-campaign-create-2026-12-18`](screenshots/phase-7-3-campaign-create-2026-12-18/):
 
 - [`campaign-create-desktop.png`](screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-desktop.png)
+- [`campaign-create-frame-corner-top-left.png`](screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-frame-corner-top-left.png)
+- [`campaign-create-frame-corner-top-right.png`](screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-frame-corner-top-right.png)
+- [`campaign-create-frame-corner-bottom-left.png`](screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-frame-corner-bottom-left.png)
+- [`campaign-create-frame-corner-bottom-right.png`](screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-frame-corner-bottom-right.png)
 - [`campaign-create-upper.png`](screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-upper.png)
 - [`campaign-create-map-upload-empty.png`](screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-map-upload-empty.png)
 - [`campaign-create-filled-map.png`](screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-filled-map.png)

@@ -4317,7 +4317,7 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
   width: min(100%, 62rem);
   max-width: none;
   margin: 0 auto;
-  padding: clamp(1.75rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.75rem) 1.5rem;
+  padding: clamp(1.75rem, 4vw, 2.5rem) max(1.25rem, calc(var(--dk-campaign-frame-corner) * 0.82)) max(4rem, calc(var(--dk-campaign-frame-corner) * 1.15));
   border: 0 !important;
   border-radius: var(--dk-radius-panel);
   background-color: var(--dk-surface-page) !important;
@@ -4423,7 +4423,7 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
 
 @media (max-width: 767px) {
   .campaign-create-page { padding: var(--dk-space-4) var(--dk-space-3) 2rem; }
-  .campaign-create-page .campaign-create-card { --dk-campaign-frame-corner: 2.5rem; padding: 2rem var(--dk-panel-padding-compact) var(--dk-panel-padding-compact); }
+  .campaign-create-page .campaign-create-card { --dk-campaign-frame-corner: 2.5rem; padding: 2rem max(var(--dk-panel-padding-compact), calc(var(--dk-campaign-frame-corner) * 0.82)) max(3.5rem, calc(var(--dk-campaign-frame-corner) * 1.15)); }
   .campaign-create-title-row { align-items: flex-start; text-align: left; }
   .campaign-create-title-icon { width: 2.5rem; height: 2.5rem; }
   .campaign-create-title-row .dk-panel__title { font-size: clamp(1.45rem, 7vw, 2rem); }

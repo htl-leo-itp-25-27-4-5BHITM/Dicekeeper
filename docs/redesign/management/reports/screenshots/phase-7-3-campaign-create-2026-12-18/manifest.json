@@ -1,9 +1,13 @@
 {
   "route": "/campaign/new",
   "baseURL": "http://127.0.0.1:4173",
-  "generatedAt": "2026-12-18T13:56:24.167Z",
+  "generatedAt": "2026-12-18T15:30:27.766Z",
   "screenshots": [
     "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-desktop.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-frame-corner-top-left.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-frame-corner-top-right.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-frame-corner-bottom-left.png",
+    "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-frame-corner-bottom-right.png",
     "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-upper.png",
     "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-map-upload-empty.png",
     "docs/redesign/management/reports/screenshots/phase-7-3-campaign-create-2026-12-18/campaign-create-visibility-public.png",

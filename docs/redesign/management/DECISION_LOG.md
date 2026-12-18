@@ -415,5 +415,5 @@
 
 - Datum: 2026-12-18
 - Entscheidung: Der äußere Rahmen der Kampagnenerstellung wird mit vier festen Eckornamenten und vier nicht wiederholten, exakt zwischen den Ecken eingepassten Kanten gerendert. Das Muster bleibt auf `.campaign-create-card` scoped, damit freigegebene Seiten unverändert bleiben.
-- Nachweis: Vergrößerte Desktop-, Tablet- und Smartphone-Screenshots zeigen durchgängige Rahmenlinien ohne sichtbare Übergangsnähte oder rechteckige Restflächen. 102/102 JavaScript- und 14/14 Browser-Tests bestehen; 9 Visualzustände wurden erzeugt.
+- Nachweis: Vergrößerte Desktop-, Tablet- und Smartphone-Screenshots zeigen durchgängige Rahmenlinien ohne sichtbare Übergangsnähte oder rechteckige Restflächen. Der dynamische untere Innenabstand hält Schalter und Buttons aus dem Ornamentbereich. 102/102 JavaScript- und 14/14 Browser-Tests bestehen; 13 Visualzustände einschließlich vier Eck-Nahaufnahmen wurden erzeugt.
 - Status: Phase 7.3.1, B-19 und Agent 04 bleiben `REVIEW`; persönliche visuelle Freigabe steht aus.

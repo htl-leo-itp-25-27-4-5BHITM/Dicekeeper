@@ -90,7 +90,7 @@ Nachtrag 2026-12-16: Der technische Asset-Audit bestätigt 154 gültige Runtime-
 - Der äußere Kampagnenformularrahmen verwendet jetzt vier feste Panel-Eckornamente und exakt eingepasste, nicht wiederholte horizontale/vertikale Kanten nach dem freigegebenen Keycloak-Nine-Slice-Muster.
 - Sichtbare Übergangsnähte und rechteckige Kantenreste wurden aus der Kampagnenerstellung entfernt; eine innere Goldlinie ergänzt den durchgängigen Doppelrahmen.
 - Die Lösung bleibt auf `.campaign-create-card` scoped; Landing, Dashboard, Login und weitere freigegebene Seiten bleiben unverändert.
-- 102/102 JavaScript-Tests, 14/14 Browser-Tests und 9 neue Visualzustände über Desktop, Tablet und Smartphone sind grün.
+- 102/102 JavaScript-Tests, 14/14 Browser-Tests und 13 neue Visualzustände über Desktop, Tablet und Smartphone einschließlich vier Eck-Nahaufnahmen sind grün.
 - Nachweis: `reports/phase-7-3-1-campaign-frame-review-2026-12-18.md` und `reports/screenshots/phase-7-3-campaign-create-2026-12-18/`.
 - Phase 7.3.1 bleibt `REVIEW`, bis die Auftraggeberin die persönliche Sichtprüfung erteilt.
 
