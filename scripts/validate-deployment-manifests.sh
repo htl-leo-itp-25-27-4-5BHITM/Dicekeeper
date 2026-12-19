@@ -23,9 +23,10 @@ manifests=(
 )
 
 for manifest in "${manifests[@]}"; do
-  # Client-side parsing must work without a live cluster. Server-side schema
-  # validation remains a separate release-time gate in the deployment workflow.
-  kubectl apply --dry-run=client --validate=false -f "$ROOT_DIR/$manifest" >/dev/null
+  # `create` performs client-side YAML/resource parsing without API discovery.
+  # Server-side schema validation remains a separate release-time gate in the
+  # deployment workflow.
+  kubectl create --dry-run=client --validate=false -f "$ROOT_DIR/$manifest" >/dev/null
 done
 
 if grep -R -n --include='*deployment.yaml' 'shumc/imagor:latest' "$ROOT_DIR/k8s"; then
