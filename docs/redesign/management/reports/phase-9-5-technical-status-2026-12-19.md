@@ -21,7 +21,7 @@ Nachweis:
 
 GitHub zeigt beim Push weiterhin drei Dependabot-Warnungen für den Default-Branch. Diese Warnungen konnten über die verfügbaren Repository-Schnittstellen nicht einzeln aufgelöst werden und sind nicht identisch mit dem erfolgreichen Audit dieses Integrationsbranches. Der Default-Branch muss nach autorisiertem Merge beziehungsweise Alert-Refresh separat geprüft werden.
 
-B-12 ist damit für den aktuellen Dev-/Test-Stack technisch gelöst. Der Remote-Lauf `50485433178` ist vollständig erfolgreich; neue Produktionsrisiken werden aus diesem Audit nicht abgeleitet.
+B-12 ist damit für den aktuellen Dev-/Test-Stack technisch gelöst. Der finale Remote-Lauf `50489997227` ist vollständig erfolgreich; neue Produktionsrisiken werden aus diesem Audit nicht abgeleitet.
 
 ## Testnachweise
 
@@ -57,7 +57,7 @@ Der Quality-Workflow wurde korrigiert:
 - Der axe-Lauf ist als eigener Quality-Schritt enthalten.
 - Produktionspaket und nicht pushende Container-Builds bleiben im Workflow.
 
-Der neue Remote-Lauf `50485433178` auf Commit `2d61bc52e8170c72de778c4d0aec63d90df1f002` ist vollständig erfolgreich. Backend-Tests, Produktionspaket, Frontend-/Browser-/axe-/Keycloak-/Production-Audit und die beiden nicht pushenden Container-Builds bestanden. Der Quality-Workflow ist damit technisch nachgewiesen; Live-/Deployment-Gates bleiben separat `REVIEW`.
+Der finale Remote-Lauf `50489997227` auf Commit `bc06a09565a0a59c46a69f8464c20dba0d8f80bd` ist vollständig erfolgreich. Backend-Tests, Produktionspaket, Frontend-/Browser-/axe-/Keycloak-/Production-Audit, clusterunabhängige Manifestvalidierung und die beiden nicht pushenden Container-Builds bestanden. Der Quality-Workflow ist damit technisch nachgewiesen; Live-/Deployment-Gates bleiben separat `REVIEW`.
 
 Lokale Docker- und Keycloak-Image-Builds konnten nicht ausgeführt werden, weil der Docker-Daemon nicht erreichbar war (`dockerDesktopLinuxEngine`). Das ist kein übersprungener Sicherheitscheck, sondern ein dokumentierter Umgebungsblocker.
 

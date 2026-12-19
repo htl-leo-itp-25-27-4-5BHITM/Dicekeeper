@@ -531,3 +531,10 @@
 - Nachweis: `npm run verify:deployment-manifests` bestanden; Keycloak-Probes und Imagor-Pin sind in den Produktions-/Dev-Manifests enthalten.
 - Abgrenzung: Ohne autorisierten Clusterzugriff werden keine Rollouts, Probe-Abnahmen oder Rollbacks ausgeführt.
 - Status: Technisch vorbereitet, Release-Gate bleibt `REVIEW`.
+
+## D-078 – Finaler Remote-Nachweis der Deployment-Härtung
+
+- Datum: 2026-12-19
+- Entscheidung: Der Quality-Workflow bleibt clusterunabhängig für statische Manifestprüfungen; serverseitige Kubernetes-Validierung wird weiterhin nur im autorisierten Deployment-Workflow ausgeführt.
+- Nachweis: Remote-Run `50489997227` besteht Frontend, Backend, axe, Audits, Manifestvalidierung und beide Container-Builds.
+- Status: Technische CI-Gates bestanden; Live-Rollout und persönliche Gesamtabnahme bleiben `REVIEW`.

@@ -185,7 +185,7 @@ Agent 01 und Agent 02 stehen auf `APPROVED`; AUTH-01 ist `APPROVED`. Agent 03–
 
 - Dependency-Update B-12 kontrolliert durchgeführt: Vitest 4.1.12, Vite 8.4.4 und ws 8.23.4; `npm ci`, `npm audit` und `npm audit --omit=dev` sind sauber.
 - Accessibility-Implementierungsbefunde behoben; `npm run audit:axe` prüft 13 Routen mit 0 Violations. Manueller NVDA/JAWS/VoiceOver-Test war in der Umgebung nicht ausführbar und bleibt explizit offen.
-- Quality-Workflow korrigiert: CI-Backend überspringt das lokale Dev-Portforwarding mit `-P '!dev'`, erhält einen CI-only `IMAGOR_SECRET`-Testwert und führt axe als eigenen Quality-Schritt aus. Remote-Run `50485433178` ist mit Frontend, Backend, Produktion und Containern vollständig grün.
+- Quality-Workflow korrigiert: CI-Backend überspringt das lokale Dev-Portforwarding mit `-P '!dev'`, erhält einen CI-only `IMAGOR_SECRET`-Testwert und führt axe sowie die clusterunabhängige Manifestvalidierung als eigene Quality-Schritte aus. Finaler Remote-Run `50489997227` ist mit Frontend, Backend, Produktion, Manifesten und Containern vollständig grün.
 - Lokal bestanden: 102/102 JS, 32/32 Browser seriell, Maven-Test, PostgreSQL-Produktionspaket, Theme-/Realm-Validatoren, Account-Deletion-Config, Edge-Routing, Kubernetes-Client-Dry-Run sowie 78 Screenshots ohne Pageerrors/Überlauf.
 - Lokale Docker-Verfügbarkeit, Live-LeoCloud/Kubernetes, autorisierte OIDC-Grenzwerte und produktive SSE-/Deployment-Abnahme bleiben blockiert beziehungsweise offen. Der CI-Containerlauf ist bestanden; kein Produktivdeployment und kein Merge nach `main`.
 - Zentraler Nachweis: `reports/phase-9-5-technical-status-2026-12-19.md`; Galerie und frische Screenshot-Matrix sind verlinkt.
@@ -196,7 +196,7 @@ Agent 01 und Agent 02 stehen auf `APPROVED`; AUTH-01 ist `APPROVED`. Agent 03–
 - Imagor ist in `k8s/imagor-deployment.yaml` und `k8s/dev/imagor-deployment.yaml` auf Version `1.10.6` mit Multi-Arch-Digest gepinnt.
 - `k8s/secret.yaml` und `k8s/secrets.example.yaml` enthalten keine echten Werte; der geschützte Deployment-Workflow bleibt für Laufzeit-Secrets zuständig.
 - `scripts/rollback-kubernetes-release.sh` verlangt eine explizite Bestätigung und eine explizite Liste betroffener Deployments.
-- `npm run verify:deployment-manifests` ist lokal bestanden und wurde in den Quality-Workflow aufgenommen.
+- `npm run verify:deployment-manifests` ist lokal und im finalen Remote-Run `50489997227` bestanden; der autorisierte Server-Dry-Run bleibt Deployment-Gate.
 - Übergabedokumente: `reports/phase-9-5-release-checklist-2026-12-19.md`, `reports/phase-9-personal-acceptance-checklist-2026-12-19.md` und `reports/manual-screenreader-test-windows-nvda-2026-12-19.md`.
 - Live-Rollout, OIDC-Grenztest und manueller NVDA-Test bleiben offen; keine persönliche Freigabe wurde erteilt.
 
