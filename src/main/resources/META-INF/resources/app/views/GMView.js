@@ -40,7 +40,7 @@ export default async function GMView({ id }) {
         <div class="center-column" aria-label="Entscheidungen und Chat">
           <section class="glass dk-panel dk-panel--parchment equal-box decisions-panel" aria-labelledby="gmDecisionsHeading">
             <div class="decisions-header"><h2 class="dk-panel__title" id="gmDecisionsHeading"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"> Gruppenentscheidungen</h2><button type="button" class="new-decision-btn dk-button dk-button--primary" id="gmNewDecBtn" title="Neue Entscheidung" aria-label="Neue Gruppenentscheidung erstellen">+</button></div>
-            <div id="gmDecisionList"></div>
+            <div id="gmDecisionList" tabindex="0" aria-label="Gruppenentscheidungen"></div>
           </section>
           <section class="glass dk-panel dk-panel--parchment equal-box chat-box" aria-labelledby="gmChatHeading">
             <h2 class="dk-panel__title" id="gmChatHeading">Dungeon Master Chat</h2>
@@ -204,7 +204,7 @@ export default async function GMView({ id }) {
     renderMapSelectors();
     if (!mapImageUrl) {
       const box = document.getElementById('gmMapBox');
-      if (box) box.innerHTML = '<div style="color:var(--accent-green);text-align:center;">Keine Karte hochgeladen</div>';
+      if (box) box.innerHTML = '<div style="color:var(--dk-color-light-parchment);text-align:center;">Keine Karte hochgeladen</div>';
       if (mapCanvas) mapCanvas.updateMapImage('', '');
       if (mapCanvasMax) mapCanvasMax.updateMapImage('', '');
       return;
@@ -230,7 +230,7 @@ export default async function GMView({ id }) {
   function initMiniMap() {
     const box = document.getElementById('gmMapBox');
     if (!mapImageUrl) {
-      box.innerHTML = '<div style="color:var(--accent-green);text-align:center;">Keine Karte hochgeladen</div>';
+      box.innerHTML = '<div style="color:var(--dk-color-light-parchment);text-align:center;">Keine Karte hochgeladen</div>';
       return;
     }
     mapCanvas = createMapCanvas(box, {

@@ -489,3 +489,31 @@
 - Entscheidung: `body` lädt nicht mehr global `app/images/Background-green.png`. Migrated routes own their visual background through scoped design-system rules; accessible purple theme and approved route backgrounds remain available through their higher-specificity selectors.
 - Nachweis: Statische Browsermessung für `/`, `/guide` und `/campaigns` ohne Pageerrors; Dashboard dekodierte Ressourcen sanken von ca. 7,77 MB auf ca. 3,33 MB, und `Background-green.png` wird nicht mehr angefordert.
 - Status: Technisch umgesetzt; persönliche visuelle Freigaben bleiben unverändert.
+
+## D-072 – Phase 9.5 kontrolliertes Dependency-Update
+
+- Datum: 2026-12-19
+- Entscheidung: Die dokumentierten Dev-/Test-Risiken werden kontrolliert über `vitest` 4.1.12, Vite 8.4.4 und `ws` 8.23.4 aktualisiert. Unabhängige Lockfile-Änderungen bleiben erhalten.
+- Nachweis: `npm ci`, `npm audit` und `npm audit --omit=dev` melden 0 Schwachstellen; JS- und Browserregression bestanden.
+- Status: Technisch umgesetzt; Remote-CI-Nachlauf und finale Abnahme offen.
+
+## D-073 – Axe als reproduzierbarer Quality-Gate-Schritt
+
+- Datum: 2026-12-19
+- Entscheidung: `axe-core 4.14.1` wird über `npm run audit:axe` auf 13 kontrollierten Routen ausgeführt und in CI eingebunden.
+- Nachweis: 13/13 Routen, 0 Violations. Manuelle Screenreader-Prüfung bleibt separat und wird nicht durch axe ersetzt.
+- Status: Technisch umgesetzt; Gate bleibt `REVIEW`.
+
+## D-074 – CI-Backend ohne Dev-Portforwarding
+
+- Datum: 2026-12-19
+- Entscheidung: Der Quality-Workflow ruft Backend-Tests mit `-P '!dev'` auf, weil das lokale Dev-Profil in CI unautorisiert `kubectl port-forward svc/postgres` startete.
+- Nachweis: Der frühere Lauf `50456845927` scheiterte genau an dieser Portweiterleitung; lokaler Nicht-Dev-Maven-Test ist bestanden. Neuer Remote-Lauf folgt nach Push.
+- Status: Korrigiert; Remote-Nachweis offen.
+
+## D-075 – Kein produktiver Deployment-Versuch ohne Autorisierung
+
+- Datum: 2026-12-19
+- Entscheidung: LeoCloud/Kubernetes wurden ausschließlich read-only beziehungsweise per Client-Dry-Run geprüft. Es wurde kein produktiver Deploy, kein Rollout und kein Branch-Schutz umgangen.
+- Begründung: Docker-Daemon, Cluster-Credentials und autorisierte OIDC-Laufzeitparameter fehlen; zusätzlich bleiben Keycloak-Probes, Image-Pinning, Beispiel-Secret und Rollback-Härtung offen.
+- Status: Release-Vorbereitung `REVIEW`; Blocker B-24/B-25/B-27/B-28 aktiv.

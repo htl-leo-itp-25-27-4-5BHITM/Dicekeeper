@@ -513,7 +513,7 @@ export default async function PlayerView({ id }) {
         </div>
       </div>
 
-      <div class="pv2-section pv2-scrollable">
+      <div class="pv2-section pv2-scrollable" tabindex="0" aria-label="Fertigkeiten">
         <div class="pv2-section-title">Fertigkeiten</div>
         ${SKILLS.map(skill => {
           const m = calcMod(getScore(skill.ability));
@@ -693,7 +693,7 @@ export default async function PlayerView({ id }) {
       <div class="pv2-dice-chips" role="group" aria-label="Würfeltyp">${types.map(s => `<button type="button" class="pv2-dice-chip dk-button dk-button--tertiary dk-button--compact${s === 20 ? ' active' : ''}" data-sides="${s}" aria-pressed="${s === 20}">d${s}</button>`).join('')}</div>
       <button type="button" class="pv2-roll-btn dk-button dk-button--primary" id="pvRollBtn">◆ Würfeln</button>
       <div class="pv2-dice-manual"><label class="dk-field" for="pvManualIn"><span class="dk-field__label">Manuelles Ergebnis</span><input class="dk-field__control" type="number" id="pvManualIn" min="1" placeholder="Wert…"></label><button type="button" class="pv2-manual-btn dk-button dk-button--secondary" id="pvManualSet">Setzen</button></div>
-      <div class="pv2-dice-history" id="pvDiceHist"><div class="pv2-hist-empty">Noch keine Würfe</div></div>
+      <div class="pv2-dice-history" id="pvDiceHist" tabindex="0" aria-label="Würfelhistorie"><div class="pv2-hist-empty">Noch keine Würfe</div></div>
     `;
     el.querySelector('.pv2-dice-chips').addEventListener('click', e => {
       const c = e.target.closest('.pv2-dice-chip'); if (!c) return;

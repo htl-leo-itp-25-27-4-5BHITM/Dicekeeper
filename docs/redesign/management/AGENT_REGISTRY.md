@@ -115,6 +115,10 @@ Persönlicher Freigabestatus 2026-12-17: Die interne Loginseite sowie die lokal 
 
 Für die Auth-Abnahme ist `scripts/verify-local-login-registration.mjs` als testbezogenes Artefakt Agent 08 zugeordnet. Die gezielte Ausnahme für `src/main/resources/META-INF/resources/app/style.css` ist ein Master-Integrationspatch im bestehenden Agent-01-Ownerbereich; Token, Landing-Design und Auth-Architektur bleiben unverändert.
 
+## Phase-9.5-QA-Nachtrag 2026-12-19
+
+Der Master-Agent koordiniert in diesem Nachtrag Dependency-Updates, den reproduzierbaren axe-Lauf, CI-Workflow-Korrekturen und den read-only Deployment-Audit. Agent 08 bleibt `REVIEW`: 13 axe-Routen und die lokale Regression sind grün, aber manueller Screenreader, Live-Keycloak/SSE und produktive Datenzustände sind nicht ausführbar beziehungsweise nicht autorisiert. Agent 03–07 behalten ihre bisherigen Statuswerte; keine persönliche Freigabe wurde autonom erteilt.
+
 ## Phase-7-Nachtrag – autonome Sammelumsetzung 2026-12-18
 
 Die offene Phase 7 wurde technisch gesammelt bearbeitet. Agent 03 bleibt wegen der noch offenen persönlichen Profilprüfung auf `REVIEW`. Agent 04 bleibt wegen der persönlichen Sammelabnahme von Phase 7.3.2–7.3.5 auf `REVIEW`. Agent 05 und 06 bleiben wegen fehlender persönlicher Visualabnahme sowie nicht produktiv abgenommener Live-/SSE-Zustände auf `REVIEW`. Agent 07 bleibt wegen nicht autorisierter Live-Keycloak-Auslieferung und nicht vollständig persönlich geprüfter Sonderzustände auf `REVIEW`. Agent 08 bleibt wegen Screenreader-/axe-, Live-Keycloak- und produktionsnaher Nachweise auf `REVIEW`.

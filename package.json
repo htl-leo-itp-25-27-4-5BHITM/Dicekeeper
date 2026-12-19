@@ -7,6 +7,7 @@
     "test:js": "node node_modules/vitest/vitest.mjs run",
     "test:js:watch": "node node_modules/vitest/vitest.mjs",
     "test:browser": "node node_modules/@playwright/test/cli.js test",
+    "audit:axe": "node scripts/run-axe-audit.mjs",
     "test:browser:smoke": "node node_modules/@playwright/test/cli.js test tests/e2e/smoke.spec.js",
     "capture:redesign-visual": "node scripts/capture-redesign-visual-evidence.mjs",
     "verify:landing-visual": "node scripts/verify-landing-visual.mjs",
@@ -24,7 +25,8 @@
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
+    "axe-core": "4.14.1",
     "jsdom": "27.4.0",
-    "vitest": "4.1.11"
+    "vitest": "4.1.12"
   }
 }

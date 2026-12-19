@@ -156,9 +156,8 @@ export default async function CockpitView({ id }) {
       const div = document.createElement('div');
       div.className = 'ck-player-item' + (isClickable ? ' clickable' : '');
       if (isClickable) {
-        div.setAttribute('role', 'button');
-        div.tabIndex = 0;
-        div.setAttribute('aria-label', name + ' – Charakterreview öffnen');
+        div.setAttribute('role', 'group');
+        div.setAttribute('aria-label', name);
       }
 
       div.innerHTML = `
@@ -174,11 +173,16 @@ export default async function CockpitView({ id }) {
       `;
 
       if (isClickable) {
+        const reviewTrigger = div.querySelector('.ck-player-info');
+        reviewTrigger.setAttribute('role', 'button');
+        reviewTrigger.tabIndex = 0;
+        reviewTrigger.setAttribute('aria-label', name + ' – Charakterreview öffnen');
         div.addEventListener('click', (e) => {
           if (e.target.closest('.ck-kick-btn')) return;
           navigate('/campaign/' + campaignId + '/review/' + cp.id);
         });
-        div.addEventListener('keydown', (e) => {
+        reviewTrigger.addEventListener('click', () => navigate('/campaign/' + campaignId + '/review/' + cp.id));
+        reviewTrigger.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('/campaign/' + campaignId + '/review/' + cp.id); }
         });
       }

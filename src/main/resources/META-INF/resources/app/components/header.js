@@ -123,7 +123,7 @@ export function renderHeader() {
       </div>
     </header>
     <div class="notification-overlay" id="notificationOverlay" hidden></div>
-    <aside class="notification-sidebar" id="notificationSidebar" aria-label="Benachrichtigungen" aria-hidden="true">
+    <aside class="notification-sidebar" id="notificationSidebar" aria-label="Benachrichtigungen" aria-hidden="true" inert>
       <div class="notification-sidebar-header">
         <span class="notification-sidebar-title">Notifications</span>
         <button type="button" class="notification-close-btn" id="notificationCloseBtn" aria-label="Benachrichtigungen schließen">×</button>
@@ -171,6 +171,7 @@ export function initHeader() {
     notificationOverlay.hidden = false;
     notificationBtn.setAttribute('aria-expanded', 'true');
     notificationSidebar.setAttribute('aria-hidden', 'false');
+    notificationSidebar.inert = false;
     loadNotifications();
   }
 
@@ -181,6 +182,7 @@ export function initHeader() {
     notificationOverlay.hidden = true;
     notificationBtn.setAttribute('aria-expanded', 'false');
     notificationSidebar.setAttribute('aria-hidden', 'true');
+    notificationSidebar.inert = true;
     sidebarFocusReturn = null;
     if (restoreFocus && focusTarget?.isConnected) focusTarget.focus();
   }

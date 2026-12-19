@@ -181,3 +181,12 @@ Phase 8 ist technisch vorbereitet, aber nicht persönlich freigegeben. Phase 9 b
 
 Agent 01 und Agent 02 stehen auf `APPROVED`; AUTH-01 ist `APPROVED`. Agent 03–08 bleiben insgesamt `REVIEW`, weil Profil, vollständiges Keycloak-Theme und globale QA noch nicht vollständig abgenommen sind. Phase 7.2 Dashboard und B-17 sind nach der persönlichen visuellen Freigabe vom 2026-12-17 `APPROVED`; der Agent-03-Gesamtstatus bleibt wegen des offenen Profils `REVIEW`. Phase 7.3 Abenteuerverwaltung ist vorgemerkt, grundlegende Designänderungen starten erst nach der persönlichen visuellen Prüfung. Q5/Q6 bleiben wegen dokumentierter seitenübergreifender und externer Abhängigkeiten offen.
 
+## Phase 9.5 – Erweiterte technische QA (2026-12-19)
+
+- Dependency-Update B-12 kontrolliert durchgeführt: Vitest 4.1.12, Vite 8.4.4 und ws 8.23.4; `npm ci`, `npm audit` und `npm audit --omit=dev` sind sauber.
+- Accessibility-Implementierungsbefunde behoben; `npm run audit:axe` prüft 13 Routen mit 0 Violations. Manueller NVDA/JAWS/VoiceOver-Test war in der Umgebung nicht ausführbar und bleibt explizit offen.
+- Quality-Workflow korrigiert: CI-Backend überspringt das lokale Dev-Portforwarding mit `-P '!dev'`; axe läuft als eigener Quality-Schritt. Der neue Remote-Lauf ist nach dem Push zu verifizieren.
+- Lokal bestanden: 102/102 JS, 32/32 Browser seriell, Maven-Test, PostgreSQL-Produktionspaket, Theme-/Realm-Validatoren, Account-Deletion-Config, Edge-Routing, Kubernetes-Client-Dry-Run sowie 78 Screenshots ohne Pageerrors/Überlauf.
+- Docker, Live-LeoCloud/Kubernetes, autorisierte OIDC-Grenzwerte und produktive SSE-/Deployment-Abnahme bleiben blockiert beziehungsweise offen. Kein Produktivdeployment und kein Merge nach `main`.
+- Zentraler Nachweis: `reports/phase-9-5-technical-status-2026-12-19.md`; Galerie und frische Screenshot-Matrix sind verlinkt.
+

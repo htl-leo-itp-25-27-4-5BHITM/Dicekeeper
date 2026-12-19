@@ -42,10 +42,12 @@ test('campaign and profile pages expose landmarks, token surfaces and keyboard n
   await page.goto(`${shell}#/campaigns`);
   await expect(page.locator('main[aria-labelledby="campaignsHeading"]')).toBeVisible();
   const campaign = page.locator('.campaign').first();
-  await expect(campaign).toHaveAttribute('role', 'button');
-  await expect(campaign).toHaveAttribute('tabindex', '0');
-  await campaign.focus();
-  await campaign.press('Enter');
+  const campaignTrigger = campaign.locator('.campaign-info');
+  await expect(campaign).toHaveAttribute('role', 'group');
+  await expect(campaignTrigger).toHaveAttribute('role', 'button');
+  await expect(campaignTrigger).toHaveAttribute('tabindex', '0');
+  await campaignTrigger.focus();
+  await campaignTrigger.press('Enter');
   await expect(page).toHaveURL(/#\/campaign\/7$/);
 
   await page.goto(`${shell}#/profile`);

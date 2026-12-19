@@ -28,7 +28,7 @@ export default async function CharacterCreateView() {
           <h1 class="card-title dk-panel__title" id="ccCharacterPageTitle">Charakter erschaffen</h1>
           <p class="card-subtitle" id="ccStepTitle" tabindex="-1" aria-live="polite">Step 1: Basic Information</p>
         </div>
-        <div class="steps" aria-label="Charaktererschaffung, Schritt 1 von 4"><div class="step active" data-step="1" aria-label="Grunddaten"></div><div class="step" data-step="2" aria-label="Klasse"></div><div class="step" data-step="3" aria-label="Hintergrund"></div><div class="step" data-step="4" aria-label="Fähigkeiten"></div></div>
+        <div class="steps" role="list" aria-label="Charaktererschaffung, Schritt 1 von 4"><div class="step active" role="listitem" data-step="1" aria-label="Grunddaten"></div><div class="step" role="listitem" data-step="2" aria-label="Klasse"></div><div class="step" role="listitem" data-step="3" aria-label="Hintergrund"></div><div class="step" role="listitem" data-step="4" aria-label="Fähigkeiten"></div></div>
         <div id="ccStatus" class="status-message dk-status" role="status" aria-live="polite"></div>
         <div id="ccStep1" class="step-content active">
           <div class="section dk-panel__body" style="padding:0;">

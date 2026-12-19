@@ -74,7 +74,8 @@ describe('adventure and character presentation contracts', () => {
     expect(create).toContain("upload.setAttribute('aria-disabled', String(isFull))");
     expect(create).toContain("if (!res.ok) throw new Error(await res.text() || 'Kampagne konnte nicht geladen werden')");
     expect(confirmDialog).toContain('aria-describedby="dkConfirmCopy"');
-    expect(detail).toContain("div.setAttribute('role', 'button')");
+    expect(detail).toContain("div.setAttribute('role', 'group')");
+    expect(detail).toContain("reviewTrigger.setAttribute('role', 'button')");
     expect(detail).toContain("if (!res.ok) throw new Error(await res.text() || 'Spieler konnte nicht entfernt werden')");
     expect(createCharacter).toContain("if (!abilityRes.ok) throw new Error(await abilityRes.text() || 'Fähigkeitswerte konnten nicht gespeichert werden')");
     expect(select).toContain("content.setAttribute('aria-busy', 'false')");

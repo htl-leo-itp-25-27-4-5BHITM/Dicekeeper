@@ -80,3 +80,16 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | PH8-07 | Dokumentation und Management | Master | REVIEW | Phase-8-Bericht, Blocker-, Progress- und Task-Board-Nachträge erstellt |
 | PH8-08 | Zentrale Review-Galerie | Master | REVIEW | Phase-7-Galerie vorhanden und verlinkt; persönliche Prüfung bleibt offen |
 
+## Phase 9.5 – Erweiterte technische Qualitätssicherung (2026-12-19)
+
+| ID | Aufgabe | Owner | Status | Nachweis / Restarbeit |
+|---|---|---|---|---|
+| PH95-01 | Dependabot-/B-12-Analyse und Updates | Master | REVIEW | Vitest/Vite/ws kontrolliert aktualisiert; `npm audit` und Produktionsaudit 0; Remote-CI-Nachlauf ausstehend |
+| PH95-02 | Axe-/Accessibility-Audit | Master + 08 | REVIEW | 13 Routen, 0 axe-Verstöße; manuelle Screenreader-/vollständige Bildhintergrundprüfung nicht ausführbar |
+| PH95-03 | CI-/Build-Prüfung | Master | REVIEW | Quality-Workflow um `-P '!dev'` und axe-Schritt korrigiert; alter Lauf hatte Dev-Portforward-Fehler, neuer Lauf folgt nach Push |
+| PH95-04 | LeoCloud-/Kubernetes-Read-only-Audit | Master | REVIEW | Ingress, SSE-Timeouts, Healthchecks, OIDC/Secrets und Dry-Run geprüft; Live-Clusterzugriff fehlt |
+| PH95-05 | Erweiterte Funktionsnachweise | Master + 08 | REVIEW | 32/32 Browser-E2E seriell; Docking/Presets/Rollen/Map/Dice/Chat/Decisions/Live-Session unter kontrollierten Fixtures nachgewiesen; produktive SSE/OIDC offen |
+| PH95-06 | Review-Galerie und technische Übergabe | Master | REVIEW | Galerie um Phase-9.5-Report, axe-Nachweis und 78er Screenshot-Matrix erweitert |
+
+Phase 7 und alle nicht persönlich geprüften Ansichten bleiben `REVIEW`; kein Agentenstatus wird durch diesen Nachtrag auf `APPROVED` gesetzt.
+

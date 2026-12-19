@@ -442,16 +442,19 @@ export default async function CampaignDetailView({ id }) {
 
       const reviewable = cp.role !== 'DM' && (cp.characterStatus === 'PENDING' || cp.characterStatus === 'REJECTED');
       if (reviewable) {
-        div.setAttribute('role', 'button');
-        div.tabIndex = 0;
-        div.setAttribute('aria-label', `${name}: Charakterprüfung öffnen`);
+        div.setAttribute('role', 'group');
+        div.setAttribute('aria-label', name);
+        const reviewTrigger = div.querySelector('.player-left');
+        reviewTrigger.setAttribute('role', 'button');
+        reviewTrigger.tabIndex = 0;
+        reviewTrigger.setAttribute('aria-label', `${name}: Charakterprüfung öffnen`);
         div.addEventListener('click', (e) => {
           if (e.target.closest('.kick-btn')) return;
           navigate('/campaign/' + id + '/review/' + cp.id);
         });
-        div.addEventListener('keydown', (e) => {
+        reviewTrigger.addEventListener('click', () => navigate('/campaign/' + id + '/review/' + cp.id));
+        reviewTrigger.addEventListener('keydown', (e) => {
           if (e.key !== 'Enter' && e.key !== ' ') return;
-          if (e.target.closest('.kick-btn')) return;
           e.preventDefault();
           navigate('/campaign/' + id + '/review/' + cp.id);
         });

@@ -484,6 +484,7 @@
 .cockpit-page .ck-kick-btn,
 .cockpit-page .ck-map-btn,
 .cockpit-page .ck-marker-del { min-width: var(--dk-touch-target); min-height: var(--dk-touch-target); border-color: var(--dk-color-antique-brass); color: var(--dk-color-dark-ink); }
+.cockpit-page .ck-map-btn.ck-map-add { color: var(--dk-color-light-parchment) !important; }
 .cockpit-page .ck-map-box { min-height: 20rem; background: var(--dk-color-oak-wood); border: 1px solid var(--dk-color-antique-brass); }
 .cockpit-page .ck-map-tools { flex-wrap: wrap; }
 

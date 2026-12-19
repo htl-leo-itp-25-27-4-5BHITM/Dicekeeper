@@ -80,3 +80,16 @@ Agent 01 steht nach der QA-Nachprüfung auf `APPROVED`. Der aktuelle technische 
 
 `BLOCKED` bedeutet klärungsbedürftig oder nicht abnahmereif. `READY` bedeutet, dass die technische Vorbedingung erfüllt ist, nicht dass die Implementierung abgeschlossen ist. Ein Agent wird nur dann `BLOCKED`, wenn sein konkreter Scope ohne die Abhängigkeit nicht korrekt oder nicht abnahmereif umgesetzt werden kann. Blocker werden nicht stillschweigend durch neue Funktion oder Designentscheidung umgangen.
 
+## Phase 9.5 – Technischer QA-Nachtrag 2026-12-19
+
+| ID | Status | Thema | Auflösung/Gate |
+|---|---|---|---|
+| B-12 | REVIEW | Dependency-Update im Dev-/Test-Stack | `vitest` 4.1.12, Vite 8.4.4 und `ws` 8.23.4 sind aktualisiert; `npm audit` und Produktionsaudit melden 0. Remote-CI-Nachlauf nach Push bleibt Gate. |
+| B-24 | BLOCKED | OIDC-Grenztest | Autorisierte Laufzeitvariable `DICEKEEPER_BOUNDARY_TOKEN_LIFETIME_SECONDS` und Testzugang fehlen; keine Werte wurden erfunden. |
+| B-25 | BLOCKED | Docker-/Keycloak-Image-Build lokal | Docker-Daemon `dockerDesktopLinuxEngine` nicht erreichbar; CI-Build bleibt vorbereitet. |
+| B-27 | BLOCKED | Live-LeoCloud/Kubernetes-Abnahme | Keine autorisierten Cluster-Credentials/Serververbindung; kein produktiver Rollout ausgeführt. |
+| B-28 | REVIEW | Release-Härtung | Keycloak-Probes, Imagor-Pinning, getrackte Beispiel-Secret-Struktur und automatisierte Rollback-Strategie sind vor Release zu härten. |
+| B-29 | REVIEW | Manueller Screenreader-Test | NVDA/JAWS/VoiceOver ist in der verfügbaren Umgebung nicht ausführbar; axe und Chromium-AX ersetzen diesen manuellen Nachweis nicht. |
+
+Die technischen lokalen Blocker wurden soweit sicher möglich gelöst. Persönliche visuelle Endabnahme, Live-SSE/OIDC und produktives Deployment bleiben ausdrücklich offen.
+

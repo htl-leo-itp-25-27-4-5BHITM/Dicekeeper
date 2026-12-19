@@ -695,7 +695,7 @@ body.has-header { padding-top: 70px; }
 .lp-footer-inner {
   display: flex; justify-content: space-between; align-items: center;
   max-width: 1200px; margin: 0 auto; padding: 0 40px;
-  font-size: 12px; color: rgba(255,255,255,0.3);
+  font-size: 12px; color: var(--dk-color-light-parchment, #fff3d9);
 }
 
 /* ---- Responsive ---- */
@@ -4397,7 +4397,7 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
 .campaign-detail-visibility .switch-option { display: inline-flex; align-items: center; justify-content: center; gap: var(--dk-space-1); color: var(--dk-color-dark-ink); font-family: var(--dk-font-body); font-size: var(--dk-type-small); font-weight: 700; text-transform: none; }
 .campaign-detail-visibility .switch-option img { width: 1.1rem; height: 1.1rem; object-fit: contain; }
 .campaign-detail-visibility .switch.public .option-public,
-.campaign-detail-visibility .switch.private .option-private { color: var(--dk-color-light-parchment); }
+.campaign-detail-visibility .switch.private .option-private { color: var(--dk-color-dark-ink); }
 .campaign-detail-visibility .switch:focus-visible { outline: var(--dk-focus-ring); outline-offset: 2px; }
 .campaign-detail-visibility-text { color: rgba(56, 35, 25, 0.82); font-size: var(--dk-type-small); }
 
@@ -4591,7 +4591,7 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
 .campaign-create-switch .switch-option { display: inline-flex; align-items: center; justify-content: center; gap: var(--dk-space-1); color: var(--dk-color-dark-ink); font-family: var(--dk-font-body); font-size: var(--dk-type-small); font-weight: 700; letter-spacing: 0; text-transform: none; }
 .campaign-create-switch .switch-option img { width: 1.1rem; height: 1.1rem; object-fit: contain; }
 .campaign-create-switch.public .option-public,
-.campaign-create-switch.private .option-private { color: var(--dk-color-light-parchment); }
+.campaign-create-switch.private .option-private { color: var(--dk-color-dark-ink); }
 .campaign-create-switch:focus-visible { outline: var(--dk-focus-ring); outline-offset: 2px; }
 .campaign-create-visibility-text { color: rgba(56, 35, 25, 0.82); font-size: var(--dk-type-small); }
 .campaign-create-button-row { display: flex; flex-wrap: wrap; gap: var(--dk-space-3); }
@@ -4613,7 +4613,7 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
 .campaign-detail-page .switch-thumb { background: var(--dk-color-dragon-red); border: 1px solid var(--dk-color-royal-gold); border-radius: calc(var(--dk-radius-control) - 1px); }
 .campaign-detail-page .switch-option { color: var(--dk-color-dark-ink); }
 .campaign-detail-page .switch.public .option-public,
-.campaign-detail-page .switch.private .option-private { color: var(--dk-color-light-parchment); }
+.campaign-detail-page .switch.private .option-private { color: var(--dk-color-dark-ink); }
 .campaign-detail-page .switch:focus-visible { outline: var(--dk-focus-ring); outline-offset: 2px; }
 
 @media (max-width: 767px) {
@@ -6061,6 +6061,7 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
 .cockpit-page .ck-player-role-line,
 .cockpit-page .ck-empty,
 .cockpit-page .ck-marker-label { color: var(--dk-color-dark-ink); }
+.cockpit-page .ck-map-box .ck-empty { color: var(--dk-color-light-parchment); }
 .cockpit-page .ck-warning { display: flex; align-items: center; gap: var(--dk-space-2); border: 1px solid var(--dk-color-antique-brass); border-left: 4px solid var(--dk-color-royal-gold); border-radius: var(--dk-radius-control); background: rgba(217, 170, 73, 0.18); color: var(--dk-color-dark-ink); }
 .cockpit-page .ck-warning img { width: 1.2rem; height: 1.2rem; object-fit: contain; flex: 0 0 auto; }
 .cockpit-page .ck-player-item { border: 1px solid var(--dk-color-antique-brass); border-radius: var(--dk-radius-control); background-image: var(--dk-asset-parchment-aged); color: var(--dk-color-dark-ink); }

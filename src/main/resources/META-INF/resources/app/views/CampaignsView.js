@@ -79,9 +79,8 @@ export default async function CampaignsView() {
   function createCampaignCard(campaign, campaignPlayerData = null, isDM = false) {
     const card = document.createElement('div');
     card.className = 'campaign dk-panel dk-panel--chapter';
-    card.setAttribute('role', 'button');
-    card.tabIndex = 0;
-    card.setAttribute('aria-label', `${campaign.name || 'Unbenanntes Abenteuer'} öffnen`);
+    card.setAttribute('role', 'group');
+    card.setAttribute('aria-label', `${campaign.name || 'Unbenanntes Abenteuer'}`);
 
     const infoDiv = document.createElement('div');
     infoDiv.className = 'campaign-info';
@@ -173,8 +172,11 @@ export default async function CampaignsView() {
         navigate('/campaign/' + campaign.id);
       }
     };
-    card.addEventListener('click', openCampaign);
-    card.addEventListener('keydown', (event) => {
+    infoDiv.setAttribute('role', 'button');
+    infoDiv.tabIndex = 0;
+    infoDiv.setAttribute('aria-label', `${campaign.name || 'Unbenanntes Abenteuer'} öffnen`);
+    infoDiv.addEventListener('click', openCampaign);
+    infoDiv.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         openCampaign();

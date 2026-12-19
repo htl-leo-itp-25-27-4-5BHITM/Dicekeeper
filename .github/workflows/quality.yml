@@ -37,6 +37,9 @@ jobs:
       - name: Browser tests
         run: npm run test:browser -- --workers=1
 
+      - name: axe accessibility audit
+        run: npm run audit:axe
+
       - name: Keycloak theme and configuration validators
         run: |
           npm run test:password-recovery-theme-validator
@@ -61,7 +64,7 @@ jobs:
           cache: maven
 
       - name: Backend tests
-        run: ./mvnw -q test
+        run: ./mvnw -q -P '!dev' test
 
       - name: Production package build
         run: ./mvnw -q -P '!dev' package -DskipTests -Dexec.skip=true -Dquarkus.datasource.db-kind=postgresql
