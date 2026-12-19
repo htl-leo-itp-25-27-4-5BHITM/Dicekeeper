@@ -14,6 +14,7 @@
     "verify:local-auth": "node scripts/verify-local-auth-journey.mjs",
     "verify:local-login-registration": "node scripts/verify-local-login-registration.mjs",
     "verify:local-multiplayer": "node scripts/verify-local-multiplayer-journey.mjs",
+    "verify:deployment-manifests": "bash scripts/validate-deployment-manifests.sh",
     "test:password-recovery-theme-validator": "node --test scripts/validate-password-recovery-theme.test.mjs",
     "test:password-recovery-realm-verifier": "node --test scripts/verify-password-recovery-realm.test.mjs",
     "smoke:keycloak-theme": "node scripts/smoke-keycloak-theme.mjs",

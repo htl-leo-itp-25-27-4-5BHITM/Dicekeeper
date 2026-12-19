@@ -90,6 +90,7 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | PH95-04 | LeoCloud-/Kubernetes-Read-only-Audit | Master | REVIEW | Ingress, SSE-Timeouts, Healthchecks, OIDC/Secrets und Dry-Run geprüft; Live-Clusterzugriff fehlt |
 | PH95-05 | Erweiterte Funktionsnachweise | Master + 08 | REVIEW | 32/32 Browser-E2E seriell; Docking/Presets/Rollen/Map/Dice/Chat/Decisions/Live-Session unter kontrollierten Fixtures nachgewiesen; produktive SSE/OIDC offen |
 | PH95-06 | Review-Galerie und technische Übergabe | Master | REVIEW | Galerie um Phase-9.5-Report, axe-Nachweis und 78er Screenshot-Matrix erweitert |
+| PH95-07 | Deployment-Härtung und Release-Checkliste | Master | REVIEW | Keycloak-Probes, Imagor-Digest-Pin, Secret-Platzhalter, statische Manifestvalidierung, Rollback-Helper und vollständige Release-/Abnahmechecklisten erstellt; Live-Rollout bleibt offen |
 
 Phase 7 und alle nicht persönlich geprüften Ansichten bleiben `REVIEW`; kein Agentenstatus wird durch diesen Nachtrag auf `APPROVED` gesetzt.
 

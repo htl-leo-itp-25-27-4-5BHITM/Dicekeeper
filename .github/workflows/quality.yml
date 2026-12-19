@@ -49,6 +49,9 @@ jobs:
       - name: Production dependency audit
         run: npm audit --omit=dev --audit-level=moderate
 
+      - name: Kubernetes deployment manifest validation
+        run: npm run verify:deployment-manifests
+
   backend:
     name: Backend tests and release build
     runs-on: ubuntu-latest

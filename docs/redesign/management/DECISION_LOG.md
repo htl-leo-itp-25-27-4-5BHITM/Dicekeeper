@@ -523,3 +523,11 @@
 - Datum: 2026-12-19
 - Entscheidung: Die drei von GitHub gemeldeten Warnungen des Default-Branches werden nicht als gelöst behauptet. Der Integrationsbranch ist mit lokalem und Remote-Production-Audit sauber; der Default-Branch wird erst nach autorisiertem Merge separat aktualisiert und geprüft.
 - Status: Integrationsbranch `APPROVED` für den Dependency-Gate; Default-Branch-Refresh bleibt B-30 `REVIEW`.
+
+## D-077 – Deployment-Härtung ohne Live-Rollout
+
+- Datum: 2026-12-19
+- Entscheidung: Keycloak-Probes, digest-gepinntes Imagor, placeholder-only Secret-Beispiele, statische Manifestvalidierung und ein bestätigungspflichtiger Rollback-Helper werden im Integrationsbranch vorbereitet.
+- Nachweis: `npm run verify:deployment-manifests` bestanden; Keycloak-Probes und Imagor-Pin sind in den Produktions-/Dev-Manifests enthalten.
+- Abgrenzung: Ohne autorisierten Clusterzugriff werden keine Rollouts, Probe-Abnahmen oder Rollbacks ausgeführt.
+- Status: Technisch vorbereitet, Release-Gate bleibt `REVIEW`.

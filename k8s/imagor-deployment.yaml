@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: imagor
-          image: shumc/imagor:latest
+          image: shumc/imagor:1.10.6@sha256:a0d9b19ad001212f46421a16b5e17a29525de2735c7b58bbcdace0ac9131142e
           imagePullPolicy: Always
           ports:
             - containerPort: 8000

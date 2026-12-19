@@ -190,3 +190,13 @@ Agent 01 und Agent 02 stehen auf `APPROVED`; AUTH-01 ist `APPROVED`. Agent 03–
 - Lokale Docker-Verfügbarkeit, Live-LeoCloud/Kubernetes, autorisierte OIDC-Grenzwerte und produktive SSE-/Deployment-Abnahme bleiben blockiert beziehungsweise offen. Der CI-Containerlauf ist bestanden; kein Produktivdeployment und kein Merge nach `main`.
 - Zentraler Nachweis: `reports/phase-9-5-technical-status-2026-12-19.md`; Galerie und frische Screenshot-Matrix sind verlinkt.
 
+## Phase 9.5 – Deployment-Härtung und Übergabe-Nachtrag
+
+- Keycloak nutzt den Management-Port 9000 sowie Readiness `/health/ready` und Liveness `/health/live`.
+- Imagor ist in `k8s/imagor-deployment.yaml` und `k8s/dev/imagor-deployment.yaml` auf Version `1.10.6` mit Multi-Arch-Digest gepinnt.
+- `k8s/secret.yaml` und `k8s/secrets.example.yaml` enthalten keine echten Werte; der geschützte Deployment-Workflow bleibt für Laufzeit-Secrets zuständig.
+- `scripts/rollback-kubernetes-release.sh` verlangt eine explizite Bestätigung und eine explizite Liste betroffener Deployments.
+- `npm run verify:deployment-manifests` ist lokal bestanden und wurde in den Quality-Workflow aufgenommen.
+- Übergabedokumente: `reports/phase-9-5-release-checklist-2026-12-19.md`, `reports/phase-9-personal-acceptance-checklist-2026-12-19.md` und `reports/manual-screenreader-test-windows-nvda-2026-12-19.md`.
+- Live-Rollout, OIDC-Grenztest und manueller NVDA-Test bleiben offen; keine persönliche Freigabe wurde erteilt.
+

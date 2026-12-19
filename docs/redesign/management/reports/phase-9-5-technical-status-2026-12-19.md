@@ -70,15 +70,19 @@ Read-only geprüft wurden Workflow und Manifeste; kein produktiver Deploy- oder 
 - App-Readiness/Liveness zeigen auf `/q/health/ready` und `/q/health/live`.
 - DB-, OIDC- und Imagor-Werte werden als Laufzeit-/Secret-Konfiguration geführt.
 - Die Produktions- und Entwicklungsmanifeste bestehen den Client-Dry-Run.
+- Keycloak aktiviert den Management-Port 9000 mit `/health/ready`- und `/health/live`-Probes.
+- Imagor ist in Produktion und Dev auf `1.10.6` mit dem verifizierten Multi-Arch-Manifest-Digest `sha256:a0d9b19ad001212f46421a16b5e17a29525de2735c7b58bbcdace0ac9131142e` gepinnt.
+- Getrackte Secret-Beispiele enthalten nur `REPLACE_WITH_*`-Platzhalter; der Deployment-Workflow bleibt die einzige vorgesehene Quelle für Laufzeit-Secrets.
+- Der bestätigungspflichtige Rollback-Helper `scripts/rollback-kubernetes-release.sh` ist vorbereitet.
+- `npm run verify:deployment-manifests` validiert die Manifeste, Probes, Image-Pins und Secret-Platzhalter statisch.
 - `verify:oidc-boundary` bleibt wegen fehlendem autorisiertem `DICEKEEPER_BOUNDARY_TOKEN_LIFETIME_SECONDS` blockiert.
 - Der Live-Cluster konnte nicht geprüft werden, weil keine gültigen Cluster-Credentials/Serververbindung verfügbar sind.
 
-Offene Release-Risiken:
+Verbleibende Release-Risiken:
 
-1. Das Keycloak-Deployment besitzt aktuell keine Readiness-/Liveness-Probes.
-2. `shumc/imagor:latest` ist nicht digest- oder versionsgepinnt.
-3. `k8s/secret.yaml` enthält weiterhin eine getrackte Beispiel-Secret-Struktur und muss vor einem realen Release aus dem Betriebsprozess entfernt beziehungsweise sicher ersetzt werden.
-4. Rollback ist derzeit ein manueller Kubernetes-Rollout auf ein zuvor bekanntes Image; eine dokumentierte automatisierte Rollback-Strategie fehlt.
+1. Die neuen Keycloak-Probes, der Imagor-Pin und der Rollback-Helper konnten mangels autorisiertem Cluster nicht gegen einen Live-Rollout ausgeführt werden.
+2. Der Default-Branch weist laut GitHub weiterhin drei Dependabot-Warnungen auf.
+3. Ein Rollback kann keine inkompatiblen Datenbankmigrationen rückgängig machen.
 
 Diese Punkte wurden nicht eigenmächtig in Infrastruktur oder Produktionskonfiguration geändert.
 
@@ -86,9 +90,9 @@ Diese Punkte wurden nicht eigenmächtig in Infrastruktur oder Produktionskonfigu
 
 - **B-12:** lokaler Dependency-Teil gelöst; Remote-CI-Nachlauf nach Push noch erforderlich.
 - **B-24:** autorisierte OIDC-Grenzparameter und Testzugang fehlen.
-- **B-25:** Docker-Daemon nicht erreichbar; lokale Container-Builds bleiben offen.
+- **B-25:** Docker-Daemon nicht erreichbar; lokale Container-Builds bleiben offen, obwohl der nicht pushende Remote-CI-Containerlauf bestanden ist.
 - **B-27:** kein autorisierter Live-LeoCloud/Kubernetes-Zugriff für Pod-/Rollout-/SSE-Abnahme.
-- **B-28:** Keycloak-Probes, Imagor-Pinning, getrackte Beispiel-Secret-Datei und explizite Rollback-Automation sind Release-Härtungen.
+- **B-28:** Statische Release-Härtung ist umgesetzt und validiert; Live-Rollout, Probe-Verhalten und tatsächliches Rollback bleiben mangels Clusterzugriff offen.
 - **B-30:** GitHub meldet weiterhin drei Dependabot-Warnungen auf dem Default-Branch; die genaue Alert-Liste ist in dieser Umgebung nicht verfügbar. Nach autorisiertem Merge ist der Default-Branch separat zu aktualisieren und zu auditieren.
 - **Screenreader:** manueller NVDA/JAWS/VoiceOver-Test ist in dieser Umgebung nicht ausführbar.
 - **Persönliche Endabnahme:** nicht technisch vorweggenommen; nicht persönlich geprüfte Ansichten bleiben `REVIEW`.
