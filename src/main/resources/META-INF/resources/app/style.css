@@ -221,8 +221,11 @@ html, body { height: 100%; }
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--text);
-  background-image: url("images/Background-green.png");
-  background-size: cover;
+  /* The former green bitmap was a legacy fallback. Migrated routes own their
+     background explicitly, so do not download a 4.4 MB image before the
+     scoped fantasy surface can override it. */
+  background-color: var(--dk-color-dark-leather, #422719);
+  background-image: none;
   background-attachment: fixed;
   background-blend-mode: lighten;
   min-height: 100vh;

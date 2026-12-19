@@ -67,3 +67,13 @@ Die Sammelumsetzung hat die technischen Nachweise für Q2–Q6 erweitert, ohne p
 
 Die Statuswerte der Agenten 03–08 bleiben deshalb `REVIEW`. `APPROVED` oder `INTEGRATED` wird für keinen noch nicht persönlich und technisch vollständig abgenommenen Bereich gesetzt.
 
+## Phase-8-Nachtrag 2026-12-19
+
+| Gate | Phase-8-Ergebnis | Status |
+|---|---|---|
+| Q2 Functional | 102/102 JavaScript, 32/32 Browser seriell, Maven/Quarkus und Theme-/Realm-Validatoren bestanden | `REVIEW` wegen fehlender produktiver OIDC-/SSE-Abnahme |
+| Q3 Accessibility | Browsernahe Landmark-/Control-/Label-/Dialog-/Focus-/Reduced-Motion-Verträge bestehen | `REVIEW` wegen fehlendem echtem Screenreader-/axe-Lauf |
+| Q4 Responsive | 78 Phase-7-Visualzustände ohne Überlauf; zusätzliche Browser-Suite seriell grün | `REVIEW` wegen persönlicher Realgerät-/Touchprüfung |
+| Q5 Visual/Assets | Legacy-4,4-MB-Hintergrundanforderung entfernt; verwendete Assets und Galerie dokumentiert | `REVIEW` wegen persönlicher Gesamtprüfung |
+| Q6 Integration | Release-Build, Dockerfile-Härtung und Quality-Workflow ergänzt; kein Produktivdeployment | `REVIEW` bis Phase 9 und autorisierten Release-Gates |
+

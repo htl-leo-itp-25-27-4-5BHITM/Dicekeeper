@@ -127,6 +127,17 @@ Nachweis: `reports/phase-7-autonomous-technical-report-2026-12-18.md`, `reports/
 
 Statusregel: Alle neu bearbeiteten Bereiche bleiben `REVIEW`; Phase 7.10 bleibt ausschließlich der persönlichen Auftraggeber-Abnahme vorbehalten. Der nächste technische Arbeitsbereich ist nicht automatisch Phase 7.10, sondern die Abarbeitung der dort dokumentierten externen Q3-/Q5-/Deployment-/Dependency-Abhängigkeiten.
 
+## Nachtrag 2026-12-19 – Phase 8 Release-Vorbereitung
+
+- Funktionale QA: 102/102 JavaScript-Tests, 32/32 Browser-E2E mit einem Worker und Maven/Quarkus-Testlauf bestanden. Der parallele Browserlauf mit zwei Timeouts wurde seriell wiederholt und vollständig bestanden.
+- Produktionspaket: Maven-Release-Build mit explizitem PostgreSQL-Datasource-Kind bestanden. Die unabhängige Entfernung der gemeinsamen Datasource-Property wurde nicht überschrieben; der Docker-Release-Build ist dadurch robust gegen lokale Maven-Profilabweichungen.
+- Performance: globale Legacy-Anforderung `Background-green.png` entfernt; der Dashboard-Transfer sank in der statischen 390px-Messung um etwa 4,4 MB. Die verwendeten Fantasy-Assets bleiben visuell unverändert.
+- Security: `npm audit --omit=dev` bleibt sauber. Vier Dev-/Test-Risiken bleiben als B-23 dokumentiert; kein erzwungenes Lockfile-Update.
+- CI/CD: `.github/workflows/quality.yml` prüft Frontend, Browser, Theme, Backend, Produktionspaket und nicht pushende Container-Builds. Der bestehende Deployment-Workflow und Branch-Schutz bleiben unverändert.
+- Release-Dokumentation: `reports/phase-8-technical-release-report-2026-12-19.md` ergänzt die Review-Galerie, Testnachweise und persönliche Abnahmecheckliste.
+
+Phase 8 ist technisch vorbereitet, aber nicht persönlich freigegeben. Phase 9 bleibt die zentrale persönliche Gesamtprüfung.
+
 ## Aktueller Phase-7.8-Status
 
 | Bereich | Status | Bemerkung |

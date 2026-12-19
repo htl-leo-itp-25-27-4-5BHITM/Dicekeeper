@@ -67,3 +67,16 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 | IN-03 | Full test suite, Smoke, E2E, manual visual review | Master-Agent + 08 | PLANNED | IN-02 |
 | IN-04 | Final acceptance and handover | Master-Agent | PLANNED | IN-03 ohne P0-Blocker |
 
+## Phase 8 – technische Fertigstellung und Release-Vorbereitung
+
+| ID | Aufgabe | Owner | Status | Nachweis / Restarbeit |
+|---|---|---|---|---|
+| PH8-01 | Funktionale Gesamtregression | Master + 08 | REVIEW | 102/102 JavaScript, 32/32 Browser seriell, Maven bestanden; produktive OIDC-/SSE-Journeys bleiben offen |
+| PH8-02 | Performance und Asset-Ladeverhalten | Master + 01 | REVIEW | Legacy-4,4-MB-Hintergrund entfernt; statische 390px-Messung dokumentiert; Realgeräte-/Produktivmessung offen |
+| PH8-03 | Accessibility und Reduced Motion | Agent 08 | REVIEW | Browsernahe Verträge grün; echter Screenreader-/axe-Lauf offen |
+| PH8-04 | Technische Bereinigung | Master + 01 | REVIEW | Nachweislich unnötige globale Legacy-Hintergrundanforderung entfernt; unklare Altkomponenten bewusst nicht gelöscht |
+| PH8-05 | Security und Dependency-Update B-12 | Master / Dependency-Owner | REVIEW | Produktionsaudit sauber; vier Dev-/Test-Risiken dokumentiert, isoliertes Update ausstehend |
+| PH8-06 | CI/CD und Release Candidate | Master | REVIEW | Quality-Workflow ergänzt, Maven-Releasepaket bestanden; Docker lokal wegen fehlendem Daemon nicht ausgeführt |
+| PH8-07 | Dokumentation und Management | Master | REVIEW | Phase-8-Bericht, Blocker-, Progress- und Task-Board-Nachträge erstellt |
+| PH8-08 | Zentrale Review-Galerie | Master | REVIEW | Phase-7-Galerie vorhanden und verlinkt; persönliche Prüfung bleibt offen |
+

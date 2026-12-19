@@ -62,6 +62,10 @@ B-17 ist damit `APPROVED`. Agent 03 bleibt insgesamt `REVIEW`, weil die Profilan
 | B-22 | REVIEW | Live-Keycloak-, produktive SSE-/Multiplayer- und Deployment-Abnahme ist nicht lokal autorisiert | 05–08 | Lokale Nachweise bleiben gültig. Für eine Live-Abnahme sind autorisierte Testzugänge, veröffentlichter Theme-Stand und Zugriff auf den vorgesehenen Deployment-Trigger erforderlich; keine Schutzregeln wurden umgangen |
 | B-23 | REVIEW | Dependency-Update B-12 bleibt offen | Master / Dependency-Owner | Produktionsaudit ohne Dev-Abhängigkeiten ist sauber. Vollständiger Audit meldet weiterhin `@vitest/mocker`, `vite` und `ws`; Update bleibt wegen unabhängiger `package-lock.json`-Änderungen in einem isolierten Dependency-Branch |
 
+| B-24 | REVIEW | Produktiver OIDC-Grenztest benötigt freigegebene Laufzeitparameter und Testzugang | Master, 08 | Der Test verweigert fehlende `DICEKEEPER_BOUNDARY_TOKEN_LIFETIME_SECONDS`-Konfiguration korrekt; mit autorisierter lokaler Konfiguration erneut ausführen |
+| B-25 | REVIEW | Lokaler Docker-Daemon ist nicht erreichbar | Master, 08 | Maven-Produktionspaket ist bestanden; Docker-/Keycloak-Image-Build bleibt im neuen CI-Workflow als nicht pushender Quality Gate |
+| B-26 | REVIEW | Phase-8 technische Nachweise ersetzen nicht die persönliche Gesamtprüfung | Auftraggeberin | 32/32 Browser, 102/102 JavaScript, Maven, Performance und Theme-Validatoren sind dokumentiert; Phase 7 REVIEW und Phase 9 persönliche Abnahme bleiben bestehen |
+
 Die neuen Nachweise reduzieren B-11 technisch, schließen ihn aber nicht: Screenreader/axe, Live-Keycloak, produktionsnahe Datenzustände und autorisiertes Deployment bleiben externe bzw. persönliche Gates. Keine neue Funktion und keine Änderung an Auth-/Backend-/API-Verträgen wurde als Umgehung eingesetzt.
 
 ## Review-Hinweis

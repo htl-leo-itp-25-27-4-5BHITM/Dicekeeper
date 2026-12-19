@@ -1,0 +1,90 @@
+name: Phase 8 Quality Gates
+
+on:
+  pull_request:
+  push:
+    branches:
+      - codex/redesign/integration
+      - develop
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend tests and browser QA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: JavaScript tests
+        run: npm run test:js
+
+      - name: Browser tests
+        run: npm run test:browser -- --workers=1
+
+      - name: Keycloak theme and configuration validators
+        run: |
+          npm run test:password-recovery-theme-validator
+          npm run test:password-recovery-realm-verifier
+          npm run verify:account-deletion-config
+
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=moderate
+
+  backend:
+    name: Backend tests and release build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Backend tests
+        run: ./mvnw -q test
+
+      - name: Production package build
+        run: ./mvnw -q -P '!dev' package -DskipTests -Dexec.skip=true -Dquarkus.datasource.db-kind=postgresql
+
+  containers:
+    name: Container build validation
+    runs-on: ubuntu-latest
+    needs: [frontend, backend]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build application image without pushing
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: dicekeeper:phase-8-rc
+
+      - name: Build Keycloak image without pushing
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: keycloak/Dockerfile
+          push: false
+          tags: keycloak-dicekeeper:phase-8-rc

@@ -6,7 +6,9 @@ COPY pom.xml ./
 RUN mvn -P '!dev' dependency:go-offline -B
 
 COPY src src
-RUN mvn -P '!dev' package -DskipTests -Dexec.skip=true -B
+# Keep the production build independent from local profile overrides. The
+# datasource URL and credentials remain runtime configuration in Kubernetes.
+RUN mvn -P '!dev' package -DskipTests -Dexec.skip=true -Dquarkus.datasource.db-kind=postgresql -B
 
 # Stage 2: Runtime
 FROM eclipse-temurin:21-jre

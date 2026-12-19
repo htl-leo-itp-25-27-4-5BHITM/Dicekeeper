@@ -474,3 +474,18 @@
 - Nachweis: 102/102 JavaScript, 19/19 relevante Browser-/Accessibility-/Docking-Prüfungen, Maven-Testlauf, Recovery-/Realm-Validatoren, 78 gerenderte Visualzustände ohne Pageerrors/Überläufe und zentrale Review-Galerie.
 - Abgrenzung: Keine neue Produktfunktion, API-, Backend-, Auth-, SSE- oder Spiellogik wurde eingeführt. Die Galerie enthält keine Zugangsdaten. Live-Deployment und produktive Abnahme wurden nicht als erledigt behauptet.
 - Status: Neu bearbeitete Bereiche bleiben `REVIEW`; Phase 7.10 ist ausschließlich persönliche Endabnahme.
+
+## D-070 – Phase 8 Quality-Workflow und Release-Build-Property
+
+- Datum: 2026-12-19
+- Entscheidung: Die CI erhält einen nicht deployenden Quality-Workflow für Frontend, Browser, Keycloak-Theme, Maven, Produktionspaket und Container-Builds. Der Dockerfile-Produktionsbuild setzt das PostgreSQL-Datasource-Kind explizit, damit unabhängige lokale Maven-Profiländerungen den Release-Build nicht brechen.
+- Begründung: Der Produktionsbuild scheiterte ohne diese Property nach einer unabhängigen Entfernung der gemeinsamen Datasource-Kind-Konfiguration. Die Konfigurationsänderung selbst wurde nicht überschrieben; URLs und Secrets bleiben Laufzeitkonfiguration.
+- Nachweis: Maven-Test und Produktionspaket bestanden; Browser 32/32 seriell; Docker lokal wegen fehlendem Daemon nicht ausführbar und daher nur im CI-Gate vorbereitet.
+- Status: Technisch vorbereitet, kein produktives Deployment, keine persönliche Gesamtfreigabe.
+
+## D-071 – Entfernung der globalen Legacy-Hintergrundanforderung
+
+- Datum: 2026-12-19
+- Entscheidung: `body` lädt nicht mehr global `app/images/Background-green.png`. Migrated routes own their visual background through scoped design-system rules; accessible purple theme and approved route backgrounds remain available through their higher-specificity selectors.
+- Nachweis: Statische Browsermessung für `/`, `/guide` und `/campaigns` ohne Pageerrors; Dashboard dekodierte Ressourcen sanken von ca. 7,77 MB auf ca. 3,33 MB, und `Background-green.png` wird nicht mehr angefordert.
+- Status: Technisch umgesetzt; persönliche visuelle Freigaben bleiben unverändert.
