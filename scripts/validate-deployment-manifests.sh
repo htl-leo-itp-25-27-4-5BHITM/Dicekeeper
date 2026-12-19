@@ -23,10 +23,28 @@ manifests=(
 )
 
 for manifest in "${manifests[@]}"; do
-  # `create` performs client-side YAML/resource parsing without API discovery.
-  # Server-side schema validation remains a separate release-time gate in the
-  # deployment workflow.
-  kubectl create --dry-run=client --validate=false -f "$ROOT_DIR/$manifest" >/dev/null
+  file="$ROOT_DIR/$manifest"
+  kubectl_output=""
+  if kubectl_output="$(kubectl create --dry-run=client --validate=false -f "$file" 2>&1)"; then
+    continue
+  fi
+
+  if ! grep -Eqi 'connection refused|couldn.t get current server API group list|unable to connect' <<<"$kubectl_output"; then
+    echo "$kubectl_output" >&2
+    echo "Manifest parsing failed for $manifest" >&2
+    exit 1
+  fi
+
+  # GitHub Actions has no cluster. Confirm the document has the structural
+  # YAML keys before leaving server-side validation to the release workflow.
+  grep -q '^apiVersion:' "$file" || { echo "Missing apiVersion in $manifest" >&2; exit 1; }
+  grep -q '^kind:' "$file" || { echo "Missing kind in $manifest" >&2; exit 1; }
+  grep -q '^metadata:' "$file" || { echo "Missing metadata in $manifest" >&2; exit 1; }
+  grep -qE '^  name:' "$file" || { echo "Missing metadata.name in $manifest" >&2; exit 1; }
+  if grep -n $'\t' "$file"; then
+    echo "Tabs are not allowed in YAML: $manifest" >&2
+    exit 1
+  fi
 done
 
 if grep -R -n --include='*deployment.yaml' 'shumc/imagor:latest' "$ROOT_DIR/k8s"; then
