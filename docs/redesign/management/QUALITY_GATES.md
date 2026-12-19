@@ -85,7 +85,7 @@ Die Statuswerte der Agenten 03–08 bleiben deshalb `REVIEW`. `APPROVED` oder `I
 | Q3 Accessibility | 13 axe-Routen ohne Violations; Fokus/Inert, interaktive Gruppen, Scrollregionen und Kontrastbefunde korrigiert | `REVIEW` wegen nicht ausführbarem manuellem Screenreader-Test und fehlender vollständiger Bildhintergrundmessung |
 | Q4 Responsive | Frische 78er Screenshot-Matrix, 0 Pageerrors, 0 horizontale Überläufe | `REVIEW` wegen fehlender manueller Realgerät-/Touchabnahme |
 | Q5 Visual/Assets | Galerie aktualisiert; keine grundlegende Designänderung; technische Route-/Viewport-Nachweise erneuert | `REVIEW` wegen persönlicher Gesamtprüfung und Live-Theme-Unterschied |
-| Q6 Integration | Quality-Workflow korrigiert, Dependency-Audit sauber, Releasepaket bestanden | `REVIEW` bis neuer Remote-CI-Lauf, Live-/Deployment-Gates und persönliche Phase-9-Abnahme erfüllt sind |
+| Q6 Integration | Quality-Workflow korrigiert; Remote-Run 50485433178 mit Frontend, Backend, Releasepaket und beiden Container-Builds grün | `REVIEW` bis Live-/Deployment-Gates und persönliche Phase-9-Abnahme erfüllt sind |
 
 Die automatisierten Nachweise begründen keine persönliche Designfreigabe. Kein noch offener Bereich wird auf `APPROVED` oder `INTEGRATED` gesetzt.
 

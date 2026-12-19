@@ -2,7 +2,7 @@
 
 Stand: 2026-12-19
 Branch: `codex/redesign/integration`
-Status: technisch nachgewiesen, weiterhin `REVIEW`; keine persönliche Designfreigabe, kein Merge nach `main`, kein produktives Deployment.
+Status: technische Quality Gates bestanden, weiterhin `REVIEW` für persönliche/live Abnahme; kein Merge nach `main`, kein produktives Deployment.
 
 ## Ergebnis
 
@@ -19,7 +19,7 @@ Nachweis:
 - `npm audit --omit=dev --audit-level=moderate` meldet 0 Schwachstellen.
 - Die unabhängigen `libc`-Metadatenänderungen im Lockfile wurden nicht zurückgesetzt.
 
-B-12 ist damit für den aktuellen lokalen Dev-/Test-Stack technisch gelöst. Ein erneuter Remote-CI-Lauf nach dem Push bleibt als Gate erforderlich; neue Produktionsrisiken werden aus diesem lokalen Audit nicht abgeleitet.
+B-12 ist damit für den aktuellen Dev-/Test-Stack technisch gelöst. Der Remote-Lauf `50485433178` ist vollständig erfolgreich; neue Produktionsrisiken werden aus diesem Audit nicht abgeleitet.
 
 ## Testnachweise
 
@@ -55,7 +55,7 @@ Der Quality-Workflow wurde korrigiert:
 - Der axe-Lauf ist als eigener Quality-Schritt enthalten.
 - Produktionspaket und nicht pushende Container-Builds bleiben im Workflow.
 
-Nach dem Push wird der neue Remote-Lauf anhand seiner vollständigen Commit-SHA geprüft. Bis dieser Lauf abgeschlossen ist, bleibt der CI-Gate-Status `REVIEW`.
+Der neue Remote-Lauf `50485433178` auf Commit `2d61bc52e8170c72de778c4d0aec63d90df1f002` ist vollständig erfolgreich. Backend-Tests, Produktionspaket, Frontend-/Browser-/axe-/Keycloak-/Production-Audit und die beiden nicht pushenden Container-Builds bestanden. Der Quality-Workflow ist damit technisch nachgewiesen; Live-/Deployment-Gates bleiben separat `REVIEW`.
 
 Lokale Docker- und Keycloak-Image-Builds konnten nicht ausgeführt werden, weil der Docker-Daemon nicht erreichbar war (`dockerDesktopLinuxEngine`). Das ist kein übersprungener Sicherheitscheck, sondern ein dokumentierter Umgebungsblocker.
 

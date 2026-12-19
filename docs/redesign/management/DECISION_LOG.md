@@ -495,7 +495,7 @@
 - Datum: 2026-12-19
 - Entscheidung: Die dokumentierten Dev-/Test-Risiken werden kontrolliert über `vitest` 4.1.12, Vite 8.4.4 und `ws` 8.23.4 aktualisiert. Unabhängige Lockfile-Änderungen bleiben erhalten.
 - Nachweis: `npm ci`, `npm audit` und `npm audit --omit=dev` melden 0 Schwachstellen; JS- und Browserregression bestanden.
-- Status: Technisch umgesetzt; Remote-CI-Nachlauf und finale Abnahme offen.
+- Status: Technisch umgesetzt und durch Remote-Run 50485433178 vollständig bestätigt; finale persönliche/live Abnahme offen.
 
 ## D-073 – Axe als reproduzierbarer Quality-Gate-Schritt
 
@@ -509,7 +509,7 @@
 - Datum: 2026-12-19
 - Entscheidung: Der Quality-Workflow ruft Backend-Tests mit `-P '!dev'` auf, weil das lokale Dev-Profil in CI unautorisiert `kubectl port-forward svc/postgres` startete.
 - Nachweis: Der frühere Lauf `50456845927` scheiterte genau an dieser Portweiterleitung; lokaler Nicht-Dev-Maven-Test ist bestanden. Neuer Remote-Lauf folgt nach Push.
-- Status: Korrigiert; Remote-Nachweis offen.
+- Status: Korrigiert; Remote-Run 50485433178 bestätigt Backend, Produktionspaket und Container-Builds.
 
 ## D-075 – Kein produktiver Deployment-Versuch ohne Autorisierung
 

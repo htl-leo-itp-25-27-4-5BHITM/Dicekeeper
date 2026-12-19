@@ -84,7 +84,7 @@ Agent 01 steht nach der QA-Nachprüfung auf `APPROVED`. Der aktuelle technische 
 
 | ID | Status | Thema | Auflösung/Gate |
 |---|---|---|---|
-| B-12 | REVIEW | Dependency-Update im Dev-/Test-Stack | `vitest` 4.1.12, Vite 8.4.4 und `ws` 8.23.4 sind aktualisiert; `npm audit` und Produktionsaudit melden 0. Remote-CI-Nachlauf nach Push bleibt Gate. |
+| B-12 | APPROVED | Dependency-Update im Dev-/Test-Stack | `vitest` 4.1.12, Vite 8.4.4 und `ws` 8.23.4 sind aktualisiert; lokale Audits und Remote-Quality-Lauf `50485433178` melden 0 Schwachstellen und bestehen. Produktions-/Dependabot-Beobachtung bleibt separat. |
 | B-24 | BLOCKED | OIDC-Grenztest | Autorisierte Laufzeitvariable `DICEKEEPER_BOUNDARY_TOKEN_LIFETIME_SECONDS` und Testzugang fehlen; keine Werte wurden erfunden. |
 | B-25 | BLOCKED | Docker-/Keycloak-Image-Build lokal | Docker-Daemon `dockerDesktopLinuxEngine` nicht erreichbar; CI-Build bleibt vorbereitet. |
 | B-27 | BLOCKED | Live-LeoCloud/Kubernetes-Abnahme | Keine autorisierten Cluster-Credentials/Serververbindung; kein produktiver Rollout ausgeführt. |

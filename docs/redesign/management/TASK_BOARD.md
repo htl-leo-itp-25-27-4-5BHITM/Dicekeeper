@@ -84,9 +84,9 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 
 | ID | Aufgabe | Owner | Status | Nachweis / Restarbeit |
 |---|---|---|---|---|
-| PH95-01 | Dependabot-/B-12-Analyse und Updates | Master | REVIEW | Vitest/Vite/ws kontrolliert aktualisiert; `npm audit` und Produktionsaudit 0; Remote-CI-Nachlauf ausstehend |
+| PH95-01 | Dependabot-/B-12-Analyse und Updates | Master | APPROVED | Vitest/Vite/ws kontrolliert aktualisiert; lokale Audits und Remote-Quality-Lauf 50485433178 bestanden |
 | PH95-02 | Axe-/Accessibility-Audit | Master + 08 | REVIEW | 13 Routen, 0 axe-Verstöße; manuelle Screenreader-/vollständige Bildhintergrundprüfung nicht ausführbar |
-| PH95-03 | CI-/Build-Prüfung | Master | REVIEW | Quality-Workflow um `-P '!dev'` und axe-Schritt korrigiert; alter Lauf hatte Dev-Portforward-Fehler, neuer Lauf folgt nach Push |
+| PH95-03 | CI-/Build-Prüfung | Master | APPROVED | Quality-Workflow um `-P '!dev'`, CI-only `IMAGOR_SECRET` und axe-Schritt korrigiert; Run 50485433178 mit Frontend, Backend, Produktion und Containern vollständig grün |
 | PH95-04 | LeoCloud-/Kubernetes-Read-only-Audit | Master | REVIEW | Ingress, SSE-Timeouts, Healthchecks, OIDC/Secrets und Dry-Run geprüft; Live-Clusterzugriff fehlt |
 | PH95-05 | Erweiterte Funktionsnachweise | Master + 08 | REVIEW | 32/32 Browser-E2E seriell; Docking/Presets/Rollen/Map/Dice/Chat/Decisions/Live-Session unter kontrollierten Fixtures nachgewiesen; produktive SSE/OIDC offen |
 | PH95-06 | Review-Galerie und technische Übergabe | Master | REVIEW | Galerie um Phase-9.5-Report, axe-Nachweis und 78er Screenshot-Matrix erweitert |

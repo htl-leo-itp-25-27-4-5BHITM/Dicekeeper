@@ -185,8 +185,8 @@ Agent 01 und Agent 02 stehen auf `APPROVED`; AUTH-01 ist `APPROVED`. Agent 03–
 
 - Dependency-Update B-12 kontrolliert durchgeführt: Vitest 4.1.12, Vite 8.4.4 und ws 8.23.4; `npm ci`, `npm audit` und `npm audit --omit=dev` sind sauber.
 - Accessibility-Implementierungsbefunde behoben; `npm run audit:axe` prüft 13 Routen mit 0 Violations. Manueller NVDA/JAWS/VoiceOver-Test war in der Umgebung nicht ausführbar und bleibt explizit offen.
-- Quality-Workflow korrigiert: CI-Backend überspringt das lokale Dev-Portforwarding mit `-P '!dev'`; axe läuft als eigener Quality-Schritt. Der neue Remote-Lauf ist nach dem Push zu verifizieren.
+- Quality-Workflow korrigiert: CI-Backend überspringt das lokale Dev-Portforwarding mit `-P '!dev'`, erhält einen CI-only `IMAGOR_SECRET`-Testwert und führt axe als eigenen Quality-Schritt aus. Remote-Run `50485433178` ist mit Frontend, Backend, Produktion und Containern vollständig grün.
 - Lokal bestanden: 102/102 JS, 32/32 Browser seriell, Maven-Test, PostgreSQL-Produktionspaket, Theme-/Realm-Validatoren, Account-Deletion-Config, Edge-Routing, Kubernetes-Client-Dry-Run sowie 78 Screenshots ohne Pageerrors/Überlauf.
-- Docker, Live-LeoCloud/Kubernetes, autorisierte OIDC-Grenzwerte und produktive SSE-/Deployment-Abnahme bleiben blockiert beziehungsweise offen. Kein Produktivdeployment und kein Merge nach `main`.
+- Lokale Docker-Verfügbarkeit, Live-LeoCloud/Kubernetes, autorisierte OIDC-Grenzwerte und produktive SSE-/Deployment-Abnahme bleiben blockiert beziehungsweise offen. Der CI-Containerlauf ist bestanden; kein Produktivdeployment und kein Merge nach `main`.
 - Zentraler Nachweis: `reports/phase-9-5-technical-status-2026-12-19.md`; Galerie und frische Screenshot-Matrix sind verlinkt.
 
