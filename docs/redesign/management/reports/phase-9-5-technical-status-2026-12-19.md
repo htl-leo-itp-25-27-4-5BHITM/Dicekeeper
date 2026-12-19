@@ -19,6 +19,8 @@ Nachweis:
 - `npm audit --omit=dev --audit-level=moderate` meldet 0 Schwachstellen.
 - Die unabhängigen `libc`-Metadatenänderungen im Lockfile wurden nicht zurückgesetzt.
 
+GitHub zeigt beim Push weiterhin drei Dependabot-Warnungen für den Default-Branch. Diese Warnungen konnten über die verfügbaren Repository-Schnittstellen nicht einzeln aufgelöst werden und sind nicht identisch mit dem erfolgreichen Audit dieses Integrationsbranches. Der Default-Branch muss nach autorisiertem Merge beziehungsweise Alert-Refresh separat geprüft werden.
+
 B-12 ist damit für den aktuellen Dev-/Test-Stack technisch gelöst. Der Remote-Lauf `50485433178` ist vollständig erfolgreich; neue Produktionsrisiken werden aus diesem Audit nicht abgeleitet.
 
 ## Testnachweise
@@ -87,6 +89,7 @@ Diese Punkte wurden nicht eigenmächtig in Infrastruktur oder Produktionskonfigu
 - **B-25:** Docker-Daemon nicht erreichbar; lokale Container-Builds bleiben offen.
 - **B-27:** kein autorisierter Live-LeoCloud/Kubernetes-Zugriff für Pod-/Rollout-/SSE-Abnahme.
 - **B-28:** Keycloak-Probes, Imagor-Pinning, getrackte Beispiel-Secret-Datei und explizite Rollback-Automation sind Release-Härtungen.
+- **B-30:** GitHub meldet weiterhin drei Dependabot-Warnungen auf dem Default-Branch; die genaue Alert-Liste ist in dieser Umgebung nicht verfügbar. Nach autorisiertem Merge ist der Default-Branch separat zu aktualisieren und zu auditieren.
 - **Screenreader:** manueller NVDA/JAWS/VoiceOver-Test ist in dieser Umgebung nicht ausführbar.
 - **Persönliche Endabnahme:** nicht technisch vorweggenommen; nicht persönlich geprüfte Ansichten bleiben `REVIEW`.
 

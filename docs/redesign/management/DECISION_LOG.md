@@ -517,3 +517,9 @@
 - Entscheidung: LeoCloud/Kubernetes wurden ausschließlich read-only beziehungsweise per Client-Dry-Run geprüft. Es wurde kein produktiver Deploy, kein Rollout und kein Branch-Schutz umgangen.
 - Begründung: Docker-Daemon, Cluster-Credentials und autorisierte OIDC-Laufzeitparameter fehlen; zusätzlich bleiben Keycloak-Probes, Image-Pinning, Beispiel-Secret und Rollback-Härtung offen.
 - Status: Release-Vorbereitung `REVIEW`; Blocker B-24/B-25/B-27/B-28 aktiv.
+
+## D-076 – Dependabot-Branch-Differenz transparent halten
+
+- Datum: 2026-12-19
+- Entscheidung: Die drei von GitHub gemeldeten Warnungen des Default-Branches werden nicht als gelöst behauptet. Der Integrationsbranch ist mit lokalem und Remote-Production-Audit sauber; der Default-Branch wird erst nach autorisiertem Merge separat aktualisiert und geprüft.
+- Status: Integrationsbranch `APPROVED` für den Dependency-Gate; Default-Branch-Refresh bleibt B-30 `REVIEW`.

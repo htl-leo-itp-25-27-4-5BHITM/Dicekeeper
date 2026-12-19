@@ -90,6 +90,7 @@ Agent 01 steht nach der QA-Nachprüfung auf `APPROVED`. Der aktuelle technische 
 | B-27 | BLOCKED | Live-LeoCloud/Kubernetes-Abnahme | Keine autorisierten Cluster-Credentials/Serververbindung; kein produktiver Rollout ausgeführt. |
 | B-28 | REVIEW | Release-Härtung | Keycloak-Probes, Imagor-Pinning, getrackte Beispiel-Secret-Struktur und automatisierte Rollback-Strategie sind vor Release zu härten. |
 | B-29 | REVIEW | Manueller Screenreader-Test | NVDA/JAWS/VoiceOver ist in der verfügbaren Umgebung nicht ausführbar; axe und Chromium-AX ersetzen diesen manuellen Nachweis nicht. |
+| B-30 | REVIEW | Dependabot-Banner des Default-Branches | GitHub meldet drei Warnungen auf dem Default-Branch, während der Integrationsbranch lokal und im CI 0 npm-Schwachstellen meldet; Alert-Details/Default-Branch-Refresh nach autorisiertem Merge erforderlich. |
 
 Die technischen lokalen Blocker wurden soweit sicher möglich gelöst. Persönliche visuelle Endabnahme, Live-SSE/OIDC und produktives Deployment bleiben ausdrücklich offen.
 
