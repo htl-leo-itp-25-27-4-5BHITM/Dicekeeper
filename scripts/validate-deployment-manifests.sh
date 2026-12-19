@@ -23,7 +23,9 @@ manifests=(
 )
 
 for manifest in "${manifests[@]}"; do
-  kubectl apply --dry-run=client -f "$ROOT_DIR/$manifest" >/dev/null
+  # Client-side parsing must work without a live cluster. Server-side schema
+  # validation remains a separate release-time gate in the deployment workflow.
+  kubectl apply --dry-run=client --validate=false -f "$ROOT_DIR/$manifest" >/dev/null
 done
 
 if grep -R -n --include='*deployment.yaml' 'shumc/imagor:latest' "$ROOT_DIR/k8s"; then
