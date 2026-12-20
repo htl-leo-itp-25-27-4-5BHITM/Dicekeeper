@@ -212,3 +212,16 @@ Agent 01 und Agent 02 stehen auf `APPROVED`; AUTH-01 ist `APPROVED`. Agent 03–
 - Review-Galerie: `reports/phase-9-4-1-visual-review.html`; Detailbericht: `reports/phase-9-4-1-visual-corrections-2026-12-20.md`.
 - KOR-01, KOR-02, KOR-03 und KOR-04 bleiben `REVIEW`; kein persönlicher Designstatus wurde autonom vergeben.
 
+## Nachtrag 2026-12-20 – technische Regression nach Phase 9.4.1
+
+- `npm run audit:axe`: 13 Routen, 0 Axe-WCAG-Verstöße; 18 `incomplete`-Befunde bleiben als manuelle Bewertungsfälle dokumentiert.
+- `npm run test:browser`: 32/32 Playwright-E2E bestanden, einschließlich Auth-/Account-Deletion-, Kampagnen-, Guide-, Dashboard-, Rollen-, Docking-, Map-, Chat- und Live-Session-Fixtures.
+- Der aktuelle axe-JSON-Nachweis wurde unter `reports/axe-audit-2026-12-19.json` erneuert. Der manuelle Screenreader-Gate bleibt offen.
+
+## Nachtrag 2026-12-20 – KOR-02 Scroll-Indikator
+
+- Die Ursache des abgeschnittenen Pfeils war eine Spezifitätsüberschreibung der flexiblen Hero-Mindesthöhe; die Layoutregel wurde mit korrekter Priorität und einer tatsächlichen Nav-Höhenvariable repariert.
+- Der Pfeil ist nun ein zugänglicher 44×44-px-Button im regulären Flexfluss und scrollt zur folgenden Sektion; Reduced Motion verwendet `auto` statt Smooth Scrolling.
+- Der echte Browsernachweis bei sieben Desktop-/Tablet-/Smartphone-/Zoom-Kombinationen besteht mit 7/7, mindestens 28,99 px Abstand zur Buttongruppe, mindestens 26,05 px sichtbarem Abstand zum Hero-Rand und ohne horizontalen Überlauf.
+- KOR-02 bleibt `REVIEW`; die persönliche visuelle Freigabe wurde nicht vorweggenommen.
+

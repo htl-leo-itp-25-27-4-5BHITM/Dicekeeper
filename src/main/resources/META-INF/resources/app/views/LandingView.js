@@ -62,13 +62,13 @@ export default async function LandingView() {
             <button type="button" class="lp-btn-secondary" id="lpHeroGuide">Mehr erfahren</button>
           </div>
         </div>
-        <div class="lp-hero-scroll">
+        <button type="button" class="lp-hero-scroll" aria-label="Zu den Funktionen scrollen">
           <span>\u2193</span>
-        </div>
+        </button>
       </section>
 
       <!-- Features -->
-      <section class="lp-section lp-features-section" aria-labelledby="lpFeaturesHeading">
+      <section class="lp-section lp-features-section" id="lpFeaturesSection" aria-labelledby="lpFeaturesHeading">
         <div class="lp-container">
           <h2 class="lp-heading" id="lpFeaturesHeading">Alles für deine Chronik</h2>
           <p class="lp-subheading">Vier Werkzeuge, ein Spieltisch.</p>
@@ -163,6 +163,12 @@ ${renderAgentSkillsSection()}
   document.getElementById('lpNavGuide').addEventListener('click', () => navigate('/guide'));
   document.getElementById('lpHeroGuide').addEventListener('click', () => navigate('/guide'));
   document.getElementById('lpBottomGuide').addEventListener('click', () => navigate('/guide'));
+  document.querySelector('.lp-hero-scroll')?.addEventListener('click', () => {
+    document.getElementById('lpFeaturesSection')?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start'
+    });
+  });
   document.getElementById('lpNavAgent').addEventListener('click', (e) => {
     // Hash routing owns location.hash, so scroll instead of following the anchor.
     e.preventDefault();

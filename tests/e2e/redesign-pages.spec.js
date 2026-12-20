@@ -35,6 +35,31 @@ test('public landing exposes the semantic main and approved root assets', async 
   }
 });
 
+test('landing scroll indicator stays in flow and reaches the next section', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 600 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(shell);
+
+  const scrollButton = page.locator('.lp-hero-scroll');
+  await expect(scrollButton).toHaveAttribute('aria-label', 'Zu den Funktionen scrollen');
+  await expect(scrollButton).toHaveCSS('position', 'static');
+  expect((await scrollButton.boundingBox()).height).toBeGreaterThanOrEqual(44);
+
+  const spacing = await page.evaluate(() => {
+    const actions = document.querySelector('.lp-hero-actions').getBoundingClientRect();
+    const arrow = document.querySelector('.lp-hero-scroll').getBoundingClientRect();
+    const hero = document.querySelector('.lp-hero').getBoundingClientRect();
+    return { actionToArrow: arrow.top - actions.bottom, arrowToHero: hero.bottom - arrow.bottom };
+  });
+  expect(spacing.actionToArrow).toBeGreaterThanOrEqual(24);
+  expect(spacing.arrowToHero).toBeGreaterThanOrEqual(24);
+
+  await scrollButton.press('Enter');
+  await expect.poll(() => page.evaluate(() => (
+    document.getElementById('lpFeaturesSection')?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
+  ))).toBeLessThanOrEqual(1);
+});
+
 test('campaign and profile pages expose landmarks, token surfaces and keyboard navigation', async ({ page }) => {
   await seedPlayer(page);
   await mockPageApis(page);

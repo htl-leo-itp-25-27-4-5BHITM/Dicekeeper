@@ -8,7 +8,7 @@ Status: `REVIEW` – keine persönliche Designfreigabe erteilt.
 | Korrektur | Umsetzung | Status |
 |---|---|---|
 | KOR-01 Öffentlicher Abenteuerführer | Vorhandene Paket-G-Icons, sichtbare deutsche Linklabels, ruhige Bibliotheks-/Pergamentflächen, burgunderrote Status- und Aktionsfarben, aktive Kapitelmarkierung | `REVIEW` |
-| KOR-02 Landing Hero | Scroll-Indikator wieder im Hero-Fluss unterhalb der Buttongruppe, mindestens 24 px Abstand, flexible `svh`-Höhe unterhalb der Navigation | `REVIEW` |
+| KOR-02 Landing Hero | Scroll-Indikator im Hero-Fluss, mindestens 24 px Abstand, flexible `svh`-Höhe unterhalb der Navigation und klickbarer Sprung zur Folgesektion | `REVIEW` |
 | KOR-03 Keycloak | Footertext und Rücksprung getrennt, einzelner „Zurück zu Dicekeeper“-Button, freigegebener CSS-Doppelrahmen mit transparenter Dekoration, responsive Innenabstände | `REVIEW` |
 | KOR-04 Kampagnenübersicht | Ruhige Pergamentkarten, sichtbare Public-/Private-Badges, burgunderrote Löschaktion, einheitliche Karten-/News-Flächen und statischer Drache | `REVIEW` |
 

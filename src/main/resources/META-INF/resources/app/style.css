@@ -6656,22 +6656,44 @@ body.phase7-table-view { background: var(--dk-color-dark-leather); }
 }
 
 /* KOR-02: the approved hero grows with short viewports and keeps the arrow in flow. */
-.landing-page .lp-nav { --lp-nav-height: 60px; min-height: var(--lp-nav-height); }
-.landing-page .lp-hero {
-  min-height: max(calc(100svh - var(--lp-nav-height, 60px)), 42rem);
+body.landing-page { --lp-nav-height: 60px; }
+body.landing-page .lp-nav { min-height: var(--lp-nav-height); }
+body.landing-page .lp-hero {
+  min-height: max(calc(100svh - var(--lp-nav-height)), 42rem);
   height: auto;
   justify-content: stretch;
-  padding-top: max(84px, calc(var(--lp-nav-height, 60px) + 24px));
-  padding-bottom: 24px;
+  box-sizing: border-box;
+  padding-top: max(84px, calc(var(--lp-nav-height) + 24px));
+  padding-bottom: 0;
 }
-.landing-page .lp-hero-content { margin-block: auto; }
-.landing-page .lp-hero-scroll {
+body.landing-page .lp-hero-content { margin: auto auto 0; }
+body.landing-page .lp-hero-scroll {
   position: static;
   flex: 0 0 auto;
-  margin: 24px auto 0;
+  display: grid;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  place-items: center;
+  /* Reserve extra flow space for the six-pixel bounce so the visible arrow
+     still keeps at least 24px to the hero edge at every animation phase. */
+  margin: 24px auto max(32px, env(safe-area-inset-bottom));
   transform: none;
   color: var(--dk-color-royal-gold);
   text-shadow: 0 1px 3px rgba(36, 20, 12, 0.9);
+}
+body.landing-page .lp-hero-scroll:focus-visible {
+  outline: 2px solid var(--dk-color-light-parchment);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+@media (max-width: 768px) {
+  body.landing-page { --lp-nav-height: 68px; }
 }
 @keyframes lpScrollBounce {
   0%, 100% { transform: translateY(0); }

@@ -1,0 +1,441 @@
+{
+  "appUrl": "http://localhost:8080",
+  "cases": [
+    [
+      "desktop-1440x900",
+      1440,
+      900,
+      100
+    ],
+    [
+      "desktop-short-1366x768",
+      1366,
+      768,
+      100
+    ],
+    [
+      "desktop-zoom-1440x900",
+      1440,
+      900,
+      125
+    ],
+    [
+      "tablet-short-768x600",
+      768,
+      600,
+      100
+    ],
+    [
+      "tablet-zoom-768x600",
+      768,
+      600,
+      125
+    ],
+    [
+      "phone-390x844",
+      390,
+      844,
+      100
+    ],
+    [
+      "phone-zoom-390x844",
+      390,
+      844,
+      125
+    ]
+  ],
+  "evidence": [
+    {
+      "name": "desktop-1440x900",
+      "width": 1440,
+      "height": 900,
+      "zoom": 100,
+      "file": "desktop-1440x900.png",
+      "layout": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "hero": {
+          "top": 60,
+          "bottom": 900,
+          "height": 840,
+          "left": 0,
+          "right": 1440
+        },
+        "actions": {
+          "top": 739,
+          "bottom": 800,
+          "height": 61,
+          "left": 310,
+          "right": 1130
+        },
+        "scroll": {
+          "top": 828.9994506835938,
+          "bottom": 872.9994506835938,
+          "height": 44,
+          "left": 698,
+          "right": 742
+        },
+        "next": {
+          "top": 900,
+          "bottom": 1538.171875,
+          "height": 638.171875,
+          "left": 0,
+          "right": 1440
+        },
+        "scrollPosition": "static",
+        "scrollMarginTop": 24,
+        "scrollMarginBottom": 32,
+        "actionToScrollGap": 28.99945068359375,
+        "scrollToHeroBottomGap": 27.00054931640625,
+        "nextSectionGap": 0
+      },
+      "interaction": {
+        "focusedButton": true,
+        "scrollY": 900,
+        "featuresTop": 0
+      }
+    },
+    {
+      "name": "desktop-short-1366x768",
+      "width": 1366,
+      "height": 768,
+      "zoom": 100,
+      "file": "desktop-short-1366x768.png",
+      "layout": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "document": {
+          "scrollWidth": 1366,
+          "clientWidth": 1366
+        },
+        "hero": {
+          "top": 60,
+          "bottom": 821.59375,
+          "height": 761.59375,
+          "left": 0,
+          "right": 1366
+        },
+        "actions": {
+          "top": 660.59375,
+          "bottom": 721.59375,
+          "height": 61,
+          "left": 273,
+          "right": 1093
+        },
+        "scroll": {
+          "top": 750.5927734375,
+          "bottom": 794.5927734375,
+          "height": 44,
+          "left": 661,
+          "right": 705
+        },
+        "next": {
+          "top": 821.59375,
+          "bottom": 1459.765625,
+          "height": 638.171875,
+          "left": 0,
+          "right": 1366
+        },
+        "scrollPosition": "static",
+        "scrollMarginTop": 24,
+        "scrollMarginBottom": 32,
+        "actionToScrollGap": 28.9990234375,
+        "scrollToHeroBottomGap": 27.0009765625,
+        "nextSectionGap": 0
+      },
+      "interaction": {
+        "focusedButton": true,
+        "scrollY": 822,
+        "featuresTop": -0.40625
+      }
+    },
+    {
+      "name": "desktop-zoom-1440x900",
+      "width": 1440,
+      "height": 900,
+      "zoom": 125,
+      "file": "desktop-zoom-1440x900.png",
+      "layout": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "hero": {
+          "top": 75,
+          "bottom": 1125,
+          "height": 1050,
+          "left": 0,
+          "right": 1440
+        },
+        "actions": {
+          "top": 924,
+          "bottom": 1000,
+          "height": 76,
+          "left": 207.5,
+          "right": 1232.5
+        },
+        "scroll": {
+          "top": 1036.988037109375,
+          "bottom": 1091.988037109375,
+          "height": 55,
+          "left": 692.5,
+          "right": 747.5
+        },
+        "next": {
+          "top": 1125,
+          "bottom": 1920.75,
+          "height": 795.75,
+          "left": 0,
+          "right": 1440
+        },
+        "scrollPosition": "static",
+        "scrollMarginTop": 24,
+        "scrollMarginBottom": 32,
+        "actionToScrollGap": 36.988037109375,
+        "scrollToHeroBottomGap": 33.011962890625,
+        "nextSectionGap": 0
+      },
+      "interaction": {
+        "focusedButton": true,
+        "scrollY": 1125,
+        "featuresTop": 0
+      }
+    },
+    {
+      "name": "tablet-short-768x600",
+      "width": 768,
+      "height": 600,
+      "zoom": 100,
+      "file": "tablet-short-768x600.png",
+      "layout": {
+        "viewport": {
+          "width": 768,
+          "height": 600
+        },
+        "document": {
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "hero": {
+          "top": 68,
+          "bottom": 740,
+          "height": 672,
+          "left": 0,
+          "right": 768
+        },
+        "actions": {
+          "top": 581,
+          "bottom": 640,
+          "height": 59,
+          "left": 24,
+          "right": 744
+        },
+        "scroll": {
+          "top": 669.4230346679688,
+          "bottom": 713.4230346679688,
+          "height": 44,
+          "left": 362,
+          "right": 406
+        },
+        "next": {
+          "top": 740,
+          "bottom": 2054.015625,
+          "height": 1314.015625,
+          "left": 0,
+          "right": 768
+        },
+        "scrollPosition": "static",
+        "scrollMarginTop": 24,
+        "scrollMarginBottom": 32,
+        "actionToScrollGap": 29.42303466796875,
+        "scrollToHeroBottomGap": 26.57696533203125,
+        "nextSectionGap": 0
+      },
+      "interaction": {
+        "focusedButton": true,
+        "scrollY": 740,
+        "featuresTop": 0
+      }
+    },
+    {
+      "name": "tablet-zoom-768x600",
+      "width": 768,
+      "height": 600,
+      "zoom": 125,
+      "file": "tablet-zoom-768x600.png",
+      "layout": {
+        "viewport": {
+          "width": 768,
+          "height": 600
+        },
+        "document": {
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "hero": {
+          "top": 85,
+          "bottom": 925,
+          "height": 840,
+          "left": 0,
+          "right": 768
+        },
+        "actions": {
+          "top": 728,
+          "bottom": 800,
+          "height": 72,
+          "left": 30,
+          "right": 738
+        },
+        "scroll": {
+          "top": 836.8873901367188,
+          "bottom": 891.8873901367188,
+          "height": 55,
+          "left": 356.5,
+          "right": 411.5
+        },
+        "next": {
+          "top": 925,
+          "bottom": 2562.609375,
+          "height": 1637.609375,
+          "left": 0,
+          "right": 768
+        },
+        "scrollPosition": "static",
+        "scrollMarginTop": 24,
+        "scrollMarginBottom": 32,
+        "actionToScrollGap": 36.88739013671875,
+        "scrollToHeroBottomGap": 33.11260986328125,
+        "nextSectionGap": 0
+      },
+      "interaction": {
+        "focusedButton": true,
+        "scrollY": 925,
+        "featuresTop": 0
+      }
+    },
+    {
+      "name": "phone-390x844",
+      "width": 390,
+      "height": 844,
+      "zoom": 100,
+      "file": "phone-390x844.png",
+      "layout": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "hero": {
+          "top": 68,
+          "bottom": 844,
+          "height": 776,
+          "left": 0,
+          "right": 390
+        },
+        "actions": {
+          "top": 616,
+          "bottom": 744,
+          "height": 128,
+          "left": 14,
+          "right": 376
+        },
+        "scroll": {
+          "top": 773.9480590820312,
+          "bottom": 817.9480590820312,
+          "height": 44,
+          "left": 173,
+          "right": 217
+        },
+        "next": {
+          "top": 844,
+          "bottom": 2189.9375,
+          "height": 1345.9375,
+          "left": 0,
+          "right": 390
+        },
+        "scrollPosition": "static",
+        "scrollMarginTop": 24,
+        "scrollMarginBottom": 32,
+        "actionToScrollGap": 29.94805908203125,
+        "scrollToHeroBottomGap": 26.05194091796875,
+        "nextSectionGap": 0
+      },
+      "interaction": {
+        "focusedButton": true,
+        "scrollY": 844,
+        "featuresTop": 0
+      }
+    },
+    {
+      "name": "phone-zoom-390x844",
+      "width": 390,
+      "height": 844,
+      "zoom": 125,
+      "file": "phone-zoom-390x844.png",
+      "layout": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "hero": {
+          "top": 85,
+          "bottom": 1055,
+          "height": 970,
+          "left": 0,
+          "right": 390
+        },
+        "actions": {
+          "top": 747,
+          "bottom": 930,
+          "height": 183,
+          "left": 17.5,
+          "right": 372.5
+        },
+        "scroll": {
+          "top": 967.4960327148438,
+          "bottom": 1022.4960327148438,
+          "height": 55,
+          "left": 167.5,
+          "right": 222.5
+        },
+        "next": {
+          "top": 1055,
+          "bottom": 2848,
+          "height": 1793,
+          "left": 0,
+          "right": 390
+        },
+        "scrollPosition": "static",
+        "scrollMarginTop": 24,
+        "scrollMarginBottom": 32,
+        "actionToScrollGap": 37.49603271484375,
+        "scrollToHeroBottomGap": 32.50396728515625,
+        "nextSectionGap": 0
+      },
+      "interaction": {
+        "focusedButton": true,
+        "scrollY": 1055,
+        "featuresTop": 0
+      }
+    }
+  ]
+}

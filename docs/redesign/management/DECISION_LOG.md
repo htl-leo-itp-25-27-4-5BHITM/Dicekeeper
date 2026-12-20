@@ -546,3 +546,17 @@
 - Nachweis: 18/18 JavaScript-Dateien mit 102/102 Tests, 12 authentifizierte Guide-/Dashboard-Layouts ohne horizontalen Überlauf, lokale Keycloak-Login-/Registrierungsreise mit Font-, Fokus-, Reduced-Motion- und Button-Geometrieprüfung.
 - Authentifizierungsregel: Ein HTTP-200-HTML-Fallback gilt nicht als Login. Der Nachweis verlangt bei `/api/auth/me` HTTP 200 und JSON-Inhalt.
 - Status: Technisch umgesetzt; KOR-01 bis KOR-04 bleiben bis zur persönlichen visuellen Endabnahme `REVIEW`.
+
+## D-080 – Lokale Regression nach Phase 9.4.1
+
+- Datum: 2026-12-20
+- Entscheidung: Die Phase-9.4.1-Korrekturen werden gegen den laufenden lokalen Stack erneut mit Axe und der vollständigen Playwright-Suite geprüft.
+- Nachweis: Axe 13/13 Routen ohne Violations; Playwright 32/32 bestanden. Die `incomplete`-Axe-Befunde und der manuelle Screenreader-Test bleiben ausdrücklich separat offen.
+- Status: Lokale technische Gates nachgewiesen; persönliche visuelle, manuelle Screenreader-, Live-OIDC/SSE- und Deployment-Gates bleiben `REVIEW`.
+
+## D-081 – KOR-02 Scroll-Indikator im Layoutfluss
+
+- Datum: 2026-12-20
+- Entscheidung: Der Scroll-Indikator bleibt als Flex-Kind im Hero und erhält einen zugänglichen Button mit einer direkten Scrollaktion zur Folgesektion. Die Hero-Höhe wächst bei Platzmangel automatisch.
+- Nachweis: 7/7 Browser-/Zoomzustände ohne Clipping oder horizontalen Überlauf; minimale gemessene Abstände 28,99 px zur Buttongruppe und 26,05 px zum Hero-Rand; 7/7 Klickinteraktionen erfolgreich.
+- Status: Technisch umgesetzt; KOR-02 bleibt bis zur persönlichen Sichtprüfung `REVIEW`.

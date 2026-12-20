@@ -102,3 +102,5 @@ Die technischen lokalen Blocker wurden soweit sicher möglich gelöst. Persönli
 | B-32 | REVIEW | Manueller Screenreader-Nachweis | NVDA ist in der verfügbaren Umgebung nicht ausführbar; DOM-/Chromium-/axe-Nachweise ersetzen keinen manuellen Screenreader-Test |
 | B-33 | REVIEW | Live-/Produktionsabnahme | Lokale App, Keycloak und PostgreSQL laufen; Live-Keycloak, produktive SSE/OIDC und Deployment benötigen weiterhin autorisierte Umgebung und Zugänge |
 
+KOR-02-Nachtrag: Der abgeschnittene Scroll-Indikator ist technisch behoben und in sieben echten Browser-/Zoomzuständen inklusive Klickinteraktion nachgewiesen. Die persönliche visuelle Freigabe bleibt ausdrücklich offen.
+
