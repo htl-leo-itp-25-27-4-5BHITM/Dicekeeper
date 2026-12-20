@@ -16,6 +16,47 @@ function roleLabel(audience) {
   }
 }
 
+const GUIDE_ICON_BY_SECTION = Object.freeze({
+  overview: 'book',
+  account: 'login',
+  join: 'group',
+  'create-campaign': 'book',
+  'dm-manage': 'shield',
+  'player-play': 'combat',
+  characters: 'user',
+  'live-tools': 'dice-d20',
+  maps: 'map'
+});
+
+const GUIDE_ROUTE_LABELS = Object.freeze({
+  '/': 'Startseite öffnen',
+  '/login': 'Anmeldung öffnen',
+  '/campaigns': 'Kampagnenübersicht öffnen',
+  '/campaign/new': 'Kampagne erstellen öffnen',
+  '/campaign/:id': 'Kampagnendetails öffnen',
+  '/campaign/:id/select-character': 'Charakterauswahl öffnen',
+  '/character/create': 'Charakter erstellen öffnen',
+  '/campaign/:id/review/:cpId': 'Charakterprüfung öffnen',
+  '/campaign/:id/cockpit': 'DM-Cockpit öffnen',
+  '/campaign/:id/gm': 'DM-Spielansicht öffnen',
+  '/campaign/:id/play': 'Spieleransicht öffnen',
+  '/campaign/:id/table': 'Tischansicht öffnen',
+  '/profile': 'Profil öffnen'
+});
+
+function guideIcon(section, index) {
+  const icon = GUIDE_ICON_BY_SECTION[section.id] || section.visual?.icon || String(index + 1);
+  if (GUIDE_ICON_BY_SECTION[section.id]) {
+    return `<img src="/assets/dicekeeper/icons/${icon}.webp" alt="" aria-hidden="true" width="24" height="24" decoding="async">`;
+  }
+  return `<span aria-hidden="true">${esc(icon)}</span>`;
+}
+
+function guideRouteLink(route) {
+  const label = GUIDE_ROUTE_LABELS[route] || 'Ansicht öffnen';
+  return `<a class="guide-route-link" href="#${esc(route)}" aria-label="${esc(label)} (${esc(route)})" title="${esc(route)}">${esc(label)}<code class="guide-route-target" aria-hidden="true">${esc(route)}</code></a>`;
+}
+
 function renderList(items, className) {
   if (!items || items.length === 0) return '';
   return `<ul class="${className}">${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
@@ -24,7 +65,7 @@ function renderList(items, className) {
 function renderSection(section, index) {
   return `
     <article class="guide-section" id="guide-${esc(section.id)}" aria-labelledby="guide-${esc(section.id)}-title">
-      <div class="guide-section-marker" aria-hidden="true">${esc(section.visual?.icon || String(index + 1))}</div>
+      <div class="guide-section-marker">${guideIcon(section, index)}</div>
       <div class="guide-section-body">
         <div class="guide-section-kicker">${esc(roleLabel(section.audience))}</div>
         <h2 id="guide-${esc(section.id)}-title">${esc(section.title)}</h2>
@@ -41,7 +82,7 @@ function renderSection(section, index) {
             <div>
               <span class="guide-meta-label">Einstieg</span>
               <div class="guide-chip-row" aria-label="Zugehörige Routen">
-                ${section.routes.map(route => `<code>${esc(route)}</code>`).join('')}
+                ${section.routes.map(guideRouteLink).join('')}
               </div>
             </div>
           ` : ''}
@@ -105,7 +146,7 @@ export default async function GuideView() {
         <div class="guide-layout">
           <aside class="guide-toc dk-panel dk-panel--leather" aria-label="Kapitelübersicht">
             <div class="guide-toc-title">Inhalt</div>
-            ${sections.map((section, index) => `<button type="button" class="dk-button dk-button--ghost" data-guide-target="guide-${esc(section.id)}"><span aria-hidden="true">${esc(section.visual?.icon || String(index + 1))}</span>${esc(section.title)}</button>`).join('')}
+            ${sections.map((section, index) => `<button type="button" class="dk-button dk-button--ghost" data-guide-target="guide-${esc(section.id)}">${guideIcon(section, index)}<span>${esc(section.title)}</span></button>`).join('')}
           </aside>
           <div class="guide-content">
             ${sections.map(renderSection).join('')}

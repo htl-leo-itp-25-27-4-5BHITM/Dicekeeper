@@ -200,3 +200,15 @@ Agent 01 und Agent 02 stehen auf `APPROVED`; AUTH-01 ist `APPROVED`. Agent 03–
 - Übergabedokumente: `reports/phase-9-5-release-checklist-2026-12-19.md`, `reports/phase-9-personal-acceptance-checklist-2026-12-19.md` und `reports/manual-screenreader-test-windows-nvda-2026-12-19.md`.
 - Live-Rollout, OIDC-Grenztest und manueller NVDA-Test bleiben offen; keine persönliche Freigabe wurde erteilt.
 
+## Nachtrag 2026-12-20 – Phase 9.4.1 visuelles Korrekturpaket
+
+- KOR-01 bis KOR-04 wurden scoped umgesetzt; die persönlich freigegebenen Landing-, Dashboard- und Login-Grundgestaltungen blieben geschützt.
+- Der Abenteuerführer nutzt reale Paket-G-Icons und sichtbare menschliche Linklabels; die bestehenden technischen Routen bleiben zusätzlich im DOM nachvollziehbar.
+- Der Landing-Hero verwendet eine flexible `svh`-Mindesthöhe und führt den Scroll-Indikator mit 24 px Abstand unterhalb der Buttongruppe.
+- Keycloak-Footer, Rücksprungbutton und Rahmen-/Innenabstände wurden korrigiert; Normal/Hover/Active/Focus/Reduced Motion sowie tatsächlich geladene Schriftfamilien wurden im Browser geprüft.
+- Kampagnenkarten und Sichtbarkeitsbadges verwenden ruhige Pergament-/Gold-/Burgunderflächen; der Drache bleibt statisch.
+- `npm run test:js`: 18/18 Testdateien und 102/102 Tests bestanden. Die echte Browsermatrix erzeugte 12/12 authentifizierte Guide-/Dashboard-Nachweise ohne horizontalen Überlauf.
+- Die lokale Authentifizierungsreise endet nachweislich auf `/#/campaigns`; `/api/auth/me` wird auf HTTP 200 **und** JSON geprüft. Die vorherige falsche Erfolgsauswertung von HTML-Login-Fallbacks wurde im Prüfscripten korrigiert.
+- Review-Galerie: `reports/phase-9-4-1-visual-review.html`; Detailbericht: `reports/phase-9-4-1-visual-corrections-2026-12-20.md`.
+- KOR-01, KOR-02, KOR-03 und KOR-04 bleiben `REVIEW`; kein persönlicher Designstatus wurde autonom vergeben.
+

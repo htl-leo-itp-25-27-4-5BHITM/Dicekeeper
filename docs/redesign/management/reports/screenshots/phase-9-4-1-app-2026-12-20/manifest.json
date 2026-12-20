@@ -1,0 +1,239 @@
+{
+  "appUrl": "http://localhost:8080",
+  "viewports": [
+    [
+      "desktop-wide",
+      1920,
+      1080
+    ],
+    [
+      "desktop",
+      1440,
+      900
+    ],
+    [
+      "laptop",
+      1366,
+      768
+    ],
+    [
+      "tablet",
+      768,
+      1024
+    ],
+    [
+      "smartphone",
+      390,
+      844
+    ],
+    [
+      "compact-phone",
+      320,
+      720
+    ]
+  ],
+  "routes": [
+    [
+      "guide",
+      "/guide"
+    ],
+    [
+      "dashboard",
+      "/campaigns"
+    ]
+  ],
+  "evidence": [
+    {
+      "route": "/guide",
+      "routeName": "guide",
+      "viewportName": "desktop-wide",
+      "width": 1920,
+      "height": 1080,
+      "file": "guide-desktop-wide.png",
+      "layout": {
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "scrollWidth": 1920,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 18
+      }
+    },
+    {
+      "route": "/campaigns",
+      "routeName": "dashboard",
+      "viewportName": "desktop-wide",
+      "width": 1920,
+      "height": 1080,
+      "file": "dashboard-desktop-wide.png",
+      "layout": {
+        "viewportWidth": 1920,
+        "viewportHeight": 1080,
+        "scrollWidth": 1920,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 0
+      }
+    },
+    {
+      "route": "/guide",
+      "routeName": "guide",
+      "viewportName": "desktop",
+      "width": 1440,
+      "height": 900,
+      "file": "guide-desktop.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 18
+      }
+    },
+    {
+      "route": "/campaigns",
+      "routeName": "dashboard",
+      "viewportName": "desktop",
+      "width": 1440,
+      "height": 900,
+      "file": "dashboard-desktop.png",
+      "layout": {
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 0
+      }
+    },
+    {
+      "route": "/guide",
+      "routeName": "guide",
+      "viewportName": "laptop",
+      "width": 1366,
+      "height": 768,
+      "file": "guide-laptop.png",
+      "layout": {
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "scrollWidth": 1366,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 18
+      }
+    },
+    {
+      "route": "/campaigns",
+      "routeName": "dashboard",
+      "viewportName": "laptop",
+      "width": 1366,
+      "height": 768,
+      "file": "dashboard-laptop.png",
+      "layout": {
+        "viewportWidth": 1366,
+        "viewportHeight": 768,
+        "scrollWidth": 1366,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 0
+      }
+    },
+    {
+      "route": "/guide",
+      "routeName": "guide",
+      "viewportName": "tablet",
+      "width": 768,
+      "height": 1024,
+      "file": "guide-tablet.png",
+      "layout": {
+        "viewportWidth": 768,
+        "viewportHeight": 1024,
+        "scrollWidth": 768,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 18
+      }
+    },
+    {
+      "route": "/campaigns",
+      "routeName": "dashboard",
+      "viewportName": "tablet",
+      "width": 768,
+      "height": 1024,
+      "file": "dashboard-tablet.png",
+      "layout": {
+        "viewportWidth": 768,
+        "viewportHeight": 1024,
+        "scrollWidth": 768,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 0
+      }
+    },
+    {
+      "route": "/guide",
+      "routeName": "guide",
+      "viewportName": "smartphone",
+      "width": 390,
+      "height": 844,
+      "file": "guide-smartphone.png",
+      "layout": {
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 18
+      }
+    },
+    {
+      "route": "/campaigns",
+      "routeName": "dashboard",
+      "viewportName": "smartphone",
+      "width": 390,
+      "height": 844,
+      "file": "dashboard-smartphone.png",
+      "layout": {
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 0
+      }
+    },
+    {
+      "route": "/guide",
+      "routeName": "guide",
+      "viewportName": "compact-phone",
+      "width": 320,
+      "height": 720,
+      "file": "guide-compact-phone.png",
+      "layout": {
+        "viewportWidth": 320,
+        "viewportHeight": 720,
+        "scrollWidth": 320,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 18
+      }
+    },
+    {
+      "route": "/campaigns",
+      "routeName": "dashboard",
+      "viewportName": "compact-phone",
+      "width": 320,
+      "height": 720,
+      "file": "dashboard-compact-phone.png",
+      "layout": {
+        "viewportWidth": 320,
+        "viewportHeight": 720,
+        "scrollWidth": 320,
+        "overflowX": false,
+        "mainCount": 1,
+        "visibleIcons": 0
+      }
+    }
+  ]
+}

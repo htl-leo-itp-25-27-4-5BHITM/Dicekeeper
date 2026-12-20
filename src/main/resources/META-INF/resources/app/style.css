@@ -6529,3 +6529,198 @@ body.phase7-table-view { background: var(--dk-color-dark-leather); }
 .phase7-table-view .table-no-map { color: rgba(255, 243, 217, 0.86); }
 .phase7-table-view .table-no-map img { width: 3.5rem; height: 3.5rem; object-fit: contain; opacity: 0.9; }
 .phase7-table-view .table-no-map p { color: var(--dk-color-light-parchment); }
+
+/* =====================================================
+   PHASE 9.4.1 – PERSONAL ACCEPTANCE CORRECTIONS
+   Scoped route fixes; approved landing/login structure stays intact.
+   ===================================================== */
+
+/* KOR-01: calm parchment chapter surfaces and real asset icons. */
+.phase7-book-page .guide-page {
+  color: var(--dk-color-dark-ink);
+  background: transparent;
+}
+.phase7-book-page .guide-topbar {
+  background-color: var(--dk-color-dark-leather);
+  background-image: linear-gradient(rgba(66, 39, 25, 0.18), rgba(66, 39, 25, 0.32)), var(--dk-asset-dark-wood);
+  background-size: cover, 520px auto;
+  border-bottom: 2px solid var(--dk-color-royal-gold);
+}
+.phase7-book-page .guide-back-btn {
+  border: 1px solid var(--dk-color-antique-brass);
+  border-radius: var(--dk-radius-control);
+  background: var(--dk-color-dragon-red);
+  color: var(--dk-color-light-parchment);
+  font-family: var(--dk-font-body);
+}
+.phase7-book-page .guide-back-btn:hover,
+.phase7-book-page .guide-back-btn:focus-visible {
+  background: #9c2b23;
+  color: var(--dk-color-light-parchment);
+}
+.phase7-book-page .guide-hero,
+.phase7-book-page .guide-section,
+.phase7-book-page .guide-toc,
+.phase7-book-page .guide-hero-visual {
+  border: 3px double var(--dk-color-royal-gold);
+  border-radius: var(--dk-radius-panel);
+  background-color: var(--dk-surface-page);
+  background-image: var(--dk-asset-parchment);
+  background-size: cover;
+  color: var(--dk-color-dark-ink);
+  box-shadow: var(--dk-shadow-panel);
+}
+.phase7-book-page .guide-hero-visual { background-image: var(--dk-asset-parchment-aged); }
+.phase7-book-page .guide-stats span,
+.phase7-book-page .guide-flow button,
+.phase7-book-page .guide-steps-list li,
+.phase7-book-page .guide-source-item {
+  border: 1px solid var(--dk-color-antique-brass);
+  border-radius: var(--dk-radius-control);
+  background: rgba(255, 243, 217, 0.72);
+  color: var(--dk-color-dark-ink);
+}
+.phase7-book-page .guide-stats { gap: var(--dk-space-2); }
+.phase7-book-page .guide-stats strong { color: var(--dk-color-dragon-red); }
+.phase7-book-page .guide-stats span { color: var(--dk-color-dark-ink); }
+.phase7-book-page .guide-hero-copy > p:not(.guide-eyebrow),
+.phase7-book-page .guide-section-summary,
+.phase7-book-page .guide-section-body,
+.phase7-book-page .guide-steps-list,
+.phase7-book-page .guide-feature-list { color: var(--dk-color-dark-ink); }
+.phase7-book-page .guide-flow button:hover,
+.phase7-book-page .guide-toc button:hover { background: rgba(217, 170, 73, 0.24); }
+.phase7-book-page .guide-flow strong,
+.phase7-book-page .guide-flow span,
+.phase7-book-page .guide-section h2,
+.phase7-book-page .guide-toc-title { color: var(--dk-color-dark-ink); }
+.phase7-book-page .guide-toc button {
+  color: var(--dk-color-dark-ink);
+  border-color: transparent;
+  text-align: left;
+}
+.phase7-book-page .guide-toc button,
+.phase7-book-page .guide-section-marker {
+  display: flex;
+  align-items: center;
+  gap: var(--dk-space-2);
+}
+.phase7-book-page .guide-toc button img,
+.phase7-book-page .guide-section-marker img {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  object-fit: contain;
+}
+.phase7-book-page .guide-toc button span { color: inherit; background: none; }
+.phase7-book-page .guide-section-marker {
+  justify-content: center;
+  align-self: start;
+  border: 1px solid var(--dk-color-royal-gold);
+  border-radius: var(--dk-radius-round);
+  background: var(--dk-color-dragon-red);
+  color: var(--dk-color-light-parchment);
+}
+.phase7-book-page .guide-steps-list li { padding-left: 52px; }
+.phase7-book-page .guide-steps-list li::before {
+  left: 14px;
+  top: 13px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--dk-color-royal-gold);
+  background: var(--dk-color-dragon-red);
+  color: var(--dk-color-light-parchment);
+}
+.phase7-book-page .guide-route-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 6px 10px;
+  border: 1px solid var(--dk-color-antique-brass);
+  border-radius: var(--dk-radius-control);
+  background: rgba(217, 170, 73, 0.22);
+  color: var(--dk-color-dark-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.phase7-book-page .guide-route-link:hover,
+.phase7-book-page .guide-route-link:focus-visible { background: var(--dk-color-royal-gold); }
+.phase7-book-page .guide-route-target {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* KOR-02: the approved hero grows with short viewports and keeps the arrow in flow. */
+.landing-page .lp-nav { --lp-nav-height: 60px; min-height: var(--lp-nav-height); }
+.landing-page .lp-hero {
+  min-height: max(calc(100svh - var(--lp-nav-height, 60px)), 42rem);
+  height: auto;
+  justify-content: stretch;
+  padding-top: max(84px, calc(var(--lp-nav-height, 60px) + 24px));
+  padding-bottom: 24px;
+}
+.landing-page .lp-hero-content { margin-block: auto; }
+.landing-page .lp-hero-scroll {
+  position: static;
+  flex: 0 0 auto;
+  margin: 24px auto 0;
+  transform: none;
+  color: var(--dk-color-royal-gold);
+  text-shadow: 0 1px 3px rgba(36, 20, 12, 0.9);
+}
+@keyframes lpScrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* KOR-04: one quiet parchment language for the campaign dashboard. */
+.campaign-management-page .campaigns-page { background: rgba(66, 39, 25, 0.08); }
+.campaign-management-page .campaigns-dashboard-grid { align-items: start; }
+.campaign-management-page .campaigns-page .container,
+.campaign-management-page .campaigns-quick,
+.campaign-management-page .campaigns-news,
+.campaign-management-page .campaigns-page .campaign {
+  background-color: var(--dk-surface-page) !important;
+  background-image: linear-gradient(rgba(255, 243, 217, 0.36), rgba(255, 243, 217, 0.36)), var(--dk-asset-parchment) !important;
+  color: var(--dk-color-dark-ink);
+}
+.campaign-management-page .campaigns-page .campaign {
+  min-height: 5.25rem;
+  border-color: var(--dk-color-antique-brass) !important;
+}
+.campaign-management-page .campaign-visibility-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 2rem;
+  padding: 4px 9px;
+  border-radius: var(--dk-radius-control);
+  font-weight: 700;
+}
+.campaign-management-page .campaign-visibility-badge--public {
+  border: 1px solid var(--dk-color-antique-brass);
+  background: rgba(217, 170, 73, 0.7);
+  color: var(--dk-color-dark-ink);
+}
+.campaign-management-page .campaign-visibility-badge--private {
+  border: 1px solid var(--dk-color-dragon-red);
+  background: var(--dk-color-dragon-red);
+  color: var(--dk-color-light-parchment);
+}
+.campaign-management-page .campaign-visibility-badge img,
+.campaign-management-page .campaign-delete-btn img { width: 1.05rem; height: 1.05rem; object-fit: contain; }
+.campaign-management-page .campaign-delete-btn {
+  border: 1px solid var(--dk-color-dragon-red);
+  border-radius: var(--dk-radius-control);
+  background: var(--dk-color-dragon-red);
+  color: var(--dk-color-light-parchment);
+}
+.campaign-management-page .campaign-delete-btn:hover:not(:disabled) {
+  background: #9c2b23;
+  color: var(--dk-color-light-parchment);
+}

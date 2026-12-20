@@ -94,3 +94,11 @@ Agent 01 steht nach der QA-Nachprüfung auf `APPROVED`. Der aktuelle technische 
 
 Die technischen lokalen Blocker wurden soweit sicher möglich gelöst. Persönliche visuelle Endabnahme, Live-SSE/OIDC und produktives Deployment bleiben ausdrücklich offen.
 
+## Phase-9.4.1-Nachtrag 2026-12-20
+
+| ID | Status | Thema | Auflösung/Gate |
+|---|---|---|---|
+| B-31 | REVIEW | Persönliche visuelle Abnahme KOR-01 bis KOR-04 | 12 authentifizierte App-Screenshots, Landing-/Keycloak-Nachweise und 102/102 JavaScript-Tests liegen vor; Auftraggeberin muss die Galerie persönlich prüfen |
+| B-32 | REVIEW | Manueller Screenreader-Nachweis | NVDA ist in der verfügbaren Umgebung nicht ausführbar; DOM-/Chromium-/axe-Nachweise ersetzen keinen manuellen Screenreader-Test |
+| B-33 | REVIEW | Live-/Produktionsabnahme | Lokale App, Keycloak und PostgreSQL laufen; Live-Keycloak, produktive SSE/OIDC und Deployment benötigen weiterhin autorisierte Umgebung und Zugänge |
+

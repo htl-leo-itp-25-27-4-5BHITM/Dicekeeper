@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dicekeeper – Phase 9.4.1 Visual Review</title>
+  <style>
+    :root { color-scheme: dark; font-family: Georgia, serif; background: #2f1d16; color: #f5e1b7; }
+    body { max-width: 1280px; margin: 0 auto; padding: 2rem; }
+    header, section { background: #4a2d1f; border: 1px solid #c99a3b; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; }
+    h1, h2 { color: #f5e1b7; }
+    a { color: #f0c75e; }
+    .status { color: #f0c75e; font-weight: bold; }
+    .links { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .links a { background: #8f211b; border: 1px solid #e0b24f; border-radius: 6px; padding: .5rem .75rem; text-decoration: none; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    figure { margin: 0; background: #f5e1b7; color: #382319; padding: .5rem; border-radius: 8px; }
+    figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    figcaption { padding: .5rem .25rem .25rem; font-size: .9rem; }
+    code { color: #f0c75e; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dicekeeper – Phase 9.4.1</h1>
+    <p class="status">Technische Nachweise vorhanden · persönliche visuelle Abnahme: REVIEW</p>
+    <p>Diese Galerie enthält die tatsächlich gerenderten Nachweise des Korrekturpakets. Sie enthält keine Zugangsdaten.</p>
+    <div class="links">
+      <a href="http://localhost:8080/">Landing</a>
+      <a href="http://localhost:8080/#/guide">Abenteuerführer</a>
+      <a href="http://localhost:8080/#/campaigns">Kampagnenübersicht</a>
+      <a href="http://localhost:8080/#/login">Login</a>
+      <a href="phase-9-4-1-visual-corrections-2026-12-20.md">Technischer Bericht</a>
+    </div>
+  </header>
+  <section>
+    <h2>KOR-01 – Öffentlicher Abenteuerführer</h2>
+    <p>Reale Paket-G-Icons, sichtbare menschliche Linklabels, ruhige Bibliotheks-/Pergamentflächen und burgunderrote Aktionen. Route: <code>http://localhost:8080/#/guide</code>.</p>
+    <div class="shots">
+      <figure><img src="screenshots/phase-9-4-1-app-2026-12-20/guide-desktop-wide.png" alt="Abenteuerführer Desktop breit"><figcaption>Desktop 1920 px</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-app-2026-12-20/guide-desktop.png" alt="Abenteuerführer Desktop"><figcaption>Desktop 1440 px</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-app-2026-12-20/guide-tablet.png" alt="Abenteuerführer Tablet"><figcaption>Tablet 768 px</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-app-2026-12-20/guide-smartphone.png" alt="Abenteuerführer Smartphone"><figcaption>Smartphone 390 px</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>KOR-02 – Landing Hero</h2>
+    <p>Der bestehende freigegebene Hero wurde nicht neu gestaltet. Nachgewiesen wurden der flexible Hero-Fluss und der Scroll-Indikator unterhalb der Aktionsgruppe.</p>
+    <div class="shots">
+      <figure><img src="screenshots/phase-9-4-1-landing-2026-12-20/landing-1920x1080.png" alt="Landing Desktop"><figcaption>Desktop 1920 × 1080</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-landing-2026-12-20/landing-1440x900.png" alt="Landing Desktop"><figcaption>Desktop 1440 × 900</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-landing-2026-12-20/landing-tablet-768x900.png" alt="Landing Tablet"><figcaption>Tablet</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-landing-2026-12-20/landing-smartphone-390x844.png" alt="Landing Smartphone"><figcaption>Smartphone</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>KOR-03 – Keycloak</h2>
+    <p>Footerbeschreibung und Rücksprung sind getrennt. Der einzelne Rücksprungbutton bleibt innerhalb der freien Fläche und verwendet den hellen Pergamentzustand.</p>
+    <div class="shots">
+      <figure><img src="screenshots/phase-9-4-1-keycloak-2026-12-20/keycloak-login-wide-desktop.png" alt="Keycloak Login Desktop"><figcaption>Login Desktop</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-keycloak-2026-12-20/keycloak-login-tablet.png" alt="Keycloak Login Tablet"><figcaption>Login Tablet</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-keycloak-2026-12-20/keycloak-login-smartphone.png" alt="Keycloak Login Smartphone"><figcaption>Login Smartphone</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-keycloak-2026-12-20/registration-button-normal.png" alt="Registrierungsbutton normal"><figcaption>Registrierungsbutton normal</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-keycloak-2026-12-20/registration-button-hover.png" alt="Registrierungsbutton Hover"><figcaption>Registrierungsbutton Hover</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>KOR-04 – Kampagnenübersicht</h2>
+    <p>Die echte authentifizierte Dashboardansicht wurde mit Testdaten gerendert. Sichtbarkeit, Kartenflächen, Schnellzugriff und News verwenden die beruhigte Pergament-/Gold-/Burgunder-Grammatik.</p>
+    <div class="shots">
+      <figure><img src="screenshots/phase-9-4-1-app-2026-12-20/dashboard-desktop-wide.png" alt="Kampagnenübersicht Desktop breit"><figcaption>Desktop 1920 px</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-app-2026-12-20/dashboard-desktop.png" alt="Kampagnenübersicht Desktop"><figcaption>Desktop 1440 px</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-app-2026-12-20/dashboard-tablet.png" alt="Kampagnenübersicht Tablet"><figcaption>Tablet 768 px</figcaption></figure>
+      <figure><img src="screenshots/phase-9-4-1-app-2026-12-20/dashboard-smartphone.png" alt="Kampagnenübersicht Smartphone"><figcaption>Smartphone 390 px</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Offene Entscheidungen</h2>
+    <ul>
+      <li>Alle KOR-01 bis KOR-04 bleiben bis zur persönlichen Endabnahme auf <code>REVIEW</code>.</li>
+      <li>Der manuelle NVDA-Screenreader-Test ist in dieser Umgebung nicht ausführbar.</li>
+      <li>Live-Keycloak, produktive SSE-/OIDC-Prüfungen und Deployment bleiben autorisierungspflichtig.</li>
+    </ul>
+  </section>
+</body>
+</html>

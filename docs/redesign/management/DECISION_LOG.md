@@ -538,3 +538,11 @@
 - Entscheidung: Der Quality-Workflow bleibt clusterunabhängig für statische Manifestprüfungen; serverseitige Kubernetes-Validierung wird weiterhin nur im autorisierten Deployment-Workflow ausgeführt.
 - Nachweis: Remote-Run `50489997227` besteht Frontend, Backend, axe, Audits, Manifestvalidierung und beide Container-Builds.
 - Status: Technische CI-Gates bestanden; Live-Rollout und persönliche Gesamtabnahme bleiben `REVIEW`.
+
+## D-079 – Phase 9.4.1 scoped visual corrections
+
+- Datum: 2026-12-20
+- Entscheidung: KOR-01 bis KOR-04 werden ausschließlich über scoped View-/CSS-/Theme-Regeln und vorhandene Assets nachgeschärft. Bereits persönlich freigegebene Grundgestaltungen bleiben geschützt.
+- Nachweis: 18/18 JavaScript-Dateien mit 102/102 Tests, 12 authentifizierte Guide-/Dashboard-Layouts ohne horizontalen Überlauf, lokale Keycloak-Login-/Registrierungsreise mit Font-, Fokus-, Reduced-Motion- und Button-Geometrieprüfung.
+- Authentifizierungsregel: Ein HTTP-200-HTML-Fallback gilt nicht als Login. Der Nachweis verlangt bei `/api/auth/me` HTTP 200 und JSON-Inhalt.
+- Status: Technisch umgesetzt; KOR-01 bis KOR-04 bleiben bis zur persönlichen visuellen Endabnahme `REVIEW`.

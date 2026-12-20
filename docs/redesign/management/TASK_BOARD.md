@@ -94,3 +94,14 @@ Stand: 2026-12-16. Ein Status darf nur nach Erfüllung der Abhängigkeiten fortg
 
 Phase 7 und alle nicht persönlich geprüften Ansichten bleiben `REVIEW`; kein Agentenstatus wird durch diesen Nachtrag auf `APPROVED` gesetzt.
 
+## Phase 9.4.1 – visuelles Korrekturpaket (2026-12-20)
+
+| ID | Aufgabe | Owner | Status | Nachweis / Restarbeit |
+|---|---|---|---|---|
+| KOR-01 | Öffentlicher Abenteuerführer | Master-Agent | REVIEW | Paket-G-Icons, sichtbare Linklabels, ruhige Bibliotheks-/Pergamentflächen, 6 Viewports ohne Überlauf; persönliche Abnahme offen |
+| KOR-02 | Landing-Hero Scroll-/Viewport-Korrektur | Master-Agent | REVIEW | Flexible `svh`-Höhe, Scroll-Indikator im Layoutfluss mit 24 px Abstand, Landing-Nachweise vorhanden; freigegebene Gestaltung geschützt |
+| KOR-03 | Keycloak Footer, Rücksprung und Rahmen | Master-Agent | REVIEW | Lokaler Browser-/Font-/Button-/Responsive-Nachweis grün; Live-Theme und persönliche Endabnahme offen |
+| KOR-04 | Kampagnenübersicht Flächen und Sichtbarkeit | Master-Agent | REVIEW | Authentifizierte 6-Viewport-Matrix, Public-/Private-Badges und Pergamentflächen geprüft; persönliche Abnahme offen |
+
+Nachweis: `reports/phase-9-4-1-visual-corrections-2026-12-20.md` und `reports/phase-9-4-1-visual-review.html`.
+

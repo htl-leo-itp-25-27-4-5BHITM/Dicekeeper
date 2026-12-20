@@ -108,12 +108,12 @@ export default async function CampaignsView() {
     const actionsDiv = document.createElement('div');
     actionsDiv.className = 'campaign-actions';
 
-    if (campaign.isPublic) {
-      const badge = document.createElement('span');
-      badge.className = 'badge';
-      badge.innerHTML = '<img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"> Öffentlich';
-      actionsDiv.appendChild(badge);
-    }
+    const visibilityBadge = document.createElement('span');
+    visibilityBadge.className = `badge campaign-visibility-badge campaign-visibility-badge--${campaign.isPublic ? 'public' : 'private'}`;
+    visibilityBadge.innerHTML = campaign.isPublic
+      ? '<img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"> Öffentlich'
+      : '<img src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true"> Privat';
+    actionsDiv.appendChild(visibilityBadge);
 
     if (isDM) {
       const deleteBtn = document.createElement('button');

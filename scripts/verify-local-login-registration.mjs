@@ -113,7 +113,13 @@ async function inspectFonts(page, selectorMap) {
 }
 
 async function openInternalLogin(page) {
+  // Keep the scenario independent from a previous Keycloak SSO cookie or
+  // stale Quarkus session. This avoids treating an automatic callback as the
+  // internal login screen.
+  await page.context().clearCookies();
   await page.goto(`${appUrl}/#/login`, { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await page.locator('#loginBtn').waitFor({ state: 'visible', timeout: 15000 });
   result.internalLogin = true;
   result.fontChecks.internal = await inspectFonts(page, {
@@ -321,7 +327,9 @@ try {
   await page.locator('#password').fill(password);
   await page.locator('#kc-login').click();
   await page.waitForURL(url => url.hostname === new URL(appUrl).hostname, { timeout: 30000 });
-  result.validLogin = (await page.request.get(`${appUrl}/api/auth/me`)).status() === 200;
+  const authenticatedResponse = await page.request.get(`${appUrl}/api/auth/me`);
+  result.validLogin = authenticatedResponse.status() === 200
+    && (authenticatedResponse.headers()['content-type'] || '').toLowerCase().includes('json');
   await page.goto(`${appUrl}/#/campaigns`, { waitUntil: 'networkidle' });
   await screenshot(page, 'dashboard-after-login-desktop.png');
   result.screenshots.push('dashboard-after-login-desktop.png');

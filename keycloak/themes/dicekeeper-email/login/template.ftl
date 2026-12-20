@@ -151,7 +151,10 @@
             </#if>
         </section>
 
-        <p class="dk-auth-footer">${msg("dicekeeperLoginFooter")} <a href="${appReturnUrl}">${msg("backToApplication")}</a></p>
+        <div class="dk-auth-footer">
+            <p class="dk-auth-footer-copy">${msg("dicekeeperLoginFooter")}</p>
+            <a class="dk-auth-return-button" href="${appReturnUrl}">${msg("dicekeeperReturnToApplication")}</a>
+        </div>
     </main>
 </div>
 <script>
