@@ -1177,8 +1177,14 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
 .guide-page .guide-section {
   background-image: linear-gradient(rgba(255, 243, 217, 0.68), rgba(255, 243, 217, 0.68)), var(--dk-asset-parchment);
 }
-.guide-page .guide-hero-visual { background-image: linear-gradient(rgba(245, 225, 183, 0.18), rgba(245, 225, 183, 0.18)), var(--dk-asset-parchment); }
-.guide-page .guide-flow-card { background-image: linear-gradient(rgba(255, 243, 217, 0.28), rgba(255, 243, 217, 0.28)), var(--dk-asset-parchment); }
+/* KOR-21.2: keep the dragon panel in the same light parchment family as its hero. */
+.guide-page .guide-hero-visual {
+  border-color: var(--dk-color-antique-brass);
+  background-image: linear-gradient(rgba(255, 243, 217, 0.60), rgba(255, 243, 217, 0.60)), var(--dk-asset-parchment);
+}
+.guide-page .guide-flow-card {
+  background-image: linear-gradient(rgba(255, 243, 217, 0.52), rgba(255, 243, 217, 0.52)), var(--dk-asset-parchment);
+}
 
 @media (max-width: 680px) {
   .guide-public-nav { --guide-public-nav-height: 68px; }
