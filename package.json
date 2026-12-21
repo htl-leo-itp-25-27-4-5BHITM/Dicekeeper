@@ -20,6 +20,6 @@
   "devDependencies": {
     "@playwright/test": "1.63.0",
     "jsdom": "27.4.0",
-    "vitest": "4.1.11"
+    "vitest": "4.1.12"
   }
 }
