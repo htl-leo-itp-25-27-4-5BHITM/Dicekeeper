@@ -177,8 +177,9 @@ ergänzt [import.sql](src/main/resources/import.sql) fehlende Klassen, Hintergr�
 Attribute. Der Import erhält bestehende IDs und lässt sich wiederholt ausführen.
 Spielerkonten entstehen über Keycloak.
 
-Die [Fremdschlüssel-Migration](src/main/resources/database/foreign-keys.sql) prüft
-dabei auch bestehende Beziehungen. Bei alten Charakterentwürfen wird die
+Die [Fremdschlüssel-Migration](src/main/resources/database/foreign-keys.sql) läuft
+auch bei einem lokalen PostgreSQL-Schema-Update und prüft bestehende Beziehungen.
+Bei alten Charakterentwürfen wird die
 Platzhalter-ID `0` für Klasse und Hintergrund zu `NULL`. Ein vorhandener ungültiger
 Verweis mit einer echten ID lässt die Migration zurückrollen; er muss vor dem
 nächsten Start korrigiert werden.

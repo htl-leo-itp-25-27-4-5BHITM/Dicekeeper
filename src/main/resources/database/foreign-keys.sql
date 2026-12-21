@@ -1,3 +1,6 @@
+-- Use the same lock order as the catalog import to serialize concurrent starts.
+LOCK TABLE class, background, ability IN SHARE ROW EXCLUSIVE MODE;
+
 -- Older character drafts used 0 for an unset class or background.
 DO $$
 DECLARE

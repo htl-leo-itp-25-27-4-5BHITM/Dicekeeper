@@ -18,27 +18,32 @@ import java.sql.Statement;
 public class CharacterDatabaseSetup {
 
     @ConfigProperty(name = "dicekeeper.database.initialize-character-data", defaultValue = "false")
-    boolean enabled;
+    boolean initializeCharacterData;
+
+    @ConfigProperty(name = "quarkus.datasource.db-kind")
+    String databaseKind;
+
+    @ConfigProperty(name = "quarkus.hibernate-orm.database.generation", defaultValue = "none")
+    String schemaGeneration;
 
     @Inject
     EntityManager entityManager;
 
     @Transactional
     void onStart(@Observes StartupEvent event) {
-        if (!enabled) {
+        boolean updatesPostgreSqlSchema = "postgresql".equals(databaseKind) && "update".equals(schemaGeneration);
+        if (!initializeCharacterData && !updatesPostgreSqlSchema) {
             return;
         }
 
-        // Hibernate's schema update has already run. The catalog lock serializes the
-        // bootstrap and migrations when multiple instances start at the same time.
-        String catalog = readSql("/import.sql");
-        String backstoryMigration = readSql("/database/character-backstory.sql");
-        String foreignKeys = readSql("/database/foreign-keys.sql");
+        // Hibernate's schema update has already run.
         entityManager.unwrap(Session.class).doWork(connection -> {
             try (Statement statement = connection.createStatement()) {
-                statement.execute(catalog);
-                statement.execute(backstoryMigration);
-                statement.execute(foreignKeys);
+                if (initializeCharacterData) {
+                    statement.execute(readSql("/import.sql"));
+                }
+                statement.execute(readSql("/database/foreign-keys.sql"));
+                statement.execute(readSql("/database/character-backstory.sql"));
             }
         });
     }
