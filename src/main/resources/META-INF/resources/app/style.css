@@ -7063,3 +7063,120 @@ body.landing-page .lp-hero-scroll:focus-visible {
 .campaign-management-page .campaigns-page .campaign-meta {
   color: var(--dk-color-dark-ink) !important;
 }
+
+/* KOR-11.4 / KOR-12.1 / KOR-13.2 / KOR-18.1 – shared campaign finish pass. */
+.campaign-management-page .campaigns-page .campaign {
+  border: 2px solid rgba(166, 124, 56, 0.62) !important;
+  border-left: 3px solid var(--dk-color-royal-gold) !important;
+  background-color: #fff3d9 !important;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.26), rgba(255, 243, 217, 0.12)), var(--dk-asset-parchment) !important;
+  box-shadow: 0 0.2rem 0.55rem rgba(66, 39, 25, 0.12);
+}
+.campaign-management-page .campaigns-page .campaign:hover,
+.campaign-management-page .campaigns-page .campaign:focus-within {
+  border-color: var(--dk-color-royal-gold) !important;
+  border-left-color: var(--dk-color-royal-gold) !important;
+  background-color: #fff8e8 !important;
+  box-shadow: 0 0 0 1px rgba(217, 170, 73, 0.34), 0 0.3rem 0.75rem rgba(66, 39, 25, 0.14);
+}
+
+.campaign-create-page .campaign-create-card,
+.campaign-detail-page #cdCard {
+  --dk-campaign-frame-corner: clamp(2.75rem, 5vw, 4rem);
+  overflow: hidden;
+  padding-bottom: max(4.5rem, calc(var(--dk-campaign-frame-corner) + 1.5rem));
+}
+.campaign-create-page .campaign-create-card > :not(.dk-frame__corner),
+.campaign-detail-page #cdCard > :not(.dk-frame__corner):not(#cdPageTitle) {
+  position: relative;
+  z-index: 2;
+}
+.campaign-create-page #ccStatus {
+  position: relative;
+  z-index: 3;
+  min-height: 0;
+  margin: var(--dk-space-3) 0 0;
+}
+.campaign-create-page #ccStatus[hidden] { display: none !important; }
+.campaign-create-page .campaign-create-footer {
+  position: relative;
+  z-index: 3;
+  margin-top: var(--dk-space-4);
+}
+.campaign-detail-page .campaign-detail-actions {
+  position: relative;
+  z-index: 4;
+  margin-top: var(--dk-space-5);
+  padding-top: var(--dk-space-4);
+  isolation: isolate;
+}
+.campaign-detail-page .campaign-detail-actions::before {
+  z-index: -1;
+}
+
+/* Use the long transparent book ornaments for all open campaign/character frames.
+   The former dialog-corner crops are intentionally not used here: they look like
+   square stickers at the dynamic bottom edge. */
+.campaign-create-page .campaign-create-card > .dk-frame__corner,
+.campaign-detail-page #cdCard > .dk-frame__corner,
+.phase7-book-page .character-select-page .card > .dk-frame__corner,
+.phase7-book-page .character-create-page .card > .dk-frame__corner {
+  width: clamp(4.5rem, 8vw, 7rem);
+  height: clamp(4.5rem, 8vw, 7rem);
+  background-size: contain;
+}
+.campaign-create-page .campaign-create-card > .dk-frame__corner--top-left,
+.campaign-detail-page #cdCard > .dk-frame__corner--top-left,
+.phase7-book-page .character-select-page .card > .dk-frame__corner--top-left,
+.phase7-book-page .character-create-page .card > .dk-frame__corner--top-left { background-image: url('/assets/dicekeeper/ornaments/corner-gold-left.webp'); }
+.campaign-create-page .campaign-create-card > .dk-frame__corner--top-right,
+.campaign-detail-page #cdCard > .dk-frame__corner--top-right,
+.phase7-book-page .character-select-page .card > .dk-frame__corner--top-right,
+.phase7-book-page .character-create-page .card > .dk-frame__corner--top-right { background-image: url('/assets/dicekeeper/ornaments/corner-gold-right.webp'); }
+.campaign-create-page .campaign-create-card > .dk-frame__corner--bottom-left,
+.campaign-detail-page #cdCard > .dk-frame__corner--bottom-left,
+.phase7-book-page .character-select-page .card > .dk-frame__corner--bottom-left,
+.phase7-book-page .character-create-page .card > .dk-frame__corner--bottom-left { background-image: url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'); }
+.campaign-create-page .campaign-create-card > .dk-frame__corner--bottom-right,
+.campaign-detail-page #cdCard > .dk-frame__corner--bottom-right,
+.phase7-book-page .character-select-page .card > .dk-frame__corner--bottom-right,
+.phase7-book-page .character-create-page .card > .dk-frame__corner--bottom-right { background-image: url('/assets/dicekeeper/ornaments/corner-gold-right-bottom.webp'); }
+.campaign-create-page .campaign-create-card,
+.campaign-detail-page #cdCard,
+.phase7-book-page .character-select-page .card,
+.phase7-book-page .character-create-page .card { padding-top: max(4.25rem, calc(var(--dk-campaign-frame-corner, 3rem) + 1.25rem)); }
+.campaign-detail-page #cdCard {
+  overflow: hidden;
+  background-color: var(--dk-surface-page) !important;
+  background-image: var(--dk-asset-parchment) !important;
+}
+.campaign-detail-page #cdCard::before { display: none; background: none; }
+.campaign-detail-page #cdCard > .dk-frame__corner { display: block; }
+.phase7-book-page .character-select-page,
+.phase7-book-page .character-create-page { background: transparent !important; }
+
+/* The point dialog is a sibling of .cockpit-page in the app shell, so scope
+   it by its unique dialog id rather than by the closed page container. */
+#ckAddPointModal .modal-content {
+  width: min(100%, 32rem) !important;
+  max-height: min(90vh, 40rem);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: var(--dk-panel-padding) !important;
+  border: 3px double var(--dk-color-royal-gold) !important;
+  border-radius: var(--dk-radius-panel) !important;
+  background-color: var(--dk-surface-page) !important;
+  background-image: var(--dk-asset-parchment) !important;
+  background-size: cover !important;
+  color: var(--dk-color-dark-ink) !important;
+  opacity: 1 !important;
+  box-shadow: var(--dk-shadow-dialog) !important;
+}
+#ckAddPointModal.modal .modal-content.decision-modal.dk-dialog__surface {
+  background: #fff3d9 url('/assets/dicekeeper/textures/parchment-light.webp') center / cover no-repeat !important;
+}
+#ckAddPointModal .decision-modal-header h3,
+#ckAddPointModal .modal-label { color: var(--dk-color-dark-ink) !important; opacity: 1 !important; }
+#ckAddPointModal select,
+#ckAddPointModal input { background: rgba(255, 243, 217, 0.88) !important; color: var(--dk-color-dark-ink) !important; }
+#ckAddPointModal input::placeholder { color: rgba(56, 35, 25, 0.68) !important; opacity: 1 !important; }

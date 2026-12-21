@@ -89,6 +89,7 @@ export default async function CampaignCreateView({ id }) {
           </div>
           <p id="ccMapFileName" class="campaign-create-map-count"></p>
         </div>
+        <div id="ccStatus" class="dk-panel__status" role="status" aria-live="polite"></div>
         <div class="footer dk-panel__actions campaign-create-footer">
           <div class="campaign-create-visibility">
             <div class="switch-label">Sichtbarkeit</div>
@@ -106,7 +107,6 @@ export default async function CampaignCreateView({ id }) {
             <button type="button" class="btn btn-primary dk-button dk-button--primary" id="ccCreateBtn">${isEdit ? 'Aktualisieren' : 'Speichern'}</button>
           </div>
         </div>
-        <div id="ccStatus" class="dk-panel__status" role="status" aria-live="polite"></div>
         </div>
       </div>
     </main>

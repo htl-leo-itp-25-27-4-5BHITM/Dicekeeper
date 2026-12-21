@@ -44,8 +44,8 @@ export default async function TableView({ id }) {
           <div class="table-dice-content" id="tvDiceContent"></div>
         </section>
       </aside>
-      <section class="table-map-area" aria-label="Aktive Karte">
-        <div class="table-map-container dk-panel dk-panel--wood" id="tvMapBox" aria-label="Fog-of-War-Karte">
+      <section class="table-map-area" data-map-surface="table" aria-label="Aktive Karte">
+        <div class="table-map-container dk-panel dk-panel--wood dk-frame" id="tvMapBox" data-map-frame="table" aria-label="Fog-of-War-Karte">
           <div class="table-loading" role="status" aria-live="polite"><span class="loading-spinner" aria-hidden="true"></span> Karte wird geladen…</div>
         </div>
       </section>

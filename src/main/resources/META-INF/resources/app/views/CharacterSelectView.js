@@ -16,7 +16,7 @@ export default async function CharacterSelectView({ campaignId }) {
 
   app.innerHTML = renderHeader() + `
     <main class="character-select-page" aria-labelledby="csPageTitle">
-      <div class="container"><div class="card dk-panel dk-panel--parchment dk-frame" style="background:var(--dk-surface-page);background-image:var(--dk-asset-parchment);background-size:cover;color:var(--dk-text-primary);">
+      <div class="container"><div class="card dk-panel dk-panel--parchment dk-frame" style="background:var(--dk-surface-page);background-image:var(--dk-asset-parchment);background-size:cover;color:var(--dk-text-primary);padding-bottom:max(3.75rem,calc(var(--dk-campaign-frame-corner,3rem) * 1.35));">
         <span class="dk-frame__corner dk-frame__corner--top-left" aria-hidden="true"></span>
         <span class="dk-frame__corner dk-frame__corner--top-right" aria-hidden="true"></span>
         <span class="dk-frame__corner dk-frame__corner--bottom-left" aria-hidden="true"></span>

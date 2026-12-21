@@ -105,10 +105,10 @@ export default async function CockpitView({ id }) {
               <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapZoomIn" title="Zoom +" aria-label="Karte vergrößern">+</button>
               <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapZoomOut" title="Zoom −" aria-label="Karte verkleinern">−</button>
               <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapReset" title="Reset" aria-label="Kartenansicht zurücksetzen">↺</button>
-              <button type="button" class="ck-map-btn ck-map-add dk-button dk-button--primary" id="ckMapAddPoint" title="Punkt hinzufügen">+ Punkt</button>
+              <button type="button" class="ck-map-btn ck-map-add dk-button dk-button--primary" id="ckMapAddPoint" title="Punkt hinzufügen" aria-haspopup="dialog" aria-controls="ckAddPointModal"><span class="ck-map-add-icon" aria-hidden="true">＋</span><span class="ck-map-add-label">Punkt</span></button>
             </div>
           </div>
-          <div class="ck-map-box" id="ckMapBox" aria-label="Interaktive DM-Karte">
+          <div class="ck-map-box" id="ckMapBox" data-map-surface="cockpit" aria-label="Interaktive DM-Karte">
             ${activeMap ? '' : '<div class="ck-empty" style="padding:40px;">Keine Karte hochgeladen. Bearbeite die Kampagne, um eine Karte hinzuzufügen.</div>'}
           </div>
           <div class="ck-map-marker-list" id="ckMarkerList"></div>
@@ -116,8 +116,8 @@ export default async function CockpitView({ id }) {
       </div>
     </main>
 
-      <div id="ckAddPointModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ckAddPointTitle">
-        <div class="modal-content decision-modal">
+      <div id="ckAddPointModal" class="modal" data-dialog-surface="parchment" role="dialog" aria-modal="true" aria-labelledby="ckAddPointTitle">
+        <div class="modal-content decision-modal dk-dialog__surface">
           <div class="decision-modal-header"><img src="/assets/dicekeeper/icons/map.webp" alt="" aria-hidden="true"><h3 id="ckAddPointTitle">Punkt hinzufügen</h3></div>
           <label class="modal-label" for="ckPointType">Typ</label>
           <select id="ckPointType" style="width:100%;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);margin-bottom:12px;">
