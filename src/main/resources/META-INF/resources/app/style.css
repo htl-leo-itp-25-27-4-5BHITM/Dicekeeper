@@ -1119,6 +1119,80 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
   .guide-topbar { position: static; }
 }
 
+/* KOR-21.1: the public guide uses the landing navigation contract verbatim.
+   The landing rules are scoped to body.landing-page, so mirror only that
+   contract here without changing the landing page itself. */
+.guide-public-nav {
+  --guide-public-nav-height: 60px;
+  position: sticky;
+  top: 0;
+  height: var(--guide-public-nav-height);
+  min-height: var(--guide-public-nav-height);
+  box-sizing: border-box;
+  background-color: var(--dk-color-dark-leather);
+  background-image: linear-gradient(rgba(66, 39, 25, 0.24), rgba(66, 39, 25, 0.24)), var(--dk-asset-dark-wood);
+  background-size: cover, 420px auto;
+  border-bottom: 3px solid var(--dk-color-antique-brass);
+  box-shadow: 0 4px 18px rgba(34, 18, 10, 0.58);
+}
+.guide-public-nav .lp-nav-inner {
+  height: 100%;
+  max-width: 1320px;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+.guide-public-nav .lp-nav-brand {
+  min-height: var(--dk-touch-target);
+  gap: 10px;
+  color: var(--dk-color-light-parchment);
+  font-family: var(--dk-font-display);
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+  text-decoration: none;
+}
+.guide-public-nav .lp-nav-crest {
+  width: 48px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+.guide-public-nav .lp-nav-guide,
+.guide-public-nav .lp-nav-login {
+  min-height: var(--dk-touch-target);
+  border: 1px solid var(--dk-color-antique-brass);
+  border-radius: var(--dk-radius-control);
+  font-family: var(--dk-font-heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: inset 0 1px rgba(255, 243, 217, 0.12), 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+.guide-public-nav .lp-nav-guide { background: rgba(66, 39, 25, 0.58); color: var(--dk-color-light-parchment); }
+.guide-public-nav .lp-nav-guide:hover { background: var(--dk-color-oak-wood); border-color: var(--dk-color-royal-gold); color: var(--dk-color-light-parchment); }
+.guide-public-nav .lp-nav-login { border: 2px double var(--dk-color-royal-gold); background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); }
+.guide-public-nav .lp-nav-login:hover { background: var(--dk-color-leather-red, #6d1815); border-color: var(--dk-color-light-parchment); color: var(--dk-color-light-parchment); }
+
+/* Keep the existing hierarchy while making the parchment texture visible. */
+.guide-page .guide-hero,
+.guide-page .guide-toc,
+.guide-page .guide-section {
+  background-image: linear-gradient(rgba(255, 243, 217, 0.68), rgba(255, 243, 217, 0.68)), var(--dk-asset-parchment);
+}
+.guide-page .guide-hero-visual { background-image: linear-gradient(rgba(245, 225, 183, 0.18), rgba(245, 225, 183, 0.18)), var(--dk-asset-parchment); }
+.guide-page .guide-flow-card { background-image: linear-gradient(rgba(255, 243, 217, 0.28), rgba(255, 243, 217, 0.28)), var(--dk-asset-parchment); }
+
+@media (max-width: 680px) {
+  .guide-public-nav { --guide-public-nav-height: 68px; }
+  .guide-public-nav .lp-nav-crest { width: 38px; height: 46px; }
+  .guide-public-nav .lp-nav-brand { font-size: 1.1rem; }
+}
+@media (max-width: 480px) {
+  .guide-public-nav .lp-nav-agent { display: none; }
+  .guide-public-nav .lp-nav-brand-name { font-size: 0.95rem; }
+  .guide-public-nav .lp-nav-right { gap: 6px; }
+  .guide-public-nav .lp-nav-guide { padding-inline: 9px; font-size: 0.78rem; }
+  .guide-public-nav .lp-nav-login { padding-inline: 10px; font-size: 0.78rem; }
+}
+
 /* ===== LOGIN PAGE (redesigned) ===== */
 .login-page {
   display: flex; flex-direction: column; justify-content: center; align-items: center;
