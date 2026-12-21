@@ -6785,3 +6785,107 @@ body.landing-page .lp-hero-scroll:focus-visible {
   .campaign-detail-page #cdJoin,
   .campaign-detail-page #cdLeave { width: 100%; margin-inline-start: 0; }
 }
+
+/* KOR-11 – compact, calm campaign chronicle dashboard. */
+.campaign-management-page .campaigns-page {
+  background-color: rgba(66, 39, 25, 0.1);
+  background-image: linear-gradient(rgba(38, 22, 14, 0.42), rgba(38, 22, 14, 0.56)), var(--dk-asset-parchment);
+}
+.campaign-management-page .campaigns-welcome {
+  height: 13rem;
+  margin-bottom: var(--dk-space-4);
+  background-image: linear-gradient(rgba(38, 22, 14, 0.56), rgba(38, 22, 14, 0.68)), var(--dk-asset-dark-wood);
+  box-shadow: 0 0.75rem 1.75rem rgba(34, 18, 10, 0.3), inset 0 0 0 2px rgba(217, 170, 73, 0.16);
+}
+.campaign-management-page .campaigns-welcome-banner {
+  top: 1rem;
+  right: 8%;
+  left: 8%;
+  width: 84%;
+  height: 9.5rem;
+  object-fit: fill;
+  opacity: 0.86;
+}
+.campaign-management-page .campaigns-welcome-title-safe {
+  top: 3.55rem;
+  right: 17%;
+  left: 17%;
+  width: 66%;
+  height: 4.25rem;
+  padding-inline: var(--dk-space-3);
+}
+.campaign-management-page .campaigns-welcome h1 {
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  line-height: 1;
+}
+.campaign-management-page .campaigns-welcome p:not(.dk-eyebrow) {
+  right: 18%;
+  bottom: 1.35rem;
+  left: 18%;
+  width: 64%;
+  font-size: clamp(0.88rem, 1.1vw, 1.05rem);
+}
+.campaign-management-page .campaigns-welcome .dk-eyebrow { top: 0.55rem; }
+.campaign-management-page .campaigns-welcome-mascot {
+  right: clamp(1rem, 6vw, 4rem);
+  bottom: -0.5rem;
+  width: clamp(5rem, 9vw, 7rem);
+}
+.campaign-management-page .campaigns-dashboard-grid {
+  align-items: stretch;
+  gap: var(--dk-space-4);
+}
+.campaign-management-page .campaigns-page .container,
+.campaign-management-page .campaigns-quick {
+  height: 100%;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  border: 3px double var(--dk-color-royal-gold) !important;
+  background-color: var(--dk-color-light-parchment) !important;
+  background-image: linear-gradient(rgba(255, 243, 217, 0.52), rgba(255, 243, 217, 0.52)), var(--dk-asset-parchment) !important;
+}
+.campaign-management-page .campaigns-page .container::before,
+.campaign-management-page .campaigns-quick::before {
+  inset: 0.45rem;
+  z-index: var(--dk-z-decoration);
+  width: auto;
+  height: auto;
+  background:
+    url('/assets/dicekeeper/ornaments/corner-gold-left.webp') top left / 2.75rem auto no-repeat,
+    url('/assets/dicekeeper/ornaments/corner-gold-right.webp') top right / 2.75rem auto no-repeat,
+    url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp') bottom left / 2.75rem auto no-repeat,
+    url('/assets/dicekeeper/ornaments/corner-gold-right-bottom.webp') bottom right / 2.75rem auto no-repeat;
+}
+.campaign-management-page .campaigns-page .container::after,
+.campaign-management-page .campaigns-quick::after { display: none; }
+.campaign-management-page .campaigns-news {
+  margin-top: var(--dk-space-4);
+  border: 2px double var(--dk-color-antique-brass) !important;
+  background-image: linear-gradient(rgba(255, 243, 217, 0.64), rgba(255, 243, 217, 0.64)), var(--dk-asset-parchment) !important;
+}
+.campaign-management-page .campaigns-page .campaign {
+  min-height: 4.5rem;
+  padding: var(--dk-space-2) var(--dk-space-3);
+  border: 2px double var(--dk-color-antique-brass) !important;
+  background-image: linear-gradient(rgba(255, 243, 217, 0.58), rgba(255, 243, 217, 0.58)), var(--dk-asset-parchment) !important;
+}
+.campaign-management-page .campaigns-section-divider {
+  margin: var(--dk-space-4) 0 var(--dk-space-3);
+}
+.campaign-management-page .campaigns-empty-state {
+  min-height: 7rem;
+  padding: var(--dk-space-3);
+  border: 2px double var(--dk-color-antique-brass);
+  background-image: linear-gradient(rgba(255, 243, 217, 0.58), rgba(255, 243, 217, 0.58)), var(--dk-asset-parchment) !important;
+}
+@media (max-width: 768px) {
+  .campaign-management-page .campaigns-welcome { height: 12rem; }
+  .campaign-management-page .campaigns-welcome-banner { top: 0.8rem; height: 8.5rem; }
+  .campaign-management-page .campaigns-welcome-title-safe { top: 3rem; height: 3.75rem; }
+  .campaign-management-page .campaigns-welcome p:not(.dk-eyebrow) { bottom: 1rem; }
+  .campaign-management-page .campaigns-welcome-mascot { width: 4.75rem; }
+}
+@media (max-width: 479px) {
+  .campaign-management-page .campaigns-welcome-title-safe { right: 10%; left: 10%; width: 80%; }
+  .campaign-management-page .campaigns-welcome h1 { font-size: clamp(1.15rem, 5.8vw, 1.5rem); }
+  .campaign-management-page .campaigns-welcome p:not(.dk-eyebrow) { right: 12%; left: 12%; width: 76%; font-size: 0.84rem; }
+}
