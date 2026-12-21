@@ -1480,3 +1480,27 @@ body.dk-auth-page {
 .dk-auth-return-button:active {
   transform: none !important;
 }
+
+/* KOR-10: light, L-shaped ornaments keep the auth frame clear of the form. */
+.dk-auth-card {
+  --dk-frame-corner: clamp(26px, 4vw, 36px);
+}
+.dk-auth-card::before {
+  inset: 12px;
+  background:
+    linear-gradient(90deg, rgba(217, 170, 73, .78), rgba(217, 170, 73, 0)) top left / var(--dk-frame-corner) 1px no-repeat,
+    linear-gradient(180deg, rgba(217, 170, 73, .78), rgba(217, 170, 73, 0)) top left / 1px var(--dk-frame-corner) no-repeat,
+    linear-gradient(270deg, rgba(217, 170, 73, .78), rgba(217, 170, 73, 0)) top right / var(--dk-frame-corner) 1px no-repeat,
+    linear-gradient(180deg, rgba(217, 170, 73, .78), rgba(217, 170, 73, 0)) top right / 1px var(--dk-frame-corner) no-repeat,
+    linear-gradient(90deg, rgba(217, 170, 73, .78), rgba(217, 170, 73, 0)) bottom left / var(--dk-frame-corner) 1px no-repeat,
+    linear-gradient(0deg, rgba(217, 170, 73, .78), rgba(217, 170, 73, 0)) bottom left / 1px var(--dk-frame-corner) no-repeat,
+    linear-gradient(270deg, rgba(217, 170, 73, .78), rgba(217, 170, 73, 0)) bottom right / var(--dk-frame-corner) 1px no-repeat,
+    linear-gradient(0deg, rgba(217, 170, 73, .78), rgba(217, 170, 73, 0)) bottom right / 1px var(--dk-frame-corner) no-repeat;
+  opacity: .8;
+}
+@media (max-width: 640px) {
+  .dk-auth-card { --dk-frame-corner: 28px; }
+}
+@media (max-width: 380px) {
+  .dk-auth-card { --dk-frame-corner: 24px; }
+}
