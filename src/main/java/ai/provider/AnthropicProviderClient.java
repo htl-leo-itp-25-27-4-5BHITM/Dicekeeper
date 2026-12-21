@@ -6,6 +6,8 @@ import ai.AiChatResult;
 import ai.AiModelInfo;
 import ai.AiProviderException;
 import ai.AiProviderId;
+import ai.AiWebSearchRequest;
+import ai.AiWebSearchResult;
 import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.core.http.StreamResponse;
@@ -126,6 +128,11 @@ public class AnthropicProviderClient implements AiProviderClient {
             return "refusal";
         }
         return "other";
+    }
+
+    @Override
+    public AiWebSearchResult webSearch(String apiKey, AiWebSearchRequest request) {
+        return AnthropicWebSearch.search(apiKey, request);
     }
 
     private static AiProviderException translate(RuntimeException e) {

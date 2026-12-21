@@ -21,7 +21,7 @@ Eine Zeile pro Seite. Erst hier suchen, dann nur die passenden Seiten öffnen.
 - [frontend](komponenten/frontend.md): Vanilla-JS, Hash-Routen, views/components/services, Browser-Speicher
 - [datenbank](komponenten/datenbank.md): PostgreSQL (nicht MariaDB), H2 in Tests, `update`-Schema, Startup-Reparaturen
 - [auth-keycloak](komponenten/auth-keycloak.md): OIDC web-app, `/api/auth/callback`, Proxy :8000, 499, Spieler-Sync, `.env`
-- [ki](komponenten/ki.md): 3 KI-Wege, AiGateway, Anbieter, Grenzen 60 Msg/12k/120k/16k Tokens, TTL 12 h
+- [ki](komponenten/ki.md): 4 KI-Wege, AiGateway, Anbieter, Grenzen 60 Msg/12k/120k/16k Tokens, TTL 12 h
 - [live-sync](komponenten/live-sync.md): SSE, nach Commit senden, Heartbeat 20 s/45 s, Reconnect 1-2-5-10 s, Ereignisnamen
 - [medien-imagor](komponenten/medien-imagor.md): Upload-Ordner, JPG/PNG/SVG, 100 MB, `/img` → signiertes imagor
 - [deployment](komponenten/deployment.md): main→Prod, develop→Dev, deploy.yml-Ablauf, GHCR, Secrets, Pflichtvariablen
@@ -43,6 +43,7 @@ Eine Zeile pro Seite. Erst hier suchen, dann nur die passenden Seiten öffnen.
 - [spielernotizen](systeme/spielernotizen.md): localStorage `notes_<c>_<p>`, 500 ms, kein Server
 - [dm-arbeitsbereich](systeme/dm-arbeitsbereich.md): 5 Panels, Vorlagen, < 700 px kompakt, localStorage-Schlüssel
 - [ki-kampagnen-assistent](systeme/ki-kampagnen-assistent.md): 8 Fragen, Austauschformat, Parser-Regeln, Grenzen 80/1000/5000
+- [story-generator](systeme/story-generator.md): Story-KI + Story-Wiki, 6 Arten, 5000/1500, 200 Seiten, Check Haiku/gpt-5-mini ≤ 3 Suchen, Urteile
 
 ## Stolperfallen
 - [auth-und-login](stolperfallen/auth-und-login.md): Port 8000, Callback, 499, Refresh-Rennen, Keycloak-Version
@@ -62,3 +63,4 @@ Eine Zeile pro Seite. Erst hier suchen, dann nur die passenden Seiten öffnen.
 - [ki-eigener-schluessel](entscheidungen/ki-eigener-schluessel.md): BYOK, Schlüssel nur im Speicher 12 h
 - [ki-assistent-per-kopieren](entscheidungen/ki-assistent-per-kopieren.md): kein KI-Aufruf, Format als Schnittstelle
 - [imagor-signierte-urls](entscheidungen/imagor-signierte-urls.md): eigener Pod, signierte URLs, keine externen Bilder
+- [story-originalitaet](entscheidungen/story-originalitaet.md): keine vorhandene Story übernehmen, Regel an 3 Stellen, UEBERNOMMEN sperrt

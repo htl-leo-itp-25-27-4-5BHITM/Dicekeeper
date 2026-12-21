@@ -28,7 +28,7 @@ Start mit `openspec-apply-change add-campaign-content-and-session-records`.
 
 ## Offene Entscheidungen (Gates)
 - Messbare Ziele für Ansichten und Sync: Browser-Matrix, Viewports, Barrierefreiheit, Latenz, Kapazität, Verfügbarkeit. Blockiert Korrekturen an Ansichten und Sync.
-- KI-Produktion: Anbieter/Modell, Grenzen, Kosten, Aufbewahrung.
+- KI-Produktion: für den Story-Generator gilt BYOK, Prüfmodell Haiku/gpt-5-mini, ≤ 3 Suchen, nichts gespeichert außer übernommenen Wiki-Seiten. Offen bleiben Recaps und Regelhilfe sowie eine Kostengrenze pro Nutzer.
 - Regelhilfe: Anbieter für Erklärungen und Grenzen.
 - Audio: Sprachdienst, Region, Grenzen, Löschung, kein Training.
 - Discord: Bot-Identität, Zugangsdaten, Rechte, Rate-Limits, Testumgebung.
@@ -38,5 +38,8 @@ Start mit `openspec-apply-change add-campaign-content-and-session-records`.
 - Aktiven Duplikat-Change `route-public-traffic-through-vps` (14/18) prüfen: archivieren oder entfernen (nur nach Rückfrage).
 - README: Toolstack und imagor-Abschnitt veraltet.
 - DM-Arbeitsbereich: 4 Browsertests und Test mit echtem Backend und mehreren Spielern stehen aus.
+- Story-Generator: einmal mit echten Schlüsseln auf Dev testen (Claude + OpenAI, Websuche muss im Anbieter-Konto erlaubt sein) und prüfen, ob der LeoCloud-Pod `api.anthropic.com`/`api.openai.com` erreicht.
+- Story-Generator fehlt in GM-Ansicht und „Kampagne erstellen“ (nur Kampagnenansicht vor dem Start).
+- OpenSpec-Change `add-ai-campaign-assistance-and-session-recaps` mit dem gebauten Story-Generator abgleichen (Code ist jetzt weiter als das Soll).
 - KI-Testseite wieder entfernen, wenn sie nicht mehr gebraucht wird (Schritte in `docs/ki-testseite.md`).
 - Live-Zustand überlebt keinen Neustart (gewollt, aber bei Skalierung beachten).

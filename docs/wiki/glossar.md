@@ -23,3 +23,5 @@ quellen: [docs/specification/glossary.md]
 | Capability | OpenSpec-Fähigkeit, z. B. `live-play`. 17 Specs unter `openspec/specs/`. |
 | DEC-… / DEV-… | Entscheidung bzw. Abweichung in `docs/specification/`. |
 | BYOK | Bring your own key: Nutzer verbindet KI mit eigenem API-Schlüssel. |
+| Story-Wiki | Kurze Kanon-Seiten einer Kampagne (NSC, Ort, Handlung …), die der Story-Generator liest und ergänzt ([System](systeme/story-generator.md)). |
+| Originalitäts-Check | Prüfung eines KI-Entwurfs auf Übernahmen aus vorhandenen Werken (Websuche + Namensliste). |

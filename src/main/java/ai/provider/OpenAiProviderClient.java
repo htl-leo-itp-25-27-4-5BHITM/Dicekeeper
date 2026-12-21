@@ -6,6 +6,8 @@ import ai.AiChatResult;
 import ai.AiModelInfo;
 import ai.AiProviderException;
 import ai.AiProviderId;
+import ai.AiWebSearchRequest;
+import ai.AiWebSearchResult;
 import com.openai.client.OpenAIClient;
 import com.openai.client.okhttp.OpenAIOkHttpClient;
 import com.openai.core.http.StreamResponse;
@@ -142,6 +144,11 @@ public class OpenAiProviderClient implements AiProviderClient {
         } finally {
             client.close();
         }
+    }
+
+    @Override
+    public AiWebSearchResult webSearch(String apiKey, AiWebSearchRequest request) {
+        return OpenAiWebSearch.search(apiKey, request);
     }
 
     private static AiProviderException translate(RuntimeException e) {

@@ -34,6 +34,9 @@ public class AiGateway {
     @ConfigProperty(name = "dicekeeper.ai.max-output-tokens", defaultValue = "16000")
     long maxOutputTokens;
 
+    @ConfigProperty(name = "dicekeeper.ai.story.max-prompt-chars", defaultValue = "60000")
+    int maxPromptChars;
+
     public AiProviderClient provider(AiProviderId id) {
         for (AiProviderClient client : providers) {
             if (client.id() == id) {
@@ -89,5 +92,30 @@ public class AiGateway {
         AiChatRequest request = new AiChatRequest(model, AiPrompts.systemPrompt(mode),
                 validateConversation(conversation), maxOutputTokens);
         return provider(id).streamChat(apiKey, request, onDelta, cancelled);
+    }
+
+    /**
+     * Ein einzelner, vom Server gebauter Auftrag (z. B. Story-Generator mit Wiki-Kontext). Er darf länger
+     * sein als eine Chatnachricht, ist aber durch dicekeeper.ai.story.max-prompt-chars begrenzt.
+     */
+    public AiChatResult streamPrompt(AiProviderId id, String apiKey, String model, AiAssistantMode mode,
+                                     String prompt, Consumer<String> onDelta, BooleanSupplier cancelled) {
+        if (prompt == null || prompt.isBlank()) {
+            throw new IllegalArgumentException("Kein Auftrag übergeben.");
+        }
+        if (prompt.length() > maxPromptChars) {
+            throw new IllegalArgumentException("Der Auftrag ist zu lang (max. " + maxPromptChars + " Zeichen).");
+        }
+        AiChatRequest request = new AiChatRequest(model, AiPrompts.systemPrompt(mode),
+                List.of(new AiChatMessage("user", prompt)), maxOutputTokens);
+        return provider(id).streamChat(apiKey, request, onDelta, cancelled);
+    }
+
+    /** Anfrage an ein Modell mit Websuche des Anbieters (Originalitäts-Check). */
+    public AiWebSearchResult webSearch(AiProviderId id, String apiKey, AiWebSearchRequest request) {
+        if (request.maxSearches() < 1) {
+            throw new IllegalArgumentException("Mindestens eine Suche nötig.");
+        }
+        return provider(id).webSearch(apiKey, request);
     }
 }

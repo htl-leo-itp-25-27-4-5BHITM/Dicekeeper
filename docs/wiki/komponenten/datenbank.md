@@ -11,7 +11,7 @@ quellen: [src/main/resources/application.properties]
 - Datenbanken: lokal `keeperofthedice` (per Port-Forward), Dev `dicekeeper_dev`, Prod `dicekeeper_prod`, alle im Cluster `postgres:5432`.
 
 ## Wichtige Tabellen
-`player`, `campaign`, `campaign_player` (Rolle, Charakterstatus, DM-Notizen ≤ 2000), `character`, `notification`, `group_decision`, `account_deletion_marker`.
+`player`, `campaign`, `campaign_player` (Rolle, Charakterstatus, DM-Notizen ≤ 2000), `character`, `notification`, `group_decision`, `account_deletion_marker`, `story_wiki_page` (Story-Wiki, [System](../systeme/story-generator.md)).
 
 ## Selbstreparaturen beim Start
 | Klasse | Tut |

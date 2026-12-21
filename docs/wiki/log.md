@@ -8,6 +8,9 @@ quellen: [git log]
 
 Neue Einträge oben. Format: `## [JJJJ-MM-TT] typ | Titel`. Typen: feature, fix, deploy, entscheidung, doku, ops.
 
+## [2026-12-18] feature | Story-Generator mit Story-Wiki und Originalitäts-Check
+DM erzeugt Story-Inhalte mit eigenem Schlüssel (BYOK, produktiv), Kontext aus dem neuen Story-Wiki pro Kampagne. Günstiges Modell mit Websuche prüft auf Übernahmen; Originalitätsregel in Prompt, Skill und Kopier-Prompt festgeschrieben.
+
 ## [2026-12-18] doku | LLM-Wiki angelegt
 Wiki unter `docs/wiki/`, Schema in `CLAUDE.md`, Prüfskript `scripts/wiki-pruefen.mjs`. Rohquellen bleiben unverändert.
 

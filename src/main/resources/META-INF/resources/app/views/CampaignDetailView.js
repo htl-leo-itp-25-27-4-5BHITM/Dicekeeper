@@ -8,6 +8,7 @@ import { renderHeader, initHeader, destroyHeader } from '../components/header.js
 import { showMapCropModal } from '../components/mapCropModal.js';
 import { showToast } from '../components/toast.js';
 import { bindMaxPlayerCountValidation, readMaxPlayerCount } from '../services/campaignValidation.js';
+import { openStoryGenerator } from '../components/storyGenerator.js';
 
 const MAX_CAMPAIGN_MAPS = 5;
 
@@ -323,7 +324,7 @@ export default async function CampaignDetailView({ id }) {
       <div class="your-role" style="margin-bottom:16px;">Deine Rolle: <span class="player-role role-dm">DM</span></div>
       <div class="form-group"><label>Titel</label><input type="text" id="cdTitle" value="${esc(campaign.name || '')}" /></div>
       <div class="form-group"><label>Beschreibung</label><textarea id="cdDesc">${esc(campaign.description || '')}</textarea></div>
-      <div class="form-group"><label>Story (nur für dich)</label><textarea id="cdStory" class="story" maxlength="5000">${esc(campaign.story || '')}</textarea><div style="font-size:11px;opacity:0.6;margin-top:4px;">🔒 Nur für den DM sichtbar</div></div>
+      <div class="form-group"><label>Story (nur für dich)</label><textarea id="cdStory" class="story" maxlength="5000">${esc(campaign.story || '')}</textarea><div class="cd-story-tools"><span style="font-size:11px;opacity:0.6;">🔒 Nur für den DM sichtbar</span><button type="button" class="btn btn-secondary cd-story-ai-btn" id="cdStoryAi" aria-haspopup="dialog">✨ Story mit KI &amp; Story-Wiki</button></div></div>
       <div class="form-group"><label>Max. Spieler</label><input type="number" id="cdMaxPlayers" min="1" step="1" value="${campaign.maxPlayerCount ?? ''}" aria-describedby="cdMaxPlayersError" style="max-width:150px;" /><div id="cdMaxPlayersError" role="alert" style="display:none;color:var(--danger);font-size:12px;margin-top:4px;"></div></div>
       <div class="switch-wrapper">
         <span class="switch-label-text">Sichtbarkeit</span>
@@ -411,6 +412,18 @@ export default async function CampaignDetailView({ id }) {
       playersList.appendChild(div);
     });
 
+    document.getElementById('cdStoryAi').onclick = () => {
+      const storyField = document.getElementById('cdStory');
+      openStoryGenerator({
+        campaignId: id,
+        getStory: () => storyField.value,
+        onApplyStory: story => {
+          storyField.value = story;
+          storyField.dispatchEvent(new Event('input', { bubbles: true }));
+        },
+        returnFocus: document.getElementById('cdStoryAi')
+      });
+    };
     document.getElementById('cdCancel').onclick = () => navigate('/campaigns');
     document.getElementById('cdCockpit').onclick = () => navigate('/campaign/' + id + '/cockpit');
     ['cdTitle', 'cdDesc', 'cdStory', 'cdMaxPlayers'].forEach(inputId => {
