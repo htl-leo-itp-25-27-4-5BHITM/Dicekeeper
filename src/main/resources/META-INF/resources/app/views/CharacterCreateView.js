@@ -22,7 +22,11 @@ export default async function CharacterCreateView() {
 
   app.innerHTML = renderHeader() + `
     <main class="character-create-page" aria-labelledby="ccCharacterPageTitle">
-      <div class="container"><div class="card dk-panel dk-panel--parchment" style="background:var(--dk-surface-page);background-image:var(--dk-asset-parchment);background-size:cover;color:var(--dk-text-primary);">
+      <div class="container"><div class="card dk-panel dk-panel--parchment dk-frame" style="background:var(--dk-surface-page);background-image:var(--dk-asset-parchment);background-size:cover;color:var(--dk-text-primary);">
+        <span class="dk-frame__corner dk-frame__corner--top-left" aria-hidden="true"></span>
+        <span class="dk-frame__corner dk-frame__corner--top-right" aria-hidden="true"></span>
+        <span class="dk-frame__corner dk-frame__corner--bottom-left" aria-hidden="true"></span>
+        <span class="dk-frame__corner dk-frame__corner--bottom-right" aria-hidden="true"></span>
         <a href="#" class="back-link dk-button dk-button--ghost" id="ccBackLink" style="min-height:44px;">← Zurück</a>
         <div class="card-header">
           <h1 class="card-title dk-panel__title" id="ccCharacterPageTitle">Charakter erschaffen</h1>

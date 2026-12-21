@@ -6630,6 +6630,138 @@ body.phase7-table-view { background: var(--dk-color-dark-leather); }
 .phase7-table-view .table-no-map p { color: var(--dk-color-light-parchment); }
 
 /* =====================================================
+   KOR-11.3–KOR-20 – living-chronicle visual correction contract
+   These scoped rules converge the remaining legacy surfaces without
+   changing route, data, permission, map or wizard behavior.
+   ===================================================== */
+
+/* Native controls: keep the closed field and the browser option surface light. */
+.campaign-create-page select,
+.campaign-detail-page select,
+.phase7-book-page select,
+.cockpit-page select {
+  color-scheme: light;
+  background-color: rgba(255, 243, 217, 0.88) !important;
+  color: var(--dk-color-dark-ink) !important;
+  border-color: var(--dk-color-antique-brass) !important;
+}
+.campaign-create-page select option,
+.campaign-detail-page select option,
+.phase7-book-page select option,
+.cockpit-page select option {
+  background: var(--dk-color-light-parchment);
+  color: var(--dk-color-dark-ink);
+}
+
+/* Campaign overview: balanced columns and quiet chapter cards. */
+.campaigns-page {
+  display: block;
+  min-height: calc(100vh - var(--dk-header-height, 4.75rem));
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(0.75rem, 4vw, 3rem) 3rem;
+  background: linear-gradient(rgba(38, 22, 14, 0.34), rgba(38, 22, 14, 0.5)), url('/assets/dicekeeper/backgrounds/library-cozy.webp') center / cover;
+}
+.campaigns-page .campaigns-welcome,
+.campaigns-page .campaigns-dashboard-grid { width: min(100%, 74rem); margin-inline: auto; }
+.campaigns-page .campaigns-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.85fr); gap: var(--dk-space-5); align-items: stretch; }
+.campaigns-page .campaigns-dashboard-grid > .dk-panel { height: 100%; box-sizing: border-box; }
+.campaigns-page .campaigns-dashboard-grid > .container { width: auto; max-width: none; max-height: none; margin-top: 0; padding: var(--dk-panel-padding); }
+.campaigns-page .campaigns-quick { display: flex; flex-direction: column; padding: var(--dk-panel-padding); }
+.campaigns-page .campaigns-quick-links { display: grid; gap: var(--dk-space-3); }
+.campaigns-page .campaign { background: rgba(245, 225, 183, 0.48); border: 1px solid rgba(166, 124, 56, 0.52); box-shadow: none; color: var(--dk-color-dark-ink); }
+.campaigns-page .campaign:hover { background: rgba(255, 243, 217, 0.72); border-color: var(--dk-color-royal-gold); box-shadow: 0 4px 14px rgba(66, 39, 25, 0.14); transform: none; }
+.campaigns-page .campaign-title { color: var(--dk-color-dark-ink); }
+.campaigns-page .campaign-meta { color: rgba(56, 35, 25, 0.72); }
+.campaigns-page .campaign-actions .badge { background: rgba(217, 170, 73, 0.22); color: var(--dk-color-dark-ink); border: 1px solid var(--dk-color-antique-brass); }
+.campaigns-page .campaign-delete-btn { background: var(--dk-color-dragon-red); border-color: var(--dk-color-royal-gold); color: var(--dk-color-light-parchment); }
+
+/* Shared frame geometry: reserve ornament space and keep content above decoration. */
+.campaign-create-page .campaign-create-card,
+.campaign-detail-page #cdCard,
+.phase7-book-page .character-select-page .card,
+.phase7-book-page .character-create-page .card {
+  overflow: hidden;
+  padding-bottom: max(3.75rem, calc(var(--dk-campaign-frame-corner, 3rem) * 1.35));
+}
+.campaign-create-page .campaign-create-card > .dk-frame__corner,
+.campaign-detail-page #cdCard > .dk-frame__corner,
+.phase7-book-page .character-select-page .card > .dk-frame__corner,
+.phase7-book-page .character-create-page .card > .dk-frame__corner {
+  width: clamp(3rem, 5vw, 4rem);
+  height: clamp(3rem, 5vw, 4rem);
+  background-size: contain;
+  pointer-events: none;
+}
+.campaign-create-page .campaign-create-card > :not(.dk-frame__corner),
+.campaign-detail-page #cdCard > :not(.dk-frame__corner),
+.phase7-book-page .character-select-page .card > :not(.dk-frame__corner),
+.phase7-book-page .character-create-page .card > :not(.dk-frame__corner) { position: relative; z-index: 2; }
+.phase7-book-page .character-select-page .card,
+.phase7-book-page .character-create-page .card { position: relative; }
+
+/* Character journey: same library surface, symmetric inner rhythm, compact empty state. */
+.phase7-book-page .character-select-page .container,
+.phase7-book-page .character-create-page .container { width: min(100%, 52rem); padding-inline: var(--dk-space-4); }
+.phase7-book-page .character-select-page .card { padding-inline: clamp(1rem, 4vw, 2rem); }
+.phase7-book-page .character-select-page .card-header { text-align: center; }
+.phase7-book-page .character-select-page .campaign-info-box { margin-inline: auto; max-width: 38rem; }
+.phase7-book-page .character-select-page .empty-message { min-height: 0; padding: var(--dk-space-5); }
+.phase7-book-page .character-select-page .divider { margin-block: var(--dk-space-4); }
+.phase7-book-page .character-select-page .character-item { text-align: left; color: var(--dk-color-dark-ink); }
+.phase7-book-page .character-select-page .character-item.selected { box-shadow: inset 0 0 0 1px var(--dk-color-royal-gold); }
+.phase7-book-page .character-create-page .card { padding-inline: clamp(1rem, 4vw, 2rem); }
+.phase7-book-page .selection-card-icon { width: 3rem; height: 3rem; }
+.phase7-book-page .nav-buttons .dk-button { flex: 1 1 0; }
+
+/* Campaign edit actions stay inside the reserved lower frame area. */
+.campaign-detail-page .campaign-detail-actions { position: relative; z-index: 4; margin-top: var(--dk-space-6); padding: var(--dk-space-5) 0 0; }
+.campaign-detail-page .campaign-detail-actions .dk-button { min-height: var(--dk-touch-target); box-shadow: none; }
+.campaign-detail-page .campaign-detail-actions #cdCockpit { background: rgba(255, 243, 217, 0.88); color: var(--dk-color-dark-ink); }
+.campaign-detail-page .campaign-detail-actions #cdUpdate:disabled { background: rgba(121, 80, 45, 0.24); color: rgba(56, 35, 25, 0.62); border-color: rgba(166, 124, 56, 0.66); opacity: 1; }
+
+/* Crop dialog and Cockpit point dialog use the shared parchment contract. */
+.map-crop-modal .btn-secondary,
+.map-crop-modal .btn-secondary:hover { background: rgba(255, 243, 217, 0.9) !important; color: var(--dk-color-dark-ink) !important; border: 1px solid var(--dk-color-antique-brass) !important; box-shadow: none !important; }
+.map-crop-modal .btn-primary,
+.map-crop-modal .btn-primary:hover { background: var(--dk-color-dragon-red) !important; color: var(--dk-color-light-parchment) !important; border: 3px double var(--dk-color-royal-gold) !important; box-shadow: none !important; }
+.map-crop-modal .ratio-box.active,
+.map-crop-modal .ratio-box:hover { background: rgba(217, 170, 73, 0.45); color: var(--dk-color-dark-ink); }
+.map-crop-modal .map-crop-size-label { color: var(--dk-color-dark-ink); font-weight: 700; }
+.cockpit-page #ckAddPointModal .modal-content { width: min(100%, 32rem) !important; max-height: min(90vh, 40rem); overflow: auto; box-sizing: border-box; padding: var(--dk-panel-padding) !important; border: 3px double var(--dk-color-royal-gold) !important; border-radius: var(--dk-radius-panel) !important; background: var(--dk-surface-page) var(--dk-asset-parchment) / cover !important; color: var(--dk-color-dark-ink) !important; box-shadow: var(--dk-shadow-dialog) !important; }
+.cockpit-page #ckAddPointModal .decision-modal-header { display: flex; align-items: center; gap: var(--dk-space-3); margin-bottom: var(--dk-space-4); }
+.cockpit-page #ckAddPointModal .decision-modal-header img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
+.cockpit-page #ckAddPointModal .decision-modal-header h3 { margin: 0; color: var(--dk-color-dark-ink); font-family: var(--dk-font-heading); font-size: var(--dk-type-section); }
+.cockpit-page #ckAddPointModal .modal-label { color: var(--dk-color-dark-ink); opacity: 1; font-weight: 700; }
+.cockpit-page #ckAddPointModal select,
+.cockpit-page #ckAddPointModal input { box-sizing: border-box; min-height: var(--dk-control-height); margin-bottom: var(--dk-space-3) !important; border: 1px solid var(--dk-color-antique-brass) !important; border-radius: var(--dk-radius-control) !important; background: rgba(255, 243, 217, 0.88) !important; color: var(--dk-color-dark-ink) !important; }
+.cockpit-page #ckAddPointModal .decision-modal-actions { display: flex; gap: var(--dk-space-3); margin-top: var(--dk-space-4); }
+.cockpit-page #ckAddPointModal .modal-cancel-btn,
+.cockpit-page #ckAddPointModal .modal-save-btn { min-height: var(--dk-touch-target); flex: 1 1 0; padding: var(--dk-space-2) var(--dk-space-4); border-radius: var(--dk-radius-control); font: inherit; font-weight: 700; box-shadow: none; }
+.cockpit-page #ckAddPointModal .modal-cancel-btn { background: rgba(255, 243, 217, 0.9); border: 1px solid var(--dk-color-antique-brass); color: var(--dk-color-dark-ink); }
+.cockpit-page #ckAddPointModal .modal-save-btn { background: var(--dk-color-dragon-red); border: 3px double var(--dk-color-royal-gold); color: var(--dk-color-light-parchment); }
+.cockpit-page #ckAddPointModal .modal-save-btn span { font-size: 1.1rem; }
+
+/* Table projection: wood-toned play surface with matching corners. */
+.phase7-table-view .table-map-area { background: rgba(38, 22, 14, 0.5); }
+.phase7-table-view .table-map-container { border-radius: var(--dk-radius-panel); background: var(--dk-color-dark-leather) !important; background-image: none !important; box-shadow: inset 0 0 0 1px rgba(217, 170, 73, 0.18), 0 8px 40px rgba(20, 10, 5, 0.42); }
+.phase7-table-view .table-empty { color: rgba(255, 243, 217, 0.78); }
+
+@media (max-width: 900px) {
+  .campaigns-page .campaigns-dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .campaigns-page { padding-inline: var(--dk-space-2); }
+  .campaigns-page .campaigns-dashboard-grid { gap: var(--dk-space-4); }
+  .campaigns-page .campaigns-dashboard-grid > .container,
+  .campaigns-page .campaigns-quick { padding: var(--dk-panel-padding-compact); }
+  .campaigns-page .campaign { align-items: flex-start; flex-direction: column; gap: var(--dk-space-3); }
+  .campaigns-page .campaign-actions { margin-left: 0; width: 100%; justify-content: space-between; }
+  .cockpit-page #ckAddPointModal .decision-modal-actions { flex-direction: column; }
+  .campaign-detail-page .campaign-detail-actions { align-items: stretch; }
+  .campaign-detail-page .campaign-detail-actions__group { width: 100%; }
+  .campaign-detail-page .campaign-detail-actions .dk-button { flex: 1 1 100%; }
+}
+
+/* =====================================================
    PHASE 9.4.1 – PERSONAL ACCEPTANCE CORRECTIONS
    Scoped route fixes; approved landing/login structure stays intact.
    ===================================================== */

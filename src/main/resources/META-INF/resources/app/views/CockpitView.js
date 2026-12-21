@@ -129,7 +129,7 @@ export default async function CockpitView({ id }) {
           <input type="text" id="ckPointLabel" placeholder="z.B. Taverne" maxlength="40" style="width:100%;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);margin-bottom:12px;">
           <div class="decision-modal-actions">
             <button type="button" class="modal-cancel-btn" id="ckPointCancel">Abbrechen</button>
-            <button type="button" class="modal-save-btn" id="ckPointSave"><img src="/assets/dicekeeper/icons/gold.webp" alt="" aria-hidden="true"> Hinzufügen</button>
+            <button type="button" class="modal-save-btn" id="ckPointSave"><span aria-hidden="true">＋</span> Hinzufügen</button>
           </div>
         </div>
       </div>
