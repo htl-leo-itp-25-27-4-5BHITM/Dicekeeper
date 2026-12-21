@@ -92,7 +92,7 @@ Dicekeeper **ersetzt nicht den Dungeon Master**, sondern versteht sich als **Ass
 - **Frontend:** React.js
 - **Backend:** Quarkus, Quinoa
 - **Integration:** Discord.js
-- **Datenbank:** MariaDB
+- **Datenbank:** PostgreSQL
 - **Authentifizierung:** Keycloak
 - **KI-Features:** OpenAI API
 
@@ -169,6 +169,24 @@ Dicekeeper verwendet bewusst einen festen OIDC-Callback statt dynamischer Redire
 3. [http://localhost:8080](http://localhost:8080) öffnen.
 4. Auf Login klicken.
 5. Nach erfolgreichem Keycloak-Login wirst du zurück zu Dicekeeper geleitet und der Player wird automatisch synchronisiert.
+
+### Charakterdaten nach einem Datenbank-Reset
+
+Beim Produktionsstart erstellt bzw. aktualisiert Hibernate zuerst das Schema. Danach
+ergänzt [import.sql](src/main/resources/import.sql) fehlende Klassen, Hintergründe und
+Attribute. Der Import erhält bestehende IDs und lässt sich wiederholt ausführen.
+Spielerkonten entstehen über Keycloak.
+
+Für eine eigene, leere PostgreSQL-Datenbank kannst du denselben Import im Dev-Modus
+beim Start einschalten.
+
+```bash
+DICEKEEPER_SKIP_LOCAL_PORT_FORWARDS=1 \
+DEV_DB_JDBC_URL=jdbc:postgresql://localhost:55432/dicekeeper \
+DICEKEEPER_DATABASE_INITIALIZE_CHARACTER_DATA=true ./mvnw quarkus:dev
+```
+
+Setze die URL, `DEV_DB_USERNAME` und `DEV_DB_PASSWORD` passend zu deiner lokalen Instanz.
 
 ## Entwicklungsbox auf Kubernetes
 

@@ -114,8 +114,9 @@ class CharacterMcpToolsTest {
         Long campaignId = McpTestData.campaign(DM, "Review", true);
         McpTestData.membership(campaignId, PLAYER, "PLAYER");
         Long playerId = McpTestData.player(PLAYER);
+        String backstory = "Brom learned his trade as a smith before setting out to explore the mountains. ".repeat(5);
         CampaignPlayer submitted = characterService.createAndSubmit(campaignId, playerId, new CharacterDraft(
-                "Brom", "Dwarf", "Lawful Good", McpTestData.classId("Barbarian"), null, "Schmied.",
+                "Brom", "Dwarf", "Lawful Good", McpTestData.classId("Barbarian"), null, backstory,
                 Map.of("STR", 15, "DEX", 12, "CON", 15, "INT", 8, "WIS", 10, "CHA", 8)));
 
         CharacterMcpTools.McpPendingList pending = tools.listPendingCharacters(campaignId);
@@ -124,6 +125,7 @@ class CharacterMcpToolsTest {
         assertEquals(submitted.id, entry.membershipId());
         assertEquals(PLAYER, entry.playerName());
         assertEquals("Barbarian", entry.character().className());
+        assertEquals(backstory.trim(), entry.character().backstory());
         assertEquals(Integer.valueOf(15), entry.character().abilityScores().get("Strength"));
 
         assertThrows(ToolCallException.class, () -> tools.rejectCharacter(campaignId, submitted.id, " "));
