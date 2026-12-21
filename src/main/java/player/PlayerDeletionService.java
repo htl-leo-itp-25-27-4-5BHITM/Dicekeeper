@@ -122,8 +122,7 @@ public class PlayerDeletionService {
         }
         if (!orphanCharacterIds.isEmpty()) {
             CharacterAbility.delete("character.id in ?1", orphanCharacterIds);
-            List<Integer> integerIds = orphanCharacterIds.stream().map(Long::intValue).toList();
-            CharacterSkill.delete("characterId in ?1", integerIds);
+            CharacterSkill.delete("characterId in ?1", orphanCharacterIds);
             character.Character.delete("id in ?1", orphanCharacterIds);
         }
     }

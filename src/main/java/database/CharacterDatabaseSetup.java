@@ -29,14 +29,16 @@ public class CharacterDatabaseSetup {
             return;
         }
 
-        // Hibernate's schema update has already run. Keep both scripts in one transaction
-        // so the catalog lock also serializes the backstory migration.
+        // Hibernate's schema update has already run. The catalog lock serializes the
+        // bootstrap and migrations when multiple instances start at the same time.
         String catalog = readSql("/import.sql");
         String backstoryMigration = readSql("/database/character-backstory.sql");
+        String foreignKeys = readSql("/database/foreign-keys.sql");
         entityManager.unwrap(Session.class).doWork(connection -> {
             try (Statement statement = connection.createStatement()) {
                 statement.execute(catalog);
                 statement.execute(backstoryMigration);
+                statement.execute(foreignKeys);
             }
         });
     }

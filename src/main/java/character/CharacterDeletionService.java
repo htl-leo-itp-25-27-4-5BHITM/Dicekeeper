@@ -7,18 +7,9 @@ import jakarta.enterprise.context.ApplicationScoped;
 @ApplicationScoped
 public class CharacterDeletionService {
 
-    public void deleteCharacterById(Long characterId) {
-        if (characterId == null) {
-            return;
-        }
-
-        Character character = Character.findById(characterId);
-        if (character == null) {
-            return;
-        }
-
+    public void deleteCharacter(Character character) {
         CharacterAbility.delete("character", character);
-        CharacterSkill.delete("characterId", character.id.intValue());
+        CharacterSkill.delete("characterId", character.id);
         character.delete();
     }
 }

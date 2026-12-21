@@ -114,8 +114,8 @@ public class CharacterCreationService {
         if (character == null) {
             return null;
         }
-        CharacterClass clazz = character.classId == 0 ? null : CharacterClass.findById(character.classId);
-        Background background = character.backgroundId == 0 ? null : Background.findById((long) character.backgroundId);
+        CharacterClass clazz = character.classId == null ? null : CharacterClass.findById(character.classId);
+        Background background = character.backgroundId == null ? null : Background.findById(character.backgroundId);
         List<CharacterAbility> scores = CharacterAbility.list("character", character);
         return CharacterDTO.fromEntityWithRelations(character, clazz, background, scores);
     }
@@ -166,7 +166,7 @@ public class CharacterCreationService {
             if (Background.findById(draft.backgroundId()) == null) {
                 throw CampaignActionException.invalid("Unknown background id " + draft.backgroundId());
             }
-            character.backgroundId = draft.backgroundId().intValue();
+            character.backgroundId = draft.backgroundId();
         }
         if (draft.backstory() != null) {
             character.info = draft.backstory().isBlank() ? null : draft.backstory().trim();

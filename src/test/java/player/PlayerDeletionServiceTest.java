@@ -69,7 +69,7 @@ class PlayerDeletionServiceTest {
         assertEquals(0, CampaignPlayer.count("playerId", fixture.deletedPlayerId()));
         assertNull(character.Character.findById(fixture.orphanCharacterId()));
         assertEquals(0, CharacterAbility.count("character.id", fixture.orphanCharacterId()));
-        assertEquals(0, CharacterSkill.count("characterId", fixture.orphanCharacterId().intValue()));
+        assertEquals(0, CharacterSkill.count("characterId", fixture.orphanCharacterId()));
         assertNotNull(character.Character.findById(fixture.sharedCharacterId()));
         assertEquals(1, CampaignPlayer.count("characterId", fixture.sharedCharacterId()));
         assertEquals(0, Notification.count("playerId", fixture.deletedPlayerId()));
@@ -154,9 +154,12 @@ class PlayerDeletionServiceTest {
             characterAbility.ability = ability;
             characterAbility.score = 12;
             characterAbility.persist();
+            skill.Skill skill = new skill.Skill();
+            skill.name = "Athletics";
+            skill.persist();
             CharacterSkill characterSkill = new CharacterSkill();
-            characterSkill.characterId = orphan.id.intValue();
-            characterSkill.skillId = 1;
+            characterSkill.characterId = orphan.id;
+            characterSkill.skillId = skill.id;
             characterSkill.persist();
 
             Notification notification = new Notification(deleting.id, "TEST", "title", "message", owned.id);
@@ -187,8 +190,6 @@ class PlayerDeletionServiceTest {
     private character.Character character(String name) {
         character.Character character = new character.Character();
         character.name = name;
-        character.classId = 1;
-        character.backgroundId = 1;
         return character;
     }
 

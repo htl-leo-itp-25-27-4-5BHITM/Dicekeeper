@@ -7,7 +7,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "character_skill")
 public class CharacterSkill extends PanacheEntity {
-    public int characterId;
-    public int skillId;
+    public long characterId;
+    public long skillId;
 }
 

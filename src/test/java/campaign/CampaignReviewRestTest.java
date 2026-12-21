@@ -11,6 +11,7 @@ import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.nullValue;
 
 /** The REST endpoints keep their behaviour now that they share CampaignService and CharacterReviewService. */
 @QuarkusTest
@@ -21,6 +22,7 @@ class CampaignReviewRestTest {
 
     private Long campaignId;
     private Long playerId;
+    private Long characterId;
 
     @BeforeEach
     void setUp() {
@@ -54,10 +56,11 @@ class CampaignReviewRestTest {
             ch.persist();
             cp.characterId = ch.id;
             cp.characterStatus = "REJECTED";
-            return new Long[]{c.id, pl.id};
+            return new Long[]{c.id, pl.id, ch.id};
         });
         campaignId = ids[0];
         playerId = ids[1];
+        characterId = ids[2];
     }
 
     private static Player player(String user) {
@@ -96,5 +99,37 @@ class CampaignReviewRestTest {
         // Resubmitting someone else's character was possible before; it is refused now.
         given().post("/api/campaign-player/" + campaignId + "/" + playerId + "/resubmit-character")
                 .then().statusCode(403);
+    }
+
+    @Test
+    @TestSecurity(user = PLAYER)
+    void referencedCharacterCannotBeDeleted() {
+        given().delete("/api/character/" + characterId)
+                .then().statusCode(409);
+
+        given().get("/api/character/" + characterId)
+                .then().statusCode(200).body("name", equalTo("Rest-Held"));
+    }
+
+    @Test
+    @TestSecurity(user = PLAYER)
+    void characterDraftAllowsUnassignedReferencesButRejectsUnknownIds() {
+        int draftId = given().contentType("application/json").post("/api/character/createInitialCharacter")
+                .then().statusCode(201).extract().path("id");
+        String path = "/api/character/" + draftId;
+
+        given().contentType("application/json").body(Map.of("name", "Draft", "classId", 0, "backgroundId", 0))
+                .patch(path)
+                .then().statusCode(200).body("characterClass", nullValue()).body("background", nullValue());
+
+        given().contentType("application/json").body(Map.of("name", "Invalid", "classId", Long.MAX_VALUE))
+                .patch(path)
+                .then().statusCode(400);
+        given().contentType("application/json").body(Map.of("name", "Invalid", "backgroundId", Long.MAX_VALUE))
+                .patch(path)
+                .then().statusCode(400);
+
+        given().get(path).then().statusCode(200).body("name", equalTo("Draft"));
+        given().delete(path).then().statusCode(204);
     }
 }

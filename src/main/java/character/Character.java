@@ -9,8 +9,8 @@ import jakarta.persistence.Table;
 @Table(name = "character")
 public class Character extends PanacheEntity {
     public String name;
-    public long classId;
-    public int backgroundId;
+    public Long classId;
+    public Long backgroundId;
     public int level;
     public boolean isCreated;
 

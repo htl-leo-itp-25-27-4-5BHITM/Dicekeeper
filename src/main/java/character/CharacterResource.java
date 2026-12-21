@@ -3,6 +3,7 @@ package character;
 import character.ability.AbilityScoreDTO;
 import character.ability.CharacterAbility;
 import background.Background;
+import campaign.CampaignPlayer;
 import characterclass.CharacterClass;
 import io.quarkus.security.Authenticated;
 import jakarta.inject.Inject;
@@ -110,15 +111,21 @@ public class CharacterResource {
             return Response.status(Response.Status.NOT_FOUND)
                 .entity("Character not found").build();
         }
+        if (updated.classId != null && updated.classId != 0 && CharacterClass.findById(updated.classId) == null) {
+            return Response.status(Response.Status.BAD_REQUEST).entity("Unknown class id").build();
+        }
+        if (updated.backgroundId != null && updated.backgroundId != 0 && Background.findById(updated.backgroundId) == null) {
+            return Response.status(Response.Status.BAD_REQUEST).entity("Unknown background id").build();
+        }
 
         if (updated.name != null) {
             existing.name = updated.name;
         }
         if (updated.classId != null) {
-            existing.classId = updated.classId;
+            existing.classId = updated.classId == 0 ? null : updated.classId;
         }
         if (updated.backgroundId != null) {
-            existing.backgroundId = updated.backgroundId.intValue();
+            existing.backgroundId = updated.backgroundId == 0 ? null : updated.backgroundId;
         }
         if (updated.info != null) {
             existing.info = updated.info;
@@ -149,20 +156,24 @@ public class CharacterResource {
             return Response.status(Response.Status.NOT_FOUND)
                 .entity("Character not found").build();
         }
+        if (CampaignPlayer.count("characterId", id) > 0) {
+            return Response.status(Response.Status.CONFLICT)
+                .entity("Remove the character from its campaigns before deleting it").build();
+        }
 
-        characterDeletionService.deleteCharacterById(id);
+        characterDeletionService.deleteCharacter(character);
         return Response.noContent().build();
     }
 
     private CharacterDTO toFullDTO(Character character) {
         CharacterClass clazz = null;
-        if (character.classId != 0) {
+        if (character.classId != null) {
             clazz = CharacterClass.findById(character.classId);
         }
 
         Background background = null;
-        if (character.backgroundId != 0) {
-            background = Background.findById((long) character.backgroundId);
+        if (character.backgroundId != null) {
+            background = Background.findById(character.backgroundId);
         }
 
         List<CharacterAbility> abilityScores = CharacterAbility.list("character", character);
