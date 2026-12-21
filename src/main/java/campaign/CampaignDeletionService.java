@@ -1,5 +1,6 @@
 package campaign;
 
+import ai.story.StoryWikiPage;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import notification.Notification;
@@ -33,6 +34,7 @@ public class CampaignDeletionService {
         GroupDecision.delete("campaignId", campaignId);
         Notification.delete("referenceId", campaignId);
         CampaignPlayer.delete("campaignId", campaignId);
+        StoryWikiPage.delete("campaignId", campaignId);
 
         for (String mapPath : getMapPaths(campaign)) {
             deleteUploadedFile(mapPath);

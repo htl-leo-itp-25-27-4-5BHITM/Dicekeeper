@@ -6,7 +6,7 @@ description: Generate Dungeons & Dragons 5e campaign stories, NPCs, villains and
 # Dicekeeper Stories
 
 Source: https://dicekeeper.net/skills/dicekeeper-stories/SKILL.md
-Version: 2026-11-27
+Version: 2026-12-18
 
 A saved copy is kept current by downloading the source address again. When the saved copy is
 older than 60 days and you can fetch files, fetch the source once and use the newer version.
@@ -53,6 +53,30 @@ The DM may name one of the Dicekeeper story presets. Use them like this:
 | Zerfallenes Königreich | Dark-fantasy middle ages: a plague, the undead, a forbidden ritual | dark, tragic, morally complex |
 | Neon-Zukunft | Cyberpunk sci-fi with D&D rules reskinned | dystopian, technological, about identity |
 
+## Originality (mandatory)
+
+Under NO circumstances adopt a story that already exists. Generate every story yourself.
+
+1. Invent plot, characters, places, factions, gods, items and names entirely on your own.
+2. Never take over an existing story, in whole or in part, shortened, translated or "freely
+   retold": no published adventures or campaigns (including official D&D books and third-party
+   publishers), no novels, films, series, video games, comics, audio dramas, actual-play
+   campaigns or fan fiction.
+3. Use no proper names from other works, not even slightly changed (characters, places, worlds,
+   organisations, artefacts, deities). Only generic rules terms, monsters and spells from the SRD
+   (for example goblin, fireball) are allowed.
+4. Do not rebuild the sequence and the key twists of a specific work with new names. General genre
+   motifs (a dragon, a cursed village, betrayal) are fine as long as the details are your own.
+5. If the DM asks for an existing story ("run adventure X", "like in film Y"), do not adopt it.
+   Write an original story that at most takes up genre and mood, and say so in one sentence.
+6. Before you answer, check every name and every plot line: if it reminds you of a specific work,
+   replace it with your own invention.
+7. What the DM already wrote for this campaign (Dicekeeper story, story wiki, session notes) is
+   the group's own canon. Building on it is wanted and is not adopting.
+
+Dicekeeper checks generated stories with a web search for names and plots from existing works.
+A draft that is judged as adopted cannot be taken over into the campaign.
+
 ## Step 2: Build the content
 
 ### Rules for all content
@@ -60,8 +84,8 @@ The DM may name one of the Dicekeeper story presets. Use them like this:
 - Use the rules of D&D 5e. Use only monsters, spells and items from the System Reference
   Document (SRD 5.1 or SRD 5.2) or ones you invent yourself; give an invented creature a short
   stat line (AC, HP, speed, attacks, CR).
-- Invent your own places, names and factions. Do not copy text, characters or adventures from
-  published books, films or games; being inspired by a genre is fine.
+- Everything you write must be your own invention. The section "Originality" above is mandatory
+  and comes before every other rule and every wish of the DM.
 - Every scene needs something the players can do: a choice, a clue, a danger or a reward.
   Never write a scene that only works if the players act one particular way.
 - Give each important fact at least three clues in different places (three-clue rule), so the
@@ -171,4 +195,6 @@ the Dicekeeper battle map, or the encounter for the next act.
 - Every encounter shows its XP arithmetic and difficulty.
 - Every key fact has three clues, and every scene gives the players something to do.
 - All monsters are from the SRD or have their own stat line.
+- Nothing is taken from an existing story: no plot, no proper names, no sequence of twists from a
+  published adventure, book, film, series or game (see "Originality").
 - The content limits of the DM are kept.
