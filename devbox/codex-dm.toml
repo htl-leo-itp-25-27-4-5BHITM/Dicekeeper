@@ -1,0 +1,23 @@
+approval_policy = "never"
+sandbox_mode = "read-only"
+web_search = "disabled"
+cli_auth_credentials_store = "file"
+mcp_oauth_credentials_store = "file"
+
+[features]
+shell_tool = false
+
+[mcp_servers.dicekeeper]
+url = "https://dicekeeper.net/mcp"
+scopes = ["dicekeeper:campaigns"]
+enabled_tools = ["list_my_campaigns", "get_campaign", "list_campaign_members"]
+required = true
+
+# The DM chat selects this provider after obtaining a user's plan-usage grant.
+[model_providers.chatgpt_plan]
+name = "ChatGPT plan"
+base_url = "https://api.openai.com/v1"
+env_key = "ACCESS_TOKEN"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false

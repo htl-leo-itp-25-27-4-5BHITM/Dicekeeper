@@ -9,6 +9,7 @@ import { createMapCanvas } from '../components/mapCanvas.js';
 import { createLiveStatus } from '../components/liveStatus.js';
 import { loadGMRecoverySnapshot } from '../services/liveSnapshots.js';
 import { createDMWorkspace } from '../components/dmWorkspace.js';
+import { createDmChat } from '../components/dmChat.js';
 
 export default async function GMView({ id }) {
   const player = requirePlayer();
@@ -42,9 +43,13 @@ export default async function GMView({ id }) {
           </div>
           <div class="glass equal-box chat-box">
             <h3>Dungeon Master Chat</h3>
-            <div class="chat-messages" id="gmChat"></div>
-            <input type="text" id="gmChatInput" placeholder="Nachricht eingeben">
-            <button id="gmChatSend">Senden</button>
+            <div class="chat-messages" id="gmChat" role="log" aria-label="DM-Chat und Würfelergebnisse" tabindex="0"></div>
+            <p class="dm-chat-status" id="gmChatStatus" role="status"></p>
+            <form class="dm-chat-form">
+              <input type="text" id="gmChatInput" aria-label="Nachricht an Codex" placeholder="Frag Codex …" maxlength="12000">
+              <button type="submit" id="gmChatSend">Senden</button>
+              <button type="button" id="gmChatReset" disabled>Neuer Chat</button>
+            </form>
           </div>
         </div>
         <div class="right-column">
@@ -130,6 +135,7 @@ export default async function GMView({ id }) {
     <div id="gmCharOverlay" class="char-modal-overlay"><div class="char-modal" id="gmCharContent"></div></div>
   `;
   initHeader();
+  const dmChat = createDmChat(app.querySelector('.chat-box'), campaignId);
   const workspace = createDMWorkspace(app.querySelector('.gm-main'), { playerId: player.id });
 
   // Wire up dk-modal close buttons
@@ -783,14 +789,7 @@ export default async function GMView({ id }) {
     }
     showFb(eventPlayerName + ' würfelt ' + (d.diceType || '') + ': ' + d.result, 'var(--accent-green)');
 
-    const chat = document.getElementById('gmChat');
-    if (chat) {
-      const div = document.createElement('div');
-      div.innerHTML = '🎲 <strong>' + esc(eventPlayerName) + '</strong> würfelt ' + esc(d.diceType || '') + ': <strong>' + esc(String(d.result)) + '</strong>';
-      div.style.color = 'var(--accent-purple)';
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-    }
+    dmChat.addDiceRoll(eventPlayerName, d.diceType || '', d.result);
   }
 
   document.getElementById('gmRollBtn').addEventListener('click', () => {
@@ -912,14 +911,6 @@ export default async function GMView({ id }) {
     }).join('');
   }
 
-  // Chat
-  document.getElementById('gmChatSend').addEventListener('click', () => {
-    const input = document.getElementById('gmChatInput'); const msg = input.value.trim(); if (!msg) return;
-    const chat = document.getElementById('gmChat'); const div = document.createElement('div');
-    div.innerHTML = '<strong>DM:</strong> ' + esc(msg); chat.appendChild(div); chat.scrollTop = chat.scrollHeight; input.value = '';
-  });
-  document.getElementById('gmChatInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('gmChatSend').click(); });
-
   // Load decisions
   async function loadDecisions() {
     try { const r = await fetch('/api/campaign/' + campaignId + '/game/decisions'); if (r.ok) { decisions = await r.json(); renderDecisions(); } } catch (e) {}
@@ -934,6 +925,7 @@ export default async function GMView({ id }) {
   connectSSE();
 
   return () => {
+    dmChat.destroy();
     workspace.destroy();
     document.removeEventListener('keydown', onMapEscape);
     destroyHeader();

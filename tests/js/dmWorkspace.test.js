@@ -34,6 +34,16 @@ function pointer(target, type, x, y) {
   target.dispatchEvent(event);
 }
 const rectangle = (x, y, width, height) => ({ x, y, left: x, top: y, right: x + width, bottom: y + height, width, height });
+const chatUrl = '/api/campaign/4/game/dm-chat';
+const chat = () => document.getElementById('gmChat');
+const chatInput = () => document.getElementById('gmChatInput');
+const sendChat = () => document.getElementById('gmChatSend').click();
+const eventStream = (...chunks) => new Response(new ReadableStream({
+  start(controller) {
+    for (const chunk of chunks) controller.enqueue(new TextEncoder().encode(chunk));
+    controller.close();
+  }
+}), { headers: { 'Content-Type': 'text/event-stream' } });
 
 describe('existing GM game integration with docking shells', () => {
   let cleanup, media;
@@ -45,6 +55,9 @@ describe('existing GM game integration with docking shells', () => {
     vi.stubGlobal('matchMedia', () => media);
     vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() { fakes.disconnect(); } });
     vi.stubGlobal('fetch', vi.fn(async (url, options) => {
+      if (url === chatUrl) {
+        return eventStream('data:{"type":"delta","text":"Hallo ', 'DM <img>"}\r\n\r\ndata:{"type":"done"}\n\n');
+      }
       let data = {};
       if (String(url).startsWith('/api/campaign/4?')) data = { id: 4, mapImagePath: '/map.png' };
       if (String(url).endsWith('/game/state')) data = { currentTurnPlayerId: 5, playerHp: { 5: 8 }, playerMaxHp: { 5: 12 }, playerActive: { 5: true } };
@@ -71,6 +84,8 @@ describe('existing GM game integration with docking shells', () => {
     expect(fakes.maps).toHaveLength(1); expect(fakes.maps[0].getZoom()).toBe(1.3);
     document.getElementById('gmChatSend').click();
     expect(document.getElementById('gmChat').textContent).toContain('Entwurf');
+    await vi.waitFor(() => expect(chat().textContent).toContain('Hallo DM <img>'));
+    expect(chat().querySelector('img')).toBeNull();
     clickTab('dice'); document.getElementById('gmManualSet').click();
     expect(document.getElementById('gmDiceResult').textContent).toBe('7');
     expect(fetch).toHaveBeenCalledWith('/api/campaign/4/game/dice', expect.objectContaining({ body: expect.stringContaining('"diceType":"d12"') }));
@@ -150,7 +165,53 @@ describe('existing GM game integration with docking shells', () => {
       expect(document.querySelector('.dm-workspace-status').textContent).toContain('nicht möglich');
       document.getElementById('gmChatInput').value = 'Hallo'; document.getElementById('gmChatSend').click();
       expect(document.getElementById('gmChat').textContent).toContain('Hallo');
+      await vi.waitFor(() => expect(chat().querySelector('.dm-chat-assistant').hidden).toBe(false));
     } finally { Storage.prototype.setItem = original; }
+  });
+
+  it('sends successful chat turns as context and keeps dice rolls when the DM starts a new chat', async () => {
+    cleanup = await GMView({ id: 4 });
+    clickTab('chat');
+    fakes.handlers.dice({ diceType: 'd20', result: 18, playerId: 5 });
+    chatInput().value = 'Erste Frage';
+    sendChat();
+    const reset = document.getElementById('gmChatReset');
+    await vi.waitFor(() => expect(reset.disabled).toBe(false));
+    chatInput().value = 'Zweite Frage';
+    sendChat();
+    const request = fetch.mock.calls.filter(([url]) => url === chatUrl).at(-1)[1];
+    expect(JSON.parse(request.body).messages).toEqual([
+      { role: 'user', content: 'Erste Frage' },
+      { role: 'assistant', content: 'Hallo DM <img>' },
+      { role: 'user', content: 'Zweite Frage' }
+    ]);
+    await vi.waitFor(() => expect(reset.disabled).toBe(false));
+    reset.click();
+    expect(chat().textContent).toContain('würfelt d20: 18');
+    expect(chat().textContent).not.toContain('Frage');
+  });
+
+  it('restores the draft when the stream ends before Codex finishes', async () => {
+    cleanup = await GMView({ id: 4 });
+    fetch.mockResolvedValueOnce(eventStream('data:{"type":"delta","text":"Unvollständig"}\n\n'));
+    chatInput().value = 'Mein Entwurf';
+    sendChat();
+    await vi.waitFor(() => expect(chatInput().value).toBe('Mein Entwurf'));
+    expect(chat().textContent).not.toContain('Unvollständig');
+    expect(document.getElementById('gmChatStatus').textContent).toContain('unterbrochen');
+  });
+
+  it('aborts the chat request on navigation', async () => {
+    cleanup = await GMView({ id: 4 });
+    fetch.mockImplementationOnce((_url, { signal }) => new Promise((_resolve, reject) => {
+      signal.addEventListener('abort', () => reject(signal.reason));
+    }));
+    chatInput().value = 'Lange Frage';
+    sendChat();
+    const [, { signal }] = fetch.mock.calls.at(-1);
+    cleanup();
+    cleanup = null;
+    expect(signal.aborted).toBe(true);
   });
 
   it('previews a tab drop, cancels with Escape, and docks on pointer release', async () => {

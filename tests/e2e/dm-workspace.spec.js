@@ -36,6 +36,12 @@ async function openDM(page) {
   await page.route('**/api/**', async route => {
     const request = route.request(), path = new URL(request.url()).pathname;
     if (request.method() !== 'GET') writes.push({ path, data: request.postDataJSON() });
+    if (path.endsWith('/game/dm-chat')) {
+      return route.fulfill({
+        contentType: 'text/event-stream',
+        body: 'data: {"type":"delta","text":"Die Wache hebt ihre Hand."}\n\ndata: {"type":"done"}\n\n'
+      });
+    }
     let data = {};
     if (path === '/api/campaign/4') data = { id: 4, name: 'Workspace', mapImagePath: '/src/main/resources/META-INF/resources/app/images/Background-green.png' };
     if (path.endsWith('/game/state')) data = { currentTurnPlayerId: 5, playerHp: { 5: 8 }, playerMaxHp: { 5: 12 }, playerActive: { 5: true } };
@@ -72,7 +78,10 @@ test('preserves live game DOM, chat drafts, canvas and listeners across docking 
   await expect(page.locator('#gmChatInput')).toHaveValue('Geheimer Entwurf');
   expect(await page.evaluate(() => originalInput === document.getElementById('gmChatInput') && originalCanvas === document.querySelector('#gmMapBox canvas'))).toBe(true);
   await page.locator('#gmChatSend').click();
-  await expect(page.locator('#gmChat')).toContainText('Geheimer Entwurf');
+  await expect(page.locator('#gmChat')).toContainText('DM: Geheimer Entwurf');
+  await expect(page.locator('#gmChat')).toContainText('Codex: Die Wache hebt ihre Hand.');
+  expect(writes.find(item => item.path.endsWith('/game/dm-chat')).data.messages)
+    .toEqual([{ role: 'user', content: 'Geheimer Entwurf' }]);
   await groupFor(page, 'dice').locator('[data-tab="dice"]').click();
   await expect(page.locator('#gmManualInput')).toHaveValue('7');
   await page.locator('#gmManualSet').click();

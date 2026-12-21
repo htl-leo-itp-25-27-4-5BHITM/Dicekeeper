@@ -2,6 +2,8 @@
  * DEV-ONLY: API-Aufrufe der KI-Testseite. Wird mit app/dev/ zusammen gelöscht.
  * streamChat() ist so geschrieben, dass es später für die echten KI-Features wiederverwendet werden kann.
  */
+import { readJsonEvents } from '../services/sse.js';
+
 const BASE = '/api/dev/ai';
 
 async function readError(res) {
@@ -55,27 +57,7 @@ export async function streamChat({ provider, model, mode, messages }, onEvent, s
   });
   if (!res.ok) throw new Error(await readError(res));
 
-  const reader = res.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    let sep;
-    while ((sep = buffer.search(/\r?\n\r?\n/)) >= 0) {
-      const rawEvent = buffer.slice(0, sep);
-      buffer = buffer.slice(sep).replace(/^\r?\n\r?\n/, '');
-      const data = rawEvent.split(/\r?\n/)
-        .filter(line => line.startsWith('data:'))
-        .map(line => line.slice(5).replace(/^ /, ''))
-        .join('\n');
-      if (!data) continue;
-      try {
-        onEvent(JSON.parse(data));
-      } catch (e) {
-        console.warn('[KI-Test] Unlesbares Stream-Ereignis', data);
-      }
-    }
+  for await (const event of readJsonEvents(res)) {
+    onEvent(event);
   }
 }
