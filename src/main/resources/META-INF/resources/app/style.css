@@ -800,7 +800,7 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
 .guide-toc,
 .guide-section {
   border: 3px double var(--dk-color-royal-gold);
-  border-radius: var(--dk-radius-panel);
+  border-radius: 12px;
   background-color: var(--dk-surface-page);
   background-image: linear-gradient(rgba(255, 243, 217, 0.89), rgba(255, 243, 217, 0.89)), var(--dk-asset-parchment);
   background-position: center, center;
@@ -874,7 +874,7 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
   gap: var(--dk-space-3);
   padding: clamp(8px, 1.5vw, 16px);
   border: var(--dk-border-thin);
-  border-radius: var(--dk-radius-panel);
+  border-radius: 12px;
   background: var(--dk-surface-panel);
 }
 .guide-dice-img {
@@ -4233,7 +4233,7 @@ body.table-view-active {
   isolation: isolate;
   overflow: hidden;
   border: var(--dk-border-thin);
-  border-radius: var(--dk-radius-panel);
+  border-radius: 12px;
   color: var(--dk-text-primary);
   box-shadow: var(--dk-shadow-panel);
 }
@@ -4387,6 +4387,8 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
   .dk-frame__edge--top, .dk-frame__edge--bottom { right: 2.5rem; left: 2.5rem; }
   .dk-frame__edge--left, .dk-frame__edge--right { top: 2.5rem; bottom: 2.5rem; }
 }
+
+/* KOR-08 frame radius contract. */
 
 @media (prefers-reduced-motion: reduce) {
   .dk-button, .dk-tooltip__content, .dk-dialog__surface { transition-duration: 1ms; animation-duration: 1ms; animation-iteration-count: 1; }
@@ -5122,7 +5124,7 @@ body.landing-page .lp-hero-bg {
 .cockpit-page .ck-card,
 .cockpit-page .ck-hero {
   border: 2px solid var(--dk-color-antique-brass);
-  border-radius: var(--dk-radius-panel);
+  border-radius: 12px;
   background-color: var(--dk-surface-page);
   background-image: var(--dk-asset-parchment);
   background-size: cover;
@@ -5861,7 +5863,7 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
   padding: 0;
   overflow: visible;
   border: 2px solid var(--dk-color-antique-brass);
-  border-radius: var(--dk-radius-panel);
+  border-radius: 12px;
   background-color: var(--dk-color-oak-wood);
   background-image: linear-gradient(rgba(66, 39, 25, 0.26), rgba(66, 39, 25, 0.42)), var(--dk-asset-dark-wood);
   background-size: cover, 520px auto;
@@ -6722,4 +6724,64 @@ body.landing-page .lp-hero-scroll:focus-visible {
 .campaign-management-page .campaign-delete-btn:hover:not(:disabled) {
   background: #9c2b23;
   color: var(--dk-color-light-parchment);
+}
+
+/* KOR-08 – campaign detail as a calm adventure letter. */
+.campaign-detail-page #cdCard {
+  --dk-campaign-frame-corner: clamp(2.5rem, 5vw, 4rem);
+  overflow: visible;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 5vw, 3.5rem);
+  border: 3px double var(--dk-color-royal-gold) !important;
+  border-radius: 12px;
+  background-color: var(--dk-color-light-parchment) !important;
+  background-image: none !important;
+  box-shadow: 0 1.25rem 3rem rgba(20, 10, 5, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+.campaign-detail-page #cdCard::before {
+  position: absolute;
+  inset: 10px;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    url('/assets/dicekeeper/frames/dialog-frame-corner-top-left.webp') top left / var(--dk-campaign-frame-corner) auto no-repeat,
+    url('/assets/dicekeeper/frames/dialog-frame-corner-top-right.webp') top right / var(--dk-campaign-frame-corner) auto no-repeat,
+    url('/assets/dicekeeper/frames/dialog-frame-corner-bottom-left.webp') bottom left / var(--dk-campaign-frame-corner) auto no-repeat,
+    url('/assets/dicekeeper/frames/dialog-frame-corner-bottom-right.webp') bottom right / var(--dk-campaign-frame-corner) auto no-repeat;
+  opacity: 0.56;
+}
+.campaign-detail-page #cdCard > .dk-frame__corner { display: none; }
+.campaign-detail-page #cdCard > :not(.dk-frame__corner):not(#cdPageTitle) { position: relative; z-index: 1; }
+.campaign-detail-page .campaign-detail-preview-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dk-space-3);
+}
+.campaign-detail-page .campaign-detail-visibility-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dk-space-1);
+  min-height: 2rem;
+  padding: var(--dk-space-1) var(--dk-space-2);
+  border-radius: var(--dk-radius-control);
+}
+.campaign-detail-page .campaign-detail-visibility-badge img,
+.campaign-detail-page .preview-info-item img { width: 1.05rem; height: 1.05rem; object-fit: contain; }
+.campaign-detail-page .campaign-detail-visibility-badge.dk-badge--success { color: #3f5b2e; background: rgba(83, 99, 59, 0.16); }
+.campaign-detail-page .campaign-detail-visibility-badge.dk-badge--warning { color: var(--dk-color-dark-ink); background: rgba(217, 170, 73, 0.3); }
+.campaign-detail-page .preview { background-color: var(--dk-color-light-parchment); background-image: none; border: 1px solid rgba(166, 124, 56, 0.72); box-shadow: inset 0 0 0 1px rgba(217, 170, 73, 0.16); }
+.campaign-detail-page .preview-info-item { min-height: 2.25rem; }
+.campaign-detail-page .preview-info-item strong { color: var(--dk-color-oak-wood); }
+.campaign-detail-page .your-role { margin: 0; }
+.campaign-detail-page #cdJoin,
+.campaign-detail-page #cdLeave { margin-inline-start: auto; border: 3px double var(--dk-color-royal-gold); background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); }
+.campaign-detail-page #cdJoin:hover:not(:disabled),
+.campaign-detail-page #cdLeave:hover:not(:disabled) { background: var(--dk-color-dark-leather); color: var(--dk-color-light-parchment); }
+.campaign-detail-page .player-compact { min-width: min(100%, 14rem); }
+
+@media (max-width: 767px) {
+  .campaign-detail-page #cdCard { --dk-campaign-frame-corner: 2.75rem; padding: 2rem 1.25rem 2.75rem; }
+  .campaign-detail-page #cdJoin,
+  .campaign-detail-page #cdLeave { width: 100%; margin-inline-start: 0; }
 }

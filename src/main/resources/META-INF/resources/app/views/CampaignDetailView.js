@@ -72,6 +72,12 @@ export default async function CampaignDetailView({ id }) {
     return dm ? (playerNameMap[dm.playerId] || `Player ${dm.playerId}`) : 'Unbekannt';
   }
 
+  function renderVisibilityBadge() {
+    return campaign.isPublic
+      ? '<span class="campaign-detail-visibility-badge dk-badge dk-badge--success"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true">Öffentlich</span>'
+      : '<span class="campaign-detail-visibility-badge dk-badge dk-badge--warning"><img src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true">Privat</span>';
+  }
+
   function renderCampaignHeader(roleLabel) {
     return `
       <header class="campaign-detail-header" aria-labelledby="cdCampaignHeading">
@@ -271,26 +277,22 @@ export default async function CampaignDetailView({ id }) {
     content.innerHTML = `
       ${renderCampaignHeader('Abenteurer')}
       <section class="preview dk-panel dk-panel--chapter" aria-labelledby="cdCampaignTitle">
-        <h2 class="preview-title" id="cdCampaignTitle">${esc(campaign.name)}</h2>
-        ${campaign.isPublic ? '<span class="badge-public dk-badge dk-badge--success"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true">Öffentlich</span>' : ''}
-        <div class="preview-desc">${esc(campaign.description || 'Keine Beschreibung')}</div>
+        <div class="campaign-detail-preview-heading" id="cdCampaignTitle">${renderVisibilityBadge()}</div>
         <div class="preview-divider"></div>
         <div class="preview-info">
-          <div class="preview-info-item"><strong>DM:</strong> <span>${esc(getDMName())}</span></div>
-          <div class="preview-info-item"><strong>Spieler:</strong> <span>${campaignPlayers.filter(cp => cp.role === 'PLAYER').length}</span></div>
-          <div class="preview-info-item"><strong>Max:</strong> <span>${campaign.maxPlayerCount ?? 'Unbegrenzt'}</span></div>
+          <div class="preview-info-item"><img src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true"><strong>DM</strong><span>${esc(getDMName())}</span></div>
+          <div class="preview-info-item"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"><strong>Spieler</strong><span>${campaignPlayers.filter(cp => cp.role === 'PLAYER').length}</span></div>
+          <div class="preview-info-item"><img src="/assets/dicekeeper/icons/book.webp" alt="" aria-hidden="true"><strong>Maximal</strong><span>${campaign.maxPlayerCount ?? 'Unbegrenzt'}</span></div>
         </div>
         <div class="preview-divider"></div>
         <div class="players-title">Beigetretene Spieler</div>
         <div class="players-horizontal">${renderPlayersCompact()}</div>
       </section>
       <div class="footer campaign-detail-actions dk-panel__actions">
-        <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="cdBack">Zurück</button>
         <button type="button" class="btn btn-success dk-button dk-button--success" id="cdJoin">Beitreten</button>
       </div>
     `;
     document.getElementById('cdBackTop').onclick = () => navigate('/campaigns');
-    document.getElementById('cdBack').onclick = () => navigate('/campaigns');
     document.getElementById('cdJoin').onclick = async () => {
       const btn = document.getElementById('cdJoin');
       btn.disabled = true; btn.textContent = 'Beitreten...';
@@ -311,15 +313,15 @@ export default async function CampaignDetailView({ id }) {
     content.innerHTML = `
       ${renderCampaignHeader('Spieler')}
       <section class="preview dk-panel dk-panel--chapter" aria-labelledby="cdCampaignTitle">
-        <h2 class="preview-title" id="cdCampaignTitle">${esc(campaign.name)}</h2>
-        ${campaign.isPublic ? '<span class="badge-public dk-badge dk-badge--success"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true">Öffentlich</span>' : ''}
-        <div class="your-role">Deine Rolle: <span class="player-role role-player"><img src="/assets/dicekeeper/icons/user.webp" alt="" aria-hidden="true">Spieler</span></div>
-        <div class="preview-desc" style="margin-top:12px">${esc(campaign.description || 'Keine Beschreibung')}</div>
+        <div class="campaign-detail-preview-heading" id="cdCampaignTitle">
+          ${renderVisibilityBadge()}
+          <span class="your-role">Deine Rolle: <span class="player-role role-player"><img src="/assets/dicekeeper/icons/user.webp" alt="" aria-hidden="true">Spieler</span></span>
+        </div>
         <div class="preview-divider"></div>
         <div class="preview-info">
-          <div class="preview-info-item"><strong>DM:</strong> <span>${esc(getDMName())}</span></div>
-          <div class="preview-info-item"><strong>Spieler:</strong> <span>${campaignPlayers.filter(cp => cp.role === 'PLAYER').length}</span></div>
-          <div class="preview-info-item"><strong>Max:</strong> <span>${campaign.maxPlayerCount ?? 'Unbegrenzt'}</span></div>
+          <div class="preview-info-item"><img src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true"><strong>DM</strong><span>${esc(getDMName())}</span></div>
+          <div class="preview-info-item"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"><strong>Spieler</strong><span>${campaignPlayers.filter(cp => cp.role === 'PLAYER').length}</span></div>
+          <div class="preview-info-item"><img src="/assets/dicekeeper/icons/book.webp" alt="" aria-hidden="true"><strong>Maximal</strong><span>${campaign.maxPlayerCount ?? 'Unbegrenzt'}</span></div>
         </div>
         <div class="preview-divider"></div>
         <div class="players-title">Beigetretene Spieler</div>
@@ -327,12 +329,10 @@ export default async function CampaignDetailView({ id }) {
         ${getActiveCampaignMap(campaign) ? `<div class="map-section" style="margin-top:16px"><div class="players-title" style="margin-bottom:10px">Kampagnenkarte</div>${renderPreviewMap(getActiveCampaignMap(campaign).path)}</div>` : ''}
       </section>
       <div class="footer campaign-detail-actions dk-panel__actions">
-        <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="cdBack">Abbrechen</button>
         <button type="button" class="btn btn-danger dk-button dk-button--danger" id="cdLeave">Verlassen</button>
       </div>
     `;
     document.getElementById('cdBackTop').onclick = () => navigate('/campaigns');
-    document.getElementById('cdBack').onclick = () => navigate('/campaigns');
     document.getElementById('cdLeave').onclick = async () => {
       const btn = document.getElementById('cdLeave');
       btn.disabled = true;
@@ -376,7 +376,6 @@ export default async function CampaignDetailView({ id }) {
       </section>
       <footer class="footer campaign-detail-actions">
         <div class="campaign-detail-actions__group">
-          <button type="button" class="btn btn-secondary dk-button dk-button--ghost" id="cdCancel">Abbrechen</button>
           <button type="button" class="btn btn-danger dk-button dk-button--danger" id="cdDelete"><img src="/assets/dicekeeper/icons/delete.webp" alt="" aria-hidden="true">Löschen</button>
         </div>
         <div class="campaign-detail-actions__group">
@@ -482,7 +481,6 @@ export default async function CampaignDetailView({ id }) {
       playersList.appendChild(div);
     });
 
-    document.getElementById('cdCancel').onclick = () => navigate('/campaigns');
     document.getElementById('cdCockpit').onclick = () => navigate('/campaign/' + id + '/cockpit');
     ['cdTitle', 'cdDesc', 'cdStory', 'cdMaxPlayers'].forEach(inputId => {
       document.getElementById(inputId).addEventListener('input', updateDmDirtyState);
