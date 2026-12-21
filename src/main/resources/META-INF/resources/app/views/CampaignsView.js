@@ -6,7 +6,6 @@ import { navigate } from '../router.js';
 import { renderHeader, initHeader, destroyHeader } from '../components/header.js';
 import { showToast } from '../components/toast.js';
 import { showConfirmDialog } from '../components/confirmDialog.js';
-import { esc, playerLoginName } from '../services/utils.js';
 
 export default async function CampaignsView() {
   const player = requirePlayer();
@@ -18,13 +17,6 @@ export default async function CampaignsView() {
 
   app.innerHTML = renderHeader() + `
     <main class="campaigns-page" aria-labelledby="campaignsHeading">
-      <section class="campaigns-welcome campaigns-welcome--compact" aria-labelledby="campaignsWelcomeTitle">
-        <img class="campaigns-welcome-mascot" src="/assets/dicekeeper/mascot/dragon-default.webp" alt="" aria-hidden="true" width="132" height="132" decoding="async">
-        <div class="campaigns-welcome-content">
-          <h1 id="campaignsWelcomeTitle">Willkommen zurück, ${esc(playerLoginName(player, 'Abenteurerin'))}!</h1>
-          <div class="campaigns-welcome-divider" aria-hidden="true"></div>
-        </div>
-      </section>
       <div class="campaigns-dashboard-grid">
         <div class="container dk-panel dk-panel--parchment">
           <div class="campaigns-heading-row">

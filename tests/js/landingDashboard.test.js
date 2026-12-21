@@ -36,9 +36,8 @@ describe('landing and dashboard presentation contracts', () => {
 
     const cleanup = await CampaignsView();
     expect(document.querySelector('.campaigns-welcome-banner')).toBeNull();
-    expect(document.querySelector('#campaignsWelcomeTitle').textContent).toBe('Willkommen zurück, DM!');
-    expect(document.querySelector('.campaigns-welcome-divider')).not.toBeNull();
-    expect(document.querySelector('.campaigns-welcome-mascot').getAttribute('src')).toContain('dragon-default.webp');
+    expect(document.querySelector('.campaigns-welcome')).toBeNull();
+    expect(document.querySelector('.campaigns-dashboard-grid')).not.toBeNull();
     expect(document.querySelectorAll('.campaigns-quick-links img')).toHaveLength(3);
     await new Promise(resolve => setTimeout(resolve, 0));
     expect(document.querySelector('.campaigns-empty-art').getAttribute('src')).toContain('dragon-reading.webp');

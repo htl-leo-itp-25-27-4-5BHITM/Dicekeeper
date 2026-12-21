@@ -4935,9 +4935,6 @@ body.landing-page .lp-nav-agent { min-height: var(--dk-touch-target); display: i
 }
 .campaigns-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: var(--dk-space-5); width: min(100%, var(--dk-content-max)); min-width: 0; margin-inline: auto; }
 .campaigns-page .container { width: 100%; box-sizing: border-box; margin-inline: auto; padding: var(--dk-panel-padding); }
-.campaigns-welcome { width: min(100%, var(--dk-content-max)); box-sizing: border-box; margin: 0 auto var(--dk-space-5); padding: clamp(2rem, 5vw, 4rem); border: 2px solid var(--dk-color-antique-brass); color: var(--dk-text-on-dark); text-align: center; }
-.campaigns-welcome h1 { margin: 0; font-family: var(--dk-font-display); font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.05; color: var(--dk-color-light-parchment); }
-.campaigns-welcome p:not(.dk-eyebrow) { margin: var(--dk-space-3) 0 0; font-size: var(--dk-type-section); }
 .campaigns-heading-row { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--dk-space-4); margin-bottom: var(--dk-space-4); }
 .campaigns-heading-row .dk-panel__actions { padding: 0; min-width: 0; justify-content: flex-end; }
 .campaigns-heading-row .add-btn,
@@ -5852,34 +5849,8 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
 .campaigns-page {
   position: relative;
   min-height: calc(100vh - 76px);
-  padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 3vw, 2.5rem) 3rem;
+  padding: clamp(2.5rem, 3vw, 3rem) clamp(1rem, 3vw, 2.5rem) 3rem;
 }
-.campaigns-welcome {
-  position: relative;
-  isolation: isolate;
-  height: 18rem;
-  min-height: 0;
-  margin-bottom: var(--dk-space-5);
-  padding: 0;
-  overflow: visible;
-  border: 2px solid var(--dk-color-antique-brass);
-  border-radius: 12px;
-  background-color: var(--dk-color-oak-wood);
-  background-image: linear-gradient(rgba(66, 39, 25, 0.26), rgba(66, 39, 25, 0.42)), var(--dk-asset-dark-wood);
-  background-size: cover, 520px auto;
-  box-shadow: var(--dk-shadow-panel), inset 0 0 0 3px rgba(217, 170, 73, 0.18);
-}
-.campaigns-welcome-content { position: absolute; z-index: 1; inset: 0; max-width: none; margin: 0; text-align: center; }
-.campaigns-welcome h1 {
-  max-width: 100%;
-  margin: 0;
-  color: var(--dk-color-light-parchment);
-  font-family: var(--dk-font-heading);
-  font-size: clamp(1.45rem, 2.5vw, 2.2rem);
-  line-height: 1.05;
-  text-shadow: 0 2px 3px rgba(34, 18, 10, 0.7);
-}
-.campaigns-welcome-divider { display: none; }
 
 .campaigns-page .container,
 .campaigns-quick {
@@ -5970,8 +5941,6 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
 }
 
 @media (max-width: 768px) {
-  .campaigns-welcome { height: 17rem; }
-  .campaigns-welcome h1 { font-size: clamp(1.35rem, 4.7vw, 1.9rem); line-height: 0.88; }
   .campaigns-heading-row { align-items: flex-start; flex-direction: column; }
   .campaigns-heading-row .dk-panel__actions { width: 100%; justify-content: flex-start; }
 }
@@ -5986,9 +5955,7 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
   body.app-shell-active.shell-layout-application .notification-btn { min-width: 36px; min-height: 40px; padding-inline: 4px; }
   body.app-shell-active.shell-layout-application .user-profile { min-width: 36px; min-height: 40px; padding-inline: 0; }
   body.app-shell-active.shell-layout-application .user-avatar { width: 32px; height: 32px; }
-  .campaigns-page { padding: var(--dk-space-4) var(--dk-space-3) 2rem; }
-  .campaigns-welcome { height: 17rem; }
-  .campaigns-welcome h1 { font-size: clamp(1.2rem, 6vw, 1.65rem); line-height: 0.86; }
+  .campaigns-page { padding: 2.5rem var(--dk-space-3) 2rem; }
   .campaigns-heading-row .dk-panel__actions { flex-direction: column; align-items: stretch; }
   .campaigns-heading-row .dk-panel__actions .dk-button { width: 100%; }
   .campaigns-page .campaign { grid-template-columns: 1fr; align-items: start; }
@@ -6000,21 +5967,6 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
 @media (prefers-reduced-motion: reduce) {
   .campaigns-page .campaign,
   .campaigns-page .dk-button { transition: none; }
-}
-
-@media (min-width: 1024px) {
-  .campaigns-welcome h1 {
-    white-space: nowrap;
-    font-size: clamp(1.35rem, 2.4vw, 2.15rem);
-    line-height: 1;
-  }
-  .campaigns-welcome h1 br { display: none; }
-}
-
-@media (max-width: 1023px) {
-  .campaigns-welcome h1 {
-    white-space: normal;
-  }
 }
 
 @media (max-width: 479px) {
@@ -6620,7 +6572,6 @@ body.phase7-table-view { background: var(--dk-color-dark-leather); }
   padding: clamp(1.25rem, 3vw, 2.5rem) clamp(0.75rem, 4vw, 3rem) 3rem;
   background: linear-gradient(rgba(38, 22, 14, 0.34), rgba(38, 22, 14, 0.5)), url('/assets/dicekeeper/backgrounds/library-cozy.webp') center / cover;
 }
-.campaigns-page .campaigns-welcome,
 .campaigns-page .campaigns-dashboard-grid { width: min(100%, 74rem); margin-inline: auto; }
 .campaigns-page .campaigns-dashboard-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(16rem, 3fr); gap: var(--dk-space-4); align-items: stretch; }
 .campaigns-page .campaigns-dashboard-grid > .dk-panel { height: 100%; box-sizing: border-box; }
@@ -6884,16 +6835,6 @@ body.landing-page .lp-hero-scroll:focus-visible {
   background-color: rgba(66, 39, 25, 0.1);
   background-image: linear-gradient(rgba(38, 22, 14, 0.42), rgba(38, 22, 14, 0.56)), var(--dk-asset-parchment);
 }
-.campaign-management-page .campaigns-welcome {
-  height: 13rem;
-  margin-bottom: var(--dk-space-4);
-  background-image: linear-gradient(rgba(38, 22, 14, 0.56), rgba(38, 22, 14, 0.68)), var(--dk-asset-dark-wood);
-  box-shadow: 0 0.75rem 1.75rem rgba(34, 18, 10, 0.3), inset 0 0 0 2px rgba(217, 170, 73, 0.16);
-}
-.campaign-management-page .campaigns-welcome h1 {
-  font-size: clamp(1.3rem, 2.2vw, 2rem);
-  line-height: 1;
-}
 .campaign-management-page .campaigns-dashboard-grid {
   align-items: stretch;
   gap: var(--dk-space-4);
@@ -6943,10 +6884,8 @@ body.landing-page .lp-hero-scroll:focus-visible {
   background-image: linear-gradient(rgba(255, 243, 217, 0.58), rgba(255, 243, 217, 0.58)), var(--dk-asset-parchment) !important;
 }
 @media (max-width: 768px) {
-  .campaign-management-page .campaigns-welcome { height: 12rem; }
 }
 @media (max-width: 479px) {
-  .campaign-management-page .campaigns-welcome h1 { font-size: clamp(1.15rem, 5.8vw, 1.5rem); }
 }
 
 /* KOR-11.1 – keep the original library illustration visible behind the dashboard. */
@@ -7007,63 +6946,6 @@ body.landing-page .lp-hero-scroll:focus-visible {
   box-shadow: 0 0 0 1px rgba(217, 170, 73, 0.34), 0 0.3rem 0.75rem rgba(66, 39, 25, 0.14);
 }
 
-/* KOR-11.5 – compact personal welcome and centered campaign workspace. */
-.campaign-management-page .campaigns-welcome--compact {
-  display: flex;
-  min-height: 0;
-  height: auto;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: var(--dk-space-4);
-  padding: 0.75rem 1rem;
-  overflow: hidden;
-  border: 0;
-  border-radius: 0;
-  background: transparent !important;
-  box-shadow: none;
-}
-.campaign-management-page .campaigns-welcome--compact .campaigns-welcome-content {
-  position: static;
-  inset: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  max-width: 100%;
-  margin: 0;
-  text-align: center;
-}
-.campaign-management-page .campaigns-welcome--compact h1 {
-  max-width: 100%;
-  margin: 0;
-  color: var(--dk-color-light-parchment);
-  font-size: clamp(1.45rem, 3vw, 2.25rem);
-  line-height: 1.1;
-  text-wrap: balance;
-}
-.campaign-management-page .campaigns-welcome--compact .campaigns-welcome-divider {
-  display: block;
-  width: 7rem;
-  height: 0.8rem;
-  background: url('/assets/dicekeeper/ornaments/divider-gold.webp') center / contain no-repeat;
-}
-.campaign-management-page .campaigns-welcome--compact .campaigns-welcome-divider { display: block; }
-.campaign-management-page .campaigns-welcome--compact .campaigns-welcome-mascot {
-  display: inline-flex;
-  flex: 0 0 2.5rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin: 0;
-  object-fit: contain;
-}
-.campaign-management-page .campaigns-welcome--compact {
-  display: grid;
-  grid-template-columns: minmax(2.5rem, 1fr) auto minmax(2.5rem, 1fr);
-  column-gap: var(--dk-space-3);
-  justify-items: center;
-}
-.campaign-management-page .campaigns-welcome--compact .campaigns-welcome-mascot { grid-column: 1; justify-self: end; }
-.campaign-management-page .campaigns-welcome--compact .campaigns-welcome-content { grid-column: 2; }
 .campaign-management-page .campaigns-dashboard-grid {
   grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
   gap: 24px;
@@ -7090,14 +6972,9 @@ body.landing-page .lp-hero-scroll:focus-visible {
   .campaign-management-page .campaigns-dashboard-grid { grid-template-columns: 1fr; gap: var(--dk-space-4); }
 }
 @media (max-width: 479px) {
-  .campaign-management-page .campaigns-welcome--compact {
-    padding: 0.65rem 0.75rem;
-  }
-  .campaign-management-page .campaigns-welcome--compact h1 { font-size: clamp(1.25rem, 6vw, 1.65rem); }
 }
 
 /* Etappe A: one shared desktop frame; both parchment panels fill their grid tracks. */
-.campaign-management-page .campaigns-welcome--compact,
 .campaign-management-page .campaigns-dashboard-grid {
   width: 82vw;
   max-width: none;
@@ -7117,7 +6994,6 @@ body.landing-page .lp-hero-scroll:focus-visible {
   box-sizing: border-box;
 }
 @media (max-width: 900px) {
-  .campaign-management-page .campaigns-welcome--compact,
   .campaign-management-page .campaigns-dashboard-grid { width: 100%; }
 }
 
@@ -7258,7 +7134,6 @@ body.landing-page .lp-hero-scroll:focus-visible {
   .campaign-management-page,
   .campaign-management-page .app-header,
   .campaign-management-page .campaigns-page,
-  .campaign-management-page .campaigns-welcome--compact,
   .campaign-management-page .campaigns-dashboard-grid {
     width: 100%;
     max-width: 100%;

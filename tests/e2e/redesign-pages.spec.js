@@ -100,7 +100,6 @@ test('redesign dashboard remains usable across the approved responsive matrix', 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const layout = await page.evaluate(() => {
       const pageEl = document.querySelector('.campaigns-page');
-      const welcome = document.querySelector('.campaigns-welcome');
       const grid = document.querySelector('.campaigns-dashboard-grid');
       const rect = element => {
         const box = element.getBoundingClientRect();
@@ -108,14 +107,11 @@ test('redesign dashboard remains usable across the approved responsive matrix', 
       };
       return {
         display: getComputedStyle(pageEl).display,
-        welcome: rect(welcome),
         grid: rect(grid),
         viewport: window.innerWidth
       };
     });
     expect(layout.display).toBe('block');
-    expect(layout.welcome.left).toBeGreaterThanOrEqual(0);
-    expect(layout.welcome.right).toBeLessThanOrEqual(layout.viewport + 1);
     expect(layout.grid.left).toBeGreaterThanOrEqual(0);
     expect(layout.grid.right).toBeLessThanOrEqual(layout.viewport + 1);
     await expect(page.locator('.campaigns-quick')).toBeVisible();
