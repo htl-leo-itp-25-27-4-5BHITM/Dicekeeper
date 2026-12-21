@@ -984,11 +984,13 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
   align-items: start;
   gap: var(--dk-space-4);
   padding: clamp(24px, 3vw, 36px);
+  border-width: 4px;
+  box-shadow: var(--dk-shadow-panel), inset 0 0 0 1px rgba(166, 124, 56, 0.28);
 }
 .guide-section::before {
   content: "";
   position: absolute;
-  inset: 8px;
+  inset: 10px;
   pointer-events: none;
   background:
     url('/assets/dicekeeper/ornaments/corner-gold-left.webp') top left,
@@ -996,8 +998,9 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
     url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp') bottom left,
     url('/assets/dicekeeper/ornaments/corner-gold-right-bottom.webp') bottom right;
   background-repeat: no-repeat;
-  background-size: 2rem auto;
-  opacity: 0.62;
+  background-position: top left, top right, bottom left, bottom right;
+  background-size: 2.5rem auto;
+  opacity: 0.7;
 }
 .guide-section-marker,
 .guide-steps-list li::before {

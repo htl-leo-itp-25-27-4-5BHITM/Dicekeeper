@@ -24,10 +24,6 @@ export default async function LandingView() {
             <span class="lp-nav-brand-name">Dicekeeper</span>
           </a>
           <div class="lp-nav-right">
-            <button type="button" class="lp-a11y-toggle" id="lpThemeToggle" title="Barrierefreie Farben" aria-label="Barrierefreie Farben umschalten" aria-pressed="false">
-              <span class="lp-a11y-icon" aria-hidden="true">◉</span>
-              <span class="lp-a11y-label">Barrierefreie Farben</span>
-            </button>
             <button type="button" class="lp-nav-guide" id="lpNavGuide">Abenteuerbuch</button>
             <a class="lp-nav-guide lp-nav-agent" id="lpNavAgent" href="#agent-skills">KI-Skills</a>
             <button type="button" class="lp-nav-login" id="lpNavLogin">Anmelden</button>
@@ -178,16 +174,19 @@ ${renderAgentSkillsSection()}
 
   // Theme toggle
   const themeBtn = document.getElementById('lpThemeToggle');
-  if (getTheme() === 'accessible') themeBtn.classList.add('active');
-  themeBtn.setAttribute('aria-pressed', getTheme() === 'accessible');
-  themeBtn.addEventListener('click', () => {
-    const next = toggleTheme();
-    themeBtn.classList.toggle('active', next === 'accessible');
-    themeBtn.setAttribute('aria-pressed', next === 'accessible');
-  });
+  if (themeBtn) {
+    if (getTheme() === 'accessible') themeBtn.classList.add('active');
+    themeBtn.setAttribute('aria-pressed', getTheme() === 'accessible');
+    themeBtn.addEventListener('click', () => {
+      const next = toggleTheme();
+      themeBtn.classList.toggle('active', next === 'accessible');
+      themeBtn.setAttribute('aria-pressed', next === 'accessible');
+    });
+  }
 
   // Listen for global theme changes to stay in sync when toggled elsewhere
   function onThemeChanged(e) {
+    if (!themeBtn) return;
     const theme = e?.detail?.theme || getTheme();
     themeBtn.classList.toggle('active', theme === 'accessible');
     themeBtn.setAttribute('aria-pressed', theme === 'accessible');
