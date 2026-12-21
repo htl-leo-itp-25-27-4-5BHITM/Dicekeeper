@@ -6894,3 +6894,40 @@ body.landing-page .lp-hero-scroll:focus-visible {
 .campaign-management-page .campaigns-page {
   background: rgba(66, 39, 25, 0.08);
 }
+
+/* KOR-11.2 – make campaign cards distinct, warm and clearly actionable. */
+.campaign-management-page .campaigns-page .campaign {
+  border: 3px double var(--dk-color-royal-gold) !important;
+  border-left: 5px solid var(--dk-color-dragon-red) !important;
+  background-color: #f5e1b7 !important;
+  background-image: linear-gradient(rgba(255, 243, 217, 0.18), rgba(221, 187, 130, 0.12)), var(--dk-asset-parchment) !important;
+  box-shadow: 0 0.35rem 0.8rem rgba(66, 39, 25, 0.2);
+}
+.campaign-management-page .campaigns-page .campaign:hover {
+  border-color: var(--dk-color-royal-gold) !important;
+  border-left-color: var(--dk-color-dragon-red) !important;
+  box-shadow: 0 0 0 1px rgba(217, 170, 73, 0.54), 0 0.45rem 1rem rgba(66, 39, 25, 0.22);
+}
+.campaign-management-page .campaigns-page .campaign:focus-within {
+  border-color: var(--dk-color-royal-gold) !important;
+  border-left-color: var(--dk-color-dragon-red) !important;
+  box-shadow: 0 0 0 2px rgba(217, 170, 73, 0.42), 0 0.45rem 1rem rgba(66, 39, 25, 0.22);
+}
+.campaign-management-page .campaign-info {
+  cursor: pointer;
+}
+.campaign-management-page .campaign-card-icon {
+  width: 2.85rem;
+  height: 2.85rem;
+  flex-basis: 2.85rem;
+  border-color: var(--dk-color-royal-gold);
+  background: rgba(255, 243, 217, 0.68);
+}
+.campaign-management-page .campaign-card-icon img {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+.campaign-management-page .campaigns-page .campaign-title,
+.campaign-management-page .campaigns-page .campaign-meta {
+  color: var(--dk-color-dark-ink) !important;
+}
