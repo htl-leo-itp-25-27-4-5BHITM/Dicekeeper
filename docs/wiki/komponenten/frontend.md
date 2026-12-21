@@ -1,6 +1,6 @@
 ---
 titel: Frontend (Vanilla-JS-SPA)
-stand: 2026-12-18
+stand: 2026-12-21
 code: [src/main/resources/META-INF/resources/index.html, src/main/resources/META-INF/resources/app]
 quellen: [src/main/resources/META-INF/resources/app/main.js, docs/dm-workspace.md]
 ---
@@ -20,7 +20,7 @@ Native ES-Module ohne Build-Schritt und ohne Framework ([Entscheidung](../entsch
 | `guide/` | Inhalt der Anleitung `#/guide` |
 
 ## Routen
-`/`, `/guide`, `/login`, `/profile`, `/campaigns`, `/character/create`, `/character/edit/:id`, `/campaign/new`, `/campaign/:id/edit|select-character|review/:cpId|cockpit|table|gm|play`, `/campaign/:id`, `/dev/ki-test`.
+`/`, `/guide`, `/login`, `/profile`, `/campaigns`, `/character/create`, `/character/edit/:id`, `/campaign/new`, `/campaign/:id/edit|select-character|review/:cpId|cockpit|table|gm|play`, `/campaign/:id`, `/dev/ki-test`. Versteckt, nicht verlinkt: `/campaign/:id/wiki` ([Story-Wiki als Graph](../systeme/story-wiki-graph.md)).
 
 ## Browser-Speicher
 - `sessionStorage`: `player` (aktueller Spieler), Entwürfe (Charakter, Kampagne, KI-Ergebnis)

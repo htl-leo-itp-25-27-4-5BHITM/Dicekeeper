@@ -1,6 +1,6 @@
 ---
 titel: Story-Generator mit Story-Wiki
-stand: 2026-12-18
+stand: 2026-12-21
 code: [src/main/java/ai/story, src/main/java/ai/AiConnectionResource.java, src/main/java/ai/AiPrompts.java, src/main/java/ai/provider/AnthropicWebSearch.java, src/main/java/ai/provider/OpenAiWebSearch.java, src/main/resources/META-INF/resources/app/components/storyGenerator.js, src/main/resources/META-INF/resources/app/services/storyAiFormat.js, src/main/resources/META-INF/resources/app/services/storyAiApi.js]
 quellen: [src/main/resources/application.properties, src/test/java/ai/story/StoryAiResourceTest.java, tests/js/storyGenerator.test.js]
 ---
@@ -26,6 +26,7 @@ Nur für den DM, in der Kampagnenansicht (Knopf „✨ Story mit KI & Story-Wiki
 - Kontext: **Index aller Seiten immer** (Vorschau 100 Zeichen), dann ganze Seiten bis zum Budget `max-prompt-chars − 1000` (Standard 59 000). Reihenfolge: im Wunsch genannte Titel → Kategorie-Reihenfolge oben → neueste zuerst.
 - Die KI liefert Wiki-Vorschläge im Format `=== WIKI | KATEGORIE | Titel ===`. Gespeichert wird nur, was der DM übernimmt.
 - Kampagne löschen löscht ihr Wiki (`CampaignDeletionService`).
+- Als Netzwerk-Graph ansehen und bearbeiten: versteckte Seite `#/campaign/<id>/wiki` ([Graph](story-wiki-graph.md)).
 
 ## Originalität
 Regel steht wortgleich im System-Prompt (`AiPrompts.ORIGINALITY_RULES`), im Skill `dicekeeper-stories` und im Kopier-Prompt ([Entscheidung](../entscheidungen/story-originalitaet.md)).

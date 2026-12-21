@@ -1,12 +1,15 @@
 ---
 titel: Log
-stand: 2026-12-18
+stand: 2026-12-21
 code: []
 quellen: [git log]
 ---
 # Log
 
 Neue Einträge oben. Format: `## [JJJJ-MM-TT] typ | Titel`. Typen: feature, fix, deploy, entscheidung, doku, ops.
+
+## [2026-12-21] feature | Story-Wiki als Netzwerk-Graph
+Versteckte Seite `#/campaign/:id/wiki`: Seiten als Knoten, Erwähnungen als Linien, Suche, Filter, Bearbeiten. Kein Link in der App.
 
 ## [2026-12-18] feature | Story-Generator mit Story-Wiki und Originalitäts-Check
 DM erzeugt Story-Inhalte mit eigenem Schlüssel (BYOK, produktiv), Kontext aus dem neuen Story-Wiki pro Kampagne. Günstiges Modell mit Websuche prüft auf Übernahmen; Originalitätsregel in Prompt, Skill und Kopier-Prompt festgeschrieben.

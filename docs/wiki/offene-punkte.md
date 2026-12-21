@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-18
+stand: 2026-12-21
 code: [openspec/changes]
 quellen: [docs/specification/overview.md, docs/specification/decisions.md, docs/specification/handoff.md, openspec/changes]
 ---
@@ -39,6 +39,7 @@ Start mit `openspec-apply-change add-campaign-content-and-session-records`.
 - README: Toolstack und imagor-Abschnitt veraltet.
 - DM-Arbeitsbereich: 4 Browsertests und Test mit echtem Backend und mehreren Spielern stehen aus.
 - Story-Generator: einmal mit echten Schlüsseln auf Dev testen (Claude + OpenAI, Websuche muss im Anbieter-Konto erlaubt sein) und prüfen, ob der LeoCloud-Pod `api.anthropic.com`/`api.openai.com` erreicht.
+- Story-Wiki-Graph: kein Pinch-Zoom auf Touch-Geräten (nur +/−); bei sehr vielen Seiten (> 150) wird das Layout langsam (O(n²)).
 - Story-Generator fehlt in GM-Ansicht und „Kampagne erstellen“ (nur Kampagnenansicht vor dem Start).
 - OpenSpec-Change `add-ai-campaign-assistance-and-session-recaps` mit dem gebauten Story-Generator abgleichen (Code ist jetzt weiter als das Soll).
 - KI-Testseite wieder entfernen, wenn sie nicht mehr gebraucht wird (Schritte in `docs/ki-testseite.md`).

@@ -47,6 +47,8 @@ addRoute('/campaign/:id/cockpit', (p) => CockpitView(p));
 addRoute('/campaign/:id/table', (p) => TableView(p));
 addRoute('/campaign/:id/gm', (p) => GMView(p));
 addRoute('/campaign/:id/play', (p) => PlayerView(p));
+// Versteckte Seite: Story-Wiki als Netzwerk-Graph, nur per URL erreichbar (nirgends verlinkt).
+addRoute('/campaign/:id/wiki', async (p) => (await import('./views/StoryWikiView.js')).default(p));
 
 // Campaign – generic detail LAST
 addRoute('/campaign/:id', (p) => CampaignDetailView(p));
