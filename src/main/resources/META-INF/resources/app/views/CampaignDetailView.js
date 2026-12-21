@@ -48,13 +48,15 @@ export default async function CampaignDetailView({ id }) {
       status.className = 'dk-panel__status dk-status ' + (isError ? 'dk-status--danger' : 'dk-status--success');
       status.textContent = msg || '';
       status.hidden = !msg;
+      status.setAttribute('role', isError ? 'alert' : 'status');
     }
-    showToast(msg, isError ? 'error' : 'success');
+    if (msg) showToast(msg, isError ? 'error' : 'success');
   }
 
   function renderLoadError(message) {
     content.innerHTML = `<div class="dk-status dk-status--danger" role="alert"><strong>${esc(message)}</strong><p>Bitte versuche es erneut oder kehre zur Kampagnenübersicht zurück.</p></div>`;
     content.setAttribute('aria-busy', 'false');
+    setStatus(message, true);
   }
 
   function showDeleteMapDialog(mapName = 'diese Karte') {

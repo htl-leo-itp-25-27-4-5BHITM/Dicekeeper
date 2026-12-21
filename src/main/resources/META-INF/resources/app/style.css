@@ -7193,6 +7193,36 @@ body.landing-page .lp-hero-scroll:focus-visible {
 }
 .campaign-detail-page #cdCard::before { display: none; background: none; }
 .campaign-detail-page #cdCard > .dk-frame__corner { display: block; }
+
+/* Etappe B: keep detail aligned with the approved CampaignCreateView frame.
+   This is deliberately scoped to the detail route; no shared/legacy controls
+   or backgrounds are changed. */
+.campaign-detail-page #cdCard {
+  overflow: hidden;
+  border: 3px double var(--dk-color-royal-gold) !important;
+  border-radius: 0.75rem;
+  background-color: var(--dk-surface-page) !important;
+  background-image: var(--dk-asset-parchment) !important;
+  box-shadow: 0 1.25rem 3rem rgba(20, 10, 5, 0.48);
+}
+.campaign-detail-page #cdCard > .dk-frame__corner {
+  opacity: 1;
+  z-index: 3;
+}
+.campaign-detail-page .campaign-detail-actions {
+  gap: var(--dk-space-4);
+  margin-top: var(--dk-space-5);
+  padding-top: var(--dk-space-4);
+}
+.campaign-detail-page .campaign-detail-actions__group {
+  gap: var(--dk-space-3);
+}
+.campaign-detail-page .campaign-detail-actions .dk-button {
+  min-width: 8rem;
+}
+.campaign-detail-page #cdStatus[role="alert"] {
+  color: var(--dk-status-danger);
+}
 .phase7-book-page .character-select-page,
 .phase7-book-page .character-create-page { background: transparent !important; }
 

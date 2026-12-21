@@ -1,0 +1,49 @@
+{
+  "route": "/campaign/new",
+  "baseURL": "http://localhost:8080",
+  "generatedAt": "2026-12-21T21:07:30.720Z",
+  "screenshots": [
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-desktop.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-frame-corner-100-top-left.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-frame-corner-100-top-right.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-frame-corner-100-bottom-left.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-frame-corner-100-bottom-right.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-frame-zoom-100.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-upper.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-map-upload-empty.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-visibility-public.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-visibility-private.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-frame-zoom-200.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-frame-corner-200-top-left.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-frame-corner-200-top-right.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-frame-corner-200-bottom-left.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-frame-corner-200-bottom-right.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-validation-error.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-filled-map.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-tablet.png",
+    "docs/redesign/management/reports/screenshots/etappe-b-2026-12-21/campaign-create/campaign-create-smartphone.png"
+  ],
+  "zoomEvidence": {
+    "100": {
+      "method": "default-rendered-browser-scale"
+    },
+    "200": {
+      "method": "document-root-css-zoom",
+      "value": 2,
+      "note": "Headless Chromium does not expose UI zoom keyboard shortcuts; screenshots are actual browser renders at 2x CSS zoom."
+    }
+  },
+  "states": [
+    "empty",
+    "frame-corners-100",
+    "frame-corners-200",
+    "zoom-100",
+    "zoom-200",
+    "public",
+    "private",
+    "validation-error",
+    "filled-map",
+    "tablet",
+    "smartphone"
+  ]
+}
