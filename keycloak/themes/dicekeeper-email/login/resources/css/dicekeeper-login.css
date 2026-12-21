@@ -1388,22 +1388,26 @@ body.dk-auth-page {
    CSS double border remains the structural frame. This avoids clipped corner
    tiles and leaves the content in a protected inner area. */
 .dk-auth-card {
-  --dk-frame-inset: clamp(6px, 1vw, 10px);
-  overflow: hidden;
+  --dk-frame-corner: clamp(36px, 6vw, 64px);
+  overflow: visible;
   border: 3px double var(--dk-color-royal-gold);
   border-radius: var(--dk-radius-panel);
-  padding: clamp(34px, 4vw, 48px) clamp(38px, 5vw, 72px) clamp(56px, 6vw, 72px);
+  padding: clamp(42px, 5vw, 58px) clamp(28px, 4vw, 48px) clamp(54px, 6vw, 72px);
   background-color: var(--dk-surface-page);
-  background-image: var(--dk-asset-parchment);
   box-shadow: var(--dk-auth-card-shadow), inset 0 0 0 1px rgba(255, 243, 217, 0.72);
 }
 .dk-auth-card::before {
-  inset: var(--dk-frame-inset);
+  inset: 10px;
   border: 0;
   border-radius: calc(var(--dk-radius-panel) - 2px);
-  background: url('../img/dialog-frame.webp') center / 100% 100% no-repeat;
+  background:
+    url('../img/dialog-frame-corner-top-left.webp') top left / var(--dk-frame-corner) auto no-repeat,
+    url('../img/dialog-frame-corner-top-right.webp') top right / var(--dk-frame-corner) auto no-repeat,
+    url('../img/dialog-frame-corner-bottom-left.webp') bottom left / var(--dk-frame-corner) auto no-repeat,
+    url('../img/dialog-frame-corner-bottom-right.webp') bottom right / var(--dk-frame-corner) auto no-repeat;
   box-shadow: none;
-  opacity: 0.92;
+  opacity: 0.58;
+  pointer-events: none;
 }
 .dk-auth-card > * {
   position: relative;
@@ -1432,20 +1436,47 @@ body.dk-auth-page {
   font-family: var(--dk-font-heading);
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 170ms ease, border-color 170ms ease, color 170ms ease, box-shadow 170ms ease;
+  transition: none;
 }
 .dk-auth-return-button:hover {
-  color: var(--dk-color-dark-ink);
-  background: var(--dk-color-aged-parchment);
+  color: var(--dk-color-dark-ink) !important;
+  background: var(--dk-color-aged-parchment) !important;
   box-shadow: 0 0 0 1px rgba(217, 170, 73, 0.72);
 }
 .dk-auth-return-button:focus-visible {
+  color: var(--dk-color-dark-ink) !important;
+  background: var(--dk-color-royal-parchment) !important;
   outline: var(--dk-focus-ring);
   outline-offset: 3px;
 }
+.dk-auth-footer .dk-auth-return-button {
+  color: var(--dk-color-dark-ink) !important;
+  background: var(--dk-color-royal-parchment) !important;
+}
+.dk-auth-return-button:active {
+  color: var(--dk-color-dark-ink) !important;
+  background: var(--dk-color-aged-parchment) !important;
+}
 @media (max-width: 640px) {
-  .dk-auth-card { padding: 32px 38px 56px; }
+  .dk-auth-card {
+    --dk-frame-corner: 44px;
+    padding: 36px 24px 56px;
+  }
 }
 @media (max-width: 380px) {
-  .dk-auth-card { padding: 28px 30px 52px; }
+  .dk-auth-card {
+    --dk-frame-corner: 36px;
+    padding: 32px 20px 52px;
+  }
+}
+
+.dk-auth-button,
+.dk-auth-theme-toggle {
+  transition: none !important;
+}
+.dk-auth-button:hover,
+.dk-auth-button:active,
+.dk-auth-return-button:hover,
+.dk-auth-return-button:active {
+  transform: none !important;
 }
