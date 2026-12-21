@@ -165,10 +165,14 @@ jobs:
             --from-literal=ACCOUNT_DELETION_ENABLED="$ACCOUNT_DELETION_ENABLED" \
             --from-literal=IMAGOR_SECRET="$IMAGOR_SECRET"
           kubectl -n "$NAMESPACE" apply -f k8s/keycloak-service.yaml
-          kubectl -n "$NAMESPACE" apply -f k8s/keycloak-deployment.yaml
           if [ "${{ steps.keycloak-changes.outputs.changed }}" = "true" ]; then
-            kubectl -n "$NAMESPACE" set image deployment/keycloak \
-              keycloak="$KEYCLOAK_IMAGE:${GITHUB_SHA}"
+            kubectl set image --local -f k8s/keycloak-deployment.yaml -o yaml \
+              keycloak="$KEYCLOAK_IMAGE:${GITHUB_SHA}" | kubectl -n "$NAMESPACE" apply -f -
+          else
+            deployed_keycloak=$(kubectl -n "$NAMESPACE" get deployment/keycloak --ignore-not-found -o name)
+            if [ -z "$deployed_keycloak" ]; then
+              kubectl -n "$NAMESPACE" apply -f k8s/keycloak-deployment.yaml
+            fi
           fi
           kubectl -n "$NAMESPACE" apply -f k8s/pvc.yaml
           kubectl -n "$NAMESPACE" apply -f k8s/imagor-service.yaml
