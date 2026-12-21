@@ -105,9 +105,6 @@ export function renderHeader() {
       </nav>
       <div class="app-nav-overlay" id="appNavOverlay" hidden></div>
       <div class="header-right">
-        <button type="button" class="header-a11y-btn${getTheme() === 'accessible' ? ' active' : ''}" id="headerThemeToggle" title="Barrierefreie Farben" aria-label="Barrierefreie Farben umschalten" aria-pressed="${getTheme() === 'accessible'}">
-          <span class="header-a11y-icon" aria-hidden="true">◉</span>
-        </button>
         <button type="button" class="notification-btn" id="notificationBtn" title="Notifications" aria-label="Benachrichtigungen öffnen" aria-controls="notificationSidebar" aria-expanded="false">
           !
           <span class="notification-badge hidden" id="notificationBadge">0</span>

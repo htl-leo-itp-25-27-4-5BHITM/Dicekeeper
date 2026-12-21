@@ -35,7 +35,9 @@ describe('landing and dashboard presentation contracts', () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => [] })));
 
     const cleanup = await CampaignsView();
-    expect(document.querySelector('.campaigns-welcome-banner').getAttribute('src')).toContain('title-frame-red.webp');
+    expect(document.querySelector('.campaigns-welcome-banner')).toBeNull();
+    expect(document.querySelector('#campaignsWelcomeTitle').textContent).toBe('Willkommen zurück, DM!');
+    expect(document.querySelector('.campaigns-welcome-divider')).not.toBeNull();
     expect(document.querySelector('.campaigns-welcome-mascot').getAttribute('src')).toContain('dragon-default.webp');
     expect(document.querySelectorAll('.campaigns-quick-links img')).toHaveLength(3);
     await new Promise(resolve => setTimeout(resolve, 0));

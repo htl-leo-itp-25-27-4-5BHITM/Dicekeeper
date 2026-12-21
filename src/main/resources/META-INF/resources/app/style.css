@@ -7085,6 +7085,83 @@ body.landing-page .lp-hero-scroll:focus-visible {
   box-shadow: 0 0 0 1px rgba(217, 170, 73, 0.34), 0 0.3rem 0.75rem rgba(66, 39, 25, 0.14);
 }
 
+/* KOR-11.5 – compact personal welcome and centered campaign workspace. */
+.campaign-management-page .campaigns-welcome--compact {
+  display: flex;
+  min-height: 0;
+  height: auto;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--dk-space-4);
+  padding: 1rem clamp(4.5rem, 9vw, 7rem) 1rem 1rem;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+.campaign-management-page .campaigns-welcome--compact .campaigns-welcome-content {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  margin: 0;
+  text-align: center;
+}
+.campaign-management-page .campaigns-welcome--compact .dk-eyebrow {
+  position: static;
+  margin: 0;
+  color: var(--dk-color-antique-brass);
+  text-shadow: 0 1px 2px rgba(34, 18, 10, 0.72);
+}
+.campaign-management-page .campaigns-welcome--compact h1 {
+  max-width: 100%;
+  margin: 0;
+  color: var(--dk-color-light-parchment);
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.campaign-management-page .campaigns-welcome--compact .campaigns-welcome-divider {
+  display: block;
+  width: 7rem;
+  height: 0.8rem;
+  background: url('/assets/dicekeeper/ornaments/divider-gold.webp') center / contain no-repeat;
+}
+.campaign-management-page .campaigns-welcome--compact .campaigns-welcome-mascot {
+  right: clamp(0.5rem, 4vw, 2.5rem);
+  bottom: 0.25rem;
+  width: clamp(3rem, 5vw, 4.5rem);
+  opacity: 0.9;
+}
+.campaign-management-page .campaigns-dashboard-grid {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.campaign-management-page .campaigns-dashboard-grid > .dk-panel { height: 100%; }
+.campaign-management-page .campaigns-status {
+  min-height: 0;
+  margin-bottom: var(--dk-space-2);
+}
+.campaign-management-page .campaigns-heading-row { margin-bottom: var(--dk-space-2); }
+.campaign-management-page #myCampaignsList,
+.campaign-management-page #publicGamesList { display: grid; gap: var(--dk-space-2); }
+
+@media (max-width: 900px) {
+  .campaign-management-page .campaigns-dashboard-grid { grid-template-columns: 1fr; gap: var(--dk-space-4); }
+}
+@media (max-width: 479px) {
+  .campaign-management-page .campaigns-welcome--compact {
+    padding: 0.8rem 3.5rem 0.8rem 0.75rem;
+  }
+  .campaign-management-page .campaigns-welcome--compact h1 { font-size: clamp(1.25rem, 6vw, 1.65rem); }
+}
+
 .campaign-create-page .campaign-create-card,
 .campaign-detail-page #cdCard {
   --dk-campaign-frame-corner: clamp(2.75rem, 5vw, 4rem);
