@@ -109,10 +109,26 @@ export default async function GuideView() {
 
   app.innerHTML = header + `
     <div class="guide-page" data-guide-role="${player ? 'authenticated' : 'public'}">
-      <nav class="guide-topbar" aria-label="Abenteuerbuch-Navigation">
-        <button type="button" class="guide-back-btn dk-button dk-button--ghost" id="guideBackBtn">${player ? 'Zur Kampagnenübersicht' : 'Zur Startseite'}</button>
-        <a class="guide-brand" href="#/">Dicekeeper</a>
-      </nav>
+      ${player ? `
+        <nav class="guide-topbar" aria-label="Abenteuerbuch-Navigation">
+          <button type="button" class="guide-back-btn dk-button dk-button--ghost" id="guideBackBtn">${player ? 'Zur Kampagnenübersicht' : 'Zur Startseite'}</button>
+          <a class="guide-brand" href="#/">Dicekeeper</a>
+        </nav>
+      ` : `
+        <nav class="lp-nav guide-public-nav" aria-label="Öffentliche Navigation">
+          <div class="lp-nav-inner">
+            <a class="lp-nav-brand" href="#/" aria-label="Dicekeeper Startseite">
+              <img class="lp-nav-crest" src="/assets/dicekeeper/heraldry/dragon-crest-red.webp" alt="" aria-hidden="true" width="42" height="42" decoding="async">
+              <span class="lp-nav-brand-name">Dicekeeper</span>
+            </a>
+            <div class="lp-nav-right">
+              <button type="button" class="lp-nav-guide is-active" id="lpNavGuide" aria-current="page">Abenteuerbuch</button>
+              <a class="lp-nav-guide lp-nav-agent" id="lpNavAgent" href="#/guide">KI-Skills</a>
+              <button type="button" class="lp-nav-login" id="lpNavLogin">Anmelden</button>
+            </div>
+          </div>
+        </nav>
+      `}
 
       <main class="guide-shell" aria-labelledby="guidePageTitle">
         <section class="guide-hero" aria-labelledby="guidePageTitle">

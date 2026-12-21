@@ -764,6 +764,7 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
   box-shadow: 0 0 0 2px var(--dk-color-dark-ink);
 }
 .guide-topbar :focus-visible { outline-color: var(--dk-color-light-parchment); }
+.guide-public-nav .lp-nav-guide.is-active { box-shadow: inset 0 -2px 0 var(--dk-color-royal-gold); }
 
 .guide-button {
   display: inline-flex;
@@ -875,7 +876,10 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
   padding: clamp(8px, 1.5vw, 16px);
   border: var(--dk-border-thin);
   border-radius: 12px;
-  background: var(--dk-surface-panel);
+  background-color: var(--dk-surface-panel);
+  background-image: linear-gradient(rgba(245, 225, 183, 0.3), rgba(245, 225, 183, 0.3)), var(--dk-asset-parchment);
+  background-size: auto, 240px auto;
+  background-blend-mode: normal, multiply;
 }
 .guide-dice-img {
   display: block;
@@ -898,7 +902,10 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
   gap: var(--dk-space-1);
   width: 100%;
   padding: var(--dk-space-2) var(--dk-space-3);
-  background: var(--dk-surface-page);
+  background-color: var(--dk-surface-page);
+  background-image: linear-gradient(rgba(255, 243, 217, 0.48), rgba(255, 243, 217, 0.48)), var(--dk-asset-parchment);
+  background-size: auto, 220px auto;
+  background-blend-mode: normal, multiply;
   text-align: left;
 }
 .guide-flow-card::after {
@@ -963,6 +970,7 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
 .guide-toc-entry img { display: block; width: 26px; height: 26px; }
 .guide-toc-entry:hover,
 .guide-toc-entry[aria-current="location"] { background: var(--dk-surface-panel); }
+.guide-toc-entry { background-image: linear-gradient(rgba(245, 225, 183, 0.22), rgba(245, 225, 183, 0.22)), var(--dk-asset-parchment); background-size: auto, 220px auto; background-blend-mode: normal, multiply; }
 .guide-toc-entry[aria-current="location"] {
   border-color: var(--dk-color-royal-gold);
   box-shadow: inset 3px 0 var(--dk-color-dragon-red);
@@ -1036,7 +1044,10 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
   padding: var(--dk-space-2) var(--dk-space-3);
   border: var(--dk-border-thin);
   border-radius: var(--dk-radius-control);
-  background: var(--dk-surface-panel);
+  background-color: var(--dk-surface-panel);
+  background-image: linear-gradient(rgba(245, 225, 183, 0.3), rgba(245, 225, 183, 0.3)), var(--dk-asset-parchment);
+  background-size: auto, 220px auto;
+  background-blend-mode: normal, multiply;
 }
 .guide-steps-list li::before {
   content: counter(guideStep) / "";
@@ -1072,7 +1083,10 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
   padding: var(--dk-space-1) var(--dk-space-3);
   border: var(--dk-border-thin);
   border-radius: var(--dk-radius-control);
-  background: var(--dk-surface-panel);
+  background-color: var(--dk-surface-panel);
+  background-image: linear-gradient(rgba(245, 225, 183, 0.25), rgba(245, 225, 183, 0.25)), var(--dk-asset-parchment);
+  background-size: auto, 220px auto;
+  background-blend-mode: normal, multiply;
   color: var(--dk-color-dark-ink);
   font-weight: 700;
   text-decoration: none;
