@@ -1560,7 +1560,7 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
 /* ===== CAMPAIGNS PAGE (from Campaigns.css) ===== */
 .campaigns-page { display: flex; justify-content: center; align-items: flex-start; min-height: calc(100vh - 70px); }
 .campaigns-page .container {
-  width: 720px; padding: 30px; border-radius: 14px; background: var(--bg-container);
+  padding: 30px; border-radius: 14px; background: var(--bg-container);
   backdrop-filter: var(--blur-bg); color: var(--text-primary); max-height: 90vh; overflow-y: auto;
   margin-top: 20px;
 }
@@ -2555,7 +2555,7 @@ input::placeholder, textarea::placeholder { color: var(--text-secondary); }
   .button-row { width: 100%; justify-content: flex-end; }
   .preview-stats { grid-template-columns: repeat(3, 1fr); }
   .ability-grid { grid-template-columns: repeat(2, 1fr); }
-  .campaigns-page .container { width: 95%; padding: 20px; }
+  .campaigns-page .container { padding: 20px; }
   .map-fullscreen-body {
     flex-direction: column;
     overflow-y: auto;
@@ -7056,6 +7056,14 @@ body.landing-page .lp-hero-scroll:focus-visible {
   margin: 0;
   object-fit: contain;
 }
+.campaign-management-page .campaigns-welcome--compact {
+  display: grid;
+  grid-template-columns: minmax(2.5rem, 1fr) auto minmax(2.5rem, 1fr);
+  column-gap: var(--dk-space-3);
+  justify-items: center;
+}
+.campaign-management-page .campaigns-welcome--compact .campaigns-welcome-mascot { grid-column: 1; justify-self: end; }
+.campaign-management-page .campaigns-welcome--compact .campaigns-welcome-content { grid-column: 2; }
 .campaign-management-page .campaigns-dashboard-grid {
   grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
   gap: 24px;
@@ -7086,6 +7094,31 @@ body.landing-page .lp-hero-scroll:focus-visible {
     padding: 0.65rem 0.75rem;
   }
   .campaign-management-page .campaigns-welcome--compact h1 { font-size: clamp(1.25rem, 6vw, 1.65rem); }
+}
+
+/* Etappe A: one shared desktop frame; both parchment panels fill their grid tracks. */
+.campaign-management-page .campaigns-welcome--compact,
+.campaign-management-page .campaigns-dashboard-grid {
+  width: 82vw;
+  max-width: none;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.campaign-management-page .campaigns-dashboard-grid {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: 24px;
+}
+.campaign-management-page .campaigns-dashboard-grid > .container,
+.campaign-management-page .campaigns-dashboard-grid > .campaigns-quick {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+@media (max-width: 900px) {
+  .campaign-management-page .campaigns-welcome--compact,
+  .campaign-management-page .campaigns-dashboard-grid { width: 100%; }
 }
 
 .campaign-create-page .campaign-create-card,
@@ -7188,3 +7221,31 @@ body.landing-page .lp-hero-scroll:focus-visible {
 #ckAddPointModal select,
 #ckAddPointModal input { background: rgba(255, 243, 217, 0.88) !important; color: var(--dk-color-dark-ink) !important; }
 #ckAddPointModal input::placeholder { color: rgba(56, 35, 25, 0.68) !important; opacity: 1 !important; }
+
+/* Etappe A responsive guard: keep the desktop frame intact, but let the
+   campaign content collapse inside the page content box on narrow screens. */
+@media (max-width: 900px) {
+  .campaign-management-page,
+  .campaign-management-page .app-header,
+  .campaign-management-page .campaigns-page,
+  .campaign-management-page .campaigns-welcome--compact,
+  .campaign-management-page .campaigns-dashboard-grid {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .campaign-management-page .app-header { margin-inline: 0; }
+  .campaign-management-page .campaigns-page { min-width: 0; overflow-x: clip; }
+  .campaign-management-page .campaigns-dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dk-space-4);
+  }
+  .campaign-management-page .campaigns-dashboard-grid > .container,
+  .campaign-management-page .campaigns-dashboard-grid > .campaigns-quick {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
