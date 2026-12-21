@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-21T20:39:48.099Z",
+  "routes": [
+    "/campaigns",
+    "/campaign/7/cockpit",
+    "/campaign/7/review/3"
+  ],
+  "screenshots": [
+    "docs/redesign/management/reports/screenshots/etappe-a-kor-11-5-2026-12-21/campaigns-desktop-filled.png",
+    "docs/redesign/management/reports/screenshots/etappe-a-kor-11-5-2026-12-21/campaigns-delete-hover.png",
+    "docs/redesign/management/reports/screenshots/etappe-a-kor-11-5-2026-12-21/campaigns-delete-dialog.png",
+    "docs/redesign/management/reports/screenshots/etappe-a-kor-11-5-2026-12-21/campaigns-empty.png",
+    "docs/redesign/management/reports/screenshots/etappe-a-kor-11-5-2026-12-21/cockpit-desktop.png",
+    "docs/redesign/management/reports/screenshots/etappe-a-kor-11-5-2026-12-21/cockpit-point-dialog.png",
+    "docs/redesign/management/reports/screenshots/etappe-a-kor-11-5-2026-12-21/cockpit-tablet.png",
+    "docs/redesign/management/reports/screenshots/etappe-a-kor-11-5-2026-12-21/cockpit-smartphone.png",
+    "docs/redesign/management/reports/screenshots/etappe-a-kor-11-5-2026-12-21/character-review-desktop.png",
+    "docs/redesign/management/reports/screenshots/etappe-a-kor-11-5-2026-12-21/character-review-smartphone.png",
+    "docs/redesign/management/reports/screenshots/etappe-a-kor-11-5-2026-12-21/character-review-empty.png"
+  ],
+  "states": [
+    "filled",
+    "hover",
+    "delete-dialog",
+    "empty",
+    "desktop",
+    "tablet",
+    "smartphone"
+  ]
+}
