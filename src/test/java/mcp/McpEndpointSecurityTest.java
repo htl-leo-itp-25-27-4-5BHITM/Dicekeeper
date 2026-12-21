@@ -140,9 +140,13 @@ class McpEndpointSecurityTest {
 
     /** Opens an MCP session and returns its id. */
     private static String openSession(String bearer) {
+        return openSession(bearer, INITIALIZE);
+    }
+
+    private static String openSession(String bearer, String initialize) {
         Response init = given().auth().oauth2(bearer)
                 .contentType("application/json").accept("application/json, text/event-stream")
-                .body(INITIALIZE)
+                .body(initialize)
                 .post("/mcp");
         init.then().statusCode(200);
         String session = init.header("Mcp-Session-Id");
@@ -186,5 +190,53 @@ class McpEndpointSecurityTest {
         // This token may not edit campaigns: campaign tools answer with an error.
         String refused = callTool(bearer, session, "list_my_campaigns", "{}");
         assertTrue(refused.contains("\"error\"") || refused.contains("\"isError\":true"), refused);
+    }
+
+    private static String request(String bearer, String session, String body) {
+        return given().auth().oauth2(bearer).header("Mcp-Session-Id", session)
+                .contentType("application/json").accept("application/json, text/event-stream")
+                .body(body)
+                .post("/mcp")
+                .then().statusCode(200).extract().asString();
+    }
+
+    @Test
+    void dmDrawsAMapOverMcp() {
+        Long campaignId = McpTestData.campaign("mcp-http-map-dm", "Kartentest", false);
+        String bearer = token("mcp-http-map-dm", RESOURCE, "openid email dicekeeper:campaigns");
+        String session = openSession(bearer);
+
+        String tools = request(bearer, session, "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}");
+        assertTrue(tools.contains("create_map") && tools.contains("baseTerrain") && tools.contains("walls"), tools);
+        // This client does not generate images, so it is not offered the image tool.
+        assertTrue(!tools.contains("\"name\":\"add_map_image\""), tools);
+
+        String prompts = request(bearer, session, "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"prompts/list\"}");
+        assertTrue(prompts.contains("campaign_with_map"), prompts);
+
+        String result = callTool(bearer, session, "create_map", """
+                {"campaignId":%d,"title":"Krypta","width":20,"height":12,"baseTerrain":"rock",
+                 "areas":[{"label":"Halle","x":1,"y":1,"width":6,"height":5,"terrain":"stone","walls":true}],
+                 "features":[{"type":"door","x":6,"y":3},{"type":"monster","x":3,"y":3,"label":"Ghul"}],
+                 "labels":[{"text":"Höhle","x":12,"y":8}]}""".formatted(campaignId));
+        assertTrue(result.contains("\"isError\":false") && result.contains("\"mapCount\":1")
+                && result.contains(".svg"), result);
+        assertTrue(!result.contains(":null"), result);
+    }
+
+    @Test
+    void chatGptIsOfferedTheImageToolWithAFileParameter() {
+        String bearer = token("mcp-http-map-gpt", RESOURCE, "openid email dicekeeper:campaigns");
+        String session = openSession(bearer, """
+                {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18",
+                 "capabilities":{},"clientInfo":{"name":"openai-mcp","version":"1.0.0"}}}""");
+        String tools = request(bearer, session, "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}");
+        assertTrue(tools.contains("\"name\":\"add_map_image\"") && tools.contains("openai/fileParams")
+                && tools.contains("download_url"), tools);
+        String imageTool = tools.substring(tools.indexOf("\"name\":\"add_map_image\""));
+        imageTool = imageTool.substring(0, imageTool.indexOf("outputSchema"));
+        // ChatGPT only fills file parameters whose schema requires download_url and file_id.
+        assertTrue(imageTool.contains("\"required\":[\"download_url\",\"file_id\"]")
+                || imageTool.contains("\"required\":[\"file_id\",\"download_url\"]"), imageTool);
     }
 }

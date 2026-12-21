@@ -23,6 +23,31 @@ Spieler treten öffentlichen Kampagnen bei und bauen ihren Charakter.
 | `update_campaign` | Nur DM: Name, Beschreibung, Story (ersetzt sie), max. Spieler, öffentlich ändern. Nur übergebene Felder ändern sich. |
 | `append_to_story` | Nur DM: Abschnitt (NPC, Ort, Twist) ans Ende der privaten Story anhängen, max. 5000 Zeichen gesamt. |
 | `list_campaign_members` | Mitglieder mit Rolle, Charakter und Prüfstatus. DM-Notizen sieht nur der DM und der betroffene Spieler. |
+| `create_map` | Nur DM: schematische Battle-Map zeichnen. Die KI beschreibt Raster (5-Fuß-Felder), Untergrund, Bereiche (Räume, Gänge, Wald, Wasser …), Objekte (Türen, Fallen, Monster …) und Beschriftungen; Dicekeeper rendert daraus selbst ein SVG. |
+| `add_map_image` | Nur DM, **nur für ChatGPT**: ein Bild, das die KI selbst generiert hat, als Karte übernehmen (PNG/JPEG, max. 20 MB). |
+
+### Karten
+
+Beide Karten-Tools legen eine ganz normale Kampagnenkarte an (wie ein Upload auf der Website): max. 5 Karten pro
+Kampagne, die neue Karte wird ausgewählt (außer `select=false`), Marker und Nebel funktionieren wie gewohnt,
+alle Zuschauer bekommen `campaign_updated`. Die Logik liegt in `campaign/map/CampaignMapService`, den auch der
+REST-Upload benutzt.
+
+- **`create_map`** (alle KIs): `campaign/map/MapSvgRenderer` zeichnet aus `MapSpec`. Alle Texte werden escaped,
+  es gibt keine Skripte, Links oder externen Verweise; ungültige Werte werden mit einer Meldung abgelehnt, die
+  der KI die erlaubten Werte nennt.
+- **`add_map_image`** (nur ChatGPT): Claude und andere KIs können ein selbst erzeugtes Bild nicht an einen
+  selbst hinzugefügten Connector übergeben. ChatGPT schon: das Tool hat `_meta["openai/fileParams"] = ["image"]`,
+  ChatGPT schickt dann `{download_url, file_id, mime_type, file_name}`. `McpImageToolFilter` zeigt das Tool nur
+  Clients, deren `clientInfo.name` `openai` oder `chatgpt` enthält (oder die keinen Namen senden).
+  `campaign/map/MapImageDownloader` lädt nur per https von erlaubten Hosts (kein Redirect, keine privaten IPs),
+  max. 20 MB, und speichert nur echte PNG/JPEG-Dateien (Magic Bytes).
+
+### Prompt `campaign_with_map`
+
+„Kampagne mit Karte erstellen“ erscheint im Prompt-Menü der KI (in Claude über **+** → Dicekeeper). Die KI fragt nach
+der Idee, legt die Kampagne an und erstellt danach die Karte. Hat sie `add_map_image` (ChatGPT), fragt sie vorher,
+ob ein gemaltes Fantasy-Bild oder eine gezeichnete Battle-Map gewünscht ist; sonst zeichnet sie direkt mit `create_map`.
 
 ### Scope `dicekeeper:characters` (Charaktere)
 
@@ -114,6 +139,9 @@ laut Doku noch nicht, daher bleibt DCR die Basis.
 | `DICEKEEPER_PUBLIC_URL` | `https://dicekeeper.net` (dev-Profil: `http://localhost:8080`) | Links in Tool-Antworten |
 | `DICEKEEPER_MCP_RESOURCE_URL` | `${public-url}/mcp` | Muss exakt der Connector-URL entsprechen (Audience + Metadata `resource`) |
 
+| `dicekeeper.mcp.image-clients` | `openai,chatgpt` | Teile des MCP-Client-Namens, die `add_map_image` sehen |
+| `dicekeeper.mcp.image-download-hosts` | `*.oaiusercontent.com,*.openai.com,*.chatgpt.com` | Hosts, von denen `add_map_image` Bilder lädt. Abgelehnte Hosts stehen im Log (`download refused for host`). |
+
 `k8s/dev/deployment.yaml` setzt `DICEKEEPER_PUBLIC_URL=https://dev.dicekeeper.net`. Prod braucht nichts.
 
 ## Lokal testen
@@ -135,8 +163,12 @@ Danach auf dev: in Claude *Einstellungen → Connectors → Benutzerdefinierten 
   falsche Audience → 401, fehlender Scope → 403 `insufficient_scope`, Metadata-Dokument, `create_campaign`
   und Charakter-Erstellung über JSON-RPC, keine `null`-Felder in Antworten.
 - `campaign/CampaignReviewRestTest`: die REST-Endpunkte verhalten sich nach dem Umbau gleich.
+- `campaign/map/MapSvgRendererTest`: Rendern, Escaping (kein Skript/Markup über Texte), Validierung, Bild-Erkennung.
+- `mcp/MapMcpToolsTest`: nur DM, 5-Karten-Limit (auch vor jedem Download), fremde/unsichere Download-URLs abgelehnt,
+  Bild-Tool nur für ChatGPT. `McpEndpointSecurityTest` prüft `create_map` über HTTP, den Prompt und das
+  `openai/fileParams`-Schema.
 
 ## Spätere Phasen (Ideen)
 
-Live am Spieltisch (Initiative, HP, Würfel, Abstimmungen), Karten, Spieler einladen, Prompts und Regeldaten als MCP-Ressourcen. Jede Phase bekommt einen
+Live am Spieltisch (Initiative, HP, Würfel, Abstimmungen), Spieler einladen, Prompts und Regeldaten als MCP-Ressourcen. Jede Phase bekommt einen
 eigenen Scope (z.B. `dicekeeper:sessions`) und eigene Tools mit `@RolesAllowed("<scope>")`.

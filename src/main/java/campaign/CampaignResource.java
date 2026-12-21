@@ -15,14 +15,11 @@ import security.SecurityIdentityService;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
-import tool.UploadPermissionUtil;
+import campaign.map.CampaignMapService;
 
 @Path("/api/campaign")
 @Produces(MediaType.APPLICATION_JSON)
@@ -46,6 +43,9 @@ public class CampaignResource {
 
     @Inject
     SseBroadcaster broadcaster;
+
+    @Inject
+    CampaignMapService campaignMapService;
 
     @GET
     public List<Campaign> list() {
@@ -215,40 +215,15 @@ public class CampaignResource {
                     .build();
         }
 
+        String extension = originalFileName.substring(originalFileName.lastIndexOf('.'));
         try {
-            List<String> mapPaths = getMapPaths(campaign);
-            if (mapPaths.size() >= 5) {
-                return Response.status(Response.Status.CONFLICT)
-                        .entity("A campaign can have at most 5 maps")
-                        .build();
-            }
-
-            java.nio.file.Path mapsDir = Paths.get(uploadDir, "maps").toAbsolutePath();
-            Files.createDirectories(mapsDir);
-
-            String extension = "";
-            int dot = originalFileName.lastIndexOf('.');
-            if (dot >= 0) {
-                extension = originalFileName.substring(dot);
-            }
-            String newFileName = "campaign-" + id + "-" + UUID.randomUUID() + extension;
-
-            java.nio.file.Path target = mapsDir.resolve(newFileName).normalize();
-            Files.move(fileUpload.uploadedFile(), target, StandardCopyOption.REPLACE_EXISTING);
-            UploadPermissionUtil.ensureSharedReadAccess(target);
-
-            String mapPath = "/uploads/maps/" + newFileName;
-            mapPaths.add(mapPath);
-            campaign.selectedMapIndex = mapPaths.size() - 1;
-            saveMapPaths(campaign, mapPaths);
-            campaign.mapImagePath = mapPath;
-
-            CampaignDTO dto = new CampaignDTO(campaign, true);
-            broadcaster.broadcast(id, "campaign_updated", new CampaignDTO(campaign, false));
-
-            return Response.ok(dto).build();
-        } catch (IOException e) {
-            String msg = "Failed to upload map: " + e.getMessage();
+            Campaign updated = campaignMapService.addMapFile(id, currentPlayerId,
+                    fileUpload.uploadedFile(), extension, true);
+            return Response.ok(new CampaignDTO(updated, true)).build();
+        } catch (CampaignActionException e) {
+            return Response.status(e.status()).entity(e.getMessage()).build();
+        } catch (java.io.UncheckedIOException e) {
+            String msg = "Failed to upload map: " + e.getCause().getMessage();
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity(msg).build();
         }
     }
@@ -268,14 +243,14 @@ public class CampaignResource {
         }
 
         Integer index = toInt(body != null ? body.get("selectedMapIndex") : null);
-        List<String> mapPaths = getMapPaths(campaign);
+        List<String> mapPaths = CampaignMapService.getMapPaths(campaign);
         if (index == null || index < 0 || index >= mapPaths.size()) {
             return Response.status(Response.Status.BAD_REQUEST).entity("Invalid map index").build();
         }
 
         campaign.selectedMapIndex = index;
         campaign.mapImagePath = mapPaths.get(index);
-        saveMapPaths(campaign, mapPaths);
+        CampaignMapService.saveMapPaths(campaign, mapPaths);
 
         CampaignDTO dto = new CampaignDTO(campaign, true);
         broadcaster.broadcast(id, "campaign_updated", new CampaignDTO(campaign, false));
@@ -295,7 +270,7 @@ public class CampaignResource {
             return Response.status(Response.Status.FORBIDDEN).entity("Only the DM can delete maps").build();
         }
 
-        List<String> mapPaths = getMapPaths(campaign);
+        List<String> mapPaths = CampaignMapService.getMapPaths(campaign);
         if (mapIndex < 0 || mapIndex >= mapPaths.size()) {
             return Response.status(Response.Status.NOT_FOUND).entity("Map not found").build();
         }
@@ -313,7 +288,7 @@ public class CampaignResource {
             campaign.selectedMapIndex = Math.max(0, selected);
             campaign.mapImagePath = mapPaths.get(campaign.selectedMapIndex);
         }
-        saveMapPaths(campaign, mapPaths);
+        CampaignMapService.saveMapPaths(campaign, mapPaths);
 
         CampaignDTO dto = new CampaignDTO(campaign, true);
         broadcaster.broadcast(id, "campaign_updated", new CampaignDTO(campaign, false));
@@ -353,34 +328,6 @@ public class CampaignResource {
         String lower = filename.toLowerCase();
         return lower.endsWith(".jpg") || lower.endsWith(".jpeg") ||
                 lower.endsWith(".png") || lower.endsWith(".svg");
-    }
-
-    private List<String> getMapPaths(Campaign campaign) {
-        List<String> paths = new ArrayList<>();
-        if (campaign.mapImagePaths != null && !campaign.mapImagePaths.isBlank()) {
-            for (String path : campaign.mapImagePaths.split("\\R")) {
-                if (path != null && !path.isBlank() && !paths.contains(path.trim())) {
-                    paths.add(path.trim());
-                }
-            }
-        }
-        if (paths.isEmpty() && campaign.mapImagePath != null && !campaign.mapImagePath.isBlank()) {
-            paths.add(campaign.mapImagePath);
-        }
-        return paths;
-    }
-
-    private void saveMapPaths(Campaign campaign, List<String> paths) {
-        campaign.mapImagePaths = String.join("\n", paths);
-        if (paths.isEmpty()) {
-            campaign.selectedMapIndex = 0;
-            campaign.mapImagePath = null;
-            return;
-        }
-        int selected = campaign.selectedMapIndex != null ? campaign.selectedMapIndex : 0;
-        selected = Math.max(0, Math.min(selected, paths.size() - 1));
-        campaign.selectedMapIndex = selected;
-        campaign.mapImagePath = paths.get(selected);
     }
 
     private Integer toInt(Object obj) {

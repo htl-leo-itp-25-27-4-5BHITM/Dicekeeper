@@ -11,7 +11,15 @@ public class McpLinks {
     String publicUrl;
 
     public String campaign(Long campaignId) {
-        String base = publicUrl.endsWith("/") ? publicUrl.substring(0, publicUrl.length() - 1) : publicUrl;
-        return base + "/#/campaign/" + campaignId;
+        return base() + "/#/campaign/" + campaignId;
+    }
+
+    /** Turns a server path such as /uploads/maps/x.svg into a full URL. */
+    public String absolute(String path) {
+        return base() + (path.startsWith("/") ? path : "/" + path);
+    }
+
+    private String base() {
+        return publicUrl.endsWith("/") ? publicUrl.substring(0, publicUrl.length() - 1) : publicUrl;
     }
 }
