@@ -6889,3 +6889,8 @@ body.landing-page .lp-hero-scroll:focus-visible {
   .campaign-management-page .campaigns-welcome h1 { font-size: clamp(1.15rem, 5.8vw, 1.5rem); }
   .campaign-management-page .campaigns-welcome p:not(.dk-eyebrow) { right: 12%; left: 12%; width: 76%; font-size: 0.84rem; }
 }
+
+/* KOR-11.1 – keep the original library illustration visible behind the dashboard. */
+.campaign-management-page .campaigns-page {
+  background: rgba(66, 39, 25, 0.08);
+}
