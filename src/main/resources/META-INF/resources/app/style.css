@@ -5873,11 +5873,12 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
   position: absolute;
   z-index: -1;
   top: 2rem;
-  right: 6%;
-  left: 6%;
+  left: 50%;
   width: 88%;
-  height: 11rem;
-  object-fit: fill;
+  height: auto;
+  max-height: 11rem;
+  transform: translateX(-50%);
+  object-fit: contain;
   opacity: 0.78;
 }
 .campaigns-welcome-content { position: absolute; z-index: 1; inset: 0; max-width: none; margin: 0; text-align: center; }
@@ -5899,7 +5900,7 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
   color: var(--dk-color-light-parchment);
   font-family: var(--dk-font-heading);
   font-size: clamp(1.45rem, 2.5vw, 2.2rem);
-  line-height: 0.9;
+  line-height: 1.05;
   text-shadow: 0 2px 3px rgba(34, 18, 10, 0.7);
 }
 .campaigns-welcome p:not(.dk-eyebrow) { position: absolute; right: 15%; bottom: 0.85rem; left: 15%; width: 70%; margin: 0; color: var(--dk-color-light-parchment); font-size: clamp(0.95rem, 1.35vw, 1.2rem); line-height: 1.2; text-shadow: 0 1px 2px rgba(34, 18, 10, 0.86); }
@@ -5996,7 +5997,7 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
 
 @media (max-width: 768px) {
   .campaigns-welcome { height: 17rem; }
-  .campaigns-welcome-banner { top: 2rem; right: 3%; left: 3%; width: 94%; height: 10.5rem; }
+  .campaigns-welcome-banner { top: 2rem; right: auto; left: 50%; width: 94%; height: 10.5rem; transform: translateX(-50%); object-fit: contain; }
   .campaigns-welcome-mascot { right: 0.75rem; bottom: -0.5rem; width: 5.5rem; }
   .campaigns-welcome-title-safe { top: 4.55rem; right: 12%; left: 12%; width: 76%; height: 4.9rem; }
   .campaigns-welcome h1 { font-size: clamp(1.35rem, 4.7vw, 1.9rem); line-height: 0.88; }
@@ -6017,7 +6018,7 @@ body.app-shell-active.shell-layout-application .notification-item:hover {
   body.app-shell-active.shell-layout-application .user-avatar { width: 32px; height: 32px; }
   .campaigns-page { padding: var(--dk-space-4) var(--dk-space-3) 2rem; }
   .campaigns-welcome { height: 17rem; }
-  .campaigns-welcome-banner { top: 2rem; height: 10rem; }
+  .campaigns-welcome-banner { top: 2rem; right: auto; left: 50%; height: 10rem; transform: translateX(-50%); object-fit: contain; }
   .campaigns-welcome-mascot { width: 4.5rem; right: 0.35rem; bottom: -0.35rem; }
   .campaigns-welcome-title-safe { top: 4.45rem; right: 8%; left: 8%; width: 84%; height: 4.6rem; }
   .campaigns-welcome h1 { font-size: clamp(1.2rem, 6vw, 1.65rem); line-height: 0.86; }
@@ -6662,12 +6663,13 @@ body.phase7-table-view { background: var(--dk-color-dark-leather); }
 }
 .campaigns-page .campaigns-welcome,
 .campaigns-page .campaigns-dashboard-grid { width: min(100%, 74rem); margin-inline: auto; }
-.campaigns-page .campaigns-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.85fr); gap: var(--dk-space-5); align-items: stretch; }
+.campaigns-page .campaigns-dashboard-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(16rem, 3fr); gap: var(--dk-space-4); align-items: stretch; }
 .campaigns-page .campaigns-dashboard-grid > .dk-panel { height: 100%; box-sizing: border-box; }
 .campaigns-page .campaigns-dashboard-grid > .container { width: auto; max-width: none; max-height: none; margin-top: 0; padding: var(--dk-panel-padding); }
 .campaigns-page .campaigns-quick { display: flex; flex-direction: column; padding: var(--dk-panel-padding); }
 .campaigns-page .campaigns-quick-links { display: grid; gap: var(--dk-space-3); }
-.campaigns-page .campaign { background: rgba(245, 225, 183, 0.48); border: 1px solid rgba(166, 124, 56, 0.52); box-shadow: none; color: var(--dk-color-dark-ink); }
+.campaigns-page .campaign { background-color: #f0e5ce; background-image: linear-gradient(rgba(240, 229, 206, 0.78), rgba(240, 229, 206, 0.68)), var(--dk-asset-parchment-aged); border: 1px solid rgba(166, 124, 56, 0.52); box-shadow: none; color: var(--dk-color-dark-ink); }
+.campaigns-page .campaign { border-left: 4px solid var(--dk-color-dragon-red) !important; }
 .campaigns-page .campaign:hover { background: rgba(255, 243, 217, 0.72); border-color: var(--dk-color-royal-gold); box-shadow: 0 4px 14px rgba(66, 39, 25, 0.14); transform: none; }
 .campaigns-page .campaign-title { color: var(--dk-color-dark-ink); }
 .campaigns-page .campaign-meta { color: rgba(56, 35, 25, 0.72); }
@@ -6931,11 +6933,12 @@ body.landing-page .lp-hero-scroll:focus-visible {
 }
 .campaign-management-page .campaigns-welcome-banner {
   top: 1rem;
-  right: 8%;
-  left: 8%;
+  right: auto;
+  left: 50%;
   width: 84%;
   height: 9.5rem;
-  object-fit: fill;
+  transform: translateX(-50%);
+  object-fit: contain;
   opacity: 0.86;
 }
 .campaign-management-page .campaigns-welcome-title-safe {
@@ -6998,7 +7001,9 @@ body.landing-page .lp-hero-scroll:focus-visible {
   min-height: 4.5rem;
   padding: var(--dk-space-2) var(--dk-space-3);
   border: 2px double var(--dk-color-antique-brass) !important;
-  background-image: linear-gradient(rgba(255, 243, 217, 0.58), rgba(255, 243, 217, 0.58)), var(--dk-asset-parchment) !important;
+  border-left: 4px solid var(--dk-color-dragon-red) !important;
+  background-color: #f0e5ce !important;
+  background-image: linear-gradient(rgba(240, 229, 206, 0.78), rgba(240, 229, 206, 0.68)), var(--dk-asset-parchment-aged) !important;
 }
 .campaign-management-page .campaigns-section-divider {
   margin: var(--dk-space-4) 0 var(--dk-space-3);
@@ -7067,15 +7072,15 @@ body.landing-page .lp-hero-scroll:focus-visible {
 /* KOR-11.4 / KOR-12.1 / KOR-13.2 / KOR-18.1 – shared campaign finish pass. */
 .campaign-management-page .campaigns-page .campaign {
   border: 2px solid rgba(166, 124, 56, 0.62) !important;
-  border-left: 3px solid var(--dk-color-royal-gold) !important;
-  background-color: #fff3d9 !important;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.26), rgba(255, 243, 217, 0.12)), var(--dk-asset-parchment) !important;
+  border-left: 4px solid var(--dk-color-dragon-red) !important;
+  background-color: #f0e5ce !important;
+  background-image: linear-gradient(rgba(240, 229, 206, 0.78), rgba(240, 229, 206, 0.68)), var(--dk-asset-parchment-aged) !important;
   box-shadow: 0 0.2rem 0.55rem rgba(66, 39, 25, 0.12);
 }
 .campaign-management-page .campaigns-page .campaign:hover,
 .campaign-management-page .campaigns-page .campaign:focus-within {
   border-color: var(--dk-color-royal-gold) !important;
-  border-left-color: var(--dk-color-royal-gold) !important;
+  border-left-color: var(--dk-color-dragon-red) !important;
   background-color: #fff8e8 !important;
   box-shadow: 0 0 0 1px rgba(217, 170, 73, 0.34), 0 0.3rem 0.75rem rgba(66, 39, 25, 0.14);
 }
