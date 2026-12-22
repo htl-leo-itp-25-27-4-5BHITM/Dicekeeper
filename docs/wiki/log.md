@@ -8,6 +8,9 @@ quellen: [git log]
 
 Neue Einträge oben. Format: `## [JJJJ-MM-TT] typ | Titel`. Typen: feature, fix, deploy, entscheidung, doku, ops.
 
+## [2026-12-22] feature | Demo-Kampagne für den Story-Generator (nur dev)
+`DevStoryDemoSeed` legt beim Start von quarkus:dev für Max „Die Laternen von Morvhal“ mit Story-Wiki an. Test räumt seine Kampagne auf, sonst bricht `CampaignStoryLengthTest`.
+
 ## [2026-12-22] feature | Story-Wiki als JSON exportieren und importieren
 Knöpfe im Story-KI-Dialog und auf der Graph-Seite. Import ergänzt und überschreibt gleiche Titel nach Rückfrage, löscht nichts.
 
