@@ -7461,6 +7461,22 @@ body.landing-page .lp-hero-scroll:focus-visible {
 .phase7-book-page .character-create-page .dk-status--success { background: rgba(255, 243, 217, 0.74); color: var(--dk-color-dark-ink); border-color: var(--dk-color-antique-brass); }
 .phase7-book-page .character-create-page .points-remaining-value { color: var(--dk-color-oak-wood); }
 .phase7-book-page .character-create-page .points-remaining-value[style*="dk-status-danger"] { color: var(--dk-status-danger) !important; }
+
+/* Character creation focus states: override the legacy global cyan/green
+   control focus without changing shared controls on other routes. */
+.phase7-book-page .character-create-page :is(input, select, textarea, button, .selection-card, .ability-btn):focus,
+.phase7-book-page .character-create-page :is(input, select, textarea, button, .selection-card, .ability-btn):focus-visible {
+  outline: 2px solid var(--dk-color-antique-brass, #a67c38) !important;
+  outline-offset: 2px;
+  border-color: var(--dk-color-antique-brass, #a67c38) !important;
+  box-shadow: 0 0 0 2px rgba(166, 124, 56, 0.24) !important;
+  transition: none !important;
+}
+.phase7-book-page .character-create-page :is(input, select, textarea, button, .selection-card, .ability-btn):hover,
+.phase7-book-page .character-create-page :is(input, select, textarea, button, .selection-card, .ability-btn):active {
+  border-color: var(--dk-color-antique-brass, #a67c38) !important;
+  box-shadow: none;
+}
 @media (max-width: 600px) {
   .phase7-book-page .character-create-page .container { width: 100%; }
   .phase7-book-page .character-create-page .card { border-radius: 0; }
