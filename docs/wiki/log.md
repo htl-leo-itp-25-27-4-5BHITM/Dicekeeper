@@ -8,6 +8,9 @@ quellen: [git log]
 
 Neue Einträge oben. Format: `## [JJJJ-MM-TT] typ | Titel`. Typen: feature, fix, deploy, entscheidung, doku, ops.
 
+## [2026-12-22] fix | Deploy leert den ganzen Cloudflare-Cache
+Vorher nur `/` und `/index.html`; die Module unter `/app/` blieben bis zu 24 h alt (`immutable`). Jetzt `purge_everything`.
+
 ## [2026-12-22] feature | Story-Wiki im Story-KI-Dialog aufklappbar
 Schritt 4 zeigt „Alle Wiki-Seiten (n)“ mit Pfeil; aufgeklappt stehen alle Kategorien und Seiten da.
 

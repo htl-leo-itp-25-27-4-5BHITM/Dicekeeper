@@ -189,6 +189,8 @@ jobs:
           kubectl -n "$NAMESPACE" rollout status deployment/imagor --timeout=180s
           kubectl -n "$NAMESPACE" rollout status deployment/dicekeeper --timeout=300s
 
+      # Ganzen Cache leeren: JS/CSS unter /app/ haben keine Versionsnummer und sind
+      # 1 Tag "immutable" gecacht. Nur / und /index.html zu leeren reicht darum nicht.
       - name: Purge Cloudflare cache
         env:
           CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
@@ -202,4 +204,4 @@ jobs:
           curl --fail-with-body -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
             -H "Authorization: Bearer ${CF_API_TOKEN}" \
             -H "Content-Type: application/json" \
-            --data '{"files":["https://dicekeeper.net/","https://dicekeeper.net/index.html"]}'
+            --data '{"purge_everything":true}'
