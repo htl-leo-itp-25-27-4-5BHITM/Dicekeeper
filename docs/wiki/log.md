@@ -1,12 +1,15 @@
 ---
 titel: Log
-stand: 2026-12-21
+stand: 2026-12-22
 code: []
 quellen: [git log]
 ---
 # Log
 
 Neue Einträge oben. Format: `## [JJJJ-MM-TT] typ | Titel`. Typen: feature, fix, deploy, entscheidung, doku, ops.
+
+## [2026-12-22] feature | Story-Wiki als JSON exportieren und importieren
+Knöpfe im Story-KI-Dialog und auf der Graph-Seite. Import ergänzt und überschreibt gleiche Titel nach Rückfrage, löscht nichts.
 
 ## [2026-12-21] feature | Story-Wiki als Netzwerk-Graph
 Versteckte Seite `#/campaign/:id/wiki`: Seiten als Knoten, Erwähnungen als Linien, Suche, Filter, Bearbeiten. Kein Link in der App.

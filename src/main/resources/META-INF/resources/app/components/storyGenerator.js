@@ -10,6 +10,7 @@
 import { showToast } from './toast.js';
 import { esc } from '../services/utils.js';
 import * as api from '../services/storyAiApi.js';
+import { exportWiki, importWiki } from '../services/storyWikiTransfer.js';
 import {
   CATEGORY_LABELS,
   STORY_KINDS,
@@ -98,11 +99,12 @@ function renderShell() {
  * Öffnet den Dialog.
  * @param {object} options
  * @param {number|string} options.campaignId
+ * @param {string} [options.campaignName] nur für den Dateinamen beim Wiki-Export
  * @param {() => string} [options.getStory] aktueller Text im Story-Feld
  * @param {(story: string) => void} [options.onApplyStory] schreibt die neue Story ins Formular
  * @param {HTMLElement} [options.returnFocus]
  */
-export function openStoryGenerator({ campaignId, getStory = () => '', onApplyStory = () => {}, returnFocus = null, doc = document } = {}) {
+export function openStoryGenerator({ campaignId, campaignName = '', getStory = () => '', onApplyStory = () => {}, returnFocus = null, doc = document } = {}) {
   const overlay = doc.createElement('div');
   overlay.className = 'dk-modal cc-ai-modal sg-modal';
   overlay.id = 'sgModal';
@@ -122,6 +124,7 @@ export function openStoryGenerator({ campaignId, getStory = () => '', onApplySto
     wiki: [],
     wikiError: '',
     editing: null, // null | { id, category, title, content }
+    importing: false,
     generating: false,
     kind: 'KAMPAGNE',
     raw: '',
@@ -279,7 +282,13 @@ export function openStoryGenerator({ campaignId, getStory = () => '', onApplySto
                 <button type="button" class="dk-btn-ghost" data-action="wiki-cancel">Abbrechen</button>
               </div>
             </div>`
-      : '<div class="cc-ai-actions"><button type="button" class="dk-btn-ghost" data-action="wiki-new">+ Neue Wiki-Seite</button></div>';
+      : `
+            <div class="cc-ai-actions">
+              <button type="button" class="dk-btn-ghost" data-action="wiki-new" ${state.importing ? 'disabled' : ''}>+ Neue Wiki-Seite</button>
+              <button type="button" class="dk-btn-ghost" data-action="wiki-export" ${state.wiki.length ? '' : 'disabled'}>Als JSON exportieren</button>
+              <button type="button" class="dk-btn-ghost" data-action="wiki-import" ${state.importing ? 'disabled' : ''}>${state.importing ? 'Importiere …' : 'JSON importieren'}</button>
+              <input type="file" id="sgWikiFile" accept=".json,application/json" hidden />
+            </div>`;
     box.innerHTML = list + form;
     renderContextLine();
   }
@@ -330,6 +339,32 @@ export function openStoryGenerator({ campaignId, getStory = () => '', onApplySto
     } catch (e) {
       showToast(e.message, 'error');
     }
+  }
+
+  // ---------- Export und Import (JSON) ----------
+
+  async function exportJson() {
+    try {
+      const count = await exportWiki(campaignId, campaignName);
+      showToast(`${count} Wiki-Seite${count === 1 ? '' : 'n'} exportiert`);
+    } catch (e) {
+      showToast(e.message, 'error');
+    }
+  }
+
+  async function importJson(input) {
+    const file = input.files?.[0];
+    if (!file || state.importing) return;
+    state.importing = true;
+    renderWiki();
+    try {
+      const result = await importWiki(campaignId, file);
+      if (result) showToast(result.message, result.type, result.type === 'error' ? 10000 : undefined);
+    } catch (e) {
+      showToast(e.message, 'error', 8000);
+    }
+    state.importing = false;
+    if (!state.closed) await loadWiki();
   }
 
   function renderContextLine() {
@@ -642,7 +677,7 @@ export function openStoryGenerator({ campaignId, getStory = () => '', onApplySto
       $('#sgWikiTitle')?.focus();
     } else if (action === 'wiki-edit') {
       const page = state.wiki.find(p => String(p.id) === button.dataset.id);
-      if (page) {
+      if (page && !state.importing) {
         state.editing = { id: page.id, category: page.category, title: page.title, content: page.content || '' };
         renderWiki();
       }
@@ -651,6 +686,8 @@ export function openStoryGenerator({ campaignId, getStory = () => '', onApplySto
       renderWiki();
     } else if (action === 'wiki-save') saveWikiFromForm();
     else if (action === 'wiki-delete') deleteWiki(button.dataset.id);
+    else if (action === 'wiki-export') exportJson();
+    else if (action === 'wiki-import') $('#sgWikiFile').click();
   });
 
   overlay.addEventListener('change', event => {
@@ -664,6 +701,8 @@ export function openStoryGenerator({ campaignId, getStory = () => '', onApplySto
     } else if (event.target.id === 'sgKind') {
       state.kind = event.target.value;
       renderContextLine();
+    } else if (event.target.id === 'sgWikiFile') {
+      importJson(event.target);
     }
   });
 

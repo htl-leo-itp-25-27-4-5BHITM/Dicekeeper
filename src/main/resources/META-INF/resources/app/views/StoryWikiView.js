@@ -11,6 +11,7 @@ import { renderHeader, initHeader, destroyHeader } from '../components/header.js
 import { showToast } from '../components/toast.js';
 import { deleteWikiPage, listWiki, saveWikiPage, updateWikiPage } from '../services/storyAiApi.js';
 import { CATEGORY_LABELS, STORY_WIKI_CATEGORIES, WIKI_CONTENT_MAX, WIKI_TITLE_MAX } from '../services/storyAiFormat.js';
+import { exportWiki, importWiki } from '../services/storyWikiTransfer.js';
 import { CATEGORY_COLORS, buildGraph, createLayout, matchingIds } from '../services/storyWikiGraph.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -50,6 +51,9 @@ export default async function StoryWikiView({ id }) {
           <input type="search" id="swSearch" class="sw-search" placeholder="Seiten durchsuchen …" aria-label="Seiten durchsuchen" />
           <button type="button" class="btn btn-secondary" id="swFit">Einpassen</button>
           <button type="button" class="btn btn-secondary" id="swRelayout">Neu anordnen</button>
+          <button type="button" class="btn btn-secondary" id="swExport" title="Alle Seiten als JSON-Datei speichern">Exportieren</button>
+          <button type="button" class="btn btn-secondary" id="swImport" title="Seiten aus einer JSON-Datei übernehmen">Importieren</button>
+          <input type="file" id="swImportFile" accept=".json,application/json" hidden />
           <button type="button" class="btn btn-primary" id="swNew">+ Neue Seite</button>
         </div>
       </div>
@@ -90,6 +94,7 @@ export default async function StoryWikiView({ id }) {
     layout: null,
     selectedId: null,
     editing: null, // { id|null, category, title, content }
+    importing: false,
     hidden: new Set(),
     query: '',
     view: { x: 0, y: 0, k: 1 },
@@ -434,11 +439,41 @@ export default async function StoryWikiView({ id }) {
   }
 
   function startEdit(page) {
+    if (state.importing) return; // der Import lädt die Ansicht danach neu
     state.editing = page
       ? { id: page.id, category: page.category, title: page.title, content: page.content || '' }
       : { id: null, category: 'NSC', title: '', content: '' };
     renderPanel();
     $('#swTitle')?.focus();
+  }
+
+  // ---------- Export und Import (JSON) ----------
+
+  async function exportJson() {
+    try {
+      const count = await exportWiki(campaignId, state.campaignName);
+      showToast(`${count} Wiki-Seite${count === 1 ? '' : 'n'} exportiert`);
+    } catch (e) {
+      showToast(e.message, 'error');
+    }
+  }
+
+  async function importJson(input) {
+    const file = input.files?.[0];
+    if (!file || state.importing) return;
+    state.importing = true;
+    $('#swImport').disabled = true;
+    try {
+      const result = await importWiki(campaignId, file);
+      if (result) showToast(result.message, result.type, result.type === 'error' ? 10000 : undefined);
+    } catch (e) {
+      showToast(e.message, 'error', 8000);
+    }
+    state.importing = false;
+    if (state.destroyed) return;
+    input.value = ''; // gleiche Datei nochmals wählbar
+    $('#swImport').disabled = false;
+    await loadPages();
   }
 
   // ---------- Ziehen, Verschieben, Zoomen ----------
@@ -569,6 +604,12 @@ export default async function StoryWikiView({ id }) {
   });
 
   $('#swNew').addEventListener('click', () => startEdit(null));
+  $('#swExport').addEventListener('click', exportJson);
+  $('#swImport').addEventListener('click', () => {
+    if (state.editing) showToast('Bitte zuerst die offene Seite speichern oder abbrechen.', 'warning');
+    else $('#swImportFile').click();
+  });
+  $('#swImportFile').addEventListener('change', event => importJson(event.target));
   $('#swFit').addEventListener('click', fitView);
   $('#swRelayout').addEventListener('click', () => {
     rebuild(false);
