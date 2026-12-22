@@ -33,7 +33,7 @@ export default async function CharacterCreateView() {
           <p class="card-subtitle" id="ccStepTitle" tabindex="-1" aria-live="polite">Step 1: Basic Information</p>
         </div>
         <div class="steps" role="list" aria-label="Charaktererschaffung, Schritt 1 von 4"><div class="step active" role="listitem" data-step="1" aria-label="Grunddaten"></div><div class="step" role="listitem" data-step="2" aria-label="Klasse"></div><div class="step" role="listitem" data-step="3" aria-label="Hintergrund"></div><div class="step" role="listitem" data-step="4" aria-label="Fähigkeiten"></div></div>
-        <div id="ccStatus" class="status-message dk-status" role="status" aria-live="polite"></div>
+        <div id="ccStatus" class="status-message dk-status" role="status" aria-live="polite" hidden></div>
         <div id="ccStep1" class="step-content active">
           <div class="section dk-panel__body" style="padding:0;">
             <div class="form-group dk-field"><label class="dk-field__label" for="ccCharName">Name des Charakters</label><input class="dk-field__control" type="text" id="ccCharName" placeholder="Name" maxlength="100"></div>
@@ -105,7 +105,9 @@ export default async function CharacterCreateView() {
       status.textContent = msg || '';
       status.hidden = !msg;
     }
-    showToast(msg, toastType);
+    // The inline status is sufficient for transient progress information;
+    // avoid leaving a saving toast visible after the completion state appears.
+    if (type !== 'info') showToast(msg, toastType);
   }
   function hideStatus() {
     const status = document.getElementById('ccStatus');
@@ -377,6 +379,8 @@ export default async function CharacterCreateView() {
         <div class="preview-stats">${abilities.map(ab => `<div class="preview-stat"><div class="preview-stat-label">${ab.name.substring(0, 3).toUpperCase()}</div><div class="preview-stat-value">${abilityScores[ab.id] || 8}</div></div>`).join('')}</div>
         </section>`;
       clearDraft();
+      // The transient saving status must not survive into the completion state.
+      hideStatus();
       goToStep(5);
     } catch (err) { showStatus('Fehler: ' + err.message, 'error'); btn.disabled = false; btn.textContent = 'Charakter speichern'; }
   });

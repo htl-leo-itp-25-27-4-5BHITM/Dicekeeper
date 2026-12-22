@@ -7459,6 +7459,30 @@ body.landing-page .lp-hero-scroll:focus-visible {
 .phase7-book-page .character-create-page #ccStatus { position: relative; z-index: 2; margin-top: var(--dk-space-4); }
 .phase7-book-page .character-create-page .status-message.success,
 .phase7-book-page .character-create-page .dk-status--success { background: rgba(255, 243, 217, 0.74); color: var(--dk-color-dark-ink); border-color: var(--dk-color-antique-brass); }
+.phase7-book-page .character-create-page .preview-avatar,
+.phase7-book-page .character-create-page .selection-card-icon {
+  background: var(--dk-color-royal-gold) !important;
+  color: var(--dk-color-dark-ink) !important;
+}
+.phase7-book-page .character-create-page #ccStatus:empty { display: none; }
+.phase7-book-page .character-select-page #csStatus {
+  margin: var(--dk-space-4) 0;
+  border: 1px solid var(--dk-color-antique-brass);
+  background: rgba(255, 243, 217, 0.78);
+  color: var(--dk-color-dark-ink);
+}
+.phase7-book-page .character-select-page #csStatus.dk-status--success,
+.phase7-book-page .character-select-page #csStatus.success {
+  border-color: var(--dk-color-antique-brass);
+  background: rgba(255, 243, 217, 0.78);
+  color: var(--dk-color-oak-wood);
+}
+.phase7-book-page .character-select-page #csStatus.dk-status--danger,
+.phase7-book-page .character-select-page #csStatus.error {
+  border-color: var(--dk-status-danger);
+  background: rgba(132, 31, 25, 0.10);
+  color: var(--dk-status-danger);
+}
 .phase7-book-page .character-create-page .points-remaining-value { color: var(--dk-color-oak-wood); }
 .phase7-book-page .character-create-page .points-remaining-value[style*="dk-status-danger"] { color: var(--dk-status-danger) !important; }
 

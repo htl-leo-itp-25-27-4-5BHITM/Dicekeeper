@@ -52,4 +52,11 @@ test('character wizard loads and selects classes', async ({ page }) => {
   await page.locator('#ccNext2').click();
   await page.locator('#ccNext3').click();
   await expect(page.locator('#ccAbilityGrid .ability-box')).toHaveCount(6);
+
+  await page.locator('#ccCreateBtn').click();
+  await expect(page.locator('#ccStep5')).toHaveClass(/active/);
+  await expect(page.locator('#ccStatus')).toBeHidden();
+  await expect(page.locator('.app-toast-info')).toHaveCount(0);
+  await expect(page.locator('.preview-avatar')).toHaveCSS('background-color', 'rgb(217, 170, 73)');
+  await page.screenshot({ path: 'docs/redesign/management/reports/screenshots/CHARACTER-CLASS-LOADING-2026-12-22/completion-state.png', fullPage: true });
 });
