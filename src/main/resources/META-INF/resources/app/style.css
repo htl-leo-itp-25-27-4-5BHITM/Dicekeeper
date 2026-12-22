@@ -7344,6 +7344,34 @@ body.landing-page .lp-hero-scroll:focus-visible {
 .phase7-book-page .character-select-page,
 .phase7-book-page .character-create-page { background: transparent !important; }
 
+/* KOR-14.2: the select view already contains its decorated parchment card.
+   Keep the layout wrapper structural so it cannot render a second parchment
+   surface, frame, shadow, or reserved inner padding. */
+.phase7-book-page .character-select-page .container {
+  width: min(100%, 52rem);
+  max-width: none;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.phase7-book-page .character-select-page .card {
+  width: 100%;
+  margin-inline: auto;
+}
+.phase7-book-page .character-select-page #createNewBtn {
+  border: 3px double var(--dk-color-royal-gold);
+  background: var(--dk-color-dragon-red);
+  color: var(--dk-color-light-parchment);
+  font-weight: 700;
+}
+.phase7-book-page .character-select-page #createNewBtn:hover:not(:disabled),
+.phase7-book-page .character-select-page #createNewBtn:active:not(:disabled) {
+  background: #9c2b23;
+}
+
 /* The point dialog is a sibling of .cockpit-page in the app shell, so scope
    it by its unique dialog id rather than by the closed page container. */
 #ckAddPointModal .modal-content {
