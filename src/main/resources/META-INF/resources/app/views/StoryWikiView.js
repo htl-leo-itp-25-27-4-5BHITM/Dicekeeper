@@ -49,10 +49,9 @@ export default async function StoryWikiView({ id }) {
         </div>
         <div class="sw-tools">
           <input type="search" id="swSearch" class="sw-search" placeholder="Seiten durchsuchen …" aria-label="Seiten durchsuchen" />
-          <button type="button" class="btn btn-secondary" id="swFit">Einpassen</button>
           <button type="button" class="btn btn-secondary" id="swRelayout">Neu anordnen</button>
-          <button type="button" class="btn btn-secondary" id="swExport" title="Alle Seiten als JSON-Datei speichern">Exportieren</button>
-          <button type="button" class="btn btn-secondary" id="swImport" title="Seiten aus einer JSON-Datei übernehmen">Importieren</button>
+          <button type="button" class="btn btn-secondary" id="swExport" title="Alle Seiten als JSON-Datei speichern" disabled>Als JSON exportieren</button>
+          <button type="button" class="btn btn-secondary" id="swImport" title="Seiten aus einer JSON-Datei übernehmen">JSON importieren</button>
           <input type="file" id="swImportFile" accept=".json,application/json" hidden />
           <button type="button" class="btn btn-primary" id="swNew">+ Neue Seite</button>
         </div>
@@ -385,7 +384,16 @@ export default async function StoryWikiView({ id }) {
     renderEmpty();
     renderPanel();
     renderList();
+    renderTransferButtons();
     updateHighlight();
+  }
+
+  // Wie im Story-KI-Dialog: Export nur mit Seiten, Import zeigt seinen Fortschritt.
+  function renderTransferButtons() {
+    $('#swExport').disabled = !state.pages.length;
+    const importButton = $('#swImport');
+    importButton.disabled = state.importing;
+    importButton.textContent = state.importing ? 'Importiere …' : 'JSON importieren';
   }
 
   function select(pageId) {
@@ -462,7 +470,7 @@ export default async function StoryWikiView({ id }) {
     const file = input.files?.[0];
     if (!file || state.importing) return;
     state.importing = true;
-    $('#swImport').disabled = true;
+    renderTransferButtons();
     try {
       const result = await importWiki(campaignId, file);
       if (result) showToast(result.message, result.type, result.type === 'error' ? 10000 : undefined);
@@ -472,7 +480,7 @@ export default async function StoryWikiView({ id }) {
     state.importing = false;
     if (state.destroyed) return;
     input.value = ''; // gleiche Datei nochmals wählbar
-    $('#swImport').disabled = false;
+    renderTransferButtons();
     await loadPages();
   }
 
@@ -610,7 +618,6 @@ export default async function StoryWikiView({ id }) {
     else $('#swImportFile').click();
   });
   $('#swImportFile').addEventListener('change', event => importJson(event.target));
-  $('#swFit').addEventListener('click', fitView);
   $('#swRelayout').addEventListener('click', () => {
     rebuild(false);
   });

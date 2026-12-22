@@ -163,6 +163,11 @@ describe('export and import buttons', () => {
     sessionStorage.setItem('player', JSON.stringify({ id: 5, name: 'DM' }));
     const { default: StoryWikiView } = await import('../../src/main/resources/META-INF/resources/app/views/StoryWikiView.js');
     const cleanup = await StoryWikiView({ id: '7' });
+    expect(document.querySelector('#swExport').textContent).toBe('Als JSON exportieren');
+    expect(document.querySelector('#swExport').disabled).toBe(false);
+    expect(document.querySelector('#swImport').textContent).toBe('JSON importieren');
+    expect(document.querySelector('#swFit')).toBeNull();
+    expect([...document.querySelectorAll('button')].some(button => button.textContent.trim() === 'Einpassen')).toBe(false);
     document.querySelector('#swExport').click();
     await vi.waitFor(() => expect(blobs).toHaveLength(1));
 
@@ -177,6 +182,18 @@ describe('export and import buttons', () => {
 
     choose(input, buildWikiExport([{ category: 'ORT', title: 'Turm', content: 'Alt.' }]));
     await vi.waitFor(() => expect(document.querySelectorAll('.sw-node')).toHaveLength(3));
+    cleanup();
+    sessionStorage.clear();
+  });
+
+  it('disables export on the graph page while the wiki is empty', async () => {
+    installServer([]);
+    document.body.innerHTML = '<div id="app"></div>';
+    sessionStorage.setItem('player', JSON.stringify({ id: 5, name: 'DM' }));
+    const { default: StoryWikiView } = await import('../../src/main/resources/META-INF/resources/app/views/StoryWikiView.js');
+    const cleanup = await StoryWikiView({ id: '7' });
+    await vi.waitFor(() => expect(document.querySelector('#swExport').disabled).toBe(true));
+    expect(document.querySelector('#swImport').disabled).toBe(false);
     cleanup();
     sessionStorage.clear();
   });
