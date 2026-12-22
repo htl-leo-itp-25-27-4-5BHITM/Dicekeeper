@@ -109,12 +109,7 @@ export default async function GuideView() {
 
   app.innerHTML = header + `
     <div class="guide-page" data-guide-role="${player ? 'authenticated' : 'public'}">
-      ${player ? `
-        <nav class="guide-topbar" aria-label="Abenteuerbuch-Navigation">
-          <button type="button" class="guide-back-btn dk-button dk-button--ghost" id="guideBackBtn">${player ? 'Zur Kampagnenübersicht' : 'Zur Startseite'}</button>
-          <a class="guide-brand" href="#/">Dicekeeper</a>
-        </nav>
-      ` : `
+      ${player ? '' : `
         <nav class="lp-nav guide-public-nav" aria-label="Öffentliche Navigation">
           <div class="lp-nav-inner">
             <a class="lp-nav-brand" href="#/" aria-label="Dicekeeper Startseite">
@@ -174,8 +169,8 @@ export default async function GuideView() {
 
   if (player) initHeader();
 
-  document.getElementById('guideBackBtn').addEventListener('click', () => {
-    navigate(player ? '/campaigns' : '/');
+  document.getElementById('lpNavLogin')?.addEventListener('click', () => {
+    navigate(player ? '/campaigns' : '/login');
   });
 
   document.querySelectorAll('[data-guide-target]').forEach(button => {
