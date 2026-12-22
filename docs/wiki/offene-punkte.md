@@ -44,3 +44,4 @@ Start mit `openspec-apply-change add-campaign-content-and-session-records`.
 - OpenSpec-Change `add-ai-campaign-assistance-and-session-recaps` mit dem gebauten Story-Generator abgleichen (Code ist jetzt weiter als das Soll).
 - KI-Testseite wieder entfernen, wenn sie nicht mehr gebraucht wird (Schritte in `docs/ki-testseite.md`).
 - Live-Zustand überlebt keinen Neustart (gewollt, aber bei Skalierung beachten).
+- Cloudflare-Dashboard: Browser Cache TTL für `dicekeeper.net` auf „Respect Existing Headers“ stellen, sonst bleiben Frontend-Dateien 4 h im Browser ([Stolperfalle](stolperfallen/deployment-und-k8s.md)).
