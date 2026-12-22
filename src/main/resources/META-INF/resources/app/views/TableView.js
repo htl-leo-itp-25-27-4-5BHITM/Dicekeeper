@@ -210,6 +210,19 @@ export default async function TableView({ id }) {
       players: players.map(p => ({ id: p.id, name: p.name })),
       fogOfWar: true,
       fogSolid: true,
+      fogPalette: {
+        base: '#2E1C12',
+        cloudRgb: '81, 53, 34',
+        cloudDarkRgb: '66, 42, 28',
+        wispBrightRgb: '145, 98, 65',
+        wispMidRgb: '120, 78, 50',
+        wispSoftRgb: '95, 61, 40',
+        wispFadeRgb: '70, 45, 29',
+        ringRgb: '150, 100, 62',
+        speckRgb: '120, 78, 50',
+        blotchRgb: '140, 91, 58',
+        blotchFadeRgb: '100, 64, 42'
+      },
       fogPositions: getPlayerMarkerPositions(),
       initialExplorationData: fogExplorationData,
       gameStarted: true

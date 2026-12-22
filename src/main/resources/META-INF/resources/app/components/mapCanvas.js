@@ -28,10 +28,26 @@ export function createMapCanvas(container, opts = {}) {
     fogSolid = false, // (legacy, fog is now always solid+stylized when fogOfWar is true)
     fogPositions: initialFogPositions = [], // [{ x, y }] relative 0-1
     fogRadius = 0.225, // reveal radius as fraction of map size
+    fogPalette = {}, // Optional palette for route-specific fog styling
     initialExplorationData = null, // base64 data URL of a previously saved 256×256 exploration PNG
     onExplorationChange = null, // callback(dataUrl) called when exploration map changes (debounced)
     gameStarted: initialGameStarted = false // exploration only tracked when game has started
   } = opts;
+
+  const fogColors = {
+    base: themeColor('--fog-base') || '#0a1610',
+    cloudRgb: themeColor('--fog-cloud-rgb') || '100,170,140',
+    cloudDarkRgb: themeColor('--fog-cloud-dark-rgb') || '40,110,80',
+    wispBrightRgb: '160, 210, 185',
+    wispMidRgb: '130, 190, 165',
+    wispSoftRgb: '100, 160, 140',
+    wispFadeRgb: '80, 140, 120',
+    ringRgb: '120, 200, 170',
+    speckRgb: null,
+    blotchRgb: '130, 180, 155',
+    blotchFadeRgb: '100, 150, 130',
+    ...fogPalette
+  };
 
   let gameStarted = initialGameStarted;
   let currentMapImageUrl = mapImageUrl;
@@ -573,7 +589,7 @@ export function createMapCanvas(container, opts = {}) {
     const f1 = L1.ctx;
 
     // Step 1: Fill fully opaque
-    f1.fillStyle = themeColor('--fog-base') || '#0a1610';
+    f1.fillStyle = fogColors.base;
     f1.fillRect(-2, -2, cw + 4, ch + 4);
 
     // Step 2: Partially carve out explored areas (reduce to semi-transparent)
@@ -635,12 +651,10 @@ export function createMapCanvas(container, opts = {}) {
       const alpha = (0.08 + rng(i, 4) * 0.12) * pulse;
 
       const cg = f2.createRadialGradient(bx + dx, by + dy, 0, bx + dx, by + dy, cloudR);
-      const _fogRgb = themeColor('--fog-cloud-rgb') || '100,170,140';
-      const _fogRgb2 = themeColor('--fog-cloud-dark-rgb') || '40,110,80';
-      cg.addColorStop(0, `rgba(${_fogRgb}, ${alpha})`);
-      cg.addColorStop(0.4, `rgba(${_fogRgb}, ${alpha * 0.6})`);
-      cg.addColorStop(0.7, `rgba(${_fogRgb}, ${alpha * 0.25})`);
-      cg.addColorStop(1, `rgba(${_fogRgb2}, 0)`);
+      cg.addColorStop(0, `rgba(${fogColors.cloudRgb}, ${alpha})`);
+      cg.addColorStop(0.4, `rgba(${fogColors.cloudRgb}, ${alpha * 0.6})`);
+      cg.addColorStop(0.7, `rgba(${fogColors.cloudRgb}, ${alpha * 0.25})`);
+      cg.addColorStop(1, `rgba(${fogColors.cloudDarkRgb}, 0)`);
       f2.fillStyle = cg;
       f2.beginPath();
       f2.arc(bx + dx, by + dy, cloudR, 0, Math.PI * 2);
@@ -702,10 +716,10 @@ export function createMapCanvas(container, opts = {}) {
         const brightness = 0.3 + Math.sin(time * 0.5 + i * 2.1) * 0.15;
 
         const wg = f3.createRadialGradient(wx, wy, 0, wx, wy, wispR);
-        wg.addColorStop(0, `rgba(160, 210, 185, ${brightness})`);
-        wg.addColorStop(0.35, `rgba(130, 190, 165, ${brightness * 0.6})`);
-        wg.addColorStop(0.7, `rgba(100, 160, 140, ${brightness * 0.2})`);
-        wg.addColorStop(1, 'rgba(80, 140, 120, 0)');
+        wg.addColorStop(0, `rgba(${fogColors.wispBrightRgb}, ${brightness})`);
+        wg.addColorStop(0.35, `rgba(${fogColors.wispMidRgb}, ${brightness * 0.6})`);
+        wg.addColorStop(0.7, `rgba(${fogColors.wispSoftRgb}, ${brightness * 0.2})`);
+        wg.addColorStop(1, `rgba(${fogColors.wispFadeRgb}, 0)`);
         f3.fillStyle = wg;
         f3.beginPath();
         f3.arc(wx, wy, wispR, 0, Math.PI * 2);
@@ -722,9 +736,9 @@ export function createMapCanvas(container, opts = {}) {
         const alpha = 0.15 + Math.sin(time * 0.6 + i * 1.7) * 0.08;
 
         const wg2 = f3.createRadialGradient(wx, wy, 0, wx, wy, wispR);
-        wg2.addColorStop(0, `rgba(140, 200, 175, ${alpha})`);
-        wg2.addColorStop(0.5, `rgba(110, 170, 150, ${alpha * 0.4})`);
-        wg2.addColorStop(1, 'rgba(80, 140, 120, 0)');
+        wg2.addColorStop(0, `rgba(${fogColors.wispBrightRgb}, ${alpha})`);
+        wg2.addColorStop(0.5, `rgba(${fogColors.wispMidRgb}, ${alpha * 0.4})`);
+        wg2.addColorStop(1, `rgba(${fogColors.wispFadeRgb}, 0)`);
         f3.fillStyle = wg2;
         f3.beginPath();
         f3.arc(wx, wy, wispR, 0, Math.PI * 2);
@@ -732,7 +746,7 @@ export function createMapCanvas(container, opts = {}) {
       }
 
       // Glowing ring at the reveal boundary
-      f3.strokeStyle = `rgba(120, 200, 170, ${0.08 + Math.sin(time) * 0.04})`;
+      f3.strokeStyle = `rgba(${fogColors.ringRgb}, ${0.08 + Math.sin(time) * 0.04})`;
       f3.lineWidth = revealPx * 0.15;
       f3.beginPath();
       f3.arc(cx, cy, revealPx * 0.85, 0, Math.PI * 2);
@@ -795,8 +809,12 @@ export function createMapCanvas(container, opts = {}) {
       }
       if (skip || isExplored(px, py)) continue;
       const a = 0.04 + rng2(i * 3) * 0.08;
-      const g = 100 + Math.floor(rng2(i * 4) * 80);
-      f4.fillStyle = `rgba(${g}, ${g + 30}, ${g + 15}, ${a})`;
+      if (fogColors.speckRgb) {
+        f4.fillStyle = `rgba(${fogColors.speckRgb}, ${a})`;
+      } else {
+        const g = 100 + Math.floor(rng2(i * 4) * 80);
+        f4.fillStyle = `rgba(${g}, ${g + 30}, ${g + 15}, ${a})`;
+      }
       const sz = 1 + rng2(i * 5) * 4;
       f4.fillRect(px, py, sz, sz);
     }
@@ -816,8 +834,8 @@ export function createMapCanvas(container, opts = {}) {
       if (skip || isExplored(bx, by)) continue;
       const ba = 0.05 + rng2(i * 7 + 103) * 0.06;
       const bg = f4.createRadialGradient(bx, by, 0, bx, by, br);
-      bg.addColorStop(0, `rgba(130, 180, 155, ${ba})`);
-      bg.addColorStop(1, 'rgba(100, 150, 130, 0)');
+      bg.addColorStop(0, `rgba(${fogColors.blotchRgb}, ${ba})`);
+      bg.addColorStop(1, `rgba(${fogColors.blotchFadeRgb}, 0)`);
       f4.fillStyle = bg;
       f4.beginPath();
       f4.arc(bx, by, br, 0, Math.PI * 2);
