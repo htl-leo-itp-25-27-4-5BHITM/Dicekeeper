@@ -7518,3 +7518,11 @@ body.landing-page .lp-hero-scroll:focus-visible {
     box-sizing: border-box;
   }
 }
+
+/* KOR-15.7: technical form groups stay structural; controls retain their
+   own borders, focus states, and existing inline spacing. */
+.phase7-book-page .character-create-page .section.dk-panel__body {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
