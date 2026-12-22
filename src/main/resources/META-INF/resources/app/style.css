@@ -4865,6 +4865,33 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
 .campaign-create-card .dk-button:focus-visible { outline: var(--dk-focus-ring); outline-offset: 3px; }
 .campaign-create-card .dk-panel__status { color: var(--dk-color-dark-ink); }
 
+/* KOR-12.2/KOR-12.3: keep the create view within the approved campaigns
+   parchment family. The outer frame is the page surface; inner controls use
+   quiet card-like steps instead of additional heavy paper boxes. */
+.campaign-create-page .campaign-create-card {
+  background-color: var(--dk-color-light-parchment) !important;
+  background-image: linear-gradient(rgba(255, 243, 217, 0.52), rgba(255, 243, 217, 0.52)), var(--dk-asset-parchment) !important;
+  box-shadow: none;
+}
+.campaign-create-page .campaign-create-private-story,
+.campaign-create-page .campaign-create-map-preview {
+  background-color: rgba(255, 243, 217, 0.64);
+  background-image: linear-gradient(rgba(255, 243, 217, 0.64), rgba(255, 243, 217, 0.64)), var(--dk-asset-parchment);
+  background-size: cover;
+  box-shadow: none;
+}
+.campaign-create-page .campaign-create-map-upload,
+.campaign-create-page .campaign-create-card .dk-field__control,
+.campaign-create-page .campaign-create-switch {
+  background-color: rgba(255, 243, 217, 0.72);
+  background-image: none;
+}
+.campaign-create-page .campaign-create-map-upload:hover,
+.campaign-create-page .campaign-create-map-upload:focus-visible,
+.campaign-create-page .campaign-create-card .dk-field__control:hover {
+  background-color: rgba(255, 243, 217, 0.86);
+}
+
 /* The edit view uses the same field and visibility contracts; its DM controls
    receive the same readable parchment treatment without changing its logic. */
 .campaign-detail-page .dk-field__control { background: rgba(255, 243, 217, 0.84); color: var(--dk-color-dark-ink); }
