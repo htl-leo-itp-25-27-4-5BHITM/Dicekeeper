@@ -133,7 +133,7 @@ test('migrated compact controls keep the medieval token contract', async ({ page
   await expect(page.locator('#ccVisibilitySwitch .switch-thumb')).toHaveCSS('background-color', 'rgb(217, 170, 73)');
 
   await openRoute(page, '/profile', 'main[aria-labelledby="profileHeading"]');
-  await expect(page.locator('#pvSave')).toHaveCSS('background-color', 'rgb(217, 170, 73)');
+  await expect(page.locator('#pvSave')).toHaveCSS('background-color', 'rgb(132, 31, 25)');
 
   await openRoute(page, '/campaign/7/cockpit', 'main[aria-label="Dungeon-Master-Cockpit"]');
   await expect(page.locator('.ck-hero-top')).toHaveCSS('flex-direction', 'column');

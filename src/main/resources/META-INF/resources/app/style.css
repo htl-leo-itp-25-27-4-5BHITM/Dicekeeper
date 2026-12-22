@@ -2274,6 +2274,31 @@ input::placeholder, textarea::placeholder { color: var(--text-secondary); }
   }
 }
 
+/* KOR-22 final profile frame contract: keep the approved long ornaments as
+   four positioned, non-repeating layers after legacy profile overrides. */
+body.phase7-book-page .profile-page > .profile-card {
+  background-image:
+    url('/assets/dicekeeper/ornaments/corner-gold-left.webp'),
+    url('/assets/dicekeeper/ornaments/corner-gold-right.webp'),
+    url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'),
+    url('/assets/dicekeeper/ornaments/corner-gold-right-bottom.webp'),
+    linear-gradient(rgba(255, 243, 217, 0.52), rgba(255, 243, 217, 0.52)),
+    var(--dk-asset-parchment) !important;
+  background-position: top left, top right, bottom left, bottom right, center, center !important;
+  background-size: var(--dk-profile-frame-corner) auto, var(--dk-profile-frame-corner) auto, var(--dk-profile-frame-corner) auto, var(--dk-profile-frame-corner) auto, auto, cover !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
+}
+body.phase7-book-page .profile-page .profile-action.dk-button--primary {
+  border: 3px double var(--dk-color-royal-gold) !important;
+  background: var(--dk-color-dragon-red) !important;
+  color: var(--dk-color-light-parchment) !important;
+  box-shadow: none !important;
+}
+body.phase7-book-page .profile-page .profile-action.dk-button--primary:hover:not(:disabled),
+body.phase7-book-page .profile-page .profile-action.dk-button--primary:active:not(:disabled) {
+  background: #9c2b23 !important;
+}
+
 @media (max-width: 980px), (max-height: 760px) {
   .gm-main {
     min-height: 0;
@@ -5132,6 +5157,24 @@ body.landing-page .lp-nav-agent { min-height: var(--dk-touch-target); display: i
 .profile-page .profile-danger-copy { color: var(--dk-text-secondary) !important; }
 .campaigns-page .campaign-delete-btn { min-height: var(--dk-touch-target); }
 .profile-page > .card { width: min(100%, 560px); box-sizing: border-box; padding: var(--dk-panel-padding); }
+.profile-page > .profile-card {
+  --dk-profile-frame-corner: clamp(2.75rem, 8vw, 4rem);
+  width: min(100%, 640px);
+  max-width: 640px;
+  margin-inline: auto;
+  padding: max(4.5rem, calc(var(--dk-profile-frame-corner) + 1.25rem)) var(--dk-panel-padding) max(4.5rem, calc(var(--dk-profile-frame-corner) + 1.5rem));
+  background-image:
+    url('/assets/dicekeeper/ornaments/corner-gold-left.webp'),
+    url('/assets/dicekeeper/ornaments/corner-gold-right.webp'),
+    url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp'),
+    url('/assets/dicekeeper/ornaments/corner-gold-right-bottom.webp'),
+    linear-gradient(rgba(255, 243, 217, 0.52), rgba(255, 243, 217, 0.52)),
+    var(--dk-asset-parchment) !important;
+  background-position: top left, top right, bottom left, bottom right, center;
+  background-size: var(--dk-profile-frame-corner) auto, var(--dk-profile-frame-corner) auto, var(--dk-profile-frame-corner) auto, var(--dk-profile-frame-corner) auto, auto, cover;
+  background-repeat: no-repeat;
+  box-shadow: var(--dk-shadow-panel);
+}
 .profile-page .dk-field__control {
   min-height: var(--dk-control-height);
   border: 1px solid var(--dk-color-antique-brass) !important;
@@ -5140,6 +5183,27 @@ body.landing-page .lp-nav-agent { min-height: var(--dk-touch-target); display: i
   color: var(--dk-text-primary) !important;
   font: inherit;
 }
+.profile-page .profile-avatar {
+  border: 3px double var(--dk-color-royal-gold);
+  background: rgba(217, 170, 73, 0.34);
+  color: var(--dk-color-dark-ink);
+  box-shadow: none;
+}
+.profile-page .profile-action { box-shadow: none; }
+.profile-page .profile-action.dk-button--primary {
+  border: 3px double var(--dk-color-royal-gold);
+  background: var(--dk-color-dragon-red);
+  color: var(--dk-color-light-parchment);
+}
+.profile-page .profile-action.dk-button--primary:hover:not(:disabled),
+.profile-page .profile-action.dk-button--primary:active:not(:disabled) { background: #9c2b23; }
+.profile-page .profile-action.dk-button--ghost {
+  border: 1px solid var(--dk-color-antique-brass);
+  background: rgba(255, 243, 217, 0.78);
+  color: var(--dk-color-dark-ink);
+}
+.profile-page .profile-action.dk-button--secondary,
+.profile-page .profile-action.dk-button--danger { border-color: var(--dk-color-antique-brass); }
 .profile-page .dk-button { min-height: var(--dk-touch-target); }
 
 @media (max-width: 479px) {
