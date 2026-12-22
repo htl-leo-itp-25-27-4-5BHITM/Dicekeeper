@@ -7359,7 +7359,11 @@ body.landing-page .lp-hero-scroll:focus-visible {
 }
 .phase7-book-page .character-select-page .card {
   width: 100%;
-  margin-inline: auto;
+  max-width: none;
+  margin: 0;
+  background-color: var(--dk-color-light-parchment) !important;
+  background-image: linear-gradient(rgba(255, 243, 217, 0.52), rgba(255, 243, 217, 0.52)), var(--dk-asset-parchment) !important;
+  background-size: cover !important;
 }
 .phase7-book-page .character-select-page #createNewBtn {
   border: 3px double var(--dk-color-royal-gold);
