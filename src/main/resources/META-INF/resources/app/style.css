@@ -4759,6 +4759,30 @@ textarea.dk-field__control { min-height: 7rem; resize: vertical; }
   .campaign-detail-page .player.clickable { transition: none; }
 }
 
+/* KOR-13.3 – keep detail/edit sub-surfaces in the approved campaign family. */
+.campaign-detail-page .campaign-detail-private-story,
+.campaign-detail-page .campaign-detail-map-preview,
+.campaign-detail-page .player,
+.campaign-detail-page .player-compact {
+  background-color: var(--dk-surface-panel);
+  background-image: linear-gradient(rgba(255, 243, 217, 0.34), rgba(255, 243, 217, 0.34)), var(--dk-asset-parchment-aged);
+  background-size: cover;
+}
+.campaign-detail-page .dk-field__control,
+.campaign-detail-page .campaign-detail-visibility .campaign-create-switch,
+.campaign-detail-page .campaign-detail-map-upload,
+.campaign-detail-page .campaign-detail-actions #cdCancel,
+.campaign-detail-page .campaign-detail-actions #cdCockpit {
+  background-color: var(--dk-surface-panel);
+  background-image: linear-gradient(rgba(255, 243, 217, 0.54), rgba(255, 243, 217, 0.54)), var(--dk-asset-parchment);
+  background-size: cover;
+}
+.campaign-detail-page .preview {
+  background-color: var(--dk-surface-page);
+  background-image: linear-gradient(rgba(255, 243, 217, 0.3), rgba(255, 243, 217, 0.3)), var(--dk-asset-parchment);
+  background-size: cover;
+}
+
 /* =====================================================
    PHASE 7.3 – CAMPAIGN CHRONICLE FORM
    Campaign create/edit visual convergence. Functional IDs, API contracts,
