@@ -26,8 +26,6 @@ export default async function ProfileView() {
   document.body.classList.add('has-header');
   document.body.classList.add('phase7-book-page');
 
-  const isAccessible = getTheme() === 'accessible';
-
   app.innerHTML = renderHeader() + `
     <main class="profile-page" aria-labelledby="profileHeading">
       <div class="card dk-panel dk-panel--parchment profile-card">
@@ -37,7 +35,7 @@ export default async function ProfileView() {
           <div class="profile-avatar" id="pvAvatar" role="button" tabindex="0" aria-label="Profilbild ändern" title="Klicke um Profilbild zu \u00e4ndern">
             <span id="pvInitials" class="profile-avatar__initials${player.profilePicture ? ' is-hidden' : ''}">${initials(player.name || player.username)}</span>
             <div id="pvImageSlot" class="profile-avatar__image-slot${player.profilePicture ? '' : ' is-hidden'}">${renderProfileAvatarMedia(player.profilePicture)}</div>
-            <div class="profile-avatar__overlay" aria-hidden="true"><span>\u00c4ndern</span></div>
+            <div class="profile-avatar__overlay" aria-hidden="true"><span>Bild \u00e4ndern</span></div>
           </div>
           <input type="file" id="pvFileInput" class="profile-avatar__input" accept="image/png,image/jpeg,image/svg+xml" />
           <div class="profile-email" id="pvEmail">${esc(player.email || '-')}</div>
@@ -46,17 +44,6 @@ export default async function ProfileView() {
         <div class="form-group dk-field"><label class="dk-field__label" for="pvName">Anzeigename</label><input class="dk-field__control" type="text" id="pvName" value="${esc(player.name || '')}" placeholder="Dein Anzeigename" maxlength="100" /></div>
         <button type="button" class="btn btn-primary dk-button dk-button--primary profile-action" id="pvSave">\u00c4nderungen speichern</button>
         <button type="button" class="btn btn-secondary dk-button dk-button--ghost profile-action" id="pvBack">Abbrechen</button>
-
-        <div class="divider"><span>Darstellung</span></div>
-        <div class="theme-toggle-row">
-          <div>
-            <div class="theme-toggle-row__title">Barrierefreie Farben</div>
-            <div class="theme-toggle-row__hint">Lila/Blau-Palette f\u00fcr bessere Lesbarkeit</div>
-          </div>
-          <button type="button" class="theme-toggle-btn ${isAccessible ? 'active' : ''}" id="pvThemeToggle" role="switch" aria-checked="${isAccessible}" aria-label="Barrierefreies Farbschema umschalten">
-            <span class="theme-toggle-knob"></span>
-          </button>
-        </div>
 
         <div class="divider"><span>Session</span></div>
         <button type="button" class="btn btn-danger dk-button dk-button--secondary profile-action" id="pvLogout">Abmelden</button>
@@ -132,14 +119,14 @@ export default async function ProfileView() {
     } finally { btn.disabled = false; btn.textContent = '\u00c4nderungen speichern'; }
   });
 
-  document.getElementById('pvThemeToggle').addEventListener('click', () => {
+  const themeToggle = document.getElementById('pvThemeToggle');
+  themeToggle?.addEventListener('click', () => {
     const newTheme = toggleTheme();
-    const btn = document.getElementById('pvThemeToggle');
-    btn.classList.toggle('active', newTheme === 'accessible');
-    btn.setAttribute('aria-checked', newTheme === 'accessible');
+    themeToggle.classList.toggle('active', newTheme === 'accessible');
+    themeToggle.setAttribute('aria-checked', newTheme === 'accessible');
   });
 
-  // Listen for global theme changes and sync UI
+  // Keep the global accessibility theme listener available for other controls.
   function onThemeChangedProfile(e) {
     const theme = e?.detail?.theme || getTheme();
     const btn = document.getElementById('pvThemeToggle');

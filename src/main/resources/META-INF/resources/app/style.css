@@ -5289,8 +5289,13 @@ body.landing-page .lp-hero-bg {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
-  color: var(--dk-text-on-dark);
+  background: rgba(56, 35, 25, 0.78);
+  color: var(--dk-color-light-parchment, #fff3d9);
+  font-size: var(--dk-type-small);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
   opacity: 0;
   transition: opacity var(--dk-motion-navigation) ease;
 }
