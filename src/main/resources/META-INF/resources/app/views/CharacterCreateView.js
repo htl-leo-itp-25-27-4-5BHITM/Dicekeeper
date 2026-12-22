@@ -208,7 +208,7 @@ export default async function CharacterCreateView() {
     const el = document.getElementById('ccPoints');
     const rem = getRemaining();
     el.textContent = rem;
-    el.style.color = rem < 0 ? 'var(--danger)' : 'var(--green-accent)';
+    el.style.color = rem < 0 ? 'var(--dk-status-danger)' : 'var(--dk-color-oak-wood)';
   }
 
   function renderClassGrid() {

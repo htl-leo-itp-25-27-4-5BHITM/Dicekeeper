@@ -13,5 +13,7 @@ class ClassResourceTest {
     @TestSecurity(user = "class-test")
     void returnsBundledClassesWhenTheTestDatabaseStartsEmpty() {
         given().when().get("/api/classes").then().statusCode(200).body("", hasSize(10));
+        given().when().get("/api/background/all").then().statusCode(200).body("", hasSize(1));
+        given().when().get("/api/ability/all").then().statusCode(200).body("", hasSize(6));
     }
 }

@@ -6564,7 +6564,7 @@ body.phase7-workspace-page .dk-button--tertiary { border: 1px solid var(--dk-col
 .phase7-book-page .create-new-btn:hover { background: rgba(217, 170, 73, 0.22); border-color: var(--dk-color-royal-gold); }
 .phase7-book-page .steps .step { background: rgba(121, 80, 45, 0.3); border: 1px solid var(--dk-color-antique-brass); }
 .phase7-book-page .steps .step.active { background: var(--dk-color-royal-gold); }
-.phase7-book-page .steps .step.completed { background: var(--dk-color-forest-green); }
+.phase7-book-page .steps .step.completed { background: var(--dk-color-royal-gold); }
 .phase7-book-page .ability-label,
 .phase7-book-page .section-title,
 .phase7-book-page .profile-email { color: var(--dk-color-oak-wood); }
@@ -7459,6 +7459,8 @@ body.landing-page .lp-hero-scroll:focus-visible {
 .phase7-book-page .character-create-page #ccStatus { position: relative; z-index: 2; margin-top: var(--dk-space-4); }
 .phase7-book-page .character-create-page .status-message.success,
 .phase7-book-page .character-create-page .dk-status--success { background: rgba(255, 243, 217, 0.74); color: var(--dk-color-dark-ink); border-color: var(--dk-color-antique-brass); }
+.phase7-book-page .character-create-page .points-remaining-value { color: var(--dk-color-oak-wood); }
+.phase7-book-page .character-create-page .points-remaining-value[style*="dk-status-danger"] { color: var(--dk-status-danger) !important; }
 @media (max-width: 600px) {
   .phase7-book-page .character-create-page .container { width: 100%; }
   .phase7-book-page .character-create-page .card { border-radius: 0; }

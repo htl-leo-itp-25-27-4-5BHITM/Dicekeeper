@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Restores only missing local/test class reference data; never changes a non-empty table. */
+/** Restores only missing local/test reference data; never changes a non-empty table. */
 @ApplicationScoped
 public class CharacterClassReferenceDataInitializer {
     private static final Logger LOG = Logger.getLogger(CharacterClassReferenceDataInitializer.class);
@@ -35,18 +35,20 @@ public class CharacterClassReferenceDataInitializer {
     }
 
     private void seedIfEmpty() {
-        long count = ((Number) entityManager.createNativeQuery("select count(*) from class").getSingleResult()).longValue();
+        String sql = loadImportSql();
+        seedIfEmpty("class", classSeedStatements(sql), "character class");
+        seedIfEmpty("background", backgroundSeedStatements(sql), "background");
+        seedIfEmpty("ability", abilitySeedStatements(sql), "ability");
+    }
+
+    private void seedIfEmpty(String table, List<String> statements, String label) {
+        long count = ((Number) entityManager.createNativeQuery("select count(*) from " + table).getSingleResult()).longValue();
         if (count != 0) {
-            LOG.debugf("Character class reference data already present (%d rows); leaving it unchanged", count);
+            LOG.debugf("%s reference data already present (%d rows); leaving it unchanged", label, count);
             return;
         }
-
-        int inserted = 0;
-        for (String statement : classSeedStatements(loadImportSql())) {
-            entityManager.createNativeQuery(statement).executeUpdate();
-            inserted++;
-        }
-        LOG.infof("Initialized empty character class reference table with %d rows from bundled import.sql", inserted);
+        for (String statement : statements) entityManager.createNativeQuery(statement).executeUpdate();
+        LOG.infof("Initialized empty %s reference table with %d rows from bundled import.sql", label, statements.size());
     }
 
     private String loadImportSql() {
@@ -59,6 +61,18 @@ public class CharacterClassReferenceDataInitializer {
     }
 
     static List<String> classSeedStatements(String sql) {
+        return statementsFor(sql, "class");
+    }
+
+    static List<String> backgroundSeedStatements(String sql) {
+        return statementsFor(sql, "background");
+    }
+
+    static List<String> abilitySeedStatements(String sql) {
+        return statementsFor(sql, "ability");
+    }
+
+    private static List<String> statementsFor(String sql, String table) {
         List<String> statements = new ArrayList<>();
         StringBuilder current = new StringBuilder();
         boolean quoted = false;
@@ -68,8 +82,10 @@ public class CharacterClassReferenceDataInitializer {
             if (character == '\'' && (i == 0 || sql.charAt(i - 1) != '\\')) quoted = !quoted;
             if (character == ';' && !quoted) {
                 String statement = current.toString().trim();
-                if (statement.regionMatches(true, 0, "insert into public.class", 0, 23)
-                        || statement.regionMatches(true, 0, "insert into class", 0, 17)) statements.add(statement);
+                String prefix = "insert into ";
+                String normalized = statement.toLowerCase().replaceAll("\\s+", " ");
+                if (normalized.startsWith(prefix + "public." + table)
+                        || normalized.startsWith(prefix + table)) statements.add(statement);
                 current.setLength(0);
             }
         }
