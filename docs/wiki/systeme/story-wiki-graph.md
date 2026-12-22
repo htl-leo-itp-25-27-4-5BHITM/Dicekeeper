@@ -1,6 +1,6 @@
 ---
 titel: Story-Wiki als Graph (versteckte Seite)
-stand: 2026-12-21
+stand: 2026-12-22
 code: [src/main/resources/META-INF/resources/app/views/StoryWikiView.js, src/main/resources/META-INF/resources/app/services/storyWikiGraph.js, src/main/resources/META-INF/resources/app/main.js]
 quellen: [tests/js/storyWikiGraph.test.js]
 ---
@@ -20,6 +20,7 @@ Versteckte Seite **`#/campaign/<id>/wiki`**. Nirgends verlinkt, nur per URL. Dat
 - Suche hebt passende Seiten hervor (Titel und Inhalt). Kategorie-Chips blenden Kategorien aus.
 - Überblick zeigt die 5 am stärksten verbundenen Seiten und **Seiten ohne Verbindung** (Hinweis auf vergessene Bezüge).
 - Bearbeiten, Löschen (mit Rückfrage) und „+ Neue Seite“ nutzen dieselbe API wie der Story-KI-Dialog.
+- „Exportieren“ und „Importieren“ sichern das Wiki als JSON ([Export/Import](story-wiki-export-import.md)).
 - Unter dem Graphen gibt es alle Seiten als Liste (für Tastatur und Screenreader; Knoten sind auch per Tab und Enter bedienbar).
 
 ## Wo im Code

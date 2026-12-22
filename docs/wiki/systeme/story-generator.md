@@ -28,6 +28,7 @@ Nur für den DM, in der Kampagnenansicht (Knopf „✨ Story mit KI & Story-Wiki
 - Kampagne löschen löscht ihr Wiki (`CampaignDeletionService`).
 - Externe KIs lesen und schreiben das Wiki über den MCP-Server (`list_wiki_pages`, `get_wiki_page`, `save_wiki_page`, `delete_wiki_page`, Quelle `KI`, sofort gespeichert); gemeinsame Logik in `StoryWikiService`.
 - Im Dialog (Schritt 4) ist die Liste zugeklappt; „Alle Wiki-Seiten (n)“ zeigt alle Kategorien und Seiten.
+- Als JSON sichern oder in eine andere Kampagne übernehmen: [Export/Import](story-wiki-export-import.md).
 - Als Netzwerk-Graph ansehen und bearbeiten: versteckte Seite `#/campaign/<id>/wiki` ([Graph](story-wiki-graph.md)).
 
 ## Originalität

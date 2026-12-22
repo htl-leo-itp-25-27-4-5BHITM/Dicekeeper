@@ -1,6 +1,6 @@
 ---
 titel: Index
-stand: 2026-12-21
+stand: 2026-12-22
 code: []
 quellen: []
 ---
@@ -44,6 +44,7 @@ Eine Zeile pro Seite. Erst hier suchen, dann nur die passenden Seiten öffnen.
 - [dm-arbeitsbereich](systeme/dm-arbeitsbereich.md): 5 Panels, Vorlagen, < 700 px kompakt, localStorage-Schlüssel
 - [ki-kampagnen-assistent](systeme/ki-kampagnen-assistent.md): 8 Fragen, Austauschformat, Parser-Regeln, Grenzen 80/1000/5000
 - [story-wiki-graph](systeme/story-wiki-graph.md): versteckte Seite #/campaign/:id/wiki, Graph nach Erwähnungen, Zoom 0,25–3×, Bearbeiten
+- [story-wiki-export-import](systeme/story-wiki-export-import.md): JSON-Format v1, Import ergänzt/überschreibt, löscht nie, 200 Seiten, 10 MB
 - [story-generator](systeme/story-generator.md): Story-KI + Story-Wiki, 6 Arten, 5000/1500, 200 Seiten, Check Haiku/gpt-5-mini ≤ 3 Suchen, Urteile
 
 ## Stolperfallen

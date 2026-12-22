@@ -14,6 +14,12 @@ Schritt 4 zeigt „Alle Wiki-Seiten (n)“ mit Pfeil; aufgeklappt stehen alle Ka
 ## [2026-12-22] feature | MCP: Kopier-Prompt und Story-Wiki für externe KIs
 Externe KIs erstellen Kampagnen nach demselben Fragebogen wie der Kopier-Prompt (`get_campaign_guide`, Prompt `new_campaign`) und lesen/schreiben das Story-Wiki per MCP. Details in `docs/mcp-server.md`.
 
+## [2026-12-22] feature | Demo-Kampagne für den Story-Generator (nur dev)
+`DevStoryDemoSeed` legt beim Start von quarkus:dev für Max „Die Laternen von Morvhal“ mit Story-Wiki an. Test räumt seine Kampagne auf, sonst bricht `CampaignStoryLengthTest`.
+
+## [2026-12-22] feature | Story-Wiki als JSON exportieren und importieren
+Knöpfe im Story-KI-Dialog und auf der Graph-Seite. Import ergänzt und überschreibt gleiche Titel nach Rückfrage, löscht nichts.
+
 ## [2026-12-21] feature | Story-Wiki als Netzwerk-Graph
 Versteckte Seite `#/campaign/:id/wiki`: Seiten als Knoten, Erwähnungen als Linien, Suche, Filter, Bearbeiten. Kein Link in der App.
 

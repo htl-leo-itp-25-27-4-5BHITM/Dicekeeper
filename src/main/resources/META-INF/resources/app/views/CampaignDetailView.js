@@ -416,6 +416,7 @@ export default async function CampaignDetailView({ id }) {
       const storyField = document.getElementById('cdStory');
       openStoryGenerator({
         campaignId: id,
+        campaignName: campaign.name || '',
         getStory: () => storyField.value,
         onApplyStory: story => {
           storyField.value = story;
