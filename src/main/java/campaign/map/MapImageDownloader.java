@@ -29,9 +29,12 @@ public class MapImageDownloader {
     private static final Logger LOG = Logger.getLogger(MapImageDownloader.class);
     public static final int MAX_BYTES = 20 * 1024 * 1024;
 
-    /** Host names, or "*.domain" for every host under a domain. */
+    /**
+     * Host names; "*.domain" allows every host under a domain, and a "*" inside a name stands for
+     * letters, digits and dashes (e.g. ChatGPT's regional Azure storage "oaisdmntpr*.blob.core.windows.net").
+     */
     @ConfigProperty(name = "dicekeeper.mcp.image-download-hosts",
-            defaultValue = "*.oaiusercontent.com,*.openai.com,*.chatgpt.com")
+            defaultValue = "*.oaiusercontent.com,*.openai.com,*.chatgpt.com,oaisdmntpr*.blob.core.windows.net")
     List<String> allowedHosts;
 
     @ConfigProperty(name = "dicekeeper.mcp.image-download-timeout", defaultValue = "PT30S")
@@ -118,6 +121,13 @@ public class MapImageDownloader {
             if (allowed.startsWith("*.")) {
                 String domain = allowed.substring(2);
                 if (host.equals(domain) || host.endsWith("." + domain)) {
+                    return true;
+                }
+            } else if (allowed.contains("*")) {
+                String regex = java.util.Arrays.stream(allowed.split("\\*", -1))
+                        .map(java.util.regex.Pattern::quote)
+                        .collect(java.util.stream.Collectors.joining("[a-z0-9-]*"));
+                if (host.matches(regex)) {
                     return true;
                 }
             } else if (host.equals(allowed)) {

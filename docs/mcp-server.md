@@ -140,7 +140,7 @@ laut Doku noch nicht, daher bleibt DCR die Basis.
 | `DICEKEEPER_MCP_RESOURCE_URL` | `${public-url}/mcp` | Muss exakt der Connector-URL entsprechen (Audience + Metadata `resource`) |
 
 | `dicekeeper.mcp.image-clients` | `openai,chatgpt` | Teile des MCP-Client-Namens, die `add_map_image` sehen |
-| `dicekeeper.mcp.image-download-hosts` | `*.oaiusercontent.com,*.openai.com,*.chatgpt.com` | Hosts, von denen `add_map_image` Bilder lädt. Abgelehnte Hosts stehen im Log (`download refused for host`). |
+| `dicekeeper.mcp.image-download-hosts` | `*.oaiusercontent.com,*.openai.com,*.chatgpt.com,oaisdmntpr*.blob.core.windows.net` | Hosts, von denen `add_map_image` Bilder lädt. Abgelehnte Hosts stehen im Log (`download refused for host`). |
 
 `k8s/dev/deployment.yaml` setzt `DICEKEEPER_PUBLIC_URL=https://dev.dicekeeper.net`. Prod braucht nichts.
 
