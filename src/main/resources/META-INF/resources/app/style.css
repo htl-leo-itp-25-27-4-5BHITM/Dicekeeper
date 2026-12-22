@@ -7526,3 +7526,49 @@ body.landing-page .lp-hero-scroll:focus-visible {
   background: transparent !important;
   box-shadow: none !important;
 }
+
+/* KOR-13.5: harmonize detail sub-surfaces with the approved campaign
+   parchment family. The main #cdCard, layout, controls and map artwork stay
+   untouched; only nested campaign-detail surfaces receive this treatment. */
+.campaign-detail-page #cdCard .campaign-detail-private-story,
+.campaign-detail-page #cdCard .campaign-detail-map-upload,
+.campaign-detail-page #cdCard .campaign-detail-map-preview,
+.campaign-detail-page #cdCard .campaign-detail-map-preview .map-section,
+.campaign-detail-page #cdCard .player,
+.campaign-detail-page #cdCard .player-compact,
+.campaign-detail-page #cdCard .preview,
+.campaign-detail-page #cdCard .preview-info,
+.campaign-detail-page #cdCard .campaign-detail-role-badge,
+.campaign-detail-page #cdCard .campaign-detail-visibility .campaign-create-switch {
+  background-color: var(--dk-surface-panel);
+  background-image: linear-gradient(rgba(255, 243, 217, 0.48), rgba(255, 243, 217, 0.48)), var(--dk-asset-parchment);
+  background-size: cover;
+  color: var(--dk-color-dark-ink);
+  box-shadow: 0 0.15rem 0.45rem rgba(56, 35, 25, 0.1);
+}
+
+.campaign-detail-page #cdCard .campaign-detail-private-story,
+.campaign-detail-page #cdCard .campaign-detail-map-preview,
+.campaign-detail-page #cdCard .player,
+.campaign-detail-page #cdCard .player-compact,
+.campaign-detail-page #cdCard .preview,
+.campaign-detail-page #cdCard .campaign-detail-role-badge,
+.campaign-detail-page #cdCard .campaign-detail-visibility .campaign-create-switch {
+  border-color: rgba(166, 124, 56, 0.68);
+}
+
+.campaign-detail-page #cdCard .campaign-detail-map-preview .map-section {
+  border: 1px solid rgba(166, 124, 56, 0.58);
+}
+
+.campaign-detail-page #cdCard .role-dm {
+  background-color: rgba(255, 243, 217, 0.78);
+  background-image: linear-gradient(rgba(255, 243, 217, 0.56), rgba(255, 243, 217, 0.56)), var(--dk-asset-parchment);
+}
+
+.campaign-detail-page #cdCard .role-player,
+.campaign-detail-page #cdCard .status-pending,
+.campaign-detail-page #cdCard .status-none {
+  background-color: rgba(245, 225, 183, 0.42);
+  background-image: linear-gradient(rgba(255, 243, 217, 0.62), rgba(255, 243, 217, 0.62)), var(--dk-asset-parchment);
+}
