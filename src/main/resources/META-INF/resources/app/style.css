@@ -7805,3 +7805,27 @@ body.landing-page .lp-hero-scroll:focus-visible {
 }
 .campaign-management-page .cockpit-page .ck-map-box:has(.ck-empty) .ck-empty { color: var(--dk-color-dark-ink); }
 @media (max-width: 768px) { .campaign-management-page .cockpit-page .ck-story-card, .campaign-management-page .cockpit-page .ck-players-card { height: auto; min-height: 20rem; } .campaign-management-page .cockpit-page .ck-map-tools { flex-wrap: wrap; margin-left: 0; } }
+
+/* Final cockpit visual correction: keep all authored content clear of the
+   corner ornaments while preserving the existing grid and card heights. */
+.campaign-management-page .cockpit-page .ck-hero {
+  background-color: var(--dk-surface-panel) !important;
+  background-image: linear-gradient(rgba(255, 243, 217, 0.46), rgba(255, 243, 217, 0.46)), var(--dk-asset-parchment) !important;
+  background-size: cover;
+}
+.campaign-management-page .cockpit-page .ck-hero-content {
+  padding-inline: clamp(4.25rem, 8vw, 5.5rem);
+}
+.campaign-management-page .cockpit-page .ck-story-card,
+.campaign-management-page .cockpit-page .ck-players-card,
+.campaign-management-page .cockpit-page .ck-map-card {
+  padding-inline: clamp(4.25rem, 8vw, 5.5rem);
+}
+@media (max-width: 390px) {
+  .campaign-management-page .cockpit-page .ck-hero-content,
+  .campaign-management-page .cockpit-page .ck-story-card,
+  .campaign-management-page .cockpit-page .ck-players-card,
+  .campaign-management-page .cockpit-page .ck-map-card {
+    padding-inline: 4.25rem;
+  }
+}
