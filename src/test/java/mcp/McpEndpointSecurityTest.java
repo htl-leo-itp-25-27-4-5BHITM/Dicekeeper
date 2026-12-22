@@ -101,6 +101,46 @@ class McpEndpointSecurityTest {
     }
 
     @Test
+    void publishesProtectedResourceMetadataAtRootPath() {
+        String body = given().get("/.well-known/oauth-protected-resource")
+                .then().statusCode(200).extract().asString();
+        JsonPath json = new JsonPath(body);
+        assertEquals(RESOURCE, json.getString("resource"));
+        assertEquals(List.of("https://auth.dicekeeper.test/realms/dicekeeper"), json.getList("authorization_servers"));
+        assertTrue(json.getList("scopes_supported").contains("dicekeeper:characters"), body);
+    }
+
+    @Test
+    void allowsBrowserClientsToReadDiscoveryAndChallenge() {
+        given().header("Origin", "https://chatgpt.com")
+                .get("/.well-known/oauth-protected-resource/mcp")
+                .then().statusCode(200)
+                .header("Access-Control-Allow-Origin", "*");
+
+        given().header("Origin", "https://chatgpt.com")
+                .contentType("application/json").accept("application/json, text/event-stream")
+                .body(INITIALIZE)
+                .post("/mcp")
+                .then().statusCode(401)
+                .header("Access-Control-Allow-Origin", "*")
+                .header("Access-Control-Expose-Headers", containsString("WWW-Authenticate"));
+
+        given().header("Origin", "https://chatgpt.com")
+                .header("Access-Control-Request-Method", "POST")
+                .header("Access-Control-Request-Headers", "authorization, content-type")
+                .options("/mcp")
+                .then().statusCode(204)
+                .header("Access-Control-Allow-Origin", "*")
+                .header("Access-Control-Allow-Headers", containsString("Authorization"));
+    }
+
+    @Test
+    void doesNotAddCorsToCookieApis() {
+        Response response = given().header("Origin", "https://chatgpt.com").get("/api/auth/me");
+        assertEquals(null, response.header("Access-Control-Allow-Origin"));
+    }
+
+    @Test
     void createsCampaignOverMcp() {
         String bearer = token(RESOURCE, "openid email dicekeeper:campaigns");
 
