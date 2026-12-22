@@ -47,7 +47,7 @@ public class GameActionResource {
         }
 
         GameState.CampaignGameState state = gameState.getOrCreate(campaignId);
-        return Response.ok(state.snapshot()).build();
+        return Response.ok(state.snapshot(shownMapPath(campaignId))).build();
     }
 
     // ===== TURN MANAGEMENT =====
@@ -364,10 +364,8 @@ public class GameActionResource {
         }
 
         GameState.CampaignGameState state = gameState.getOrCreate(campaignId);
-        List<Map<String, Object>> markers = state.mapMarkers.values().stream()
-                .map(GameState.MapMarker::toMap)
-                .collect(Collectors.toList());
-        return Response.ok(markers).build();
+        // Markers belong to one map; the website shows the campaign's selected map.
+        return Response.ok(state.markerMapsOn(shownMapPath(campaignId))).build();
     }
 
     @POST
@@ -392,6 +390,10 @@ public class GameActionResource {
             return Response.status(Response.Status.BAD_REQUEST).entity("x and y required").build();
         }
 
+        String mapPath = shownMapPath(campaignId);
+        if (mapPath == null) {
+            return Response.status(Response.Status.CONFLICT).entity("The campaign has no map").build();
+        }
         GameState.CampaignGameState state = gameState.getOrCreate(campaignId);
         state.pushUndo();
 
@@ -401,6 +403,7 @@ public class GameActionResource {
             marker.x = x;
             marker.y = y;
             if (label != null && !label.isEmpty()) marker.label = label;
+            gameState.saveMarkers(campaignId, state);
 
             broadcaster.broadcast(campaignId, "marker_move", marker.toMap());
             return Response.ok(marker.toMap()).build();
@@ -408,7 +411,9 @@ public class GameActionResource {
             // Add new marker
             String newId = state.nextMarkerId();
             GameState.MapMarker marker = new GameState.MapMarker(newId, type, label, x, y, groupId, playerIds, icon);
+            marker.mapPath = mapPath;
             state.mapMarkers.put(newId, marker);
+            gameState.saveMarkers(campaignId, state);
 
             broadcaster.broadcast(campaignId, "marker_add", marker.toMap());
             return Response.ok(marker.toMap()).build();
@@ -430,6 +435,7 @@ public class GameActionResource {
         if (removed == null) {
             return Response.status(Response.Status.NOT_FOUND).entity("Marker not found").build();
         }
+        gameState.saveMarkers(campaignId, state);
 
         broadcaster.broadcast(campaignId, "marker_remove", Map.of("id", markerId));
         return Response.ok(Map.of("id", markerId)).build();
@@ -456,6 +462,7 @@ public class GameActionResource {
             return Response.status(Response.Status.BAD_REQUEST).entity("action and markerIds required").build();
         }
 
+        String mapPath = shownMapPath(campaignId);
         GameState.CampaignGameState state = gameState.getOrCreate(campaignId);
         state.pushUndo();
 
@@ -510,10 +517,11 @@ public class GameActionResource {
                     groupMarkerId, "player-group", allLabels.toString(),
                     avgX, avgY, groupMarkerId, allPlayerIds.toString(), "👥"
             );
+            groupMarker.mapPath = mapPath;
             state.mapMarkers.put(groupMarkerId, groupMarker);
+            gameState.saveMarkers(campaignId, state);
 
-            List<Map<String, Object>> allMarkers = state.mapMarkers.values().stream()
-                    .map(GameState.MapMarker::toMap).collect(Collectors.toList());
+            List<Map<String, Object>> allMarkers = state.markerMapsOn(mapPath);
 
             broadcaster.broadcast(campaignId, "marker_group", Map.of(
                     "action", "group",
@@ -566,6 +574,7 @@ public class GameActionResource {
                         baseX, baseY, newGroupId,
                         String.join(",", remaining), "👥"
                 );
+                newGroup.mapPath = mapPath;
                 state.mapMarkers.put(newGroupId, newGroup);
             } else if (remaining.size() == 1) {
                 String soloId = state.nextMarkerId();
@@ -573,6 +582,7 @@ public class GameActionResource {
                         soloId, "player", remaining.get(0),
                         baseX, baseY, null, remaining.get(0), "🧙"
                 );
+                solo.mapPath = mapPath;
                 state.mapMarkers.put(soloId, solo);
             }
 
@@ -588,6 +598,7 @@ public class GameActionResource {
                         Math.max(0, Math.min(1, baseY + offset)),
                         newSplitGroupId, splitPids, "👥"
                 );
+                splitGroup.mapPath = mapPath;
                 state.mapMarkers.put(newSplitGroupId, splitGroup);
             } else if (toSplit.size() == 1) {
                 String pid = toSplit.get(0).trim();
@@ -598,11 +609,12 @@ public class GameActionResource {
                         Math.max(0, Math.min(1, baseY + offset)),
                         null, pid, "🧙"
                 );
+                solo.mapPath = mapPath;
                 state.mapMarkers.put(soloId, solo);
             }
 
-            List<Map<String, Object>> allMarkers = state.mapMarkers.values().stream()
-                    .map(GameState.MapMarker::toMap).collect(Collectors.toList());
+            gameState.saveMarkers(campaignId, state);
+            List<Map<String, Object>> allMarkers = state.markerMapsOn(mapPath);
 
             broadcaster.broadcast(campaignId, "marker_group", Map.of(
                     "action", "split",
@@ -670,9 +682,8 @@ public class GameActionResource {
             return Response.status(Response.Status.BAD_REQUEST).entity("Nothing to undo").build();
         }
 
-        List<Map<String, Object>> allMarkers = state.mapMarkers.values().stream()
-                .map(GameState.MapMarker::toMap)
-                .collect(Collectors.toList());
+        gameState.saveMarkers(campaignId, state);
+        List<Map<String, Object>> allMarkers = state.markerMapsOn(shownMapPath(campaignId));
 
         Map<String, Object> payload = new java.util.HashMap<>();
         payload.put("allMarkers", allMarkers);
@@ -700,7 +711,7 @@ public class GameActionResource {
         state.playerActive.clear();
         state.lastDiceRoll = null;
         // Keep map markers (they are placed before the game starts)
-        broadcaster.broadcast(campaignId, "state_reset", state.snapshot());
+        broadcaster.broadcast(campaignId, "state_reset", state.snapshot(shownMapPath(campaignId)));
         return Response.ok(Map.of("reset", true)).build();
     }
 
@@ -722,6 +733,12 @@ public class GameActionResource {
         if (obj == null) return null;
         if (obj instanceof Number) return ((Number) obj).doubleValue();
         try { return Double.parseDouble(obj.toString()); } catch (Exception e) { return null; }
+    }
+
+    /** The map the website shows: the campaign's selected map. */
+    private String shownMapPath(Long campaignId) {
+        Campaign campaign = Campaign.findById(campaignId);
+        return campaign == null ? null : campaign.mapImagePath;
     }
 
     private Long currentPlayerId() {

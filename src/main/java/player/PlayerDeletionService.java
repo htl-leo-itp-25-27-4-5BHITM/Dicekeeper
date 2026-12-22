@@ -7,6 +7,7 @@ import campaign.Campaign;
 import campaign.CampaignPlayer;
 import campaign.GameState;
 import campaign.GroupDecision;
+import campaign.MapMarkerRecord;
 import character.ability.CharacterAbility;
 import character.skill.CharacterSkill;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -99,6 +100,7 @@ public class PlayerDeletionService {
     private void deleteRows(CleanupPlan plan, Long playerId) {
         if (!plan.ownedCampaignIds().isEmpty()) {
             GroupDecision.delete("campaignId in ?1", plan.ownedCampaignIds());
+            MapMarkerRecord.delete("campaignId in ?1", plan.ownedCampaignIds());
             Notification.delete("referenceId in ?1", plan.ownedCampaignIds());
         }
         if (!plan.membershipIds().isEmpty()) {

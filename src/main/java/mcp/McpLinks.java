@@ -14,6 +14,11 @@ public class McpLinks {
         return base() + "/#/campaign/" + campaignId;
     }
 
+    /** The DM's live game table of a started campaign. */
+    public String gameTable(Long campaignId) {
+        return base() + "/#/campaign/" + campaignId + "/gm";
+    }
+
     /** Turns a server path such as /uploads/maps/x.svg into a full URL. */
     public String absolute(String path) {
         return base() + (path.startsWith("/") ? path : "/" + path);

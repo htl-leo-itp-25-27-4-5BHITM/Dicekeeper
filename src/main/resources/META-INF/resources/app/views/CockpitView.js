@@ -207,6 +207,10 @@ export default async function CockpitView({ id }) {
           activeMap = getActiveCampaignMap(campaign);
           if (ckMapCanvas && activeMap) {
             ckMapCanvas.updateMapImage(resolveMapUrl(activeMap.path, { variant: 'canvas' }), resolveOriginalImageUrl(activeMap.path));
+            // Points belong to one map: show the points of the newly selected map.
+            await loadCkMarkers();
+            ckMapCanvas.updateMarkers(ckMapMarkers);
+            renderCkMarkerList();
           }
         }
       });

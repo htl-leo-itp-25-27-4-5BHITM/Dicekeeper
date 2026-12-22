@@ -28,6 +28,9 @@ public class CampaignService {
     @Inject
     SseBroadcaster broadcaster;
 
+    @Inject
+    GameState gameState;
+
     /**
      * Creates a campaign owned by the given player and makes that player its DM.
      * Only the editable fields of {@code input} are used; id, owner, maps and start state are ignored.
@@ -105,6 +108,37 @@ public class CampaignService {
             broadcaster.broadcast(campaignId, "campaign_started", new CampaignDTO(existing, false));
         }
         return existing;
+    }
+
+    /**
+     * Starts a campaign the requester is the DM of, like the "Kampagne starten" button: clears the
+     * live game state from earlier runs (fog, turn, HP, dice; map points stay) and tells everyone.
+     */
+    @Transactional
+    public Campaign start(Long campaignId, Long requesterId) {
+        Campaign campaign = Campaign.findById(campaignId);
+        if (campaign == null) {
+            throw CampaignActionException.notFound("Campaign with id " + campaignId + " not found");
+        }
+        if (campaign.playerId == null || !campaign.playerId.equals(requesterId)) {
+            throw CampaignActionException.forbidden("Only the DM can start this campaign");
+        }
+        if (Boolean.TRUE.equals(campaign.started)) {
+            throw CampaignActionException.conflict("The campaign has already started");
+        }
+        GameState.CampaignGameState state = gameState.getOrCreate(campaignId);
+        state.fogExploration = null;
+        state.currentTurnPlayerId = null;
+        state.playerHp.clear();
+        state.playerMaxHp.clear();
+        state.playerActive.clear();
+        state.lastDiceRoll = null;
+        campaign.started = true;
+
+        broadcaster.broadcast(campaignId, "state_reset", state.snapshot(campaign.mapImagePath));
+        broadcaster.broadcast(campaignId, "campaign_updated", new CampaignDTO(campaign, false));
+        broadcaster.broadcast(campaignId, "campaign_started", new CampaignDTO(campaign, false));
+        return campaign;
     }
 
     /** Adds a section at the end of the private story of a campaign the requester runs. */

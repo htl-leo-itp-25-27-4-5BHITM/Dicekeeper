@@ -12,22 +12,15 @@ import org.jboss.resteasy.reactive.RestForm;
 import org.jboss.resteasy.reactive.multipart.FileUpload;
 import security.SecurityIdentityService;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.Map;
 
-import org.eclipse.microprofile.config.inject.ConfigProperty;
 import campaign.map.CampaignMapService;
 
 @Path("/api/campaign")
 @Produces(MediaType.APPLICATION_JSON)
 @Authenticated
 public class CampaignResource {
-
-    @ConfigProperty(name = "dicekeeper.upload-dir")
-    String uploadDir;
 
     @Inject
     SecurityIdentityService securityIdentityService;
@@ -248,13 +241,8 @@ public class CampaignResource {
             return Response.status(Response.Status.BAD_REQUEST).entity("Invalid map index").build();
         }
 
-        campaign.selectedMapIndex = index;
-        campaign.mapImagePath = mapPaths.get(index);
-        CampaignMapService.saveMapPaths(campaign, mapPaths);
-
-        CampaignDTO dto = new CampaignDTO(campaign, true);
-        broadcaster.broadcast(id, "campaign_updated", new CampaignDTO(campaign, false));
-        return Response.ok(dto).build();
+        Campaign updated = campaignMapService.selectMap(id, currentPlayerId, index);
+        return Response.ok(new CampaignDTO(updated, true)).build();
     }
 
     @DELETE
@@ -270,29 +258,12 @@ public class CampaignResource {
             return Response.status(Response.Status.FORBIDDEN).entity("Only the DM can delete maps").build();
         }
 
-        List<String> mapPaths = CampaignMapService.getMapPaths(campaign);
-        if (mapIndex < 0 || mapIndex >= mapPaths.size()) {
-            return Response.status(Response.Status.NOT_FOUND).entity("Map not found").build();
+        try {
+            Campaign updated = campaignMapService.removeMap(id, currentPlayerId, mapIndex);
+            return Response.ok(new CampaignDTO(updated, true)).build();
+        } catch (CampaignActionException e) {
+            return Response.status(e.status()).entity(e.status() == 404 ? "Map not found" : e.getMessage()).build();
         }
-
-        String removedPath = mapPaths.remove(mapIndex);
-        deleteUploadedFile(removedPath);
-
-        int selected = campaign.selectedMapIndex != null ? campaign.selectedMapIndex : 0;
-        if (mapPaths.isEmpty()) {
-            campaign.selectedMapIndex = 0;
-            campaign.mapImagePath = null;
-        } else {
-            if (mapIndex < selected) selected--;
-            if (mapIndex == selected) selected = Math.min(selected, mapPaths.size() - 1);
-            campaign.selectedMapIndex = Math.max(0, selected);
-            campaign.mapImagePath = mapPaths.get(campaign.selectedMapIndex);
-        }
-        CampaignMapService.saveMapPaths(campaign, mapPaths);
-
-        CampaignDTO dto = new CampaignDTO(campaign, true);
-        broadcaster.broadcast(id, "campaign_updated", new CampaignDTO(campaign, false));
-        return Response.ok(dto).build();
     }
 
     @GET
@@ -307,21 +278,6 @@ public class CampaignResource {
         return Response.ok(campaigns).build();
     }
 
-    private void deleteUploadedFile(String filePath) {
-        if (filePath == null || filePath.isBlank()) return;
-        try {
-            // filePath is like "/uploads/maps/campaign-1-uuid.png"
-            // strip leading "/uploads/" to get relative path within uploadDir
-            String relative = filePath.replaceFirst("^/uploads/", "");
-            java.nio.file.Path file = Paths.get(uploadDir).toAbsolutePath().resolve(relative).normalize();
-            if (Files.exists(file) && !Files.isDirectory(file)) {
-                Files.delete(file);
-            }
-        } catch (IOException e) {
-            // Log but don't fail the request
-            System.err.println("Failed to delete old file " + filePath + ": " + e.getMessage());
-        }
-    }
 
     private boolean isValidImageType(String filename) {
         if (filename == null) return false;

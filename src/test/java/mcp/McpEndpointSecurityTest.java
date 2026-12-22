@@ -252,6 +252,10 @@ class McpEndpointSecurityTest {
 
         String tools = request(bearer, session, "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}");
         assertTrue(tools.contains("create_map") && tools.contains("baseTerrain") && tools.contains("walls"), tools);
+        for (String tool : List.of("list_maps", "select_map", "delete_map", "list_map_points", "add_map_point",
+                "remove_map_point", "start_campaign")) {
+            assertTrue(tools.contains("\"name\":\"" + tool + "\""), tool);
+        }
         // This client does not generate images, so it is not offered the image tool.
         assertTrue(!tools.contains("\"name\":\"add_map_image\""), tools);
 

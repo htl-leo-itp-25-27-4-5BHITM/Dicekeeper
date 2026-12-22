@@ -1,6 +1,7 @@
 package mcp;
 
 import campaign.Campaign;
+import campaign.CampaignActionException;
 import campaign.CampaignService;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.quarkiverse.mcp.server.Tool;
@@ -111,6 +112,33 @@ public class CampaignMcpTools {
             throw new ToolCallException("Campaign " + campaignId + " not found");
         }
         return McpCampaign.of(campaign, role, "DM".equals(role), links);
+    }
+
+    @Tool(name = "start_campaign",
+            title = "Kampagne starten",
+            description = """
+                    Starts a campaign the signed-in user is the Dungeon Master of, like the "Kampagne starten"
+                    button: the live game table opens for everyone, and fog of war, turn order, HP and dice from
+                    earlier runs are cleared (map points stay). A started campaign no longer appears in
+                    list_joinable_campaigns. Before calling, tell the user how many players have an approved
+                    character (list_campaign_members) and get their explicit OK. Returns the link to the DM's
+                    game table.""",
+            annotations = @Tool.Annotations(title = "Kampagne starten",
+                    readOnlyHint = false, destructiveHint = true, idempotentHint = false, openWorldHint = false),
+            structuredContent = true)
+    public McpCampaign startCampaign(@ToolArg(description = "Campaign id, e.g. from list_my_campaigns.") long campaignId) {
+        Long playerId = securityIdentityService.getCurrentPlayerId(identity);
+        Campaign started;
+        try {
+            started = campaignService.start(campaignId, playerId);
+        } catch (CampaignActionException e) {
+            throw new ToolCallException(e.getMessage());
+        }
+        LOG.infof("MCP start_campaign: player %d started campaign %d via client '%s'",
+                playerId, campaignId, McpClientInfo.clientId(identity));
+        McpCampaign result = McpCampaign.of(started, "DM", false, links);
+        return new McpCampaign(result.id(), result.name(), result.description(), null, result.maxPlayerCount(),
+                result.isPublic(), result.started(), result.role(), links.gameTable(started.id));
     }
 
     @Tool(name = "update_campaign",

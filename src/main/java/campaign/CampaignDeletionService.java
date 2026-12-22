@@ -35,6 +35,7 @@ public class CampaignDeletionService {
         Notification.delete("referenceId", campaignId);
         CampaignPlayer.delete("campaignId", campaignId);
         StoryWikiPage.delete("campaignId", campaignId);
+        MapMarkerRecord.delete("campaignId", campaignId);
 
         for (String mapPath : getMapPaths(campaign)) {
             deleteUploadedFile(mapPath);

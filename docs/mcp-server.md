@@ -25,6 +25,13 @@ Spieler treten öffentlichen Kampagnen bei und bauen ihren Charakter.
 | `list_campaign_members` | Mitglieder mit Rolle, Charakter und Prüfstatus. DM-Notizen sieht nur der DM und der betroffene Spieler. |
 | `create_map` | Nur DM: schematische Battle-Map zeichnen. Die KI beschreibt Raster (5-Fuß-Felder), Untergrund, Bereiche (Räume, Gänge, Wald, Wasser …), Objekte (Türen, Fallen, Monster …) und Beschriftungen; Dicekeeper rendert daraus selbst ein SVG. |
 | `add_map_image` | Nur DM, **nur für ChatGPT**: ein Bild, das die KI selbst generiert hat, als Karte übernehmen (PNG/JPEG, max. 20 MB). |
+| `list_maps` | Nur DM: Karten der Kampagne mit Nummer (wie „Karte 1“ auf der Website), Anzahl Punkte und welche gerade angezeigt wird. |
+| `select_map` | Nur DM: andere Karte für alle anzeigen. |
+| `delete_map` | Nur DM: Karte samt ihrer Punkte löschen (die KI muss vorher nachfragen). |
+| `list_map_points` | Nur DM: Punkte einer Karte (ohne Nummer: angezeigte Karte). |
+| `add_map_point` | Nur DM: Punkt auf eine bestimmte Karte setzen (Typ `structure`, `quest`, `checkpoint`; x/y 0 bis 1). |
+| `remove_map_point` | Nur DM: Punkt entfernen. |
+| `start_campaign` | Nur DM: Kampagne starten wie der Button im Cockpit (Nebel, Zug, HP, Würfel werden zurückgesetzt, Punkte bleiben). Gibt den Link zum Spieltisch zurück. |
 
 ### Karten
 
@@ -42,6 +49,14 @@ REST-Upload benutzt.
   Clients, deren `clientInfo.name` `openai` oder `chatgpt` enthält (oder die keinen Namen senden).
   `campaign/map/MapImageDownloader` lädt nur per https von erlaubten Hosts (kein Redirect, keine privaten IPs),
   max. 20 MB, und speichert nur echte PNG/JPEG-Dateien (Magic Bytes).
+
+### Kartenpunkte
+
+Punkte gehören zu genau einer Karte (`mapPath`) und liegen dauerhaft in der Tabelle `map_marker`
+(`campaign/MapMarkerRecord`, angelegt von Hibernate `update`). Die Live-Kopie bleibt in `GameState`; sie wird beim
+ersten Zugriff aus der DB geladen und nach jeder Änderung gespeichert (`MapMarkerStore`). Die Website bekommt immer
+nur die Punkte der angezeigten Karte; beim Kartenwechsel sendet der Server `marker_group` mit `allMarkers` der neuen
+Karte. Wird eine Karte gelöscht, werden ihre Punkte mitgelöscht, ebenso beim Löschen von Kampagne oder Account.
 
 ### Prompt `campaign_with_map`
 
@@ -164,6 +179,8 @@ Danach auf dev: in Claude *Einstellungen → Connectors → Benutzerdefinierten 
   und Charakter-Erstellung über JSON-RPC, keine `null`-Felder in Antworten.
 - `campaign/CampaignReviewRestTest`: die REST-Endpunkte verhalten sich nach dem Umbau gleich.
 - `campaign/map/MapSvgRendererTest`: Rendern, Escaping (kein Skript/Markup über Texte), Validierung, Bild-Erkennung.
+- `mcp/MapPointsMcpToolsTest`: Punkte pro Karte, Speicherung über einen Neustart, Karte löschen samt Punkten,
+  Website sieht nur Punkte der angezeigten Karte, Kampagne starten (einmal, nur DM).
 - `mcp/MapMcpToolsTest`: nur DM, 5-Karten-Limit (auch vor jedem Download), fremde/unsichere Download-URLs abgelehnt,
   Bild-Tool nur für ChatGPT. `McpEndpointSecurityTest` prüft `create_map` über HTTP, den Prompt und das
   `openai/fileParams`-Schema.
