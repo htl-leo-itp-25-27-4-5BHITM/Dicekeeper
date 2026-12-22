@@ -174,6 +174,10 @@ class McpEndpointSecurityTest {
                 .then().statusCode(200).extract().asString();
         assertTrue(result.contains("Per KI erstellt") && result.contains("https://dicekeeper.test/#/campaign/")
                 && result.contains("\"isError\":false"), result);
+        // Clients that only read `content` (Gemini) need the JSON as text as well.
+        JsonPath call = new JsonPath(result);
+        assertEquals("text", call.getString("result.content[0].type"), result);
+        assertTrue(call.getString("result.content[0].text").contains("Per KI erstellt"), result);
         // No story or other empty field may be sent as null: clients reject null against the output schema.
         assertTrue(!result.contains(":null"), result);
     }
