@@ -23,7 +23,7 @@ const SHELL_LAYOUTS = Object.freeze({
 
 export function getShellLayoutForPath(path = getCurrentPath()) {
   const pathname = String(path).split('?')[0] || '/';
-  if (pathname === '/campaign' || pathname.endsWith('/gm') || pathname.endsWith('/cockpit') || pathname.endsWith('/play')) {
+  if (pathname === '/campaign' || pathname.endsWith('/gm') || pathname.endsWith('/play')) {
     return SHELL_LAYOUTS.WORKSPACE;
   }
   if (pathname.endsWith('/table')) return SHELL_LAYOUTS.SHARED_DISPLAY;
@@ -96,7 +96,7 @@ export function renderHeader() {
     <header class="app-header" data-shell-header>
       <div class="header-left">
         <button type="button" class="app-nav-toggle" id="appNavToggle" aria-controls="appNav" aria-expanded="false" aria-label="Hauptnavigation öffnen">☰</button>
-        <a href="#/campaigns" class="header-logo" aria-label="Dicekeeper – Kampagnen"><img class="header-logo-crest" src="/assets/dicekeeper/heraldry/dragon-crest-red.webp" alt="" aria-hidden="true" width="36" height="36" decoding="async"><span aria-hidden="true">◆</span> Dicekeeper</a>
+        <a href="#/campaigns" class="header-logo" aria-label="Dicekeeper – Kampagnen"><img class="header-logo-crest" src="/assets/dicekeeper/heraldry/dragon-crest-red.webp" alt="" aria-hidden="true" width="36" height="36" decoding="async"> Dicekeeper</a>
       </div>
       <nav class="app-nav" id="appNav" aria-label="Hauptnavigation">
         <a class="app-nav-link${isActive(path => path === '/campaigns' || path.startsWith('/campaign/')) ? ' is-active' : ''}" href="#/campaigns"${isActive(path => path === '/campaigns' || path.startsWith('/campaign/')) ? ' aria-current="page"' : ''}>Kampagnen</a>
@@ -106,7 +106,7 @@ export function renderHeader() {
       <div class="app-nav-overlay" id="appNavOverlay" hidden></div>
       <div class="header-right">
         <button type="button" class="notification-btn" id="notificationBtn" title="Notifications" aria-label="Benachrichtigungen öffnen" aria-controls="notificationSidebar" aria-expanded="false">
-          !
+          <img src="/assets/dicekeeper/icons/notification.webp" alt="" aria-hidden="true">
           <span class="notification-badge hidden" id="notificationBadge">0</span>
         </button>
         <div class="user-profile" id="userProfile" role="button" tabindex="0" aria-label="Profil von ${esc(loginName)} öffnen">

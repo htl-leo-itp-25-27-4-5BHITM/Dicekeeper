@@ -58,12 +58,9 @@ export default async function CockpitView({ id }) {
               ${campaign.isPublic ? '<span class="ck-badge ck-badge-public"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"> Öffentlich</span>' : '<span class="ck-badge ck-badge-private"><img src="/assets/dicekeeper/icons/shield.webp" alt="" aria-hidden="true"> Privat</span>'}
             </div>
           </div>
-           <h1 class="ck-title" id="ckTitle">${esc(campaign.name)}</h1>
-          <p class="ck-desc">${esc(campaign.description || 'Keine Beschreibung vorhanden.')}</p>
+           <div class="ck-title-block"><img class="ck-title-icon" src="/assets/dicekeeper/icons/book.webp" alt="" aria-hidden="true"><div><h1 class="ck-title" id="ckTitle">${esc(campaign.name)}</h1><p class="ck-desc">${esc(campaign.description || 'Keine Beschreibung vorhanden.')}</p></div></div>
           <div class="ck-stats-row">
-            <div class="ck-stat"><span class="ck-stat-value">${playerCount}</span><span class="ck-stat-label">Spieler</span></div>
-            <div class="ck-stat"><span class="ck-stat-value">${campaign.maxPlayerCount ?? '∞'}</span><span class="ck-stat-label">Max</span></div>
-            <div class="ck-stat"><span class="ck-stat-value">${canStart ? 'Bereit' : 'Offen'}</span><span class="ck-stat-label">Status</span></div>
+            <div class="ck-stat"><img src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true"><span class="ck-stat-value">Spieler ${playerCount} / ${campaign.maxPlayerCount ?? '∞'} <span class="ck-stat-status"><span class="ck-stat-divider" aria-hidden="true">|</span><img src="/assets/dicekeeper/icons/info.webp" alt="" aria-hidden="true"> ${canStart ? 'Bereit' : 'Offen'}</span></span></div>
           </div>
           <div class="ck-hero-actions">
              <button type="button" class="ck-btn ck-btn-edit dk-button dk-button--ghost" id="ckEdit"><img src="/assets/dicekeeper/icons/book.webp" alt="" aria-hidden="true"> Bearbeiten</button>
@@ -89,9 +86,9 @@ export default async function CockpitView({ id }) {
             <img class="ck-card-icon" src="/assets/dicekeeper/icons/group.webp" alt="" aria-hidden="true">
             <h2 id="ckPlayersHeading">Spieler <span class="ck-player-count">${playerCount}</span></h2>
           </div>
+          <div class="ck-player-list" id="ckPlayers"></div>
           ${!canStart && playerCount > 0 ? '<div class="ck-warning"><img src="/assets/dicekeeper/icons/info.webp" alt="" aria-hidden="true"> Alle Charaktere müssen genehmigt werden, bevor das Spiel gestartet werden kann.</div>' : ''}
           ${playerCount === 0 ? '<div class="ck-empty">Noch keine Spieler beigetreten. Teile den Kampagnenlink!</div>' : ''}
-          <div class="ck-player-list" id="ckPlayers"></div>
         </section>
 
         <section class="ck-card dk-panel dk-panel--parchment ck-map-card" aria-labelledby="ckMapHeading">
@@ -99,7 +96,7 @@ export default async function CockpitView({ id }) {
             <img class="ck-card-icon" src="/assets/dicekeeper/icons/map.webp" alt="" aria-hidden="true">
             <h2 id="ckMapHeading">Karte</h2>
             <div class="ck-map-tools">
-              <label class="dk-field" for="ckMapSelect"><span class="dk-field__label">Aktive Karte</span><select id="ckMapSelect" class="dk-field__control">
+              <label class="dk-field" for="ckMapSelect"><span class="dk-field__label">Aktive Karte:</span><select id="ckMapSelect" class="dk-field__control">
                 ${getCampaignMaps(campaign).map(m => `<option value="${m.index}" ${activeMap && activeMap.path === m.path ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
               </select></label>
               <button type="button" class="ck-map-btn dk-button dk-button--tertiary" id="ckMapZoomIn" title="Zoom +" aria-label="Karte vergrößern">+</button>
@@ -137,7 +134,7 @@ export default async function CockpitView({ id }) {
 
     // Render players
     const playersList = document.getElementById('ckPlayers');
-    campaignPlayers.forEach(cp => {
+    [...campaignPlayers].sort((a, b) => (a.role === 'DM' ? -1 : 0) - (b.role === 'DM' ? -1 : 0)).forEach(cp => {
       const name = playerNameMap[cp.playerId] || 'Player ' + cp.playerId;
       const isDM = cp.role === 'DM';
       const isClickable = !isDM && (cp.characterStatus === 'PENDING' || cp.characterStatus === 'REJECTED');
