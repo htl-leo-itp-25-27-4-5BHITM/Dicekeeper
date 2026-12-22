@@ -26,6 +26,7 @@ Nur für den DM, in der Kampagnenansicht (Knopf „✨ Story mit KI & Story-Wiki
 - Kontext: **Index aller Seiten immer** (Vorschau 100 Zeichen), dann ganze Seiten bis zum Budget `max-prompt-chars − 1000` (Standard 59 000). Reihenfolge: im Wunsch genannte Titel → Kategorie-Reihenfolge oben → neueste zuerst.
 - Die KI liefert Wiki-Vorschläge im Format `=== WIKI | KATEGORIE | Titel ===`. Gespeichert wird nur, was der DM übernimmt.
 - Kampagne löschen löscht ihr Wiki (`CampaignDeletionService`).
+- Externe KIs lesen und schreiben das Wiki über den MCP-Server (`list_wiki_pages`, `get_wiki_page`, `save_wiki_page`, `delete_wiki_page`, Quelle `KI`, sofort gespeichert); gemeinsame Logik in `StoryWikiService`.
 - Als Netzwerk-Graph ansehen und bearbeiten: versteckte Seite `#/campaign/<id>/wiki` ([Graph](story-wiki-graph.md)).
 
 ## Originalität

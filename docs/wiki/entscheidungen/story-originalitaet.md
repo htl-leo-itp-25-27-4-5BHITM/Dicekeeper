@@ -12,4 +12,4 @@ quellen: [src/main/java/ai/AiPrompts.java]
 
 **Warum:** Urheberrecht und eigene Kreativität der Gruppe. Ein Prompt allein reicht nicht, Modelle reproduzieren bekannte Plots. Ein großes Modell für die Prüfung wäre zu teuer, ein kleines mit Websuche reicht für Namen und Kernhandlung.
 
-**Folgen:** Die Regel steht an drei Stellen und muss zusammen geändert werden. Websuche kostet den DM pro Suche. Der Check ist eine Hilfe, kein Beweis: Er kann Ähnlichkeiten übersehen oder falsch melden; der DM entscheidet bei AEHNLICH selbst ([System](../systeme/story-generator.md)).
+**Folgen:** Die Regel steht an drei Stellen und muss zusammen geändert werden (der MCP-Server übernimmt die Zeile des Kopier-Prompts wortgleich in `mcp/CampaignCreationGuide`, ein Test prüft das). Websuche kostet den DM pro Suche. Der Check ist eine Hilfe, kein Beweis: Er kann Ähnlichkeiten übersehen oder falsch melden; der DM entscheidet bei AEHNLICH selbst ([System](../systeme/story-generator.md)).

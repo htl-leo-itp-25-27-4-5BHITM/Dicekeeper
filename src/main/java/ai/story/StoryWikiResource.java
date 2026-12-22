@@ -1,9 +1,9 @@
 package ai.story;
 
+import campaign.CampaignActionException;
 import io.quarkus.security.Authenticated;
 import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.inject.Inject;
-import jakarta.transaction.Transactional;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
@@ -35,64 +35,42 @@ public class StoryWikiResource {
     @Inject
     SecurityIdentity securityIdentity;
 
+    @Inject
+    StoryWikiService wiki;
+
     public record PageRequest(String category, String title, String content, String source) {
+        StoryWikiService.PageInput input() {
+            return new StoryWikiService.PageInput(category, title, content, source);
+        }
     }
 
     @GET
     public List<StoryWikiPageDTO> list(@PathParam("campaignId") Long campaignId) {
-        requireDm(campaignId);
-        return pagesOf(campaignId);
+        return call(() -> wiki.list(campaignId, playerId()));
     }
 
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
-    @Transactional
     public StoryWikiPageDTO upsert(@PathParam("campaignId") Long campaignId, PageRequest request) {
-        requireDm(campaignId);
-        Validated v = validate(request);
-        StoryWikiPage page = findByTitle(campaignId, v.category(), v.title());
-        if (page == null) {
-            if (StoryWikiPage.count("campaignId", campaignId) >= StoryWikiPage.MAX_PAGES_PER_CAMPAIGN) {
-                throw StoryAccess.error(400, "Das Story-Wiki ist voll (max. "
-                        + StoryWikiPage.MAX_PAGES_PER_CAMPAIGN + " Seiten).");
-            }
-            page = new StoryWikiPage();
-            page.campaignId = campaignId;
-            page.category = v.category().name();
-        }
-        apply(page, v);
-        page.persist();
-        return StoryWikiPageDTO.of(page);
+        return call(() -> wiki.upsert(campaignId, playerId(), request == null ? null : request.input()));
     }
 
     @PUT
     @Path("{pageId}")
     @Consumes(MediaType.APPLICATION_JSON)
-    @Transactional
     public StoryWikiPageDTO update(@PathParam("campaignId") Long campaignId, @PathParam("pageId") Long pageId,
                                    PageRequest request) {
-        requireDm(campaignId);
-        StoryWikiPage page = requirePage(campaignId, pageId);
-        Validated v = validate(request);
-        StoryWikiPage clash = findByTitle(campaignId, v.category(), v.title());
-        if (clash != null && !clash.id.equals(page.id)) {
-            throw StoryAccess.error(409, "Es gibt schon eine Seite mit diesem Titel in dieser Kategorie.");
-        }
-        page.category = v.category().name();
-        apply(page, v);
-        return StoryWikiPageDTO.of(page);
+        return call(() -> wiki.update(campaignId, playerId(), pageId, request == null ? null : request.input()));
     }
 
     @DELETE
     @Path("{pageId}")
-    @Transactional
     public Response delete(@PathParam("campaignId") Long campaignId, @PathParam("pageId") Long pageId) {
-        requireDm(campaignId);
-        requirePage(campaignId, pageId).delete();
+        call(() -> wiki.delete(campaignId, playerId(), pageId));
         return Response.noContent().build();
     }
 
-    /** Alle Seiten einer Kampagne, sortiert nach Kategorie-Reihenfolge und Titel. */
+    /** Alle Seiten einer Kampagne, sortiert nach Kategorie-Reihenfolge und Titel (ohne Rechteprüfung). */
     static List<StoryWikiPageDTO> pagesOf(Long campaignId) {
         List<StoryWikiPage> pages = StoryWikiPage.list("campaignId", campaignId);
         return pages.stream()
@@ -107,50 +85,16 @@ public class StoryWikiResource {
         return parsed == null ? Integer.MAX_VALUE : parsed.ordinal();
     }
 
-    private void requireDm(Long campaignId) {
-        StoryAccess.requireDmCampaign(campaignId, securityIdentityService.getCurrentPlayerId(securityIdentity));
+    private Long playerId() {
+        return securityIdentityService.getCurrentPlayerId(securityIdentity);
     }
 
-    private static StoryWikiPage requirePage(Long campaignId, Long pageId) {
-        StoryWikiPage page = pageId == null ? null : StoryWikiPage.<StoryWikiPage>findById(pageId);
-        if (page == null || !campaignId.equals(page.campaignId)) {
-            throw StoryAccess.error(404, "Wiki-Seite nicht gefunden.");
+    /** Fehler des Service als JSON {"error": "..."} wie bisher. */
+    private static <T> T call(java.util.function.Supplier<T> action) {
+        try {
+            return action.get();
+        } catch (CampaignActionException e) {
+            throw StoryAccess.error(e.status(), e.getMessage());
         }
-        return page;
-    }
-
-    private static StoryWikiPage findByTitle(Long campaignId, StoryWikiCategory category, String title) {
-        return StoryWikiPage.<StoryWikiPage>find("campaignId = ?1 and category = ?2 and lower(title) = ?3",
-                campaignId, category.name(), title.toLowerCase(Locale.ROOT)).firstResult();
-    }
-
-    private static void apply(StoryWikiPage page, Validated v) {
-        page.title = v.title();
-        page.content = v.content();
-        page.source = v.source();
-        page.updatedAt = System.currentTimeMillis();
-    }
-
-    record Validated(StoryWikiCategory category, String title, String content, String source) {
-    }
-
-    static Validated validate(PageRequest request) {
-        if (request == null) {
-            throw StoryAccess.error(400, "Seite fehlt.");
-        }
-        StoryWikiCategory category = StoryWikiCategory.parse(request.category());
-        if (category == null) {
-            throw StoryAccess.error(400, "Unbekannte Kategorie.");
-        }
-        String title = request.title() == null ? "" : request.title().trim().replaceAll("\\s+", " ");
-        if (title.isEmpty() || title.length() > StoryWikiPage.TITLE_MAX_LENGTH) {
-            throw StoryAccess.error(400, "Der Titel braucht 1 bis " + StoryWikiPage.TITLE_MAX_LENGTH + " Zeichen.");
-        }
-        String content = request.content() == null ? "" : request.content().strip();
-        if (content.length() > StoryWikiPage.CONTENT_MAX_LENGTH) {
-            throw StoryAccess.error(400, "Der Inhalt darf höchstens " + StoryWikiPage.CONTENT_MAX_LENGTH + " Zeichen haben.");
-        }
-        String source = "KI".equalsIgnoreCase(request.source()) ? "KI" : "DM";
-        return new Validated(category, title, content, source);
     }
 }

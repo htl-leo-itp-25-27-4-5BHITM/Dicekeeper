@@ -17,6 +17,7 @@ Spieler treten öffentlichen Kampagnen bei und bauen ihren Charakter.
 
 | Tool | Was es tut |
 | --- | --- |
+| `get_campaign_guide` | Anleitung zum Erstellen einer Kampagne (acht Fragen, Originalität, Wiki füllen). Die KI ruft sie vor `create_campaign` auf. |
 | `create_campaign` | Neue Kampagne anlegen (Name, Beschreibung, private Story, max. Spieler, öffentlich). Der User wird DM. Gibt ID und Link zurück. |
 | `list_my_campaigns` | Eigene Kampagnen mit Rolle (DM/PLAYER), ohne Story. |
 | `get_campaign` | Eine eigene Kampagne; Story nur für den DM. Fremde Kampagnen gelten als "nicht gefunden". |
@@ -25,6 +26,10 @@ Spieler treten öffentlichen Kampagnen bei und bauen ihren Charakter.
 | `list_campaign_members` | Mitglieder mit Rolle, Charakter und Prüfstatus. DM-Notizen sieht nur der DM und der betroffene Spieler. |
 | `create_map` | Nur DM: schematische Battle-Map zeichnen. Die KI beschreibt Raster (5-Fuß-Felder), Untergrund, Bereiche (Räume, Gänge, Wald, Wasser …), Objekte (Türen, Fallen, Monster …) und Beschriftungen; Dicekeeper rendert daraus selbst ein SVG. |
 | `add_map_image` | Nur DM, **nur für ChatGPT**: ein Bild, das die KI selbst generiert hat, als Karte übernehmen (PNG/JPEG, max. 20 MB). |
+| `list_wiki_pages` | Nur DM: Index des Story-Wikis (ID, Kategorie, Titel, 100 Zeichen Vorschau). |
+| `get_wiki_page` | Nur DM: eine Wiki-Seite ganz. |
+| `save_wiki_page` | Nur DM: Seite anlegen oder ersetzen (gleiche Kategorie + Titel), Quelle `KI`. |
+| `delete_wiki_page` | Nur DM: Seite löschen (nach Rückfrage). |
 | `list_maps` | Nur DM: Karten der Kampagne mit Nummer (wie „Karte 1“ auf der Website), Anzahl Punkte und welche gerade angezeigt wird. |
 | `select_map` | Nur DM: andere Karte für alle anzeigen. |
 | `delete_map` | Nur DM: Karte samt ihrer Punkte löschen (die KI muss vorher nachfragen). |
@@ -58,29 +63,21 @@ ersten Zugriff aus der DB geladen und nach jeder Änderung gespeichert (`MapMark
 nur die Punkte der angezeigten Karte; beim Kartenwechsel sendet der Server `marker_group` mit `allMarkers` der neuen
 Karte. Wird eine Karte gelöscht, werden ihre Punkte mitgelöscht, ebenso beim Löschen von Kampagne oder Account.
 
-### Prompt `campaign_with_map`
+### Kampagne erstellen: Prompt `new_campaign` und `get_campaign_guide`
 
-„Kampagne mit Karte erstellen“ erscheint im Prompt-Menü der KI (in Claude über **+** → Dicekeeper). Die KI fragt nach
-der Idee, legt die Kampagne an und erstellt danach die Karte. Hat sie `add_map_image` (ChatGPT), fragt sie vorher,
-ob ein gemaltes Fantasy-Bild oder eine gezeichnete Battle-Map gewünscht ist; sonst zeichnet sie direkt mit `create_map`.
+Beide liefern denselben Text aus `mcp/CampaignCreationGuide`. Schritt 1 (acht Fragen mit Vorschlägen) und Schritt 2
+(Entwurf, Originalität) sind **wortgleich** mit dem Kopier-Prompt „Kampagne mit KI erstellen“ auf `#/campaign/new`
+(`app/services/campaignAiPrompt.js`); `CampaignCreationGuideTest` schlägt fehl, sobald die beiden auseinanderlaufen.
+Schritt 3 ist MCP-spezifisch: Entwurf zeigen, nach OK `create_campaign`, dann das Story-Wiki mit `save_wiki_page`
+füllen (Bösewicht, NSCs, Orte, Fraktionen, Geheimnisse, Akte), dann eine Karte anbieten.
+Der Prompt erscheint in Claude unter **+** → Dicekeeper als „Kampagne mit KI erstellen“. Weil KIs Prompts nicht von
+selbst laden, verweisen auch die Server-Anleitung und die Beschreibung von `create_campaign` auf `get_campaign_guide`.
 
-### Scope `dicekeeper:characters` (Charaktere)
+### Story-Wiki
 
-| Tool | Wer | Was es tut |
-| --- | --- | --- |
-| `get_character_options` | alle | Klassen, Hintergründe, Völker, Gesinnungen, Point-Buy-Regeln (27 Punkte, Werte 8 bis 15). |
-| `list_joinable_campaigns` | Spieler | Öffentliche, noch nicht gestartete Kampagnen. |
-| `join_campaign` | Spieler | Öffentlicher Kampagne beitreten (Spielerlimit wird geprüft). |
-| `create_character` | Spieler | Charakter auf Stufe 1 erstellen und direkt beim DM einreichen (Status PENDING). |
-| `get_my_character` | Spieler | Eigener Charakter mit Status und DM-Notizen. |
-| `update_my_character` | Spieler | Charakter ändern, solange er nicht freigegeben ist. Ein abgelehnter Charakter wird automatisch neu eingereicht. |
-| `list_pending_characters` | DM | Eingereichte Charaktere mit Werten und Backstory. |
-| `approve_character` | DM | Charakter freigeben. |
-| `reject_character` | DM | Mit Notizen zurückweisen, der Spieler wird benachrichtigt. |
-
-Es gelten dieselben Regeln wie im Web-Wizard: ein Charakter pro Kampagne, nur Werte aus `get_character_options`.
-Benachrichtigungen und Live-Updates (SSE `roster_updated`, `campaign_updated`) laufen wie bei der Website.
-Löschen gibt es über MCP bewusst nicht. Jede schreibende Aktion wird mit OAuth-Client (`azp`) geloggt.
+Dasselbe Wiki wie beim Story-Generator der Website (`story_wiki_page`, LLM-Wiki-Muster), gemeinsame Logik in
+`ai/story/StoryWikiService` (REST nutzt sie auch). Die KI soll es vor jeder Story-Änderung lesen und neue Figuren,
+Orte usw. dort ablegen; `update_campaign` und `append_to_story` weisen darauf hin.
 
 ## Ablauf
 

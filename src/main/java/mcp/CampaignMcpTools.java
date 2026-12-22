@@ -40,13 +40,27 @@ public class CampaignMcpTools {
     @Inject
     McpLinks links;
 
+    @Tool(name = "get_campaign_guide",
+            title = "Anleitung: Kampagne erstellen",
+            description = """
+                    Returns Dicekeeper's guide for creating a campaign with the user: eight questions (with
+                    suggestions), rules for an original D&D 5e campaign, and how to fill the campaign and its
+                    story wiki. Call this FIRST whenever the user wants a new campaign, and follow it exactly.""",
+            annotations = @Tool.Annotations(title = "Anleitung: Kampagne erstellen",
+                    readOnlyHint = true, destructiveHint = false, idempotentHint = true, openWorldHint = false))
+    public String getCampaignGuide(
+            @ToolArg(description = "What the user already said about the campaign, if anything.", required = false) String idea) {
+        return CampaignCreationGuide.text(idea);
+    }
+
     @Tool(name = "create_campaign",
             title = "Kampagne erstellen",
             description = """
                     Creates a new D&D campaign in Dicekeeper. The signed-in user becomes its Dungeon Master.
-                    Only call this after the user confirmed name and content. The story is private DM
-                    information (plot, secrets, planned twists) and is never shown to players; the
-                    description is the public teaser players see. Returns the new campaign and its link.""",
+                    Before using it, call get_campaign_guide and follow that guide (questions, original draft,
+                    the user's OK). The story is private DM information (plot, secrets, planned twists) and is
+                    never shown to players; the description is the public teaser players see. Afterwards fill
+                    the story wiki with save_wiki_page as the guide says. Returns the new campaign and its link.""",
             annotations = @Tool.Annotations(title = "Kampagne erstellen",
                     readOnlyHint = false, destructiveHint = false, idempotentHint = false, openWorldHint = false),
             structuredContent = true)
@@ -146,7 +160,8 @@ public class CampaignMcpTools {
             description = """
                     Changes a campaign the signed-in user is the Dungeon Master of. Only the fields you pass
                     change; leave the others out. Passing story REPLACES the whole private story; to add to it,
-                    use append_to_story instead. Confirm the changes with the user first.""",
+                    use append_to_story instead. Read the story wiki (list_wiki_pages) first so changes fit the
+                    campaign's canon, and update the wiki pages they affect. Confirm the changes with the user first.""",
             annotations = @Tool.Annotations(title = "Kampagne bearbeiten",
                     readOnlyHint = false, destructiveHint = true, idempotentHint = true, openWorldHint = false),
             structuredContent = true)
@@ -184,7 +199,8 @@ public class CampaignMcpTools {
             description = """
                     Adds a section to the private DM story of a campaign the signed-in user runs, e.g. a new NPC,
                     location, secret or plot twist. The existing story is kept; the text is added at the end.
-                    The whole story may hold at most """ + Campaign.STORY_MAX_LENGTH + " characters.",
+                    The whole story may hold at most """ + Campaign.STORY_MAX_LENGTH + " characters. "
+                    + "Longer details (NPCs, places, secrets) belong in the story wiki (save_wiki_page).",
             annotations = @Tool.Annotations(title = "Story ergänzen",
                     readOnlyHint = false, destructiveHint = false, idempotentHint = false, openWorldHint = false),
             structuredContent = true)
