@@ -1186,6 +1186,33 @@ body.has-header .guide-page { --guide-top-inset: 60px; }
   background-image: linear-gradient(rgba(255, 243, 217, 0.52), rgba(255, 243, 217, 0.52)), var(--dk-asset-parchment);
 }
 
+/* KOR-21.3: keep all guide surfaces in the light, low-saturation parchment
+   family. Hierarchy comes from restrained opacity, texture and existing
+   borders rather than bright yellow/orange fills. */
+.guide-page .guide-button,
+.guide-page .guide-stats span,
+.guide-page .guide-toc-entry,
+.guide-page .guide-flow-card,
+.guide-page .guide-steps-list li,
+.guide-page .guide-route-link {
+  background-image: linear-gradient(rgba(255, 243, 217, 0.64), rgba(255, 243, 217, 0.64)), var(--dk-asset-parchment);
+  background-size: auto, 220px auto;
+  background-blend-mode: normal, multiply;
+}
+.guide-page .guide-hero-visual {
+  background-image: linear-gradient(rgba(255, 243, 217, 0.68), rgba(255, 243, 217, 0.68)), var(--dk-asset-parchment);
+}
+.guide-page .guide-toc-entry[aria-current="location"] {
+  background-image: linear-gradient(rgba(255, 243, 217, 0.58), rgba(255, 243, 217, 0.58)), var(--dk-asset-parchment);
+}
+.guide-page .guide-flow-card:hover,
+.guide-page .guide-route-link:hover,
+.guide-page .guide-button:hover {
+  background-image: linear-gradient(rgba(245, 232, 207, 0.72), rgba(245, 232, 207, 0.72)), var(--dk-asset-parchment);
+  background-size: auto, 220px auto;
+  background-blend-mode: normal, multiply;
+}
+
 @media (max-width: 680px) {
   .guide-public-nav { --guide-public-nav-height: 68px; }
   .guide-public-nav .lp-nav-crest { width: 38px; height: 46px; }
