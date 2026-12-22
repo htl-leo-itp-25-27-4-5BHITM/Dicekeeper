@@ -4,6 +4,8 @@
 
 `REVIEW` – Umsetzung und technische Prüfung abgeschlossen; persönliche visuelle Freigabe steht aus.
 
+Die anschließende KOR-13.4-Nachschärfung ist ebenfalls enthalten: Der Detail-Hauptcontainer nutzt nun exakt das helle Kampagnen-Pergament-Overlay, der starke Schlagschatten wurde entfernt und der untere Ornamentbereich ist über echten `padding-bottom`-Layoutabstand reserviert.
+
 ## Umsetzung
 
 Die Kampagnendetail-/Bearbeitungsroute (`/campaign/:id`) wurde ausschließlich über seitenspezifische Regeln in `style.css` an die freigegebene Pergamentfamilie von `/campaigns` und `/campaign/new` angeglichen.
@@ -30,6 +32,7 @@ Die Kampagnendetail-/Bearbeitungsroute (`/campaign/:id`) wurde ausschließlich �
 - `CampaignDetailView.js`: Syntaxprüfung bestanden.
 - `campaignEvents.test.js`: 11/11 bestanden.
 - Relevante authentifizierte Routen-/Responsive-E2E-Prüfung: 2/2 bestanden.
+- Finale Browserprüfung nach der KOR-13.4-Nachschärfung: DM, Spieler und Nicht-beigetreten bei 1440 px sowie DM bei 390 px ohne horizontale Überbreite; jeweils vier Ornamente vorhanden.
 
 Die geschützte Browserprüfung verwendete eine lokale Session-Fixture. Eine separate authentifizierte Live-Backend-Sichtprüfung bleibt als persönlicher Prüfpunkt offen.
 

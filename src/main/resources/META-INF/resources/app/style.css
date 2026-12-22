@@ -7249,9 +7249,10 @@ body.landing-page .lp-hero-scroll:focus-visible {
   overflow: hidden;
   border: 3px double var(--dk-color-royal-gold) !important;
   border-radius: 0.75rem;
-  background-color: var(--dk-surface-page) !important;
-  background-image: var(--dk-asset-parchment) !important;
-  box-shadow: 0 1.25rem 3rem rgba(20, 10, 5, 0.48);
+  padding-bottom: max(4.5rem, calc(var(--dk-campaign-frame-corner) + 1.5rem));
+  background-color: var(--dk-color-light-parchment) !important;
+  background-image: linear-gradient(rgba(255, 243, 217, 0.52), rgba(255, 243, 217, 0.52)), var(--dk-asset-parchment) !important;
+  box-shadow: none;
 }
 .campaign-detail-page #cdCard > .dk-frame__corner {
   opacity: 1;
