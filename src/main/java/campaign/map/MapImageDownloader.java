@@ -84,18 +84,23 @@ public class MapImageDownloader {
         }
         if (uri == null || !"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null
                 || uri.getUserInfo() != null || (uri.getPort() != -1 && uri.getPort() != 443)) {
+            LOG.infof("MCP map image download refused: not an https URL (scheme %s)",
+                    uri == null ? "none" : uri.getScheme());
             throw CampaignActionException.invalid("The image needs an https download URL from the AI client.");
         }
         String host = uri.getHost().toLowerCase(Locale.ROOT);
         if (!isAllowedHost(host)) {
             LOG.infof("MCP map image download refused for host %s (see dicekeeper.mcp.image-download-hosts)", host);
-            throw CampaignActionException.invalid("Images can only be taken from the AI client's own file storage.");
+            throw CampaignActionException.invalid("Images can only be taken from the AI client's own file storage. "
+                    + "The host " + host + " is not allowed; the Dicekeeper admin can add it to "
+                    + "dicekeeper.mcp.image-download-hosts.");
         }
         try {
             for (InetAddress address : InetAddress.getAllByName(host)) {
                 if (address.isLoopbackAddress() || address.isSiteLocalAddress() || address.isLinkLocalAddress()
                         || address.isAnyLocalAddress() || address.isMulticastAddress()) {
-                    throw CampaignActionException.invalid("Images can only be taken from the AI client's own file storage.");
+                    LOG.infof("MCP map image download refused: host %s resolves to a private address", host);
+                    throw CampaignActionException.invalid("The image host " + host + " resolves to a private address.");
                 }
             }
         } catch (UnknownHostException e) {
