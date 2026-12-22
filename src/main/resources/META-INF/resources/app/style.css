@@ -7649,6 +7649,117 @@ body.landing-page .lp-hero-scroll:focus-visible {
   .campaign-management-page .cockpit-page .ck-hero-content { padding-inline: 0.9rem; }
   .campaign-management-page .cockpit-page .ck-map-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* KOR-23 mockup follow-up: compact cockpit header and restrained card framing. */
+.campaign-management-page .cockpit-page .ck-hero {
+  min-height: 0;
+  height: auto;
+}
+.campaign-management-page .cockpit-page .ck-hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top top"
+    "title stats"
+    "desc actions";
+  column-gap: clamp(1.25rem, 3vw, 2.5rem);
+  row-gap: 0.75rem;
+  align-items: start;
+  padding: clamp(1rem, 2vw, 1.35rem) clamp(1.15rem, 2.5vw, 1.75rem);
+}
+.campaign-management-page .cockpit-page .ck-hero-top {
+  grid-area: top;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+}
+.campaign-management-page .cockpit-page .ck-hero-badges { justify-content: flex-end; }
+.campaign-management-page .cockpit-page .ck-title {
+  grid-area: title;
+  align-self: start;
+  margin: 0;
+  padding-top: 0.1rem;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+}
+.campaign-management-page .cockpit-page .ck-desc {
+  grid-area: desc;
+  align-self: start;
+  margin: 0;
+  max-width: 42rem;
+  line-height: 1.45;
+}
+.campaign-management-page .cockpit-page .ck-stats-row {
+  grid-area: stats;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  margin: 0;
+  min-width: max-content;
+}
+.campaign-management-page .cockpit-page .ck-stat {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0 0.75rem;
+  border: 0;
+  border-left: 1px solid rgba(166, 124, 56, 0.5);
+  border-radius: 0;
+  background: transparent;
+}
+.campaign-management-page .cockpit-page .ck-stat:first-child { border-left: 0; }
+.campaign-management-page .cockpit-page .ck-stat-value { font-size: 1.15rem; }
+.campaign-management-page .cockpit-page .ck-stat-label {
+  margin-top: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+.campaign-management-page .cockpit-page .ck-hero-actions {
+  grid-area: actions;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+}
+.campaign-management-page .cockpit-page .ck-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.campaign-management-page .cockpit-page .ck-story-card::before,
+.campaign-management-page .cockpit-page .ck-players-card::before,
+.campaign-management-page .cockpit-page .ck-map-card::before {
+  position: absolute;
+  inset: 0.35rem;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    url('/assets/dicekeeper/ornaments/corner-gold-left.webp') top left / clamp(2.75rem, 5vw, 4.25rem) auto no-repeat,
+    url('/assets/dicekeeper/ornaments/corner-gold-right.webp') top right / clamp(2.75rem, 5vw, 4.25rem) auto no-repeat,
+    url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp') bottom left / clamp(2.75rem, 5vw, 4.25rem) auto no-repeat,
+    url('/assets/dicekeeper/ornaments/corner-gold-right-bottom.webp') bottom right / clamp(2.75rem, 5vw, 4.25rem) auto no-repeat;
+}
+.campaign-management-page .cockpit-page .ck-card > * { position: relative; z-index: 1; }
+.campaign-management-page .cockpit-page .ck-map-card .ck-card-header h2 { flex: 1 1 auto; }
+@media (max-width: 768px) {
+  .campaign-management-page .cockpit-page .ck-hero-content {
+    grid-template-columns: 1fr;
+    grid-template-areas: "top" "title" "desc" "stats" "actions";
+  }
+  .campaign-management-page .cockpit-page .ck-stats-row,
+  .campaign-management-page .cockpit-page .ck-hero-actions { justify-content: flex-start; }
+}
+@media (max-width: 390px) {
+  .campaign-management-page .cockpit-page .ck-hero-top { align-items: flex-start; gap: 0.6rem; }
+  .campaign-management-page .cockpit-page .ck-hero-badges { flex-wrap: wrap; }
+  .campaign-management-page .cockpit-page .ck-stats-row { flex-wrap: wrap; min-width: 0; }
+  .campaign-management-page .cockpit-page .ck-stat { padding-inline: 0.55rem; }
+  .campaign-management-page .cockpit-page .ck-hero-actions { flex-wrap: wrap; }
+}
 .campaign-management-page:has(.cockpit-page) #ckAddPointModal .modal-content {
   background-color: var(--dk-surface-page) !important;
   background-image: var(--dk-asset-parchment) !important;
