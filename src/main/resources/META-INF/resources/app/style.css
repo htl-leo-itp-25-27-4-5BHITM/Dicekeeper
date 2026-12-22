@@ -7371,6 +7371,96 @@ body.landing-page .lp-hero-scroll:focus-visible {
   color: var(--dk-color-light-parchment);
   font-weight: 700;
 }
+
+/* KOR-15.2–15.6: character creation only.  The layout container is
+   structural; the decorated card is the single visible parchment page. */
+.phase7-book-page .character-create-page .container {
+  width: min(100%, 52rem);
+  max-width: none;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.phase7-book-page .character-create-page .card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+  border: 3px double var(--dk-color-royal-gold);
+  border-radius: var(--dk-radius-panel, 0.75rem);
+  background-color: var(--dk-color-light-parchment) !important;
+  background-image: linear-gradient(rgba(255, 243, 217, 0.52), rgba(255, 243, 217, 0.52)), var(--dk-asset-parchment) !important;
+  background-size: cover !important;
+  color: var(--dk-color-dark-ink);
+  box-shadow: none;
+}
+.phase7-book-page .character-create-page .card-header { text-align: center; }
+.phase7-book-page .character-create-page .card-subtitle,
+.phase7-book-page .character-create-page .section-title,
+.phase7-book-page .character-create-page .points-remaining-label,
+.phase7-book-page .character-create-page .ability-label,
+.phase7-book-page .character-create-page .ability-modifier,
+.phase7-book-page .character-create-page .selection-card-desc,
+.phase7-book-page .character-create-page .preview-meta { color: var(--dk-text-secondary); opacity: 1; }
+.phase7-book-page .character-create-page .steps { gap: var(--dk-space-3); margin: var(--dk-space-4) auto var(--dk-space-5); }
+.phase7-book-page .character-create-page .step {
+  width: 0.75rem;
+  height: 0.75rem;
+  background: rgba(121, 80, 45, 0.28);
+  border: 1px solid rgba(166, 124, 56, 0.62);
+}
+.phase7-book-page .character-create-page .step.active { background: var(--dk-color-dragon-red); }
+.phase7-book-page .character-create-page .step.completed { background: var(--dk-color-royal-gold); }
+.phase7-book-page .character-create-page .section,
+.phase7-book-page .character-create-page .selection-card,
+.phase7-book-page .character-create-page .ability-box,
+.phase7-book-page .character-create-page .points-remaining,
+.phase7-book-page .character-create-page .character-preview,
+.phase7-book-page .character-create-page .preview-stat,
+.phase7-book-page .character-create-page .stat-box {
+  background: rgba(255, 243, 217, 0.48);
+  border: 1px solid rgba(166, 124, 56, 0.48);
+  border-radius: var(--dk-radius-control, 0.5rem);
+  color: var(--dk-color-dark-ink);
+  box-shadow: none;
+}
+.phase7-book-page .character-create-page .selection-card,
+.phase7-book-page .character-create-page .ability-box { padding: var(--dk-space-4); }
+.phase7-book-page .character-create-page .selection-card:hover { background: rgba(255, 243, 217, 0.7); transform: none; }
+.phase7-book-page .character-create-page .selection-card.selected { border-color: var(--dk-color-dragon-red); background: rgba(255, 243, 217, 0.72); box-shadow: inset 0 0 0 1px var(--dk-color-dragon-red); }
+.phase7-book-page .character-create-page .dk-field__control,
+.phase7-book-page .character-create-page select,
+.phase7-book-page .character-create-page textarea {
+  min-height: var(--dk-touch-target, 2.75rem);
+  background-color: rgba(255, 243, 217, 0.88) !important;
+  color: var(--dk-color-dark-ink) !important;
+  border-color: var(--dk-color-antique-brass) !important;
+}
+.phase7-book-page .character-create-page select { color-scheme: light; }
+.phase7-book-page .character-create-page select option { background: var(--dk-color-light-parchment); color: var(--dk-color-dark-ink); }
+.phase7-book-page .character-create-page .nav-buttons { gap: var(--dk-space-4); margin-top: var(--dk-space-6); }
+.phase7-book-page .character-create-page .nav-buttons .dk-button { min-height: var(--dk-touch-target); }
+.phase7-book-page .character-create-page .nav-buttons .dk-button--primary,
+.phase7-book-page .character-create-page .nav-buttons .dk-button--success {
+  background: var(--dk-color-dragon-red);
+  border: 3px double var(--dk-color-royal-gold);
+  color: var(--dk-color-light-parchment);
+}
+.phase7-book-page .character-create-page .nav-buttons .dk-button--ghost {
+  background: rgba(255, 243, 217, 0.78);
+  border-color: var(--dk-color-antique-brass);
+  color: var(--dk-color-dark-ink);
+}
+.phase7-book-page .character-create-page #ccStatus { position: relative; z-index: 2; margin-top: var(--dk-space-4); }
+.phase7-book-page .character-create-page .status-message.success,
+.phase7-book-page .character-create-page .dk-status--success { background: rgba(255, 243, 217, 0.74); color: var(--dk-color-dark-ink); border-color: var(--dk-color-antique-brass); }
+@media (max-width: 600px) {
+  .phase7-book-page .character-create-page .container { width: 100%; }
+  .phase7-book-page .character-create-page .card { border-radius: 0; }
+}
 .phase7-book-page .character-select-page #createNewBtn:hover:not(:disabled),
 .phase7-book-page .character-select-page #createNewBtn:active:not(:disabled) {
   background: #9c2b23;
