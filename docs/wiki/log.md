@@ -8,6 +8,9 @@ quellen: [git log]
 
 Neue Einträge oben. Format: `## [JJJJ-MM-TT] typ | Titel`. Typen: feature, fix, deploy, entscheidung, doku, ops.
 
+## [2026-12-22] feature | Story-Wiki-Seite: Export/Import wie im Dialog, ohne „Einpassen“
+Knöpfe heißen auf `#/campaign/:id/wiki` jetzt „Als JSON exportieren“ / „JSON importieren“, Export ist bei leerem Wiki gesperrt. Knopf „Einpassen“ entfernt.
+
 ## [2026-12-22] fix | Deploy leert den ganzen Cloudflare-Cache
 Vorher nur `/` und `/index.html`; die Module unter `/app/` blieben bis zu 24 h alt (`immutable`). Jetzt `purge_everything`.
 
