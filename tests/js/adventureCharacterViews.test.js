@@ -61,6 +61,13 @@ describe('adventure and character presentation contracts', () => {
     }
   });
 
+  it('loads classes from the backend and enables the next step after selection', () => {
+    const createCharacter = readFileSync(resolve(viewRoot, 'CharacterCreateView.js'), 'utf8');
+    expect(createCharacter).toContain("fetch('/api/classes')");
+    expect(createCharacter).toContain('selectedClass');
+    expect(createCharacter).toContain('goToStep(3)');
+  });
+
   it('keeps scoped error, focus and keyboard contracts explicit', () => {
     const guide = readFileSync(resolve(viewRoot, 'GuideView.js'), 'utf8');
     const create = readFileSync(resolve(viewRoot, 'CampaignCreateView.js'), 'utf8');

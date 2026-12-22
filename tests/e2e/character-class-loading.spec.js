@@ -1,0 +1,28 @@
+import { expect, test } from '@playwright/test';
+
+const shell = '/src/main/resources/META-INF/resources/index.html';
+
+test('character wizard loads and selects classes', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('player', JSON.stringify({ id: 1, username: 'tanja', name: 'Tanja', email: 'tanja@example.test' })));
+  await page.route('**/api/**', async route => {
+    const path = new URL(route.request().url()).pathname;
+    let body = {};
+    if (path === '/api/classes') body = ['Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Paladin', 'Ranger', 'Rogue', 'Sorcerer'].map((name, index) => ({ id: index + 1, name, description: `${name} class.` }));
+    else if (path === '/api/background/all') body = [{ id: 1, name: 'Acolyte', description: 'Temple servant.' }];
+    else if (path === '/api/ability/all') body = [{ id: 1, name: 'Strength' }];
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+  });
+  await page.goto(`${shell}#/character/create?campaignId=51`);
+  await expect(page.locator('#ccCharName')).toBeVisible();
+  await page.locator('#ccCharName').fill('Aria');
+  await page.locator('#ccRace').selectOption({ label: 'Human' });
+  await page.locator('#ccAlign').selectOption({ label: 'True Neutral' });
+  await page.locator('#ccNext1').click();
+  await expect(page.locator('#ccClassGrid .selection-card')).toHaveCount(10);
+  await page.screenshot({ path: 'docs/redesign/management/reports/screenshots/CHARACTER-CLASS-LOADING-2026-12-22/after-step-2.png', fullPage: true });
+  await page.locator('#ccClassGrid .selection-card').first().click();
+  await expect(page.locator('#ccNext2')).toBeEnabled();
+  await page.locator('#ccNext2').click();
+  await expect(page.locator('#ccBgGrid .selection-card')).toHaveCount(1);
+  await page.screenshot({ path: 'docs/redesign/management/reports/screenshots/CHARACTER-CLASS-LOADING-2026-12-22/after-step-3.png', fullPage: true });
+});
