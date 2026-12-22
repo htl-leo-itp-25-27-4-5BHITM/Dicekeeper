@@ -7572,3 +7572,85 @@ body.landing-page .lp-hero-scroll:focus-visible {
   background-color: rgba(245, 225, 183, 0.42);
   background-image: linear-gradient(rgba(255, 243, 217, 0.62), rgba(255, 243, 217, 0.62)), var(--dk-asset-parchment);
 }
+
+/* ETAPPE D / KOR-23.1–23.9: Dungeon-Master cockpit surfaces only. */
+.campaign-management-page .cockpit-page {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  color: var(--dk-color-dark-ink);
+}
+.campaign-management-page .cockpit-page .cockpit-layout {
+  width: min(82%, 74rem);
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+.campaign-management-page .cockpit-page .ck-hero {
+  overflow: hidden;
+  border: 2px solid var(--dk-color-antique-brass) !important;
+  background-color: var(--dk-surface-page) !important;
+  background-image: var(--dk-asset-parchment) !important;
+  color: var(--dk-color-dark-ink);
+  box-shadow: var(--dk-shadow-panel);
+}
+.campaign-management-page .cockpit-page .ck-hero::before {
+  position: absolute;
+  inset: 0.45rem;
+  content: "";
+  pointer-events: none;
+  background:
+    url('/assets/dicekeeper/ornaments/corner-gold-left.webp') top left / clamp(3rem, 5vw, 4.5rem) auto no-repeat,
+    url('/assets/dicekeeper/ornaments/corner-gold-right.webp') top right / clamp(3rem, 5vw, 4.5rem) auto no-repeat,
+    url('/assets/dicekeeper/ornaments/corner-gold-left-bottom.webp') bottom left / clamp(3rem, 5vw, 4.5rem) auto no-repeat,
+    url('/assets/dicekeeper/ornaments/corner-gold-right-bottom.webp') bottom right / clamp(3rem, 5vw, 4.5rem) auto no-repeat;
+}
+.campaign-management-page .cockpit-page .ck-hero-bg { display: none; }
+.campaign-management-page .cockpit-page .ck-hero::before,
+.campaign-management-page .cockpit-page .ck-hero::after {
+  pointer-events: none;
+  z-index: 0;
+}
+.campaign-management-page .cockpit-page .ck-hero-content { position: relative; z-index: 1; padding: clamp(1rem, 2.5vw, 1.5rem); }
+.campaign-management-page .cockpit-page .ck-hero-top { margin-bottom: var(--dk-space-3); }
+.campaign-management-page .cockpit-page .ck-title,
+.campaign-management-page .cockpit-page .ck-desc,
+.campaign-management-page .cockpit-page .ck-stat-label { color: var(--dk-color-dark-ink); }
+.campaign-management-page .cockpit-page .ck-stat { background: rgba(255, 243, 217, 0.58); border-color: rgba(166, 124, 56, 0.68); }
+.campaign-management-page .cockpit-page .ck-stat-value { color: var(--dk-color-dark-ink); }
+.campaign-management-page .cockpit-page .ck-back-btn,
+.campaign-management-page .cockpit-page .ck-btn-edit { background: rgba(255, 243, 217, 0.82); color: var(--dk-color-dark-ink); }
+.campaign-management-page .cockpit-page .ck-btn-start { background: var(--dk-color-dragon-red); color: var(--dk-color-light-parchment); }
+.campaign-management-page .cockpit-page .ck-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; }
+.campaign-management-page .cockpit-page .ck-card {
+  min-width: 0;
+  border: 1px solid rgba(166, 124, 56, 0.72) !important;
+  background-color: var(--dk-surface-panel) !important;
+  background-image: linear-gradient(rgba(255, 243, 217, 0.46), rgba(255, 243, 217, 0.46)), var(--dk-asset-parchment) !important;
+  color: var(--dk-color-dark-ink);
+  box-shadow: 0 0.15rem 0.45rem rgba(56, 35, 25, 0.1);
+}
+.campaign-management-page .cockpit-page .ck-card-header h2,
+.campaign-management-page .cockpit-page .ck-card-header h3 { color: var(--dk-color-dark-ink); }
+.campaign-management-page .cockpit-page .ck-warning,
+.campaign-management-page .cockpit-page .ck-player-item,
+.campaign-management-page .cockpit-page .ck-marker-item { background-color: rgba(255, 243, 217, 0.68); background-image: none; color: var(--dk-color-dark-ink); }
+.campaign-management-page .cockpit-page .ck-map-card { grid-column: 1 / -1; }
+.campaign-management-page .cockpit-page .ck-map-box { background: var(--dk-color-dark-leather); }
+.campaign-management-page .cockpit-page select { color-scheme: light; background: rgba(255, 243, 217, 0.92); color: var(--dk-color-dark-ink); }
+@media (max-width: 768px) {
+  .campaign-management-page .cockpit-page .cockpit-layout { width: 100%; }
+  .campaign-management-page .cockpit-page .ck-grid { grid-template-columns: minmax(0, 1fr); }
+  .campaign-management-page .cockpit-page .ck-map-card { grid-column: auto; }
+}
+@media (max-width: 390px) {
+  .campaign-management-page .cockpit-page { padding-inline: 0.75rem; }
+  .campaign-management-page .cockpit-page .ck-hero-content { padding-inline: 0.9rem; }
+  .campaign-management-page .cockpit-page .ck-map-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.campaign-management-page:has(.cockpit-page) #ckAddPointModal .modal-content {
+  background-color: var(--dk-surface-page) !important;
+  background-image: var(--dk-asset-parchment) !important;
+  color: var(--dk-color-dark-ink) !important;
+}
