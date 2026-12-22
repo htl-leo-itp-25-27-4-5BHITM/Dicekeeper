@@ -244,7 +244,8 @@ export function openStoryGenerator({ campaignId, getStory = () => '', onApplySto
     const groups = STORY_WIKI_CATEGORIES
       .map(category => ({ category, pages: state.wiki.filter(page => page.category === category) }))
       .filter(group => group.pages.length);
-    const list = groups.length
+    const wasOpen = Boolean(box.querySelector('.sg-wiki-all')?.open);
+    let list = groups.length
       ? groups.map(group => `
             <div class="sg-wiki-group">
               <div class="sg-wiki-group-title">${esc(CATEGORY_LABELS[group.category])} (${group.pages.length})</div>
@@ -264,6 +265,14 @@ export function openStoryGenerator({ campaignId, getStory = () => '', onApplySto
               </ul>
             </div>`).join('')
       : '<p class="sg-small">Noch leer. Lege Seiten selbst an oder übernimm die Vorschläge der KI.</p>';
+    if (groups.length) {
+      const count = state.wiki.length;
+      list = `
+            <details class="sg-wiki-all" ${wasOpen ? 'open' : ''}>
+              <summary><span class="sg-wiki-arrow" aria-hidden="true"></span>Alle Wiki-Seiten (${count})</summary>
+              ${list}
+            </details>`;
+    }
 
     const edit = state.editing;
     const form = edit

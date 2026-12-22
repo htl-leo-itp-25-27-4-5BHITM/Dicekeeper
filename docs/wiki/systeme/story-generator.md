@@ -1,6 +1,6 @@
 ---
 titel: Story-Generator mit Story-Wiki
-stand: 2026-12-21
+stand: 2026-12-22
 code: [src/main/java/ai/story, src/main/java/ai/AiConnectionResource.java, src/main/java/ai/AiPrompts.java, src/main/java/ai/provider/AnthropicWebSearch.java, src/main/java/ai/provider/OpenAiWebSearch.java, src/main/resources/META-INF/resources/app/components/storyGenerator.js, src/main/resources/META-INF/resources/app/services/storyAiFormat.js, src/main/resources/META-INF/resources/app/services/storyAiApi.js]
 quellen: [src/main/resources/application.properties, src/test/java/ai/story/StoryAiResourceTest.java, tests/js/storyGenerator.test.js]
 ---
@@ -27,6 +27,7 @@ Nur für den DM, in der Kampagnenansicht (Knopf „✨ Story mit KI & Story-Wiki
 - Die KI liefert Wiki-Vorschläge im Format `=== WIKI | KATEGORIE | Titel ===`. Gespeichert wird nur, was der DM übernimmt.
 - Kampagne löschen löscht ihr Wiki (`CampaignDeletionService`).
 - Externe KIs lesen und schreiben das Wiki über den MCP-Server (`list_wiki_pages`, `get_wiki_page`, `save_wiki_page`, `delete_wiki_page`, Quelle `KI`, sofort gespeichert); gemeinsame Logik in `StoryWikiService`.
+- Im Dialog (Schritt 4) ist die Liste zugeklappt; „Alle Wiki-Seiten (n)“ zeigt alle Kategorien und Seiten.
 - Als Netzwerk-Graph ansehen und bearbeiten: versteckte Seite `#/campaign/<id>/wiki` ([Graph](story-wiki-graph.md)).
 
 ## Originalität

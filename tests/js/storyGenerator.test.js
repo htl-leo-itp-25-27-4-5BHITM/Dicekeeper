@@ -192,4 +192,26 @@ describe('story generator dialog', () => {
     expect(second.avoid).toEqual(['Barovia (aus Curse of Strahd)']);
     dialog.close();
   });
+
+  it('shows the wiki as a dropdown that stays open while editing', async () => {
+    installFetch();
+    const base = globalThis.fetch;
+    const pages = [
+      { id: 1, category: 'NSC', title: 'Ysolde', content: 'Hafenmeisterin' },
+      { id: 2, category: 'ORT', title: 'Grauer Kai', content: 'Nebel' }
+    ];
+    vi.stubGlobal('fetch', async (url, options) => (url.endsWith('/story-wiki') ? json(pages) : base(url, options)));
+    const dialog = openStoryGenerator({ campaignId: 7 });
+    await dialog.ready;
+    const dropdown = () => document.querySelector('.sg-wiki-all');
+    expect(dropdown().open).toBe(false);
+    expect(dropdown().querySelector('summary').textContent).toContain('Alle Wiki-Seiten (2)');
+    expect(dropdown().querySelectorAll('.sg-wiki-item')).toHaveLength(2);
+
+    dropdown().open = true;
+    document.querySelector('[data-action="wiki-edit"]').click();
+    expect(document.querySelector('#sgWikiForm')).not.toBeNull();
+    expect(dropdown().open).toBe(true);
+    dialog.close();
+  });
 });

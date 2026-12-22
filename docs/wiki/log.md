@@ -8,6 +8,9 @@ quellen: [git log]
 
 Neue Einträge oben. Format: `## [JJJJ-MM-TT] typ | Titel`. Typen: feature, fix, deploy, entscheidung, doku, ops.
 
+## [2026-12-22] feature | Story-Wiki im Story-KI-Dialog aufklappbar
+Schritt 4 zeigt „Alle Wiki-Seiten (n)“ mit Pfeil; aufgeklappt stehen alle Kategorien und Seiten da.
+
 ## [2026-12-22] feature | MCP: Kopier-Prompt und Story-Wiki für externe KIs
 Externe KIs erstellen Kampagnen nach demselben Fragebogen wie der Kopier-Prompt (`get_campaign_guide`, Prompt `new_campaign`) und lesen/schreiben das Story-Wiki per MCP. Details in `docs/mcp-server.md`.
 
