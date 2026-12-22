@@ -8,6 +8,9 @@ quellen: [git log]
 
 Neue Einträge oben. Format: `## [JJJJ-MM-TT] typ | Titel`. Typen: feature, fix, deploy, entscheidung, doku, ops.
 
+## [2026-12-22] fix | Browser-Cache für Frontend-Dateien 60 s statt 24 h
+Quarkus schickte `immutable, max-age=86400`; Änderungen erschienen erst nach einem Tag oder hartem Reload. Jetzt `quarkus.http.static-resources.max-age=60S`, Test `StaticResourceCachingTest`.
+
 ## [2026-12-22] feature | Story-Wiki-Seite: Export/Import wie im Dialog, ohne „Einpassen“
 Knöpfe heißen auf `#/campaign/:id/wiki` jetzt „Als JSON exportieren“ / „JSON importieren“, Export ist bei leerem Wiki gesperrt. Knopf „Einpassen“ entfernt.
 

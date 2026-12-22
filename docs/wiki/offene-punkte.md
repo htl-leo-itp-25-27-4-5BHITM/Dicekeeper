@@ -44,4 +44,3 @@ Start mit `openspec-apply-change add-campaign-content-and-session-records`.
 - OpenSpec-Change `add-ai-campaign-assistance-and-session-recaps` mit dem gebauten Story-Generator abgleichen (Code ist jetzt weiter als das Soll).
 - KI-Testseite wieder entfernen, wenn sie nicht mehr gebraucht wird (Schritte in `docs/ki-testseite.md`).
 - Live-Zustand überlebt keinen Neustart (gewollt, aber bei Skalierung beachten).
-- Frontend-Dateien unter `/app/` ohne Versionsnummer, aber 1 Tag `immutable` gecacht: Browser können nach einem Deploy bis 24 h alte Module laden. Lösung: Versions-Query (z. B. Commit-SHA) an die Importe oder kürzeres `max-age` mit Revalidierung ([Stolperfalle](stolperfallen/deployment-und-k8s.md)).

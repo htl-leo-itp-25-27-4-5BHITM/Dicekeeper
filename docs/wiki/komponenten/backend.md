@@ -1,6 +1,6 @@
 ---
 titel: Backend (Quarkus)
-stand: 2026-12-18
+stand: 2026-12-22
 code: [pom.xml, src/main/java, src/main/resources/application.properties]
 quellen: [pom.xml, src/main/resources/application.properties]
 ---
@@ -24,6 +24,6 @@ Quarkus 3.40.1, Java 21, Maven (`./mvnw`). REST mit `quarkus-rest` + Jackson, Pa
 Alle `/api`-Ressourcen außer Teilen von `/api/auth` sind `@Authenticated`. Rollenprüfung (DM/Mitglied) passiert im Code pro Methode, nicht per Annotation ([Rollen](../systeme/rollen-und-sichtbarkeit.md)).
 
 ## Konfiguration
-Profile `%dev`, `%prod`, `%test` in `application.properties`. Eigene Schlüssel unter `dicekeeper.*` (Upload-Ordner, Kontolöschung, KI). Max. Request 100 MB. Geheimnisse kommen nur aus Umgebungsvariablen bzw. `.env` (nicht im Repo).
+Profile `%dev`, `%prod`, `%test` in `application.properties`. Eigene Schlüssel unter `dicekeeper.*` (Upload-Ordner, Kontolöschung, KI). Max. Request 100 MB. Statische Dateien: Browser-Cache 60 s (`quarkus.http.static-resources.max-age`, [Stolperfalle](../stolperfallen/deployment-und-k8s.md)). Geheimnisse kommen nur aus Umgebungsvariablen bzw. `.env` (nicht im Repo).
 
 Siehe auch: [Datenbank](datenbank.md), [Live-Sync](live-sync.md), [Auth](auth-keycloak.md).
